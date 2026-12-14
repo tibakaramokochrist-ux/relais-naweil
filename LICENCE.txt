@@ -1,0 +1,26 @@
+LICENCE D'UTILISATION DE DABORD
+
+Copyright (c) 2026 Regal. Tous droits réservés.
+
+Dabord est un logiciel propriétaire. Il est gratuit à utiliser, mais il n'est ni libre ni open source.
+
+1. Ce que tu peux faire
+   - Télécharger Dabord depuis la page officielle de Regal.
+   - L'installer et l'utiliser gratuitement sur tes propres ordinateurs, pour ton usage personnel ou tes études.
+   - Partager le lien de la page officielle.
+
+2. Ce qui est interdit sans l'accord écrit de Regal
+   - Copier, modifier ou réutiliser tout ou partie du code, de l'interface, des textes, de l'icône ou du nom Dabord.
+   - Décompiler, désassembler ou analyser le programme pour en retrouver le code, sauf dans les cas où la loi l'autorise malgré cette interdiction.
+   - Se servir du code de Dabord pour créer une autre application.
+   - Republier, vendre, louer ou distribuer Dabord, modifié ou non, ailleurs que sur la page officielle.
+   - Retirer ou changer les mentions de l'auteur.
+
+3. Propriété
+   Télécharger Dabord donne seulement le droit de l'utiliser. Tous les autres droits restent à Regal.
+
+4. Garantie
+   Dabord est fourni tel quel, sans garantie. Dans les limites permises par la loi, Regal n'est pas responsable des dommages liés à son utilisation.
+
+5. Fin de la licence
+   Le droit d'utiliser Dabord s'arrête si ces règles ne sont pas respectées. Il faut alors supprimer toutes les copies du logiciel.
