@@ -23,9 +23,13 @@ Il faut Windows 11 (ou Windows 10 à jour). Télécharge [Dabord.exe](https://gi
 
 Au premier lancement, Dabord se met au démarrage de Windows et te prévient. Il s'ouvre alors sans fenêtre, pour compter le temps d'écran. Ça se coupe dans Réglages.
 
+## Mises à jour
+
+À partir de la version 0.6, Dabord cherche une nouvelle version au lancement, puis une fois par jour. S'il en trouve une, il propose de l'installer en un clic et garde les tâches et les cours. Chaque version est signée : un fichier qui ne vient pas de Regal est refusé. La recherche se coupe dans Réglages.
+
 ## Vie privée
 
-Tout reste sur le PC, dans `%APPDATA%\Dabord\donnees.json`. L'application ne se connecte pas à internet. Elle enregistre seulement le nom de l'application ou du site et la durée, jamais les pages, les messages ni les adresses complètes. L'historique est effacé après 60 jours.
+Tout reste sur le PC, dans `%APPDATA%\Dabord\donnees.json`. L'application se connecte à GitHub pour une seule chose : chercher et télécharger ses mises à jour. Aucune tâche, aucun cours ni temps d'écran n'est envoyé. Elle enregistre seulement le nom de l'application ou du site et la durée, jamais les pages, les messages ni les adresses complètes. L'historique est effacé après 60 jours.
 
 ## Limites
 
