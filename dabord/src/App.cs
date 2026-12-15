@@ -10,7 +10,7 @@ using System.Windows.Media.Imaging;
 using Forms = System.Windows.Forms;
 
 [assembly: TargetFramework(".NETFramework,Version=v4.8")]
-[assembly: AssemblyTitle("Dabord - édition Relais")]
+[assembly: AssemblyTitle(Dabord.Edition.Titre)]
 [assembly: AssemblyCompany("Regal")]
 [assembly: AssemblyProduct("Dabord")]
 [assembly: AssemblyCopyright("© 2026 Regal. Tous droits réservés.")]
@@ -26,6 +26,13 @@ namespace Dabord
     static class Edition
     {
         public const string Nom = "Dabord-Relais";
+
+        /// <summary>
+        /// Nom affiché de l'application combinée Dabord + Relais (titre de la fenêtre, icône près de l'horloge).
+        /// Nom provisoire : le nom définitif n'est pas encore choisi. Le changer ici suffit.
+        /// Ne pas changer Nom en même temps : il désigne le dossier des données.
+        /// </summary>
+        public const string Titre = "Dabord - édition Relais";
     }
 
     static class Demarrage
@@ -157,7 +164,7 @@ namespace Dabord
             m.Ouvrir = () => { f.Aller(0); ouvrir(); };
             m.Reduire = () => { if (f.IsVisible) f.WindowState = WindowState.Minimized; };
 
-            Forms.NotifyIcon tray = new Forms.NotifyIcon { Icon = icone, Text = "Dabord - édition Relais", Visible = true, ContextMenuStrip = new Forms.ContextMenuStrip() };
+            Forms.NotifyIcon tray = new Forms.NotifyIcon { Icon = icone, Text = Edition.Titre, Visible = true, ContextMenuStrip = new Forms.ContextMenuStrip() };
             bool quitte = false;
             tray.ContextMenuStrip.Items.Add("Ouvrir Dabord", null, (s, e) => ouvrir());
             tray.ContextMenuStrip.Items.Add("Quitter", null, (s, e) =>
