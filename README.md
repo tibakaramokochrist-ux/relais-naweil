@@ -19,7 +19,7 @@
 
 ## Installer
 
-Il faut Windows 11 (ou Windows 10 à jour). Télécharge [Dabord.exe](https://github.com/tibakaramokochrist-ux/dabord/releases/latest/download/Dabord.exe), puis ouvre-le, il n'y a rien d'autre à installer. Windows peut afficher un avertissement, car l'application n'a pas de signature payante. Fermer la fenêtre ne l'arrête pas : il reste près de l'horloge, clic droit puis Quitter.
+Il faut Windows 11 (ou Windows 10 à jour). Télécharge [Dabord.exe](https://github.com/tibakaramokochrist-ux/dabord/releases/latest/download/Dabord.exe), puis ouvre-le, il n'y a rien d'autre à installer. Il s'ajoute tout seul au menu Démarrer, pour le retrouver avec la recherche de Windows. Windows peut afficher un avertissement, car l'application n'a pas de signature payante. Fermer la fenêtre ne l'arrête pas : il reste près de l'horloge, clic droit puis Quitter.
 
 Au premier lancement, Dabord se met au démarrage de Windows et te prévient. Il s'ouvre alors sans fenêtre, pour compter le temps d'écran. Ça se coupe dans Réglages.
 
