@@ -1,0 +1,54 @@
+{
+  "1 feuille a la fois": {
+    "feuilles": 30,
+    "validees": 30,
+    "numeros_inconnus": 0,
+    "reponses": 600,
+    "justes": 600,
+    "fausses_non_signalees": 0,
+    "signalees": 0,
+    "images_traitees_par_s": 13.4,
+    "duree_validation_moyenne_s": 0.11,
+    "duree_validation_max_s": 0.6,
+    "duree_totale_s": 64.8
+  },
+  "1 feuille a la fois, montree vite (0,6 a 1 s)": {
+    "feuilles": 30,
+    "validees": 30,
+    "numeros_inconnus": 0,
+    "reponses": 600,
+    "justes": 600,
+    "fausses_non_signalees": 0,
+    "signalees": 0,
+    "images_traitees_par_s": 15.3,
+    "duree_validation_moyenne_s": 0.09,
+    "duree_validation_max_s": 0.27,
+    "duree_totale_s": 50.6
+  },
+  "1 feuille a la fois, ordinateur 2x plus lent": {
+    "feuilles": 30,
+    "validees": 30,
+    "numeros_inconnus": 0,
+    "reponses": 600,
+    "justes": 600,
+    "fausses_non_signalees": 0,
+    "signalees": 0,
+    "images_traitees_par_s": 7.1,
+    "duree_validation_moyenne_s": 0.17,
+    "duree_validation_max_s": 0.34,
+    "duree_totale_s": 64.8
+  },
+  "3 feuilles dans le meme cadre": {
+    "feuilles": 30,
+    "validees": 30,
+    "numeros_inconnus": 0,
+    "reponses": 600,
+    "justes": 600,
+    "fausses_non_signalees": 0,
+    "signalees": 0,
+    "images_traitees_par_s": 7.5,
+    "duree_validation_moyenne_s": 0.31,
+    "duree_validation_max_s": 0.59,
+    "duree_totale_s": 25.0
+  }
+}

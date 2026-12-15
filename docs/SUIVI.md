@@ -1,0 +1,140 @@
+# Document de suivi du projet
+
+Projet : fusion de **Dabord** (application de l'élève) et de **RELAIS** (correction, diagnostic et entraide pour la classe), pour le NAWEIL Hackathon.
+
+Ce document liste, dans l'ordre, tout ce qui est **ajouté**, **modifié** ou **retiré**. Il sert aussi à la déclaration demandée par le règlement (article 10) : outils d'IA utilisés et composants qui existaient avant le hackathon.
+
+## Déclaration
+
+| Élément | Origine |
+|---|---|
+| **Dabord** (dossier `dabord/`) | Application existante de Regal, écrite avant le hackathon (version 0.7, 15/12/2026). Copiée telle quelle, **sans la clé privée de signature**. |
+| Code écrit avec une IA | Le code nouveau est écrit avec Claude (Anthropic), sous la direction de l'équipe. |
+| Deuxième IA | DeepSeek (DeepSeek), utilisée dans OpenCode (outil libre, licence MIT), à partir du 15/12/2026, pour l'application mobile. Son journal : [journal-deepseek.md](journal-deepseek.md). |
+| Organisation | Les deux IA travaillent en parallèle, chacune sur sa branche Git et dans sa zone de fichiers : voir `AGENTS.md`. |
+| OpenCV 5.1, NumPy 2.5, Pillow | Bibliothèques libres (licences Apache 2.0, BSD, HPND), utilisées pour la vision et les images. |
+| Repères ArUco | Système de repères visuels libre, fourni par OpenCV. |
+| Expo 58, React Native 0.88, Expo Router, expo-camera, react-native-qrcode-svg, AsyncStorage | Bibliothèques libres (licence MIT), utilisées pour l'application mobile `mobile/`. |
+
+> ⚠️ Le travail a commencé le 15/12/2026, **avant le lancement officiel du 17/12**. Il faut vérifier auprès des organisateurs que c'est permis, ou le déclarer.
+
+## Journal
+
+### 15/12/2026 — Mise en place et correcteur de feuilles
+
+**Ajouté**
+- `dabord/` : copie de Dabord 0.7 (code, tests, script de fabrication). La version publiée de Dabord n'est pas touchée.
+- `correcteur/feuille.py` : la **feuille-réponse générique**, à photocopier pour toute la classe.
+  - 4 repères carrés aux coins pour retrouver la feuille dans l'image.
+  - Le numéro de l'élève, sur 3 chiffres, est noirci par l'élève lui-même : **aucune feuille personnalisée à imprimer**.
+  - Jusqu'à 40 questions à 4 choix (A, B, C, D).
+- `correcteur/lecture.py` : lecture d'une image.
+  - Trouve **plusieurs feuilles dans le même cadre**.
+  - Redresse chaque feuille et corrige l'éclairage inégal (ombres).
+  - Mesure le noircissement de chaque rond, et **signale les réponses douteuses** (deux ronds noircis, rond à moitié rempli) au lieu de deviner.
+- `correcteur/scanner.py` : correction en direct depuis une caméra ou une vidéo.
+  - Une feuille est validée dès que 2 lectures concordent, **en 3 secondes au plus**.
+  - La meilleure image de chaque copie est gardée comme preuve (`copies/<numéro>.jpg`), utile si un élève conteste.
+  - Les résultats sont écrits dans `resultats.json` : note, réponses, questions à vérifier, erreurs de raisonnement repérées.
+- `correcteur/evaluations/fractions-6e-01.json` : première évaluation, 20 questions sur les fractions.
+  - 10 notions reliées entre elles, du CE2 à la 6e (graphe des prérequis).
+  - 8 erreurs de raisonnement typiques. Chaque mauvaise réponse est reliée à l'erreur qu'elle révèle, par exemple « 1/4 est plus grand que 1/2 » → « croit que plus le dénominateur est grand, plus la fraction est grande ».
+- `correcteur/essais/` : les programmes d'essai et leurs résultats (voir [RAPPORT-ESSAIS.md](RAPPORT-ESSAIS.md)).
+- `correcteur/feuille-fractions-6e.pdf` : la feuille prête à imprimer.
+
+**Modifié** (après le premier essai)
+- Repères agrandis de 90 à 120 unités, et deuxième détection sur image agrandie et rendue plus nette : la feuille est trouvée plus souvent dans les images floues.
+
+**Retiré**
+- Rien de Dabord pour l'instant.
+- Idées abandonnées en route : la **simulation de classe** (jugée trop abstraite par l'équipe) et la **photo copie par copie** (trop lente pour 400 copies), remplacée par le défilé des feuilles devant la caméra.
+
+### 15/12/2026 — Socle de l'application mobile (Android et iPhone)
+
+**Ajouté**
+- `mobile/` : application Expo (React Native + TypeScript), une seule base de code pour Android et iPhone, sans Internet. Mode d'emploi : `mobile/README.md`.
+- `mobile/src/coeur/` : logique sans dépendance au téléphone, testée (5 tests) :
+  - correction d'une copie, mêmes règles que `correcteur/scanner.py` ;
+  - **diagnostic** : état de chaque notion, et cause probable en remontant le graphe des prérequis (ex. « addition de fractions ratée parce que les fractions égales ne sont pas acquises »), avec un degré de certitude. Première version simple, présentée comme une piste ;
+  - **paquet QR** : le résultat d'un élève tient en moins de 100 caractères dans un QR, sans réseau ni Bluetooth ;
+  - **programme de révision** : une séance par cause, revue à J+3. Reprend la notion de tâche de Dabord.
+- Écrans enseignant : classe, erreurs fréquentes, saisie d'une copie, détail avec QR à montrer à l'élève.
+- Écrans élève : scan du QR, diagnostic, tâches du jour à cocher.
+
+**Vérifié** : types, tests, fabrication des bundles Android et iOS, `expo-doctor` (20/20). **Pas encore essayé sur un vrai téléphone.**
+
+**Pas encore fait** : la lecture des feuilles par la caméra du téléphone (OpenCV n'est pas disponible dans Expo Go, voir `mobile/README.md`). En attendant, l'enseignant saisit les réponses à la main.
+
+### 15/12/2026 — Diagnostic, Dabord branché, contrôle suivant, console de crise
+
+**Ajouté**
+- `correcteur/diagnostic.py` : diagnostic de chaque élève par **comparaison d'hypothèses**. Exemple d'hypothèse : « la lacune vient des fractions égales (CM2), et tout ce qui en dépend est fragile ». On garde celle qui explique le mieux ses réponses, avec un degré de certitude. Il compte aussi les réponses justes qui ont pu être données au hasard.
+- `correcteur/ressources/fractions.json` : explication et exercice de rattrapage pour chaque notion, et un conseil pour chaque erreur de raisonnement. **Brouillon, pas encore validé par un enseignant.**
+- `correcteur/paquet.py` : le **paquet élève** (`<numéro>.relais.json`, environ 5 Ko). Il contient :
+  - la note, la cause et les conseils ;
+  - le plan de rattrapage : 3 séances au plus, puis des révisions espacées à J+2 et J+6.
+- **Fiches papier** (`fiches-papier.pdf`) : le même plan pour les élèves sans PC, 2 élèves par page A4, à découper.
+- `correcteur/prochain_controle.py` : le **contrôle suivant composé automatiquement** selon les lacunes de la classe.
+  - Les questions sont fabriquées par calcul, pas par une IA générative : la bonne réponse est juste par construction.
+  - Chaque mauvaise réponse proposée correspond à une erreur connue.
+  - Il produit aussi le sujet imprimable, et un fichier qui explique pourquoi il pose ces questions. Il s'utilise avec la même feuille-réponse.
+- `correcteur/crise.py` : la **console de crise**, qui rejoue devant le jury 7 situations de panne avec le vrai programme. Elle couvre internet coupé, coupure de courant, synchronisation interrompue, biais, classe de 80, 10 PC pour 300 élèves, et budget −80 %.
+- Scanner : **journal de reprise** (`journal.jsonl`). Chaque copie validée est écrite sur le disque aussitôt. Après une coupure de courant, on reprend là où on s'était arrêté.
+- Écriture sûre des fichiers : on écrit d'abord à côté, puis on remplace. Un fichier n'est jamais laissé à moitié écrit.
+- Dabord, `src/Apprentissage.cs` :
+  - import d'un paquet (`Paquet.Importer`), sans doublon si on l'importe deux fois ;
+  - le **coach** (`Coach.Conseils`). Il signale les rattrapages en retard, donne les conseils du contrôle et compare le temps passé sur les réseaux au temps de travail. Après 3 contrôles, il montre la tendance entre travail et notes, présentée comme une tendance et non comme une preuve.
+- Dabord, nouvelle page **Progrès** (`src/FenetreProgres.cs`), avec glisser-déposer d'un paquet sur la fenêtre. Elle montre :
+  - la note et le vrai blocage ;
+  - les conseils du coach, avec leur « Pourquoi » ;
+  - le plan de rattrapage ;
+  - la maîtrise de chaque notion ;
+  - l'historique des contrôles.
+- Dabord : temps de travail compté par jour (`Etude`), pour le coach.
+- Dabord, tests : import, refus d'un paquet abîmé, réimport sans doublon, blocage des réseaux le jour d'un rattrapage, conseils du coach.
+- Essais 3 (diagnostic), 4 (justesse des questions fabriquées) et console de crise : voir le rapport d'essais.
+
+**Modifié**
+- Diagnostic : la première méthode, qui propageait vers les notions de base, a été **remplacée**. Elle trouvait la vraie cause moins souvent que la méthode simple (31 % contre 42 %).
+- Lecture des ronds : chaque rond est désormais comparé à **l'encre de l'élève**, mesurée sur son numéro, et non plus à un seuil fixe.
+  - Pourquoi : la console de crise a montré que le crayon pâle donnait 17 réponses fausses **non signalées** sur 500.
+  - Après la correction : 0.
+- Dabord devient l'**édition Relais**, qui ne touche jamais le vrai Dabord :
+  - son propre dossier de données (`%APPDATA%\Dabord-Relais`) ;
+  - pas de lancement avec Windows, pas de raccourci ;
+  - **mises à jour coupées**, sinon la mise à jour installerait le Dabord publié par-dessus.
+  - Le programme s'appelle `Dabord-Relais.exe`.
+- Dabord : la page Progrès s'insère en 2e position. Les numéros des autres pages sont décalés de 1, y compris dans les captures de test.
+- Textes vus par l'élève : accents ajoutés. Au plus 2 conseils d'erreur, pour ne pas noyer l'essentiel.
+- Contrôle suivant : correction de deux défauts trouvés par les essais.
+  - Une bonne réponse était parfois aussi marquée comme piège (prendre 3 parts sur 6 : la part prise est égale au reste).
+  - Deux questions identiques pouvaient sortir.
+
+**Retiré**
+- Dabord (édition Relais) : la recherche et l'installation des mises à jour, et le lancement avec Windows.
+
+### 15/12/2026 — Git et travail à deux IA
+
+**Ajouté**
+- Dépôt Git pour tout le projet (branche `main`). L'historique montre désormais chaque changement.
+- `.gitignore` : exclut l'environnement Python, les programmes fabriqués, les sorties d'essais, les résultats de vraies classes et toute clé.
+- `AGENTS.md` (et `CLAUDE.md`, qui y renvoie) : règles communes aux IA, avec la zone de chacune.
+- Branche `deepseek` et dossier de travail `C:\Data\MIAGE HACKTLON-deepseek` pour DeepSeek, et son journal `docs/journal-deepseek.md`.
+
+**Retiré**
+- Le dépôt Git vide que l'outil Expo avait créé dans `mobile/` : il n'avait aucun historique. Mis de côté, pas supprimé ; `mobile/` fait maintenant partie du dépôt unique.
+
+## À faire
+
+- [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
+- [x] Diagnostic de chaque élève : remonter le graphe des notions jusqu'à la cause, avec un degré de certitude (première version, dans `mobile/`).
+- [ ] Essayer l'application mobile sur un vrai Android et un vrai iPhone (Expo Go).
+- [ ] Lecture des feuilles par la caméra du téléphone.
+- [x] Envoi des notes et du diagnostic vers le Dabord de chaque élève (fichier paquet ; QR et Bluetooth pas encore faits).
+- [x] Dans Dabord : programme de la semaine adapté aux lacunes, et conseils de coach.
+- [ ] Partage des données par QR code, puis Bluetooth.
+- [ ] Tableau de bord de l'enseignant (plan de classe du lendemain, binômes d'entraide).
+- [x] Console de crise et test d'équité crayon pâle / stylo foncé.
+- [ ] Langue africaine, calcul des coûts (matériel, photocopies).
+- [ ] Dabord : plusieurs élèves sur un même PC (aujourd'hui, un élève par compte Windows).
+- [ ] Faire relire les explications et les exercices de rattrapage par un enseignant.

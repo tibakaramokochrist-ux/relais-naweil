@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Programmes fabriques (on les refait avec dabord/build.ps1)
+dabord/*.exe
+
+# Sorties d'essais, refaites par les programmes d'essai
+correcteur/essais/sorties/
+*.tmp
+
+# Resultats de vraies classes : donnees d'eleves, jamais dans Git. Seule la classe de demo (synthetique) est gardee.
+correcteur/resultats/*
+!correcteur/resultats/demo-6eB/
+
+# Securite : la cle privee de signature de Dabord ne doit jamais entrer ici
+dabord/cle/
+*.pem
+*.key
+*.pfx
+.env
+.env.*

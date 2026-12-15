@@ -1,0 +1,54 @@
+{
+  "1 feuille, conditions normales": {
+    "feuilles": 40,
+    "trouvees": 37,
+    "numero_juste": 37,
+    "numero_faux": 0,
+    "numero_signale": 0,
+    "reponses": 740,
+    "justes": 740,
+    "fausses_non_signalees": 0,
+    "signalees": 0,
+    "temps_moyen_ms": 148.1,
+    "temps_max_ms": 311.7
+  },
+  "1 feuille, conditions difficiles": {
+    "feuilles": 40,
+    "trouvees": 24,
+    "numero_juste": 24,
+    "numero_faux": 0,
+    "numero_signale": 0,
+    "reponses": 480,
+    "justes": 480,
+    "fausses_non_signalees": 0,
+    "signalees": 0,
+    "temps_moyen_ms": 156.5,
+    "temps_max_ms": 262.7
+  },
+  "2 feuilles dans le meme cadre": {
+    "feuilles": 80,
+    "trouvees": 56,
+    "numero_juste": 56,
+    "numero_faux": 0,
+    "numero_signale": 0,
+    "reponses": 1120,
+    "justes": 1120,
+    "fausses_non_signalees": 0,
+    "signalees": 0,
+    "temps_moyen_ms": 174.1,
+    "temps_max_ms": 329.7
+  },
+  "3 feuilles dans le meme cadre": {
+    "feuilles": 120,
+    "trouvees": 60,
+    "numero_juste": 60,
+    "numero_faux": 0,
+    "numero_signale": 0,
+    "reponses": 1200,
+    "justes": 1199,
+    "fausses_non_signalees": 1,
+    "signalees": 0,
+    "temps_moyen_ms": 194.3,
+    "temps_max_ms": 253.7
+  }
+}

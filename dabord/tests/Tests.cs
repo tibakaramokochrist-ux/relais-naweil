@@ -1,0 +1,155 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
+namespace Dabord
+{
+    static class Tests
+    {
+        static int ratés, faits;
+        static void Verifier(bool ok, string quoi) { faits++; if (!ok) { ratés++; if (ratés < 30) Console.WriteLine("ECHEC " + quoi); } }
+
+        static void Programmes()
+        {
+            Random a = new Random(7);
+            for (int n = 0; n < 20000; n++)
+            {
+                DateTime m = new DateTime(2026, 12, 14).AddDays(a.Next(30)).AddMinutes(a.Next(1440));
+                Donnees d = new Donnees();
+                for (int i = a.Next(12); i > 0; i--) { int h = 420 + a.Next(40) * 15; d.Cours.Add(new Cours { Nom = "C" + a.Next(6), Jour = 1 + a.Next(7), Debut = h, Fin = h + 60 + a.Next(3) * 30 }); }
+                for (int i = a.Next(8); i > 0; i--) d.Taches.Add(new Tache { Titre = "T" + i, Pour = Temps.Cle(m.AddDays(a.Next(-3, 12))), Minutes = 10 + a.Next(300), Faites = a.Next(60), Finie = a.Next(5) == 0 });
+                for (int i = a.Next(4); i > 0; i--) d.Interets.Add(new Interet { Nom = "P" + i, MinutesParSemaine = 30 * a.Next(1, 12) });
+                Programme p = Programme.Faire(d, m);
+                string c = " cas " + n;
+                foreach (Creneau x in p.Creneaux.Where(x => x.Type != Creneau.Classe))
+                {
+                    Verifier(x.Debut >= d.Reglages.DebutJour && x.Fin <= d.Reglages.FinJour && x.Fin > x.Debut, "dans la journée" + c);
+                    Verifier(x.Jour > m.Date || x.Debut >= m.Hour * 60 + m.Minute, "pas dans le passé" + c);
+                    Verifier(!p.Creneaux.Any(y => y != x && y.Jour == x.Jour && y.Debut < x.Fin && x.Debut < y.Fin), "chevauchement" + c);
+                    if (x.TacheId != "")
+                    {
+                        Tache t = d.Taches.First(z => z.Id == x.TacheId);
+                        Verifier(!t.Finie && (x.Jour <= t.Date || t.Date < m.Date && x.Jour == m.Date), "avant la date limite" + c);
+                    }
+                }
+                foreach (Tache t in d.Taches.Where(t => !t.Finie))
+                {
+                    int prevu = p.Creneaux.Where(x => x.TacheId == t.Id).Sum(x => x.Fin - x.Debut);
+                    Verifier(prevu <= t.Reste, "trop de temps" + c);
+                    if (t.Date < m.Date.AddDays(7)) Verifier(prevu == t.Reste || p.Alertes.Any(z => z.Contains(t.Titre)), "manque signalé" + c);
+                }
+                foreach (Interet i in d.Interets) Verifier(p.Creneaux.Where(x => x.Nom == i.Nom).Sum(x => x.Fin - x.Debut) <= i.MinutesParSemaine, "passion" + c);
+            }
+        }
+
+        static void Blocage()
+        {
+            Donnees d = new Donnees { Regles = Regle.ParDefaut() };
+            DateTime m = new DateTime(2026, 12, 14, 16, 0, 0);
+            List<Creneau> vide = new List<Creneau>();
+            Func<string, string, string, bool, string> nom = (p, s, t, n) => { Regle r = d.Trouver(p, s, t, n); return r == null ? "" : r.Nom; };
+            Verifier(nom("chrome", "youtube.com", "", true) == "YouTube", "youtube");
+            Verifier(nom("chrome", "m.youtube.com", "", true) == "YouTube", "sous-domaine");
+            Verifier(nom("chrome", "music.youtube.com", "", true) == "", "musique libre");
+            Verifier(nom("chrome", "fedex.com", "", true) == "", "x.com ne bloque pas fedex.com");
+            Verifier(nom("chrome", "wikipedia.org", "TikTok - Wikipédia", true) == "", "l'adresse prime sur le titre");
+            Verifier(nom("msedge", "", "Instagram", true) == "Instagram", "titre de secours");
+            Verifier(nom("robloxplayerbeta", "", "Roblox", false) == "Roblox", "jeu");
+            Verifier(nom("winword", "", "Exposé sur TikTok", false) == "", "Word libre");
+            Regle tik = d.Regles[0];
+            Verifier(d.Bloque(tik, m, DateTime.MinValue, vide) == null, "sans tâche, libre");
+            Tache t1 = new Tache { Titre = "demain", Pour = "2026-12-15" };
+            d.Taches.Add(t1);
+            Verifier(d.Bloque(tik, m, DateTime.MinValue, vide) == null, "tâche de demain, libre");
+            List<Creneau> prevu = new List<Creneau> { new Creneau { Jour = m.Date, Debut = 950, Fin = 1000, TacheId = t1.Id } };
+            Verifier(d.Bloque(tik, m, DateTime.MinValue, prevu) == null, "rien pour aujourd'hui, libre même pendant un créneau");
+            Tache t2 = new Tache { Titre = "retard", Pour = "2026-12-10" };
+            d.Taches.Add(t2);
+            Verifier(d.Bloque(tik, m, DateTime.MinValue, vide) == t2, "retard");
+            Verifier(d.Bloque(tik, m, DateTime.MinValue, prevu) == t1, "créneau d'étude en cours : sa tâche d'abord");
+            Verifier(d.Bloque(tik, m, m.AddMinutes(5), vide) == null, "pause");
+            t2.Finie = true;
+            Verifier(d.Bloque(tik, m, DateTime.MinValue, vide) == null, "finie, libre");
+            for (int i = 0; i < 3; i++) d.PrendrePause(m);
+            Verifier(d.PausesRestantes(m) == 0 && d.PausesRestantes(m.AddDays(1)) == 3, "pauses");
+            Verifier(Adresse.Domaine("https://www.TikTok.com/@moi?x=1") == "tiktok.com" && Adresse.Domaine("recette de riz") == "" && Adresse.Domaine("chrome://settings") == "" && Adresse.Domaine("localhost:80") == "", "domaine");
+            Verifier(Temps.LireHeure("8h30") == 510 && Temps.LireHeure("08:00") == 480 && Temps.LireHeure("25h") == -1 && Temps.LireHeure("bob") == -1, "heure");
+        }
+
+        static string PaquetEssai(string eleve, string evaluation, string date, int note, string pour)
+        {
+            return "{\"format\":\"relais-paquet/1\",\"eleve\":\"" + eleve + "\",\"classe\":\"6e B\",\"evaluation\":{\"id\":\"" + evaluation + "\",\"titre\":\"Fractions\",\"date\":\"" + date + "\"},"
+                + "\"note\":" + note + ",\"sur\":20,\"a_verifier\":[3],\"notions\":[{\"id\":\"N5\",\"nom\":\"Fractions egales\",\"classe\":\"CM2\",\"probabilite\":0.12,\"etat\":\"non acquise\"}],"
+                + "\"cause\":{\"notion\":\"N5\",\"nom\":\"Fractions egales\",\"classe\":\"CM2\",\"certitude\":0.8,\"certaine\":true,\"explique\":[\"Simplifier\"]},"
+                + "\"conseils\":[{\"type\":\"cause\",\"texte\":\"Commence par les fractions egales.\",\"pourquoi\":\"test\"}],"
+                + "\"taches\":[{\"id\":\"N5-rattrapage\",\"titre\":\"Rattrapage : fractions egales\",\"notion\":\"N5\",\"pour\":\"" + pour + "\",\"minutes\":25,\"explication\":\"x\",\"exercice\":\"y\",\"type\":\"rattrapage\"},"
+                + "{\"id\":\"N5-revision-2\",\"titre\":\"Revoir : fractions egales\",\"notion\":\"N5\",\"pour\":\"" + pour + "\",\"minutes\":10,\"explication\":\"x\",\"exercice\":\"y\",\"type\":\"revision\"}]}";
+        }
+
+        static void Apprentissage()
+        {
+            DateTime m = new DateTime(2026, 12, 15, 16, 0, 0);
+            Donnees d = new Donnees { Regles = Regle.ParDefaut() };
+            Verifier(Paquet.Importer(d, PaquetEssai("007", "ev1", "2026-12-15", 12, "2026-12-15"), m) == 2, "import : 2 tâches");
+            Verifier(d.Bilans.Count == 1 && d.Bilans[0].Note == 12 && d.Bilans[0].Cause == "N5" && d.Bilans[0].CauseCertaine && d.Bilans[0].AVerifier.SequenceEqual(new[] { 3 }), "import : bilan lu");
+            Verifier(d.Eleve == "007" && d.Taches.All(t => t.Cle.StartsWith("ev1/") && t.Notion == "N5"), "import : tâches marquées");
+            Verifier(Paquet.Importer(d, PaquetEssai("007", "ev1", "2026-12-15", 12, "2026-12-15"), m) == 0 && d.Taches.Count == 2 && d.Bilans.Count == 1, "réimport sans doublon");
+            Verifier(Paquet.Importer(d, "{pas du json", m) == -1 && Paquet.Importer(d, "{\"format\":\"autre\",\"eleve\":\"1\"}", m) == -1 && Paquet.Importer(d, "[1,2]", m) == -1, "paquet refusé");
+            // Un rattrapage dû aujourd'hui bloque les distractions, comme une tâche écrite à la main.
+            Programme p = Programme.Faire(d, m);
+            Verifier(d.Bloque(d.Trouver("chrome", "tiktok.com", "", true), m, DateTime.MinValue, p.Creneaux) != null, "rattrapage bloque TikTok");
+            Verifier(p.Creneaux.Count(c => c.TacheId != "") >= 2, "rattrapage placé dans le programme");
+            // Un paquet reçu en retard : la date passée devient aujourd'hui.
+            Donnees r = new Donnees();
+            Paquet.Importer(r, PaquetEssai("008", "ev1", "2026-12-01", 9, "2026-12-03"), m);
+            Verifier(r.Taches.All(t => t.Pour == "2026-12-15"), "date passée ramenée à aujourd'hui");
+            // Le coach : pas de tendance avec moins de 3 contrôles.
+            Func<string, bool> distrait = x => x == "TikTok";
+            Verifier(!Coach.Conseils(d, m, distrait).Any(c => c.Type == "tendance"), "pas de tendance trop tôt");
+            Verifier(Coach.Conseils(new Donnees(), m, distrait).Count == 1, "coach sans contrôle");
+            // Trois contrôles : beaucoup de travail avant les deux bons, peu avant le mauvais.
+            Donnees t3 = new Donnees();
+            string[] dates = { "2026-11-10", "2026-11-24", "2026-12-08" };
+            int[] notes = { 16, 8, 17 }, travail = { 60, 5, 70 };
+            for (int i = 0; i < 3; i++)
+            {
+                Paquet.Importer(t3, PaquetEssai("009", "ev" + i, dates[i], notes[i], dates[i]), m);
+                for (int j = 1; j <= 7; j++) t3.Etude[Temps.Cle(Temps.Jour(dates[i]).AddDays(-j))] = travail[i];
+            }
+            Verifier(Coach.Conseils(t3, m, distrait).Any(c => c.Type == "tendance" && c.Pourquoi.Contains("3 contrôles")), "tendance travail/notes");
+            // Trop de réseaux : le coach le dit, chiffres à l'appui.
+            Donnees e = new Donnees();
+            e.Temps[Temps.Cle(m)] = new Dictionary<string, int> { { "TikTok", 3 * 3600 } };
+            Verifier(Coach.Conseils(e, m, distrait).Any(c => c.Type == "habitude"), "habitude repérée");
+            // Retard de rattrapage
+            Donnees g = new Donnees();
+            Paquet.Importer(g, PaquetEssai("010", "ev1", "2026-12-10", 9, "2026-12-16"), m);
+            Verifier(Coach.Conseils(g, m.AddDays(3), distrait)[0].Type == "retard", "retard signalé en premier");
+        }
+
+        static int Main(string[] args)
+        {
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
+            if (args.Length == 0)
+            {
+                Programmes(); Blocage(); Apprentissage();
+                Console.WriteLine(faits + " vérifications, " + ratés + " échec(s)");
+            }
+            foreach (string f in args)
+            {
+                Console.WriteLine("== " + Path.GetFileName(f));
+                foreach (Proposition p in Bureau.Connait(f) ? Lecteur.Lire(Bureau.Ouvrir(f)) : Lecteur.Lire(Ocr.Lire(f).Result))
+                {
+                    List<List<string>> choix = p.Choix();
+                    // Sans choix possible, tout est gardé ; sinon on essaie le groupe B ou 2.
+                    List<string> miens = choix.Select(g => g.FirstOrDefault(x => x == "L:B" || x == "N:2") ?? g[0]).ToList();
+                    Console.WriteLine(" [" + p.Nom + "] " + p.Cours.Count + " lus, choix : " + string.Join(" / ", choix.Select(g => string.Join(" ", g))) + " -> " + string.Join(" ", miens));
+                    foreach (Cours c in p.Garder(miens))
+                        Console.WriteLine("  " + Temps.Jours[c.Jour] + " " + Temps.Heure(c.Debut) + "-" + Temps.Heure(c.Fin) + " | " + c.Type + " | " + c.Nom + " | " + c.Prof + " | " + c.Salle + (c.Volume == "" ? "" : " | " + c.Volume) + (c.Date == "" ? "" : " | " + c.Date));
+                }
+            }
+            return ratés == 0 ? 0 : 1;
+        }
+    }
+}
