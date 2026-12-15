@@ -184,7 +184,9 @@ Réponse au défi DESIGN & BUDGET ZÉRO. Détail : [IDENTITE.md](IDENTITE.md).
 - Le journal de DeepSeek (`docs/journal-deepseek.md`) et une ligne du `.gitignore` mobile.
 
 **Retiré**
-- La deuxième version de l'identité visuelle du mobile, faite par DeepSeek en même temps que celle de Claude (thème, logo, icônes). Les deux faisaient la même chose ; on garde celle de `main`, reliée à `design/` (couleurs aux contrastes vérifiés, police libre, logo commun avec la feuille-réponse). La version de DeepSeek reste lisible dans l'historique Git (commit `62bde8f`).
+- La deuxième version de l'identité visuelle du mobile, faite par DeepSeek en même temps que celle de Claude (thème, logo, icônes). Les deux faisaient la même chose ; on garde celle de `main`, reliée à `design/` (couleurs aux contrastes vérifiés, police libre, logo commun avec la feuille-réponse). La version de DeepSeek reste lisible dans l'historique Git (commit `3bd81e5`).
+
+**Modifié** : à la demande de l'équipe, la ligne « Co-Authored-By: Claude » est retirée des messages de tous les commits (historique réécrit, contenu des fichiers inchangé). L'usage de Claude reste déclaré dans le tableau de déclaration ci-dessus, comme le demande le règlement.
 
 **Vérifié** : types et tests du mobile (5 tests).
 
