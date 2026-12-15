@@ -52,3 +52,10 @@ export async function recevoir(p: Paquet, nouvelles: Tache[]) {
   const gardees = (await taches()).filter((t) => !t.id.startsWith(prefixe));
   await enregistrerTaches([...gardees, ...nouvelles]);
 }
+
+// --- Apparence : 'auto' suit le réglage du téléphone ---
+
+export type ChoixTheme = 'auto' | 'clair' | 'sombre';
+const CLE_THEME = 'relais.theme';
+export const themeChoisi = () => lire<ChoixTheme>(CLE_THEME, 'auto');
+export const choisirTheme = (t: ChoixTheme) => ecrire(CLE_THEME, t);

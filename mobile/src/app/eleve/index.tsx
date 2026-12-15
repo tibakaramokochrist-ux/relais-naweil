@@ -10,9 +10,10 @@ import { cleJour, type Tache } from '../../coeur/programme.ts';
 import { VueDiagnostic } from '../../composants/VueDiagnostic.tsx';
 import { EVALUATIONS } from '../../donnees/index.ts';
 import { enregistrerTaches, paquetsRecus, taches as lireTaches } from '../../stockage.ts';
-import { Bouton, C, Carte, Sous, Titre, s } from '../../ui.tsx';
+import { Bouton, Carte, POLICE, Sous, Titre, useTheme } from '../../ui.tsx';
 
 export default function EspaceEleve() {
+  const { c, s } = useTheme();
   const [recus, setRecus] = useState<Paquet[]>([]);
   const [taches, setTaches] = useState<Tache[]>([]);
 
@@ -75,6 +76,7 @@ export default function EspaceEleve() {
 }
 
 function LigneTache({ t, onPress }: { t: Tache; onPress: () => void }) {
+  const { c, s } = useTheme();
   return (
     <Pressable onPress={onPress} accessibilityRole="checkbox" accessibilityState={{ checked: t.finie }} style={{ flexDirection: 'row', gap: 10, alignItems: 'center', paddingVertical: 6 }}>
       <View
@@ -83,12 +85,12 @@ function LigneTache({ t, onPress }: { t: Tache; onPress: () => void }) {
           height: 24,
           borderRadius: 6,
           borderWidth: 2,
-          borderColor: C.accent,
-          backgroundColor: t.finie ? C.accent : 'transparent',
+          borderColor: c.accent,
+          backgroundColor: t.finie ? c.accent : 'transparent',
         }}
       />
       <View style={{ flex: 1 }}>
-        <Text style={[s.texte, t.finie && { textDecorationLine: 'line-through', color: C.doux }]}>{t.titre}</Text>
+        <Text style={[s.texte, t.finie && { textDecorationLine: 'line-through', color: c.doux }]}>{t.titre}</Text>
         <Sous>
           {t.pour} · {t.minutes} min
         </Sous>

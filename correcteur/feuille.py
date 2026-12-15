@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import cv2
 import numpy as np
+from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFont
 
 LARGEUR, HAUTEUR = 1000, 1414
@@ -53,8 +55,13 @@ def centre_reponse(question: int, option: int) -> tuple[int, int]:
     return xs[option], ETAGES[etage] + ligne * PAS_QUESTION
 
 
-def _police(taille: int) -> ImageFont.FreeTypeFont:
-    for nom in ("arialbd.ttf", "arial.ttf", "DejaVuSans-Bold.ttf"):
+# Identité Relais (design/) : police libre Atkinson Hyperlegible (OFL) et logo dessiné pour le projet.
+DESIGN = Path(__file__).resolve().parent.parent / "design"
+
+
+def _police(taille: int, gras: bool = True) -> ImageFont.FreeTypeFont:
+    libre = DESIGN / "polices" / f"AtkinsonHyperlegible-{'Bold' if gras else 'Regular'}.ttf"
+    for nom in (str(libre), "arialbd.ttf", "arial.ttf", "DejaVuSans-Bold.ttf"):
         try:
             return ImageFont.truetype(nom, taille)
         except OSError:
@@ -74,8 +81,15 @@ def fabriquer(nb_questions: int = 20, titre: str = "Evaluation", echelle: int = 
         repere = cv2.aruco.generateImageMarker(dico, ident, TAILLE_REPERE * s)
         img.paste(Image.fromarray(repere), (int((cx - TAILLE_REPERE / 2) * s), int((cy - TAILLE_REPERE / 2) * s)))
 
-    gros, moyen, petit = _police(34 * s), _police(22 * s), _police(17 * s)
+    gros, moyen, petit = _police(34 * s), _police(22 * s), _police(17 * s, gras=False)
     d.text((170 * s, 55 * s), titre, font=gros, fill=0)
+    logo = DESIGN / "sorties" / "logo-noir.png"
+    if logo.exists():  # en haut à droite, loin des repères et des ronds
+        marque = Image.open(logo).convert("LA").resize((64 * s, 64 * s))
+        fond = Image.new("L", marque.size, 255)
+        fond.paste(marque.getchannel("L"), mask=marque.getchannel("A"))
+        img.paste(fond, (770 * s, 48 * s))
+        d.text((779 * s, 116 * s), "relais", font=petit, fill=0)
     d.text((170 * s, 105 * s), "Nom : ......................................   Classe : ...........", font=petit, fill=0)
     d.text((170 * s, 140 * s), "Noircis bien les ronds. Un seul rond par question.", font=petit, fill=0)
 

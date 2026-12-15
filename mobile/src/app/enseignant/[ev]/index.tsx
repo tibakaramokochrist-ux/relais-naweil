@@ -7,9 +7,10 @@ import { corriger } from '../../../coeur/evaluation.ts';
 import type { Paquet } from '../../../coeur/paquet.ts';
 import { EVALUATIONS } from '../../../donnees/index.ts';
 import { copies } from '../../../stockage.ts';
-import { Bouton, C, Carte, Sous, Titre, s } from '../../../ui.tsx';
+import { Bouton, Carte, POLICE, Sous, Titre, useTheme } from '../../../ui.tsx';
 
 export default function Classe() {
+  const { c, s } = useTheme();
   const { ev: id } = useLocalSearchParams<{ ev: string }>();
   const ev = EVALUATIONS[id];
   const [lues, setLues] = useState<Record<string, Paquet>>({});
@@ -69,10 +70,10 @@ export default function Classe() {
           onPress={() => router.push({ pathname: '/enseignant/[ev]/[numero]', params: { ev: id, numero: r.numero } })}
         >
           <Carte style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-            <Text style={[s.texte, { fontWeight: '600' }]}>Élève n° {r.numero}</Text>
-            <Text style={{ color: r.a_verifier.length ? C.moyen : C.doux }}>
+            <Text style={[s.texte, { fontFamily: POLICE.grasse }]}>Élève n° {r.numero}</Text>
+            <Text style={{ color: r.a_verifier.length ? c.moyen : c.doux }}>
               {r.a_verifier.length ? `${r.a_verifier.length} à vérifier · ` : ''}
-              <Text style={{ color: C.texte, fontWeight: '700' }}>
+              <Text style={{ color: c.texte, fontFamily: POLICE.grasse }}>
                 {r.note}/{r.sur}
               </Text>
             </Text>

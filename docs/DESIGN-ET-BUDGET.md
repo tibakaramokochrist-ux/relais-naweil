@@ -29,6 +29,8 @@ Bilan fait le 15/12/2026, à l'annonce des deux nouvelles contraintes (article 1
 
 ## 2. Design
 
+> **Mise à jour du 15/12/2026 :** l'identité Relais est faite (logo, icônes, palettes claire et sombre, police libre, écrans larges). Voir [IDENTITE.md](IDENTITE.md). Le tableau ci-dessous montre l'état **avant** ce travail.
+
 | Exigence | État actuel | À faire |
 |---|---|---|
 | Identité visuelle originale | Aucune identité commune. L'app mobile a une palette verte simple. Dabord garde l'apparence de Regal, faite **avant** le hackathon. | Créer l'identité « Relais » : nom, couleurs, police, logo, règles d'usage. |

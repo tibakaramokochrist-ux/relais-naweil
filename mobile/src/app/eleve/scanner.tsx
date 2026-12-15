@@ -11,9 +11,10 @@ import { decoder } from '../../coeur/paquet.ts';
 import { programmeDepuis } from '../../coeur/programme.ts';
 import { EVALUATIONS } from '../../donnees/index.ts';
 import { recevoir } from '../../stockage.ts';
-import { Bouton, Carte, Sous, Titre, s } from '../../ui.tsx';
+import { Bouton, Carte, POLICE, Sous, Titre, useTheme } from '../../ui.tsx';
 
 export default function Scanner() {
+  const { c, s } = useTheme();
   const [permission, demander] = useCameraPermissions();
   const [message, setMessage] = useState('Vise le QR code affiché par ton enseignant.');
   const occupe = useRef(false);

@@ -4,16 +4,20 @@ import { Text, View } from 'react-native';
 
 import type { Diagnostic, Etat } from '../coeur/diagnostic.ts';
 import type { Evaluation } from '../coeur/evaluation.ts';
-import { C, Carte, Sous, Titre, s } from '../ui.tsx';
+import type { Palette } from '../couleurs.ts';
+import { Carte, POLICE, Sous, Titre, useTheme } from '../ui.tsx';
 
-const COULEUR: Record<Etat, [string, string]> = {
-  acquise: [C.accent, C.accentClair],
-  fragile: [C.moyen, C.moyenClair],
-  'non acquise': [C.alerte, C.alerteClair],
-  'non evaluee': [C.doux, C.fond],
-};
+// Chaque état a sa couleur ET son mot écrit : l'information ne dépend jamais de la couleur seule (daltonisme).
+const couleur = (c: Palette): Record<Etat, [string, string]> => ({
+  acquise: [c.ok, c.okClair],
+  fragile: [c.moyen, c.moyenClair],
+  'non acquise': [c.alerte, c.alerteClair],
+  'non evaluee': [c.doux, c.fond],
+});
 
 export function VueDiagnostic({ ev, diag }: { ev: Evaluation; diag: Diagnostic }) {
+  const { c, s } = useTheme();
+  const COULEUR = couleur(c);
   const nom = (id: string) => ev.notions[id]?.nom ?? id;
   return (
     <View style={{ gap: 12 }}>
@@ -55,7 +59,7 @@ export function VueDiagnostic({ ev, diag }: { ev: Evaluation; diag: Diagnostic }
             const [fg, bg] = COULEUR[n.etat];
             return (
               <View key={n.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                <Text style={{ backgroundColor: bg, color: fg, borderRadius: 6, paddingHorizontal: 6, fontSize: 12, fontWeight: '600', minWidth: 86, textAlign: 'center' }}>
+                <Text style={{ backgroundColor: bg, color: fg, borderRadius: 6, paddingHorizontal: 6, fontSize: 12, fontFamily: POLICE.grasse, overflow: 'hidden', paddingVertical: 2, minWidth: 86, textAlign: 'center' }}>
                   {n.etat}
                 </Text>
                 <Text style={[s.texte, { flex: 1 }]}>

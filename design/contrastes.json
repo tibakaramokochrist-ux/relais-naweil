@@ -1,0 +1,192 @@
+{
+  "clair": [
+    {
+      "texte": "texte",
+      "fond": "fond",
+      "ratio": 14.76,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "texte",
+      "fond": "carte",
+      "ratio": 16.57,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "doux",
+      "fond": "fond",
+      "ratio": 5.72,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "doux",
+      "fond": "carte",
+      "ratio": 6.42,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "surAccent",
+      "fond": "accent",
+      "ratio": 10,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "accent",
+      "fond": "carte",
+      "ratio": 10,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "accent",
+      "fond": "accentClair",
+      "ratio": 8.13,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "marque",
+      "fond": "carte",
+      "ratio": 6.42,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "ok",
+      "fond": "okClair",
+      "ratio": 4.9,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "moyen",
+      "fond": "moyenClair",
+      "ratio": 5.45,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "alerte",
+      "fond": "alerteClair",
+      "ratio": 5.31,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "alerte",
+      "fond": "carte",
+      "ratio": 6.54,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "marque",
+      "fond": "marqueClair",
+      "ratio": 5.16,
+      "minimum": 4.5,
+      "ok": true
+    }
+  ],
+  "sombre": [
+    {
+      "texte": "texte",
+      "fond": "fond",
+      "ratio": 16.01,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "texte",
+      "fond": "carte",
+      "ratio": 14.32,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "doux",
+      "fond": "fond",
+      "ratio": 8.13,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "doux",
+      "fond": "carte",
+      "ratio": 7.27,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "surAccent",
+      "fond": "accent",
+      "ratio": 8.7,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "accent",
+      "fond": "carte",
+      "ratio": 7.78,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "accent",
+      "fond": "accentClair",
+      "ratio": 6.3,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "marque",
+      "fond": "carte",
+      "ratio": 6.87,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "ok",
+      "fond": "okClair",
+      "ratio": 8.04,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "moyen",
+      "fond": "moyenClair",
+      "ratio": 8.63,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "alerte",
+      "fond": "alerteClair",
+      "ratio": 7.15,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "alerte",
+      "fond": "carte",
+      "ratio": 7.5,
+      "minimum": 4.5,
+      "ok": true
+    },
+    {
+      "texte": "marque",
+      "fond": "marqueClair",
+      "ratio": 6.1,
+      "minimum": 4.5,
+      "ok": true
+    }
+  ],
+  "logo": {
+    "sable sur indigo": 8.91,
+    "terre sur indigo": 3.55
+  }
+}

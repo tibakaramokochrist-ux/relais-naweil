@@ -2,7 +2,7 @@
 
 Document commun à toutes les IA du projet et à l'équipe. Règles d'usage : skill `strategie-100` (`.claude/skills/strategie-100/SKILL.md`).
 
-**Score estimé au 15/12/2026 : 58 / 100**, plus deux contraintes éliminatoires pas encore remplies (E3 design, E4 budget côté outils).
+**Score estimé au 15/12/2026 : 59 / 100** (58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
 
 Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hui, ni plus, ni moins.
 
@@ -116,9 +116,9 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
   - la simulation à trois échelles ;
   - tout essai avec de **vraies** feuilles.
 
-### C9 — Démonstration et défense : 5 / 10
+### C9 — Démonstration et défense : 6 / 10
 - **Le jury attend :** une démonstration convaincante en 7 min, la réponse au test surprise en 4 min, une défense des choix et la reconnaissance des limites.
-- **On a :** une console de crise prête pour le test surprise, et une chaîne complète qui tourne sur PC.
+- **On a :** une console de crise prête pour le test surprise, une chaîne complète qui tourne sur PC, et une identité visuelle propre (logo, mode clair et sombre) qui rend la démonstration lisible. Preuve : `docs/IDENTITE.md`.
 - **Il manque :**
   - **pas encore essayé avec de vraies feuilles ni sur un vrai téléphone** ;
   - pas de scénario de démonstration répété ;
@@ -129,7 +129,7 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
 |---|---|
 | E1 Honnêteté | Respectée : le synthétique est signalé partout. |
 | E2 Fonction centrale démontrée | À sécuriser : faire une démonstration avec de vraies feuilles. |
-| E3 Design | **Non rempli** : pas de logo, icônes Expo par défaut, pas de mode sombre sur mobile. Voir `DESIGN-ET-BUDGET.md`. |
+| E3 Design | **Rempli le 15/12** : logo dessiné par l'équipe, icônes fabriquées depuis ce logo, palette claire et sombre aux contrastes vérifiés (WCAG AA), police libre, écrans larges. Preuve : `docs/IDENTITE.md`. Reste à voir sur un vrai téléphone. |
 | E4 Budget zéro | Le produit est conforme. **L'API DeepSeek est payante.** L'abonnement Claude est une question à poser aux organisateurs. |
 
 ---
@@ -138,8 +138,9 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
 
 Classé par **avis stratégique**, puis par **points par heure**. Avis rédigé par Claude le 15/12/2026.
 
-### I1 — Identité « Relais » et mode sombre (défi design)
+### I1 — Identité « Relais » et mode sombre (défi design) — FAIT le 15/12
 - Critère(s) : **E3** (éliminatoire), C9 (+1)
+- Résultat : E3 rempli, C9 5 → 6. Détail et preuves : `docs/IDENTITE.md`. Non vérifié : vrai téléphone.
 - Pourquoi : exigence imposée à toutes les équipes. Sans elle, on risque une pénalité sur toute la note.
 - Coût : ~4 h   Risque : faible
 - Avis : **FAIRE MAINTENANT.** Ce n'est pas un bonus : c'est le droit de concourir.

@@ -15,6 +15,9 @@ Ce document liste, dans l'ordre, tout ce qui est **ajouté**, **modifié** ou **
 | OpenCV 5.1, NumPy 2.5, Pillow | Bibliothèques libres (licences Apache 2.0, BSD, HPND), utilisées pour la vision et les images. |
 | Repères ArUco | Système de repères visuels libre, fourni par OpenCV. |
 | Expo 58, React Native 0.88, Expo Router, expo-camera, react-native-qrcode-svg, AsyncStorage | Bibliothèques libres (licence MIT), utilisées pour l'application mobile `mobile/`. |
+| Identité Relais (logo, couleurs) | Dessinée par l'équipe avec Claude, le 15/12/2026, sans image ni modèle tout fait : `design/`. |
+| Police Atkinson Hyperlegible | Braille Institute, licence libre SIL OFL 1.1, gratuite. |
+| expo-font, expo-system-ui, react-native-web, @resvg/resvg-js | Bibliothèques libres (MIT ; MPL 2.0 pour resvg), pour la police, le mode sombre sur Android, la version web de démonstration et la fabrication des icônes. |
 
 > ⚠️ Le travail a commencé le 15/12/2026, **avant le lancement officiel du 17/12**. Il faut vérifier auprès des organisateurs que c'est permis, ou le déclarer.
 
@@ -124,6 +127,41 @@ Ce document liste, dans l'ordre, tout ce qui est **ajouté**, **modifié** ou **
 **Retiré**
 - Le dépôt Git vide que l'outil Expo avait créé dans `mobile/` : il n'avait aucun historique. Mis de côté, pas supprimé ; `mobile/` fait maintenant partie du dépôt unique.
 
+### 15/12/2026 — Identité Relais, mode clair et mode sombre (idée I1)
+
+Réponse au défi DESIGN & BUDGET ZÉRO. Détail : [IDENTITE.md](IDENTITE.md).
+
+**Ajouté**
+- `design/` : le logo (`logo.svg`, un R avec un témoin de relais), la palette claire et sombre (`couleurs.json`), la police libre et `fabriquer.mjs`. Ce script fabrique toutes les icônes et vérifie chaque contraste (WCAG AA). Il échoue si un contraste est trop faible.
+- Application mobile :
+  - thème clair et sombre qui suit le téléphone, avec un bouton pour forcer un mode (appui long : revenir au téléphone), choix gardé sur le téléphone ;
+  - police Atkinson Hyperlegible ;
+  - logo dans l'en-tête et sur l'accueil ;
+  - mise en page centrée, sur deux colonnes pour les écrans larges ;
+  - version web pour la démonstration (`npm run web`).
+- Feuille-réponse : petit logo noir en haut à droite, police libre (avec repli sur Arial si le dossier `design/` manque).
+
+**Modifié**
+- Icônes de l'application : les images par défaut d'Expo sont remplacées par le logo Relais.
+- `app.json` : `userInterfaceStyle` passe de `light` à `automatic`.
+- Tous les écrans prennent leurs couleurs dans le thème au lieu de couleurs fixes.
+- Diagnostic : « acquise » passe en vert. Avant, il avait la couleur des boutons.
+- Données de l'application mobile : les accents sont remis (« même dénominateur », « parts égales »), comme dans le correcteur.
+- `crise.py` : relancer seulement quelques scénarios ne remplace plus les résultats des autres. Avant, `crise.py 1 4` ne gardait que les scénarios 1 et 4.
+
+**Retiré**
+- Les icônes par défaut d'Expo.
+
+**Vérifié** (données synthétiques)
+- Contrastes : toutes les paires de couleurs passent WCAG AA dans les deux modes.
+- `npx tsc --noEmit` sans erreur, `npm test` 5/5, `npx expo-doctor` 20/20.
+- Version web, largeur téléphone et tablette, en clair et en sombre : accueil, liste, saisie d'une copie, détail avec QR et diagnostic. Captures dans `docs/captures/identite/`.
+- Feuille avec le logo : console de crise, scénario 1, 240/240 réponses justes ; scénario 4, crayon pâle 620/620, stylo foncé 660/660, 0 erreur non signalée. Ce sont les mêmes chiffres qu'avant.
+
+**Pas vérifié**
+- Sur un vrai téléphone. Les nouvelles icônes Android demandent une nouvelle fabrication de l'application.
+- La zone `mobile/` était celle de DeepSeek (`AGENTS.md`). Claude l'a reprise pour ce travail, car l'API DeepSeek est payante. `AGENTS.md` n'est pas encore changé : c'est à l'équipe de le décider.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
@@ -132,6 +170,7 @@ Ce document liste, dans l'ordre, tout ce qui est **ajouté**, **modifié** ou **
 - [ ] Lecture des feuilles par la caméra du téléphone.
 - [x] Envoi des notes et du diagnostic vers le Dabord de chaque élève (fichier paquet ; QR et Bluetooth pas encore faits).
 - [x] Dans Dabord : programme de la semaine adapté aux lacunes, et conseils de coach.
+- [x] Identité visuelle, mode clair et sombre (défi design).
 - [ ] Partage des données par QR code, puis Bluetooth.
 - [ ] Tableau de bord de l'enseignant (plan de classe du lendemain, binômes d'entraide).
 - [x] Console de crise et test d'équité crayon pâle / stylo foncé.
