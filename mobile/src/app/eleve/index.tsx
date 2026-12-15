@@ -1,7 +1,7 @@
 // Espace élève : programme du jour (repris de Dabord) et résultats reçus.
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { diagnostiquer } from '../../coeur/diagnostic.ts';
 import { corriger } from '../../coeur/evaluation.ts';
@@ -10,7 +10,7 @@ import { cleJour, type Tache } from '../../coeur/programme.ts';
 import { VueDiagnostic } from '../../composants/VueDiagnostic.tsx';
 import { EVALUATIONS } from '../../donnees/index.ts';
 import { enregistrerTaches, paquetsRecus, taches as lireTaches } from '../../stockage.ts';
-import { Bouton, C, Carte, Sous, Titre, s } from '../../ui.tsx';
+import { Bouton, Carte, Page, Sous, Surtitre, Titre, useUi } from '../../ui.tsx';
 
 export default function EspaceEleve() {
   const [recus, setRecus] = useState<Paquet[]>([]);
@@ -34,13 +34,16 @@ export default function EspaceEleve() {
   const plusTard = taches.filter((t) => t.pour > aujourdhui);
 
   return (
-    <ScrollView style={s.ecran} contentContainerStyle={s.contenu}>
+    <Page>
       <Bouton titre="Scanner le QR de mon enseignant" onPress={() => router.push('/eleve/scanner')} />
 
       <Carte>
-        <Titre>Aujourd'hui</Titre>
+        <Surtitre>Programme du jour</Surtitre>
+        <Titre>Aujourd’hui</Titre>
         {duJour.length === 0 ? (
-          <Sous>{taches.length ? 'Rien à faire aujourd’hui.' : 'Scanne ton résultat pour recevoir ton programme.'}</Sous>
+          <Sous>
+            {taches.length ? 'Rien à faire aujourd’hui.' : 'Scanne ton résultat pour recevoir ton programme.'}
+          </Sous>
         ) : (
           duJour.map((t) => <LigneTache key={t.id} t={t} onPress={() => basculer(t.id)} />)
         )}
@@ -48,6 +51,7 @@ export default function EspaceEleve() {
 
       {plusTard.length > 0 && (
         <Carte>
+          <Surtitre>Plus tard</Surtitre>
           <Titre>Les jours suivants</Titre>
           {plusTard.map((t) => (
             <LigneTache key={t.id} t={t} onPress={() => basculer(t.id)} />
@@ -62,6 +66,7 @@ export default function EspaceEleve() {
         return (
           <View key={p.evaluation} style={{ gap: 12 }}>
             <Carte>
+              <Surtitre>Mon résultat</Surtitre>
               <Titre>
                 {ev.titre} : {copie.note}/{copie.sur}
               </Titre>
@@ -70,21 +75,28 @@ export default function EspaceEleve() {
           </View>
         );
       })}
-    </ScrollView>
+    </Page>
   );
 }
 
 function LigneTache({ t, onPress }: { t: Tache; onPress: () => void }) {
+  const { C, s } = useUi();
   return (
-    <Pressable onPress={onPress} accessibilityRole="checkbox" accessibilityState={{ checked: t.finie }} style={{ flexDirection: 'row', gap: 10, alignItems: 'center', paddingVertical: 6 }}>
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked: t.finie }}
+      accessibilityLabel={`${t.titre}, ${t.minutes} minutes`}
+      style={{ flexDirection: 'row', gap: 10, alignItems: 'center', paddingVertical: 6 }}
+    >
       <View
         style={{
           width: 24,
           height: 24,
-          borderRadius: 6,
+          borderRadius: 7,
           borderWidth: 2,
-          borderColor: C.accent,
-          backgroundColor: t.finie ? C.accent : 'transparent',
+          borderColor: t.finie ? C.vert : C.action,
+          backgroundColor: t.finie ? C.vert : 'transparent',
         }}
       />
       <View style={{ flex: 1 }}>

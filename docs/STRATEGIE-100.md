@@ -2,7 +2,9 @@
 
 Document commun à toutes les IA du projet et à l'équipe. Règles d'usage : skill `strategie-100` (`.claude/skills/strategie-100/SKILL.md`).
 
-**Score estimé au 15/12/2026 : 58 / 100**, plus deux contraintes éliminatoires pas encore remplies (E3 design, E4 budget côté outils).
+**Score estimé au 15/12/2026 : 58 / 100.** Contraintes éliminatoires : **E3 est remplie sur l'application mobile** (identité, logo, clair/sombre, responsive — voir `mobile/DESIGN-RELAIS.md`) ; il reste à l'appliquer à Dabord et au correcteur (zone de Claude). E4 : le produit est à budget zéro, l'API DeepSeek reste payante.
+
+Une contrainte éliminatoire ne rapporte aucun point : le score ne bouge pas, mais le risque d'être éliminé baisse.
 
 Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hui, ni plus, ni moins.
 
@@ -129,7 +131,7 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
 |---|---|
 | E1 Honnêteté | Respectée : le synthétique est signalé partout. |
 | E2 Fonction centrale démontrée | À sécuriser : faire une démonstration avec de vraies feuilles. |
-| E3 Design | **Non rempli** : pas de logo, icônes Expo par défaut, pas de mode sombre sur mobile. Voir `DESIGN-ET-BUDGET.md`. |
+| E3 Design | **Remplie pour l'application mobile** (15/12/2026) : identité « Relais », logo vectoriel et icônes fabriqués, mode clair et sombre avec choix gardé, interface responsive. Preuves dans `mobile/DESIGN-RELAIS.md`. **Reste à faire par l'équipe :** reprendre les couleurs et le logo dans Dabord et dans le correcteur. |
 | E4 Budget zéro | Le produit est conforme. **L'API DeepSeek est payante.** L'abonnement Claude est une question à poser aux organisateurs. |
 
 ---
@@ -143,6 +145,11 @@ Classé par **avis stratégique**, puis par **points par heure**. Avis rédigé 
 - Pourquoi : exigence imposée à toutes les équipes. Sans elle, on risque une pénalité sur toute la note.
 - Coût : ~4 h   Risque : faible
 - Avis : **FAIRE MAINTENANT.** Ce n'est pas un bonus : c'est le droit de concourir.
+- **Fait le 15/12/2026, sur l'application mobile** (par DeepSeek).
+  - Livré : nom et signature, logo dessiné (piste + témoin), icônes iOS/Android/web et écran de démarrage fabriqués depuis le même dessin, deux palettes avec choix Auto/Clair/Sombre gardé, interface responsive, contrastes AA calculés, tests du thème.
+  - Gain réel : **E3 remplie sur le mobile, 0 point de barème** (une contrainte ne se note pas). Ce qui change, c'est qu'on ne peut plus nous éliminer pour le design de la partie que le jury verra au téléphone.
+  - Pas fini : Dabord et le correcteur gardent leur apparence actuelle (zone de Claude). Tant qu'ils ne suivent pas, E3 n'est remplie **qu'à moitié**.
+  - Prochain meilleur coup pour cette zone : **I8** (lire les réponses sur le téléphone : C2 +3), à commencer par la feuille à cases, sans dépendance native.
 
 ### I2 — Dossier technique et schéma d'architecture
 - Critère(s) : C5 (+2), C6 (+1), C8 (+1)

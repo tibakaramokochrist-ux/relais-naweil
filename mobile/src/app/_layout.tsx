@@ -1,17 +1,19 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
-import { C } from '../ui.tsx';
+import { FournisseurTheme, useTheme } from '../theme.tsx';
 
-export default function Disposition() {
+function Navigation() {
+  const { couleurs: C, mode } = useTheme();
   return (
     <>
-      <StatusBar style="dark" />
+      <StatusBar style={mode === 'sombre' ? 'light' : 'dark'} />
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: C.fond },
-          headerTintColor: C.accent,
-          headerTitleStyle: { color: C.texte },
+          headerTintColor: C.action,
+          headerTitleStyle: { color: C.texte, fontWeight: '700' },
+          headerShadowVisible: false,
           contentStyle: { backgroundColor: C.fond },
           headerBackTitle: 'Retour',
         }}
@@ -25,5 +27,13 @@ export default function Disposition() {
         <Stack.Screen name="eleve/scanner" options={{ title: 'Recevoir mes résultats' }} />
       </Stack>
     </>
+  );
+}
+
+export default function Disposition() {
+  return (
+    <FournisseurTheme>
+      <Navigation />
+    </FournisseurTheme>
   );
 }

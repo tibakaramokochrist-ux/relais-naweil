@@ -1,21 +1,30 @@
 import { router } from 'expo-router';
-import { ScrollView } from 'react-native';
 
 import { LISTE_EVALUATIONS } from '../../donnees/index.ts';
-import { Bouton, Carte, Sous, Titre, s } from '../../ui.tsx';
+import { Bouton, Carte, Page, Sous, Surtitre, Titre } from '../../ui.tsx';
 
 export default function ChoixEvaluation() {
   return (
-    <ScrollView style={s.ecran} contentContainerStyle={s.contenu}>
+    <Page>
+      <Carte>
+        <Surtitre>Évaluations disponibles</Surtitre>
+        <Titre>Choisir le contrôle à corriger</Titre>
+        <Sous>Chaque contrôle utilise la même feuille-réponse, photocopiée pour toute la classe.</Sous>
+      </Carte>
+
       {LISTE_EVALUATIONS.map((ev) => (
         <Carte key={ev.id}>
+          <Surtitre>{ev.niveau}</Surtitre>
           <Titre>{ev.titre}</Titre>
           <Sous>
-            {ev.niveau} · {ev.questions.length} questions · {Object.keys(ev.notions).length} notions
+            {ev.questions.length} questions · {Object.keys(ev.notions).length} notions
           </Sous>
-          <Bouton titre="Ouvrir" onPress={() => router.push({ pathname: '/enseignant/[ev]', params: { ev: ev.id } })} />
+          <Bouton
+            titre="Ouvrir"
+            onPress={() => router.push({ pathname: '/enseignant/[ev]', params: { ev: ev.id } })}
+          />
         </Carte>
       ))}
-    </ScrollView>
+    </Page>
   );
 }

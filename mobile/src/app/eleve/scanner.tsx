@@ -3,7 +3,7 @@
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { diagnostiquer } from '../../coeur/diagnostic.ts';
 import { corriger } from '../../coeur/evaluation.ts';
@@ -11,23 +11,24 @@ import { decoder } from '../../coeur/paquet.ts';
 import { programmeDepuis } from '../../coeur/programme.ts';
 import { EVALUATIONS } from '../../donnees/index.ts';
 import { recevoir } from '../../stockage.ts';
-import { Bouton, Carte, Sous, Titre, s } from '../../ui.tsx';
+import { Bouton, Carte, Page, Sous, Titre, useUi } from '../../ui.tsx';
 
 export default function Scanner() {
   const [permission, demander] = useCameraPermissions();
   const [message, setMessage] = useState('Vise le QR code affiché par ton enseignant.');
   const occupe = useRef(false);
+  const { s } = useUi();
 
   if (!permission) return <View style={s.ecran} />;
   if (!permission.granted) {
     return (
-      <View style={[s.ecran, s.contenu]}>
+      <Page>
         <Carte>
           <Titre>Caméra</Titre>
-          <Sous>La caméra sert seulement à lire le QR code. Aucune image n'est gardée.</Sous>
+          <Sous>La caméra sert seulement à lire le QR code. Aucune image n’est gardée.</Sous>
           <Bouton titre="Autoriser la caméra" onPress={demander} />
         </Carte>
-      </View>
+      </Page>
     );
   }
 
@@ -54,9 +55,35 @@ export default function Scanner() {
         barcodeScannerSettings={{ barcodeTypes: ['qr'] }}
         onBarcodeScanned={({ data }) => lu(data)}
       />
-      <View style={{ padding: 16 }}>
-        <Text style={[s.texte, { textAlign: 'center' }]}>{message}</Text>
+      <View style={StyleSheet.absoluteFill} pointerEvents="none">
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+          <View style={styles.viseur} />
+        </View>
+        <View style={styles.bandeau}>
+          <Text style={styles.bandeauTexte}>{message}</Text>
+        </View>
       </View>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  viseur: {
+    width: 248,
+    height: 248,
+    borderRadius: 24,
+    borderWidth: 3,
+    borderColor: '#F2A93B',
+  },
+  bandeau: {
+    backgroundColor: 'rgba(12, 18, 32, 0.88)',
+    paddingHorizontal: 20,
+    paddingVertical: 18,
+  },
+  bandeauTexte: {
+    color: '#F7F1E3',
+    fontSize: 15,
+    lineHeight: 21,
+    textAlign: 'center',
+  },
+});
