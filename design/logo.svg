@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Logo Relais, dessiné pour le projet. Un R dont la jambe est un témoin de relais
+       qui se détache : le savoir passe de main en main (enseignant, élève, camarade). -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="58">
+    <path d="M176 140 V372" stroke="#F7F1E8"/>
+    <path d="M176 140 H262 A72 72 0 0 1 262 284 H176" stroke="#F7F1E8"/>
+    <path d="M308 346 L372 410" stroke="#EC7A4E"/>
+  </g>
+</svg>

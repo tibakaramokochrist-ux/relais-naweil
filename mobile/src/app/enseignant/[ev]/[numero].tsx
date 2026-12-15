@@ -10,9 +10,10 @@ import { encoder, type Paquet } from '../../../coeur/paquet.ts';
 import { VueDiagnostic } from '../../../composants/VueDiagnostic.tsx';
 import { EVALUATIONS } from '../../../donnees/index.ts';
 import { copies, supprimerCopie } from '../../../stockage.ts';
-import { Bouton, Carte, Sous, Titre, s } from '../../../ui.tsx';
+import { Bouton, Carte, POLICE, Sous, Titre, useTheme } from '../../../ui.tsx';
 
 export default function DetailCopie() {
+  const { c, s } = useTheme();
   const { ev: id, numero } = useLocalSearchParams<{ ev: string; numero: string }>();
   const ev = EVALUATIONS[id];
   const [paquet, setPaquet] = useState<Paquet | null>(null);
@@ -50,7 +51,8 @@ export default function DetailCopie() {
       <Carte style={{ alignItems: 'center' }}>
         <Titre>Résultat à remettre</Titre>
         <Sous>L'élève scanne ce code avec son téléphone, dans l'espace Élève.</Sous>
-        <View style={{ padding: 12, backgroundColor: '#fff' }}>
+        {/* Toujours blanc, même en mode sombre : un QR code se lit mieux en noir sur blanc. */}
+        <View style={{ padding: 12, backgroundColor: '#fff', borderRadius: 12 }}>
           <QRCode value={encoder(paquet)} size={220} ecl="M" />
         </View>
       </Carte>

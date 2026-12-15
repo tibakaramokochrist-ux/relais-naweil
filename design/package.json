@@ -1,0 +1,12 @@
+{
+  "name": "relais-design",
+  "private": true,
+  "description": "Identité Relais : fabrique les icônes et la palette depuis logo.svg et couleurs.json",
+  "type": "module",
+  "scripts": {
+    "fabriquer": "node fabriquer.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}

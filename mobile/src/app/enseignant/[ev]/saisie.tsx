@@ -9,9 +9,10 @@ import { Alert, Pressable, ScrollView, Text, TextInput, View } from 'react-nativ
 import { OPTIONS, corriger, numeroValide, type Option } from '../../../coeur/evaluation.ts';
 import { EVALUATIONS } from '../../../donnees/index.ts';
 import { enregistrerCopie } from '../../../stockage.ts';
-import { Bouton, C, Carte, Sous, Titre, s } from '../../../ui.tsx';
+import { Bouton, Carte, POLICE, Sous, Titre, useTheme } from '../../../ui.tsx';
 
 export default function Saisie() {
+  const { c, s } = useTheme();
   const { ev: id } = useLocalSearchParams<{ ev: string }>();
   const ev = EVALUATIONS[id];
   const [numero, setNumero] = useState('');
@@ -42,7 +43,7 @@ export default function Saisie() {
           keyboardType="number-pad"
           placeholder="000"
           maxLength={3}
-          style={{ fontSize: 28, letterSpacing: 8, borderBottomWidth: 2, borderColor: C.accent, paddingVertical: 4, color: C.texte }}
+          style={{ fontFamily: POLICE.grasse, fontSize: 28, letterSpacing: 8, borderBottomWidth: 2, borderColor: c.accent, paddingVertical: 4, color: c.texte }}
         />
         <Sous>Touchez une lettre pour la choisir, encore une fois pour l'effacer.</Sous>
       </Carte>
@@ -50,7 +51,7 @@ export default function Saisie() {
       <Carte>
         {ev.questions.map((q, i) => (
           <View key={q.n} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 4 }}>
-            <Text style={[s.texte, { width: 28, textAlign: 'right', fontWeight: '600' }]}>{q.n}</Text>
+            <Text style={[s.texte, { width: 28, textAlign: 'right', fontFamily: POLICE.grasse }]}>{q.n}</Text>
             {OPTIONS.map((o) => {
               const pris = reponses[i] === o;
               return (
@@ -63,13 +64,13 @@ export default function Saisie() {
                     height: 44,
                     borderRadius: 22,
                     borderWidth: 2,
-                    borderColor: pris ? C.accent : C.bord,
-                    backgroundColor: pris ? C.accent : C.carte,
+                    borderColor: pris ? c.accent : c.bord,
+                    backgroundColor: pris ? c.accent : c.carte,
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
-                  <Text style={{ color: pris ? '#fff' : C.texte, fontWeight: '600' }}>{o}</Text>
+                  <Text style={{ color: pris ? c.surAccent : c.texte, fontFamily: POLICE.grasse }}>{o}</Text>
                 </Pressable>
               );
             })}

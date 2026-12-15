@@ -280,7 +280,18 @@ def main() -> None:
             print()
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    (RACINE / "essais" / "resultats_crise.json").write_text(json.dumps(tous, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Une relance partielle (ex. « crise.py 1 4 ») met à jour ses scénarios sans effacer les autres.
+    fichier = RACINE / "essais" / "resultats_crise.json"
+    anciens = {}
+    if fichier.exists():
+        try:
+            anciens = json.loads(fichier.read_text(encoding="utf-8"))
+        except ValueError:
+            anciens = {}
+    ordre = [nom for nom, _ in SCENARIOS]
+    fusion = {**anciens, **tous}
+    fusion = {nom: fusion[nom] for nom in sorted(fusion, key=lambda n: ordre.index(n) if n in ordre else len(ordre))}
+    SC.ecrire_sur(fichier, json.dumps(fusion, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
