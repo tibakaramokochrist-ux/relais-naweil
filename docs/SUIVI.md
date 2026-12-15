@@ -209,6 +209,17 @@ Réponse au défi DESIGN & BUDGET ZÉRO. Détail : [IDENTITE.md](IDENTITE.md).
 - **Dabord** reste le projet personnel de Regal, commencé avant le hackathon : dépôt public `dabord`, mises à jour, utilisateurs actuels. Il n'est pas modifié.
 - **L'application combinée Dabord + Relais** vit dans ce dépôt, avec Dabord à l'intérieur et branché sur Relais. Elle aura un **nouveau nom, pas encore choisi**. En attendant, le nom affiché est défini à un seul endroit : `Edition.Titre` dans `dabord/src/App.cs`.
 
+### 15/12/2026 — Lanceur en un clic (idée I13)
+
+**Ajouté**
+- `LANCER-RELAIS.bat` à la racine : un double-clic installe ce qui manque la première fois, puis ouvre un menu (démonstration, correction par caméra, feuille à imprimer, Dabord-Relais, console de crise).
+- `outils/lancer.ps1` : le script appelé par ce fichier. Il cherche Python 3.10 ou plus récent (et propose de l'installer avec winget s'il manque), prépare `.venv`, installe les bibliothèques et fabrique `dabord/Dabord-Relais.exe` quand le code a changé.
+- `correcteur/requirements.txt` : la liste des bibliothèques Python.
+
+**Vérifié** : sur une copie neuve du dépôt, sur ce PC : installation complète en 31 s (bibliothèques prises dans le cache), menu, deuxième lancement sans réinstallation, console de crise (scénario 1 tient).
+
+**Pas vérifié** : un autre PC, un PC sans Python, la caméra depuis le menu.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).

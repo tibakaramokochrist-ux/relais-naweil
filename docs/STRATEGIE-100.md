@@ -118,7 +118,7 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
 
 ### C9 — Démonstration et défense : 6 / 10
 - **Le jury attend :** une démonstration convaincante en 7 min, la réponse au test surprise en 4 min, une défense des choix et la reconnaissance des limites.
-- **On a :** une console de crise prête pour le test surprise, une chaîne complète qui tourne sur PC, et une identité visuelle propre (logo, mode clair et sombre) qui rend la démonstration lisible. Preuve : `docs/IDENTITE.md`.
+- **On a :** une console de crise prête pour le test surprise, une chaîne complète qui tourne sur PC, et une identité visuelle propre (logo, mode clair et sombre) qui rend la démonstration lisible. Preuve : `docs/IDENTITE.md`. Tout se lance en un double-clic sur un PC neuf (`LANCER-RELAIS.bat`, I13).
 - **Il manque :**
   - **pas encore essayé avec de vraies feuilles ni sur un vrai téléphone** ;
   - pas de scénario de démonstration répété ;
@@ -222,6 +222,14 @@ Classé par **avis stratégique**, puis par **points par heure**. Avis rédigé 
 - L'idée : chaque changement est un événement daté et signé par appareil. La fusion se fait sans rien écraser, et les vrais conflits sont montrés au prof (scénario 6).
 - Coût : ~5 h   Rapport : 0,6 pt/h   Risque : moyen
 - Avis : **PLUS TARD.** On peut d'abord le défendre à l'oral avec le journal de reprise et l'import sans doublon, qui existent déjà.
+
+### I13 — Lanceur en un clic — FAIT le 15/12
+- Critère(s) : C9 (+0,5 estimé), C5 (+0,5 estimé)
+- Pourquoi : la démonstration et le test surprise ne doivent pas dépendre de commandes tapées ; un coéquipier ou le jury lance tout sur un PC neuf.
+- Coût : ~1 h   Risque : faible (PC sans Python : le lanceur propose de l'installer)
+- Contraintes : E1 à E4 respectées (gratuit, hors connexion après la première installation).
+- Avis : **FAIRE MAINTENANT** (fait).
+- Résultat : `LANCER-RELAIS.bat` essayé sur une copie neuve du dépôt : installation, fabrication de Dabord-Relais, menu, console de crise (scénario 1 tient). Gain réel : **0 point affiché**, le score reste 59 ; c'est une réduction du risque de démonstration ratée. Non vérifié : un autre PC, un PC sans Python.
 
 ### Gain total visé
 Si I1 à I10 sont faits : **environ 88 à 92 / 100.** Les derniers points se gagnent à la démonstration, préparée et répétée (C9), et avec de vrais essais (C8).
