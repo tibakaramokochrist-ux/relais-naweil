@@ -176,6 +176,18 @@ Réponse au défi DESIGN & BUDGET ZÉRO. Détail : [IDENTITE.md](IDENTITE.md).
 **Pas vérifié**
 - L'affichage du README sur la page GitHub : la page est privée et je ne l'ai pas ouverte.
 
+### 15/12/2026 — Fusion des branches en une seule (`main`)
+
+À la demande de l'équipe : tout le projet (correcteur, Dabord, mobile, design, docs) est maintenant sur la branche `main` du dépôt privé `relais-naweil`. Le code de Dabord y était déjà, dans `dabord/` ; le dépôt public `dabord` reste à part : il ne contient que la vitrine (README et captures), pas de code.
+
+**Ajouté** (depuis la branche `deepseek`)
+- Le journal de DeepSeek (`docs/journal-deepseek.md`) et une ligne du `.gitignore` mobile.
+
+**Retiré**
+- La deuxième version de l'identité visuelle du mobile, faite par DeepSeek en même temps que celle de Claude (thème, logo, icônes). Les deux faisaient la même chose ; on garde celle de `main`, reliée à `design/` (couleurs aux contrastes vérifiés, police libre, logo commun avec la feuille-réponse). La version de DeepSeek reste lisible dans l'historique Git (commit `62bde8f`).
+
+**Vérifié** : types et tests du mobile (5 tests).
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
