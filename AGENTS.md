@@ -4,6 +4,14 @@ Ce fichier est lu par OpenCode (DeepSeek ou autre) et par Claude Code (via `CLAU
 
 Projet : **Relais-Dabord**, pour le NAWEIL Hackathon (IA et systèmes éducatifs africains). Soutenance le 19/12/2026.
 
+## 0. Objectif : 100/100 (règle prioritaire)
+
+Chaque amélioration se décide **par les points qu'elle rapporte** au barème du hackathon.
+
+- **Avant** toute amélioration : écrire la fiche de décision du skill `strategie-100` (`.claude/skills/strategie-100/SKILL.md`). Elle donne le critère visé, les points estimés, le coût, le risque, et un **avis stratégique tranché** (faire maintenant, faire après, ou abandonner).
+- **Après** : mettre à jour le score et la preuve dans `docs/STRATEGIE-100.md`, puis annoncer à l'équipe le score avant et après, et le prochain meilleur coup.
+- Donner son vrai avis, même s'il contredit la demande. Proposer des idées **innovantes**, gratuites et hors connexion, démontrables en moins d'une minute.
+
 ## 1. Qui travaille où
 
 Deux IA travaillent **en même temps**, chacune dans son propre dossier et sur sa propre branche Git. Elles ne modifient jamais les fichiers de la zone de l'autre.

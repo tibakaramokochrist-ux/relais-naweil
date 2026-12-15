@@ -1,0 +1,226 @@
+# Stratégie 100/100 — tableau de score
+
+Document commun à toutes les IA du projet et à l'équipe. Règles d'usage : skill `strategie-100` (`.claude/skills/strategie-100/SKILL.md`).
+
+**Score estimé au 15/12/2026 : 58 / 100**, plus deux contraintes éliminatoires pas encore remplies (E3 design, E4 budget côté outils).
+
+Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hui, ni plus, ni moins.
+
+---
+
+## 1. Score par critère
+
+### C1 — Pertinence et ancrage africain : 6 / 10
+- **Le jury attend :** une vraie réalité africaine (inégalités d'accès, diversité des langues, contraintes d'équipement), traitée par un « écosystème inclusif, résilient, soutenable ».
+- **On a :** un problème réel et chiffré, celui de l'enseignant qui a 4 classes de 80 à 100 élèves et ne peut pas corriger en détail. Exemples et prénoms locaux. Écoles sans PC prises en compte (fiches papier).
+- **Il manque :**
+  - des chiffres sourcés sur la Côte d'Ivoire : effectifs, taux d'équipement, Internet ;
+  - un récit d'utilisateur réel, par exemple un vrai enseignant interrogé ;
+  - la langue africaine (voir C7).
+
+### C2 — Innovation scientifique et technologique : 9 / 15
+- **Le jury attend :** de la valeur pédagogique apportée par l'IA. Une plateforme de cours, une gestion scolaire ou un chatbot branché sur une API ne suffisent pas.
+- **On a :**
+  - correction de plusieurs feuilles par vidéo, en 3 s ;
+  - vraie cause cherchée dans les classes précédentes ;
+  - contrôle suivant composé tout seul ;
+  - coach qui relie le temps de travail aux notes.
+- **Risque :** les correcteurs de QCM par caméra existent déjà, et le jury peut le savoir.
+- **Il manque :** la lecture de **réponses écrites à la main** sur le téléphone, sans connexion, et un effet « waouh » démontrable en direct.
+
+### C3 — Adaptation pédagogique et modélisation : 11 / 15
+- **Le jury attend :**
+  - niveau initial, lacunes et prérequis non maîtrisés ;
+  - profil mis à jour **dynamiquement** ;
+  - parcours individualisés et difficulté ajustée ;
+  - graphe, modèle probabiliste ou suivi des connaissances dans le temps (Knowledge Tracing) ;
+  - **signaux de décrochage** ;
+  - **limites et incertitude** des prédictions.
+- **On a :**
+  - graphe des prérequis du CE2 à la 6e ;
+  - comparaison d'hypothèses bayésienne, avec certitude et contrôle du hasard ;
+  - plan de rattrapage, révisions espacées et contrôle suivant ciblé (essai 3 : 74 % de causes justes, contre 42 % pour la méthode simple).
+- **Il manque :**
+  - un profil qui s'**accumule d'un contrôle à l'autre** (aujourd'hui, chaque contrôle est analysé seul) ;
+  - la détection du **décrochage** ;
+  - une **différenciation pour toute la classe** de 80 : groupes et binômes (scénario 2).
+
+### C4 — Fiabilité et contextualisation de l'IA : 5 / 10
+- **Le jury attend :**
+  - des ressources adaptées au programme et à la culture ;
+  - une **vérification des connaissances, la traçabilité des sources** et la correction des erreurs générées (RAG, corpus validé…) ;
+  - un **enseignant qui peut modifier ou invalider** les recommandations.
+- **On a :**
+  - questions générées justes par construction (0 faute sur 20 000) ;
+  - les doutes sont signalés au lieu d'être devinés ;
+  - les ressources ne sont pas générées par une IA.
+- **Il manque :**
+  - un **corpus validé** : nos ressources sont un brouillon, sans source citée ;
+  - un **écran où le prof corrige ou invalide un diagnostic** ;
+  - l'apprentissage à partir de ces corrections.
+
+### C5 — Architecture et qualité du prototype : 6 / 10
+- **Le jury attend :** une architecture modulaire documentée (composants, flux, modèles, stockage, évolution), l'accès hors connexion sur du matériel modeste ou partagé, et la **synchronisation avec gestion des conflits**.
+- **On a :**
+  - modules séparés (correcteur, Dabord, mobile) ;
+  - écritures sûres et journal de reprise ;
+  - 1,3 million de vérifications automatiques dans Dabord, plus les essais ;
+  - Git.
+- **Il manque :**
+  - un **schéma d'architecture** et le **dossier technique**, qui est un livrable obligatoire ;
+  - les **conflits quand plusieurs personnes modifient les mêmes données** (scénario 6) ;
+  - un PC partagé par plusieurs élèves.
+
+### C6 — Souveraineté et continuité hors connexion : 9 / 12
+- **Le jury attend :**
+  - données portables, formats ouverts, possibilité de **changer de modèle d'IA** ;
+  - hébergement local, continuité et migration ;
+  - dépendances propriétaires et leurs coûts ;
+  - provenance et limites des données ;
+  - recommandations **explicables et contestables**.
+- **On a :**
+  - tout fonctionne sans Internet (console de crise : 0 connexion) ;
+  - formats JSON ouverts ;
+  - aucun fournisseur d'IA ;
+  - un « Pourquoi » derrière chaque conseil.
+- **Il manque :**
+  - un document de **gouvernance des données** ;
+  - la liste des dépendances (Windows, Google ML Kit…) avec leurs solutions de rechange ;
+  - un bouton **« contester »** pour l'élève.
+
+### C7 — Inclusion et équité algorithmique : 4 / 10
+- **Le jury attend :**
+  - **une langue africaine** en plus du français, avec la préservation du sens scientifique ;
+  - le handicap, le niveau de lecture et l'équipement ;
+  - la **comparaison de profils équivalents** et la correction des écarts.
+- **On a :**
+  - le biais crayon pâle trouvé et corrigé (17 erreurs, puis 0) ;
+  - les fiches papier pour les élèves sans PC.
+- **Il manque :**
+  - **aucune langue africaine : c'est le plus gros trou du projet** ;
+  - rien pour le handicap ni pour les faibles lecteurs ;
+  - pas de comparaison d'équité entre groupes d'élèves.
+
+### C8 — Rigueur scientifique et faisabilité économique : 3 / 8
+- **Le jury attend :**
+  - une **hypothèse**, des variables, des indicateurs ;
+  - une **comparaison avec l'approche classique** ;
+  - un protocole reproductible, avec le réel, le simulé et le projeté bien séparés ;
+  - les **coûts : développement, exploitation, formation, connectivité, coût mensuel par élève** ;
+  - une **simulation à 1 000, 100 000 et 1 000 000 d'utilisateurs** (coût, énergie, accessibilité).
+- **On a :** 4 essais et la console de crise, avec le synthétique toujours signalé et les limites écrites.
+- **Il manque :**
+  - l'hypothèse formelle ;
+  - la comparaison avec la correction à la main, mesurée ;
+  - **le calcul des coûts et de l'énergie** ;
+  - la simulation à trois échelles ;
+  - tout essai avec de **vraies** feuilles.
+
+### C9 — Démonstration et défense : 5 / 10
+- **Le jury attend :** une démonstration convaincante en 7 min, la réponse au test surprise en 4 min, une défense des choix et la reconnaissance des limites.
+- **On a :** une console de crise prête pour le test surprise, et une chaîne complète qui tourne sur PC.
+- **Il manque :**
+  - **pas encore essayé avec de vraies feuilles ni sur un vrai téléphone** ;
+  - pas de scénario de démonstration répété ;
+  - pas de support de présentation.
+
+### Contraintes éliminatoires
+| Code | État |
+|---|---|
+| E1 Honnêteté | Respectée : le synthétique est signalé partout. |
+| E2 Fonction centrale démontrée | À sécuriser : faire une démonstration avec de vraies feuilles. |
+| E3 Design | **Non rempli** : pas de logo, icônes Expo par défaut, pas de mode sombre sur mobile. Voir `DESIGN-ET-BUDGET.md`. |
+| E4 Budget zéro | Le produit est conforme. **L'API DeepSeek est payante.** L'abonnement Claude est une question à poser aux organisateurs. |
+
+---
+
+## 2. Registre des idées
+
+Classé par **avis stratégique**, puis par **points par heure**. Avis rédigé par Claude le 15/12/2026.
+
+### I1 — Identité « Relais » et mode sombre (défi design)
+- Critère(s) : **E3** (éliminatoire), C9 (+1)
+- Pourquoi : exigence imposée à toutes les équipes. Sans elle, on risque une pénalité sur toute la note.
+- Coût : ~4 h   Risque : faible
+- Avis : **FAIRE MAINTENANT.** Ce n'est pas un bonus : c'est le droit de concourir.
+
+### I2 — Dossier technique et schéma d'architecture
+- Critère(s) : C5 (+2), C6 (+1), C8 (+1)
+- Pourquoi : c'est un livrable obligatoire (partie 11). Le jury note ce qu'il lit.
+- Coût : ~3 h   Rapport : ~1,3 pt/h   Risque : faible
+- Avis : **FAIRE MAINTENANT**, en même temps que le code. Beaucoup d'équipes le bâclent.
+
+### I3 — Langue africaine par la voix : « explications vocales relayées »
+- Critère(s) : **C7 (+3)**, C1 (+1), C4 (+1), C2 (+1)
+- L'idée : aucune IA ne traduit bien le dioula ou le baoulé hors connexion, et une mauvaise traduction casse le sens scientifique. Alors **on ne traduit pas avec l'IA.**
+  - Un enseignant ou un élève bilingue enregistre une seule fois, sur le téléphone, l'explication de chaque notion dans la langue locale.
+  - Un deuxième locuteur la valide.
+  - Le diagnostic envoie automatiquement à chaque élève l'audio de *sa* vraie cause.
+  - Sur la fiche papier, un QR code ouvre l'audio sur n'importe quel téléphone de la famille.
+  - Un petit glossaire des mots mathématiques en langue locale est relu par des humains.
+- Pourquoi le jury donnera ces points : la langue africaine est **exigée** (partie 05, scénario 3), avec la « préservation du sens scientifique ». Notre réponse est honnête (validation humaine), sans connexion, et inattendue.
+- Coût : ~5 h   Rapport : ~1,2 pt/h   Risque : moyen, il faut quelqu'un qui parle la langue pour la démo.
+- Avis : **FAIRE MAINTENANT.** C'est le plus gros trou du barème, et cette réponse transforme une faiblesse en point fort.
+
+### I4 — Le prof a le dernier mot : corriger, invalider, et l'IA apprend
+- Critère(s) : **C4 (+3)**, C6 (+1), C3 (+1)
+- L'idée : sur chaque diagnostic, le prof peut répondre « faux, la vraie cause est X ». Cette correction est enregistrée et tracée (qui, quand, pourquoi). Elle ajuste les probabilités de départ du modèle pour la classe. L'élève peut aussi contester.
+- Pourquoi : c'est mot pour mot la partie 04 (« modifier ou invalider ») et la partie 07 (« possibilités de contestation »).
+- Coût : ~4 h   Rapport : ~1,25 pt/h   Risque : faible
+- Avis : **FAIRE MAINTENANT.**
+
+### I5 — Le plan de classe du lendemain, pour 80 élèves
+- Critère(s) : **C3 (+2)**, C1 (+1), C2 (+1)
+- L'idée : à partir des vraies causes, le système fabrique pour le lendemain :
+  - 4 à 6 **groupes de besoin** ;
+  - des **binômes d'entraide** : un élève qui maîtrise la notion X avec un élève dont la vraie cause est X ;
+  - une fiche par groupe.
+
+  Le prof gère 80 élèves en 15 minutes de différenciation.
+- Pourquoi : c'est le scénario 2, « différenciation compatible avec la gestion collective ».
+- Coût : ~3 h   Rapport : ~1,3 pt/h   Risque : faible
+- Avis : **FAIRE MAINTENANT.** Très démontrable : on montre la classe, puis le plan.
+
+### I6 — Calcul des coûts et simulation à 1 000, 100 000 et 1 000 000 d'élèves
+- Critère(s) : **C8 (+3)**, C6 (+1)
+- L'idée : un petit outil qui calcule, à partir de **nos mesures** (secondes et énergie par copie, taille des paquets) et d'hypothèses écrites (prix du papier, des téléphones, de la formation), le coût mensuel par élève et la consommation à chaque échelle, avant et après une baisse de budget de 80 %.
+- Pourquoi : c'est exigé presque mot pour mot (partie 08, scénario 7).
+- Coût : ~3 h   Rapport : ~1,3 pt/h   Risque : faible
+- Avis : **FAIRE MAINTENANT.** Peu d'équipes le feront sérieusement.
+
+### I7 — Essai avec de vraies feuilles, et comparaison avec la correction à la main
+- Critère(s) : C8 (+2), C9 (+2), C1 (+1), et sécurise **E2**
+- L'idée : 20 personnes remplissent la feuille. On chronomètre la correction à la main et la correction par Relais, et on compare les erreurs des deux. C'est l'hypothèse principale, mesurée pour de vrai.
+- Coût : ~3 h, plus l'aide de l'équipe   Risque : moyen, la lecture réelle peut révéler des problèmes, et c'est justement mieux de les voir avant le jury.
+- Avis : **FAIRE AVANT LE 17/12.** Indispensable, et c'est l'équipe qui doit l'organiser.
+
+### I8 — Lecture des réponses écrites à la main sur le téléphone (étage 1)
+- Critère(s) : **C2 (+3)**, C9 (+1), C4 (+1)
+- L'idée : une feuille à cases, puis la lecture de texte du téléphone, puis la comparaison intelligente avec le corrigé (3/4 = 0,75). Les réponses ne sont plus seulement des QCM.
+- Coût : ~8 h, plus un vrai téléphone Android   Risque : **fort** (fabrication native, qualité de lecture réelle)
+- Avis : **FAIRE APRÈS I1 à I6.** C'est le plus gros gain d'innovation, mais aussi le plus risqué. À commencer dès qu'un téléphone est disponible.
+
+### I9 — Profil qui s'accumule et alerte de décrochage
+- Critère(s) : C3 (+2), C7 (+1)
+- L'idée : la maîtrise de chaque notion est mise à jour d'un contrôle à l'autre (suivi des connaissances dans le temps). Une alerte part quand la courbe casse, ou quand le temps de travail mesuré par Dabord s'effondre.
+- Coût : ~3 h   Rapport : 1 pt/h   Risque : faible
+- Avis : **FAIRE APRÈS I5.**
+
+### I10 — Audit d'équité automatique dans la console de crise
+- Critère(s) : C7 (+2), C4 (+1)
+- L'idée : comparer des élèves aux réponses équivalentes mais de groupes différents (crayon pâle ou stylo, école rurale ou urbaine, filles ou garçons). Le diagnostic et la lecture doivent donner le même résultat. Afficher l'écart, et la correction quand il y en a un. On a déjà le premier cas, il faut l'étendre et l'afficher.
+- Coût : ~2 h   Rapport : 1,5 pt/h   Risque : faible
+- Avis : **FAIRE APRÈS I3.**
+
+### I11 — Accessibilité : lecture à voix haute et mode « gros texte »
+- Critère(s) : C7 (+1)
+- Coût : ~2 h   Avis : **FAIRE SI LE TEMPS LE PERMET**, avec I1.
+
+### I12 — Synchronisation à plusieurs sans conflit
+- Critère(s) : C5 (+2), C6 (+1)
+- L'idée : chaque changement est un événement daté et signé par appareil. La fusion se fait sans rien écraser, et les vrais conflits sont montrés au prof (scénario 6).
+- Coût : ~5 h   Rapport : 0,6 pt/h   Risque : moyen
+- Avis : **PLUS TARD.** On peut d'abord le défendre à l'oral avec le journal de reprise et l'import sans doublon, qui existent déjà.
+
+### Gain total visé
+Si I1 à I10 sont faits : **environ 88 à 92 / 100.** Les derniers points se gagnent à la démonstration, préparée et répétée (C9), et avec de vrais essais (C8).
