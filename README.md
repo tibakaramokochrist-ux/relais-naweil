@@ -86,7 +86,9 @@ git clone https://github.com/tibakaramokochrist-ux/relais-naweil.git
 cd relais-naweil
 ```
 
-Puis lancer la partie voulue :
+**En un clic :** double-cliquer sur **`LANCER-RELAIS.bat`**. La première fois, il prépare tout seul le correcteur (Python et ses bibliothèques, environ 100 Mo) et fabrique Dabord-Relais, puis il affiche un menu : démonstration, correction par caméra, feuille à imprimer, application de l'élève, console de crise. Ensuite, il démarre directement. S'il manque Python, il propose de l'installer.
+
+Ou lancer chaque partie à la main :
 
 <details>
 <summary><b>Correcteur (PC du professeur)</b></summary>
