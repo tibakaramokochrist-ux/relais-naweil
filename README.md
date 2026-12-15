@@ -77,6 +77,17 @@ Tout tourne **sur l'appareil**. Aucun service payant, aucune IA en ligne.
 
 ## Démarrer
 
+**Il faut sur le PC :** Windows 10 ou 11, [Git](https://git-scm.com/download/win), [Python 3](https://www.python.org/downloads/) et [Node.js](https://nodejs.org/) (version LTS). Dabord se fabrique avec le compilateur déjà présent dans Windows.
+
+**Récupérer le projet** (après avoir accepté l'invitation GitHub) :
+
+```powershell
+git clone https://github.com/tibakaramokochrist-ux/relais-naweil.git
+cd relais-naweil
+```
+
+Puis lancer la partie voulue :
+
 <details>
 <summary><b>Correcteur (PC du professeur)</b></summary>
 
@@ -97,7 +108,7 @@ Guide complet : [`correcteur/README.md`](correcteur/README.md).
 ```powershell
 cd mobile
 npm ci
-npx expo start          # scanner le QR avec Expo Go
+npx expo start --go     # scanner le QR avec l'appli Expo Go du téléphone
 npm test
 ```
 Guide : [`mobile/README.md`](mobile/README.md).
