@@ -1,0 +1,178 @@
+"""Fabrique le paquet de chaque eleve pour son Dabord, apres la correction.
+
+Un paquet contient : la note, la maitrise de chaque notion, la vraie cause des
+erreurs, les taches de rattrapage a placer dans la semaine, des revisions
+espacees, et les conseils du coach. Il fait quelques kilo-octets : il peut
+voyager par fichier, par QR code ou par Bluetooth.
+
+Utilisation :
+  python paquet.py --evaluation evaluations/fractions-6e-01.json \
+                   --resultats resultats/fractions-6e-01/resultats.json --classe "6e B"
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+from pathlib import Path
+
+import diagnostic as D
+from scanner import ecrire_sur
+
+FORMAT = "relais-paquet/1"
+RACINE = Path(__file__).resolve().parent
+
+
+def conseils(ev: dict, res: dict, diag: dict, ress: dict) -> list[dict]:
+    """Conseils courts et concrets, chacun avec la raison qui le justifie."""
+    l = []
+    note, sur = res["note"], res["sur"]
+    c = diag["cause"]
+    if c:
+        if c["certaine"]:
+            texte = (f"Ton vrai blocage vient de « {c['nom']} » ({c['classe']}). "
+                     "Commence par là. Le reste ira beaucoup plus vite après.")
+        else:
+            texte = (f"Piste à vérifier : « {c['nom']} » ({c['classe']}) pourrait être à l'origine de tes erreurs. "
+                     "Fais le rattrapage : s'il te paraît facile, dis-le à ton professeur.")
+        l.append({"type": "cause", "texte": texte,
+                  "pourquoi": f"Cette explication rend compte de tes réponses mieux que les autres (certitude {round(c['certitude'] * 100)} %)."})
+    # Les deux erreurs les plus frequentes suffisent : trop de conseils noient l'essentiel.
+    for code, questions in sorted(diag["erreurs"].items(), key=lambda x: -len(x[1]))[:2]:
+        info = ress["erreurs"].get(code)
+        if info:
+            l.append({"type": "erreur", "texte": info["conseil"],
+                      "pourquoi": f"Tu as fait cette erreur aux questions {', '.join(map(str, questions))}."})
+    for ch in diag["peut_etre_par_chance"][:2]:
+        l.append({"type": "chance", "texte": f"Question {ch['question']} juste, bravo. Refais-en une du même type pour être sûr que ce n'était pas de la chance.",
+                  "pourquoi": f"La notion « {ch['notion']} » semble encore fragile d'après tes autres réponses."})
+    acquises = [m["nom"] for m in diag["maitrise"].values() if m["etat"] == "acquise"]
+    if acquises:
+        l.append({"type": "force", "texte": f"Points forts : {', '.join(acquises[:3])}. Tu peux aider un camarade sur ces notions.",
+                  "pourquoi": "Ces notions sont acquises d'après tes réponses."})
+    if note >= sur * 0.8 and not c:
+        l.append({"type": "force", "texte": "Excellent contrôle. Garde le rythme avec une courte révision dans la semaine.", "pourquoi": f"{note}/{sur}."})
+    return l
+
+
+def taches(diag: dict, ress: dict, aujourdhui: dt.date, max_rattrapages: int = 3) -> list[dict]:
+    """Rattrapages dans l'ordre (la cause d'abord), puis revisions espacees a J+2 et J+6."""
+    l = []
+    ordre = diag["a_travailler"]
+    if diag["cause"]:
+        ordre = [diag["cause"]["notion"]] + [n for n in ordre if n != diag["cause"]["notion"]]
+    for i, n in enumerate(ordre[:max_rattrapages]):
+        r = ress["notions"][n]
+        jour = aujourdhui + dt.timedelta(days=1 + 2 * i)
+        l.append({"id": f"{n}-rattrapage", "titre": r["titre"], "notion": n, "pour": jour.isoformat(),
+                  "minutes": r["minutes"], "explication": r["explication"], "exercice": r["exercice"], "type": "rattrapage"})
+        for decalage in (2, 6):
+            # Revoir juste avant d'oublier : courbe de l'oubli.
+            l.append({"id": f"{n}-revision-{decalage}", "titre": "Revoir : " + ress["notions"][n]["titre"].split(": ", 1)[-1],
+                      "notion": n, "pour": (jour + dt.timedelta(days=decalage)).isoformat(), "minutes": 10,
+                      "explication": r["explication"], "exercice": "Refais un exercice du rattrapage sans regarder la solution.",
+                      "type": "revision"})
+    return l
+
+
+def fabriquer(ev: dict, res: dict, classe: str, aujourdhui: dt.date, ress: dict) -> dict:
+    reponses = [d["reponse"] for d in res["details"]]
+    diag = D.diagnostiquer(ev, reponses)
+    return {
+        "format": FORMAT, "eleve": res["numero"], "classe": classe,
+        "evaluation": {"id": ev["id"], "titre": ev["titre"], "date": aujourdhui.isoformat()},
+        "note": res["note"], "sur": res["sur"], "a_verifier": res["a_verifier"],
+        "notions": [{"id": n, "nom": m["nom"], "classe": m["classe"], "probabilite": m["probabilite"], "etat": m["etat"]}
+                    for n, m in diag["maitrise"].items()],
+        "cause": diag["cause"], "hypotheses": diag["hypotheses"],
+        "conseils": conseils(ev, res, diag, ress),
+        "taches": taches(diag, ress, aujourdhui),
+        "source_contenus": ress.get("statut", ""),
+    }
+
+
+JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+
+
+def imprimer_fiches(paquets: list[dict], chemin: Path) -> None:
+    """Le meme plan sur papier, 2 eleves par page A4 a decouper : pour ceux qui n'ont pas de PC."""
+    from PIL import Image, ImageDraw
+    import feuille as F
+    s = 2
+    gros, moyen, petit = F._police(26 * s), F._police(17 * s), F._police(14 * s)
+
+    def couper(texte: str, police, largeur: int, d) -> list[str]:
+        lignes, ligne = [], ""
+        for mot in texte.split():
+            essai = (ligne + " " + mot).strip()
+            if d.textlength(essai, font=police) > largeur * s and ligne:
+                lignes.append(ligne)
+                ligne = mot
+            else:
+                ligne = essai
+        return lignes + [ligne] if ligne else lignes
+
+    pages = []
+    for i in range(0, len(paquets), 2):
+        img = Image.new("L", (1000 * s, 1414 * s), 255)
+        d = ImageDraw.Draw(img)
+        for k, p in enumerate(paquets[i:i + 2]):
+            y0 = 50 + k * 707
+            if k:
+                d.line([(30 * s, (y0 - 25) * s), (970 * s, (y0 - 25) * s)], fill=120, width=2 * s)
+                d.text((40 * s, (y0 - 45) * s), "- - - découper ici - - -", font=petit, fill=120)
+            y = y0
+            d.text((60 * s, y * s), f"Élève n° {p['eleve']}   {p['evaluation']['titre']}   {p['note']}/{p['sur']}", font=gros, fill=0)
+            y += 44
+            c = p.get("cause")
+            if c:
+                titre = ("Ton vrai blocage : " if c.get("certaine") else "Piste à vérifier : ") + f"{c['nom']} ({c['classe']})"
+                d.text((60 * s, y * s), titre, font=moyen, fill=0)
+                y += 30
+            for cons in p["conseils"][:3]:
+                for j, l in enumerate(couper(cons["texte"], petit, 860, d)):
+                    d.text(((60 if j == 0 else 78) * s, y * s), ("• " if j == 0 else "") + l, font=petit, fill=0)
+                    y += 22
+                y += 4
+            y += 8
+            d.text((60 * s, y * s), "Ton plan (coche quand c'est fait) :", font=moyen, fill=0)
+            y += 30
+            for t in sorted(p["taches"], key=lambda x: x["pour"]):
+                if y > y0 + 640:
+                    break
+                jour = dt.date.fromisoformat(t["pour"])
+                ligne = f"[  ]  {JOURS[jour.weekday()]} {jour.day}/{jour.month} - {t['titre']} ({t['minutes']} min)"
+                d.text((70 * s, y * s), ligne, font=petit, fill=0)
+                y += 22
+                if t.get("type") == "rattrapage" and t.get("exercice"):
+                    for l in couper("Exercice : " + t["exercice"], petit, 820, d):
+                        d.text((110 * s, y * s), l, font=petit, fill=80)
+                        y += 22
+        pages.append(img)
+    if pages:
+        pages[0].save(chemin, save_all=True, append_images=pages[1:], resolution=200.0)
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--evaluation", required=True)
+    p.add_argument("--resultats", required=True)
+    p.add_argument("--classe", default="")
+    p.add_argument("--ressources", default=str(RACINE / "ressources" / "fractions.json"))
+    p.add_argument("--date", default=None, help="aaaa-mm-jj, aujourd'hui par defaut")
+    a = p.parse_args()
+    ev = json.loads(Path(a.evaluation).read_text(encoding="utf-8"))
+    ress = json.loads(Path(a.ressources).read_text(encoding="utf-8"))
+    bilan = json.loads(Path(a.resultats).read_text(encoding="utf-8"))
+    jour = dt.date.fromisoformat(a.date) if a.date else dt.date.today()
+    dossier = Path(a.resultats).parent / "paquets"
+    dossier.mkdir(exist_ok=True)
+    for res in bilan["eleves"]:
+        paq = fabriquer(ev, res, a.classe, jour, ress)
+        ecrire_sur(dossier / f"{res['numero']}.relais.json", json.dumps(paq, ensure_ascii=False, separators=(",", ":")))
+    imprimer_fiches([json.loads(f.read_text(encoding="utf-8")) for f in sorted(dossier.glob("*.relais.json"))], dossier.parent / "fiches-papier.pdf")
+    print(f"{len(bilan['eleves'])} paquets -> {dossier} (+ fiches-papier.pdf pour les eleves sans PC)")
+
+
+if __name__ == "__main__":
+    main()

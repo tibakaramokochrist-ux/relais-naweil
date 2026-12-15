@@ -1,0 +1,120 @@
+{
+  "eleves conformes au modele (juste 90 % / 25 %)": {
+    "par_lacune": {
+      "N2": {
+        "notion": "Lire une fraction",
+        "graphe": 0.9,
+        "simple": 0.0
+      },
+      "N3": {
+        "notion": "Comparer avec le même dénominateur",
+        "graphe": 0.9,
+        "simple": 0.34
+      },
+      "N4": {
+        "notion": "Comparer avec le même numérateur",
+        "graphe": 0.78,
+        "simple": 0.69
+      },
+      "N5": {
+        "notion": "Fractions égales",
+        "graphe": 0.76,
+        "simple": 0.33
+      },
+      "N6": {
+        "notion": "Simplifier une fraction",
+        "graphe": 0.72,
+        "simple": 0.35
+      },
+      "N7": {
+        "notion": "Fraction d'une quantité",
+        "graphe": 0.54,
+        "simple": 0.64
+      },
+      "N8": {
+        "notion": "Additionner avec le même dénominateur",
+        "graphe": 0.81,
+        "simple": 0.3
+      },
+      "N9": {
+        "notion": "Additionner avec des dénominateurs différents",
+        "graphe": 0.58,
+        "simple": 0.82
+      },
+      "N10": {
+        "notion": "Fraction et nombre décimal",
+        "graphe": 0.52,
+        "simple": 0.55
+      },
+      "N1": {
+        "notion": "Partager en parts égales",
+        "graphe": 0.94,
+        "simple": 0.2
+      }
+    },
+    "cause_juste_avec_graphe": 0.74,
+    "cause_juste_methode_simple": 0.42,
+    "fausses_alertes_sans_lacune": 0.14
+  },
+  "eleves differents du modele (juste 80 % / 40 %)": {
+    "par_lacune": {
+      "N2": {
+        "notion": "Lire une fraction",
+        "graphe": 0.59,
+        "simple": 0.02
+      },
+      "N3": {
+        "notion": "Comparer avec le même dénominateur",
+        "graphe": 0.54,
+        "simple": 0.3
+      },
+      "N4": {
+        "notion": "Comparer avec le même numérateur",
+        "graphe": 0.42,
+        "simple": 0.53
+      },
+      "N5": {
+        "notion": "Fractions égales",
+        "graphe": 0.34,
+        "simple": 0.28
+      },
+      "N6": {
+        "notion": "Simplifier une fraction",
+        "graphe": 0.39,
+        "simple": 0.07
+      },
+      "N7": {
+        "notion": "Fraction d'une quantité",
+        "graphe": 0.28,
+        "simple": 0.32
+      },
+      "N8": {
+        "notion": "Additionner avec le même dénominateur",
+        "graphe": 0.58,
+        "simple": 0.26
+      },
+      "N9": {
+        "notion": "Additionner avec des dénominateurs différents",
+        "graphe": 0.34,
+        "simple": 0.57
+      },
+      "N10": {
+        "notion": "Fraction et nombre décimal",
+        "graphe": 0.27,
+        "simple": 0.26
+      },
+      "N1": {
+        "notion": "Partager en parts égales",
+        "graphe": 0.75,
+        "simple": 0.26
+      }
+    },
+    "cause_juste_avec_graphe": 0.45,
+    "cause_juste_methode_simple": 0.29,
+    "fausses_alertes_sans_lacune": 0.34
+  },
+  "deux lacunes independantes": {
+    "cause_juste_avec_graphe": 0.71,
+    "cause_juste_methode_simple": 0.61
+  }
+}

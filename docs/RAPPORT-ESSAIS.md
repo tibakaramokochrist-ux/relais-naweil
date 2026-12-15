@@ -1,0 +1,177 @@
+# Rapport d'essais
+
+Ce rapport explique comment chaque fonction a été testée, avec quelles données, et ce que les résultats prouvent ou ne prouvent pas.
+
+> **Règle :** le cahier des charges interdit de présenter une simulation comme un résultat réel. Chaque essai indique donc s'il porte sur des **données synthétiques** (fabriquées par programme) ou **réelles**.
+
+---
+
+## Essai 1 — Lecture d'images fixes
+
+**Date :** 15/12/2026  **Données :** synthétiques  **Programme :** `correcteur/essais/essai_images.py`  **Résultats bruts :** `correcteur/essais/resultats_essai1_images.json`
+
+### Comment on l'a fait
+1. Le programme fabrique une feuille-réponse, puis la remplit avec un numéro d'élève et des réponses tirées au hasard (5 % de questions laissées vides).
+2. Les ronds sont noircis comme au crayon : forme irrégulière, gris plus ou moins foncé, légèrement décalés.
+3. La feuille est posée dans une image de caméra de 1280 × 720 pixels, puis abîmée :
+   - feuille penchée (perspective) ;
+   - éclairage inégal (ombre sur un côté) ;
+   - flou de mise au point ou de mouvement ;
+   - bruit du capteur et compression JPEG de mauvaise qualité.
+4. Le correcteur lit l'image, et on compare avec les vraies réponses, que l'on connaît puisqu'on les a tirées.
+
+Mêmes graines aléatoires pour tous les essais : on peut les refaire et obtenir les mêmes chiffres.
+
+### Résultats (40 images par situation)
+
+| Situation | Feuilles trouvées | Réponses lues justes | Réponses fausses non signalées | Temps par image |
+|---|---|---|---|---|
+| 1 feuille, conditions normales | 37 / 40 (93 %) | 740 / 740 | 0 | ~0,15 s |
+| 1 feuille, conditions difficiles (+ traits parasites) | 24 / 40 (60 %) | 480 / 480 | 0 | ~0,16 s |
+| 2 feuilles dans le même cadre | 56 / 80 (70 %) | 1 120 / 1 120 | 0 | ~0,17 s |
+| 3 feuilles dans le même cadre | 60 / 120 (50 %) | 1 199 / 1 200 | **1** | ~0,19 s |
+
+*Une image n'est comptée comme réussie que si toutes ses feuilles sont trouvées. Le temps varie d'une exécution à l'autre.*
+
+*Relancé le 15/12 après le changement de la lecture des ronds (comparaison à l'encre de l'élève, voir la console de crise) : mêmes résultats, lecture plus rapide.*
+
+### Ce qu'on en retient
+- **Quand une feuille est trouvée, la lecture est presque parfaite** : 1 seule erreur non signalée sur 3 540 réponses.
+- **Les échecs viennent du flou** : les repères des coins ne sont plus reconnaissables. Sur une image fixe floue, la feuille est perdue.
+- C'est pour cela que le correcteur travaille sur une **vidéo** : sur les dizaines d'images où la feuille apparaît, il suffit de quelques-unes de nettes (essai 2).
+
+**Correction faite après le premier passage :** repères agrandis et deuxième détection sur une image agrandie et rendue plus nette. Une feuille seule était trouvée dans 75 % des images au premier passage (sur 20 images), et dans 93 % après la correction (sur 40).
+
+---
+
+## Essai 2 — Feuilles qui défilent devant la caméra
+
+**Date :** 15/12/2026  **Données :** synthétiques  **Programme :** `correcteur/essais/essai_video.py`  **Résultats bruts :** `correcteur/essais/resultats_essai2_video.json`
+
+### Comment on l'a fait
+1. On fabrique une séquence de caméra à 30 images par seconde, avec 30 élèves (numéros 001 à 030).
+2. Chaque feuille **entre par la droite** en 0,3 s, **reste devant l'objectif** un moment en tremblant un peu (comme tenue à la main), puis **sort par la gauche** en 0,3 s. Pendant les mouvements, l'image est floue.
+3. **Temps réel :** le correcteur ne traite que les images qu'il a le temps de traiter. S'il met 0,3 s sur une image, les 9 images suivantes sont perdues, comme avec une vraie caméra. Le temps de calcul est mesuré sur ce PC.
+4. Pour imiter un ordinateur d'école plus modeste, on refait l'essai en comptant chaque calcul **deux fois plus long**.
+
+### Résultats (30 feuilles par situation)
+
+| Situation | Feuilles validées | Réponses justes | Fausses non signalées | Validation moyenne | Validation la plus lente | Durée pour 30 copies |
+|---|---|---|---|---|---|---|
+| 1 feuille à la fois, montrée 0,9 à 1,6 s | **30 / 30** | 600 / 600 | 0 | 0,11 s | 0,60 s | 65 s |
+| 1 feuille à la fois, montrée vite (0,6 à 1 s) | **30 / 30** | 600 / 600 | 0 | 0,09 s | 0,27 s | 51 s |
+| Ordinateur 2 fois plus lent | **30 / 30** | 600 / 600 | 0 | 0,17 s | 0,34 s | 65 s |
+| 3 feuilles dans le même cadre | **30 / 30** | 600 / 600 | 0 | 0,31 s | 0,59 s | 25 s |
+
+*La validation est comptée à partir du moment où la feuille est vue pour la première fois. Chiffres du second passage, après le changement de la lecture des ronds.*
+
+### Ce qu'on en retient
+- **L'objectif des 3 secondes est tenu** sur ce PC : une feuille est validée en moins d'une seconde.
+- **Projection, pas mesure :** à ce rythme, 100 copies prendraient environ **3 à 4 minutes** une par une, et **1 minute et demie** par trois. Pour 400 copies, cela ferait 6 à 15 minutes au lieu de plusieurs heures à la main. C'est à vérifier avec de vraies feuilles.
+- **Ordinateur lent :** au premier passage, une feuille sur 30 était manquée et une autre dépassait les 3 s (3,29 s). Depuis que la lecture est plus rapide, les 30 sont validées en 0,34 s au plus. Piste encore utile : un son quand la feuille est validée, pour que l'enseignant sache quand passer à la suivante.
+
+---
+
+## Essai 3 — Le diagnostic trouve-t-il la vraie cause ?
+
+**Données : synthétiques.**
+
+### Comment on l'a fait
+- On fabrique des élèves dont on **connaît la lacune** : par exemple « ne maîtrise pas les fractions égales (CM2) ». Une notion fragile, ou qui dépend d'une notion fragile, reçoit une réponse juste 25 % du temps ; une notion solide, 90 % du temps.
+- 200 élèves par lacune possible, plus 200 élèves sans lacune.
+- On compare deux méthodes :
+  - **avec le graphe des notions** : celle de RELAIS, qui compare les hypothèses ;
+  - **méthode simple** : elle désigne la notion où l'élève a fait le plus d'erreurs.
+- Programme : `correcteur/essais/essai_diagnostic.py`. Résultats : `resultats_essai3_diagnostic.json`.
+
+### Résultats
+| Élèves | Cause juste (graphe) | Cause juste (simple) | Fausses alertes chez les élèves sans lacune |
+|---|---|---|---|
+| Conformes au modèle (90 % / 25 %) | **74 %** | 42 % | 14 % |
+| Différents du modèle (80 % / 40 %) | **45 %** | 29 % | 34 % |
+| Deux lacunes à la fois | **71 %** | 61 % | — |
+
+### Ce qu'on en retient
+- Le graphe des notions aide vraiment : environ **1,7 fois plus de causes justes** que la méthode simple.
+- Le diagnostic n'est pas toujours sûr. C'est pourquoi il affiche un **degré de certitude**, et dit « piste à vérifier » quand il hésite.
+- Trois notions ont trop peu de questions pour être bien diagnostiquées : la fraction d'une quantité, l'addition avec des dénominateurs différents, et le passage au nombre décimal. Le contrôle suivant en tient compte.
+- **Limite importante :** les élèves de l'essai sont fabriqués avec les mêmes hypothèses que le diagnostic. Le cas « différents du modèle » montre ce qui arrive quand ce n'est plus vrai : la qualité baisse nettement. **Seul un essai avec de vraies classes dira la vraie valeur.**
+
+---
+
+## Essai 4 — Les questions du contrôle suivant sont-elles justes ?
+
+**Données : questions fabriquées par le programme, vérifiées par une autre méthode.**
+
+### Comment on l'a fait
+- On fabrique 2 000 questions pour chacune des 10 notions, soit 20 000 en tout.
+- Pour chaque question, un second programme recalcule la réponse à partir du **texte** de la question, sans réutiliser le calcul du générateur.
+- On vérifie que la réponse marquée comme bonne est juste, et qu'aucune autre réponse proposée ne l'est aussi.
+- On vérifie aussi qu'il y a bien 4 réponses différentes, et que chaque piège renvoie à une erreur connue.
+- Programme : `correcteur/essais/essai_generateur.py`. Résultats : `resultats_essai4_generateur.json`.
+
+### Résultats
+- Premier passage : **226 fautes sur 2 000** pour la notion « partager en parts égales ».
+  - Quand l'élève prend exactement la moitié (3 parts sur 6), la part prise est égale au reste.
+  - La bonne réponse était donc aussi marquée comme piège.
+  - Le défaut a été corrigé.
+- Après correction : **0 faute sur 20 000 questions.**
+- Défauts trouvés en relisant le sujet imprimé, puis corrigés :
+  - deux questions identiques ;
+  - un accord faux (« Mariam … a-t-il pris »).
+
+---
+
+## Console de crise — les pannes du cahier des charges
+
+**Données : synthétiques.** Programme : `correcteur/crise.py`, que l'on peut lancer devant le jury. Résultats : `correcteur/essais/resultats_crise.json`.
+
+### Comment on l'a fait
+Chaque scénario fait tourner le **vrai programme** de bout en bout dans une situation de panne :
+
+**caméra → correction → diagnostic → paquets → fiches papier → contrôle suivant → Dabord**
+
+Pour couper Internet, le programme bloque toute connexion réseau et compte les tentatives.
+
+### Résultats
+
+| Scénario | Verdict | Ce qui a été mesuré |
+|---|---|---|
+| 1. Internet coupé, IA du fournisseur en panne | Tient | 0 tentative de connexion. 12 copies sur 12 corrigées, 12 paquets et le contrôle suivant fabriqués. Il n'y a aucun fournisseur d'IA. |
+| 2. Coupure de courant pendant la correction | Tient | Coupure pendant la copie 18 sur 30. Les 17 copies déjà validées sont retrouvées dans le journal, et la ligne à moitié écrite est ignorée. Il faut remontrer 1 feuille. 30 copies sur 30 à la fin, aucune erreur. |
+| 3. Synchronisation interrompue | Tient | 19 paquets coupés à différents endroits : les 19 sont refusés. L'ancien fichier reste entier. Les tests de Dabord passent, dont le réimport sans doublon. |
+| 4. Biais : crayon pâle contre stylo foncé | Tient **après correction** | Au premier passage, le crayon pâle donnait **17 réponses fausses non signalées sur 500** (0 au stylo foncé). La lecture a été corrigée : chaque rond est comparé à l'encre de l'élève. Ensuite, 620 sur 620 justes au crayon pâle et 0 erreur. |
+| 5. Classe de 80 élèves | Tient, de justesse sur les 3 s | 80 copies sur 80, montrées par 3 en 57 s, sans aucune erreur. Le diagnostic, les 80 paquets, les fiches et le contrôle suivant prennent environ 8 s. Une feuille a été validée en **3,09 s**, juste au-dessus de la limite, alors que le PC était chargé. |
+| 6. 10 PC pour 300 élèves | Tient, avec une limite | Un seul PC suffit pour corriger. Les élèves sans PC reçoivent une fiche papier : 150 pages A4 pour 300 élèves. 300 paquets pèsent 1,4 Mo. **Limite :** Dabord ne gère qu'un élève par compte Windows. |
+| 7. 1 million d'utilisateurs, budget −80 % | Tient, avec une limite | Ni serveur, ni abonnement, ni appel payant : 0 F par copie en calcul. **Non chiffré :** la distribution du logiciel, les photocopies, et le matériel (caméra). |
+
+### Ce qu'on en retient
+- La console a trouvé **un vrai biais**, qui a été corrigé : c'est exactement son rôle. Sans elle, les élèves qui écrivent au crayon pâle auraient eu des réponses comptées fausses sans que personne ne le voie.
+- Les deux défauts de robustesse trouvés en préparant la console ont été corrigés :
+  - les résultats n'étaient écrits qu'à la fin de la correction ;
+  - un fichier pouvait rester à moitié écrit.
+- Les temps dépendent de la charge du PC. La même lecture a pris de 0,11 à 0,44 s par image selon le moment.
+
+---
+
+## Limites de ces essais
+
+- **Tout est synthétique.** Les vraies feuilles peuvent être froissées, pliées, tachées, mal photocopiées, ou remplies au stylo bleu clair. La vraie caméra peut avoir un autofocus lent ou un contre-jour.
+- Les élèves de l'essai répondent au hasard, alors que de vrais élèves font des erreurs typiques. Cela ne change rien à la lecture, mais compte pour le diagnostic.
+- Un seul ordinateur a servi aux mesures de temps.
+- Le diagnostic (essai 3) est testé avec des élèves fabriqués selon ses propres hypothèses. Sa vraie valeur ne sera connue qu'avec de vraies classes.
+- Les explications et les exercices de rattrapage n'ont pas encore été relus par un enseignant.
+
+## Prochain essai : vraies feuilles (protocole)
+
+1. Imprimer `correcteur/feuille-fractions-6e.pdf` en 20 exemplaires, puis les photocopier une fois, pour reproduire la qualité d'une photocopie d'école.
+2. Faire remplir les feuilles par 10 à 20 personnes, au crayon et au stylo. Noter à part les vraies réponses de chacun.
+3. Poser la caméra (webcam ou téléphone utilisé comme webcam) à 40-60 cm, face à la zone où l'on présente les feuilles.
+4. Lancer :
+   ```powershell
+   cd "C:\Data\MIAGE HACKTLON\correcteur"
+   ..\.venv\Scripts\python scanner.py --evaluation evaluations\fractions-6e-01.json --camera 0
+   ```
+5. Passer les feuilles une à une, chronométrer, puis comparer `resultats\fractions-6e-01\resultats.json` avec les vraies réponses.
+6. Refaire l'essai avec un éclairage faible et avec 2 feuilles à la fois.
+7. Reporter les résultats ici, en les marquant **réels**.

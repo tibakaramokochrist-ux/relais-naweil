@@ -1,0 +1,100 @@
+{
+  "_avertissement": "Corpus de départ rédigé pour le prototype. À faire relire et valider par un enseignant de mathématiques avant tout usage reel.",
+  "statut": "brouillon - non validé par un enseignant",
+  "notions": {
+    "N1": {
+      "titre": "Rattrapage : partager en parts égales",
+      "minutes": 20,
+      "explication": "Une fraction n'a de sens que si les parts sont toutes égales. 1/4, c'est 1 part quand on a coupé en 4 parts ÉGALES.",
+      "exercice": "Dessine 3 rectangles. Coupe le premier en 2 parts égales, le deuxième en 3, le troisième en 4. Colorie 1 part de chacun et écris la fraction en dessous."
+    },
+    "N2": {
+      "titre": "Rattrapage : lire une fraction",
+      "minutes": 15,
+      "explication": "Dans 3/5, le nombre du bas (5) dit en combien de parts on coupe : c'est le dénominateur. Le nombre du haut (3) dit combien de parts on prend : c'est le numérateur.",
+      "exercice": "Pour 2/3, 5/8 et 1/6 : écris le numérateur, le dénominateur, et fais un dessin."
+    },
+    "N3": {
+      "titre": "Rattrapage : comparer avec le même dénominateur",
+      "minutes": 15,
+      "explication": "Si les parts ont la même taille (même dénominateur), celle qui en prend le plus est la plus grande : 5/7 > 3/7.",
+      "exercice": "Range du plus petit au plus grand : 4/9 ; 1/9 ; 7/9 ; 2/9."
+    },
+    "N4": {
+      "titre": "Rattrapage : comparer avec le même numérateur",
+      "minutes": 20,
+      "explication": "Plus on coupe en beaucoup de parts, plus chaque part est petite. 1/8 de pizza est plus petit que 1/2 pizza.",
+      "exercice": "Dessine 4 bandes de même longueur. Colorie 1/2, 1/3, 1/4 et 1/8. Range ces fractions de la plus grande à la plus petite."
+    },
+    "N5": {
+      "titre": "Rattrapage : fractions égales",
+      "minutes": 25,
+      "explication": "On obtient une fraction égale en MULTIPLIANT (ou divisant) le haut et le bas par le même nombre : 1/2 = 2/4 = 3/6.",
+      "exercice": "Complète : 2/3 = ?/6 ; 3/5 = ?/10 ; 1/4 = 3/? ; 4/8 = 1/?."
+    },
+    "N6": {
+      "titre": "Rattrapage : simplifier une fraction",
+      "minutes": 20,
+      "explication": "Simplifier, c'est diviser le haut et le bas par le même nombre : 6/9 = 2/3 (on divise par 3).",
+      "exercice": "Simplifie : 4/8 ; 10/15 ; 12/16 ; 9/12."
+    },
+    "N7": {
+      "titre": "Rattrapage : fraction d'une quantité",
+      "minutes": 20,
+      "explication": "Pour prendre 3/4 de 12 : on partage 12 en 4 (cela fait 3), puis on prend 3 parts (3 x 3 = 9).",
+      "exercice": "Calcule : 1/3 de 15 bonbons ; 2/5 de 20 élèves ; 3/4 de 16 mangues."
+    },
+    "N8": {
+      "titre": "Rattrapage : additionner avec le même dénominateur",
+      "minutes": 15,
+      "explication": "Quand les parts ont la même taille, on additionne seulement le nombre de parts : 2/7 + 3/7 = 5/7. Le dénominateur ne change pas.",
+      "exercice": "Calcule : 1/5 + 3/5 ; 2/9 + 4/9 ; 5/8 - 2/8."
+    },
+    "N9": {
+      "titre": "Rattrapage : additionner avec des dénominateurs différents",
+      "minutes": 30,
+      "explication": "On ne peut additionner que des parts de même taille. On transforme d'abord les fractions pour avoir le même dénominateur : 1/2 + 1/4 = 2/4 + 1/4 = 3/4.",
+      "exercice": "Calcule : 1/3 + 1/6 ; 1/2 + 1/8 ; 3/4 - 1/2."
+    },
+    "N10": {
+      "titre": "Rattrapage : fraction et nombre décimal",
+      "minutes": 20,
+      "explication": "Une fraction est une division : 3/4 = 3 divisé par 4 = 0,75. On peut aussi passer par /10 ou /100 : 1/2 = 5/10 = 0,5.",
+      "exercice": "Écris en nombre décimal : 1/4 ; 3/10 ; 2/5 ; 7/100."
+    }
+  },
+  "erreurs": {
+    "M1": {
+      "conseil": "Attention : un grand dénominateur veut dire des parts PLUS PETITES. 1/8 < 1/2.",
+      "notion": "N4"
+    },
+    "M2": {
+      "conseil": "On n'additionne jamais les dénominateurs : ils disent la taille des parts, pas leur nombre.",
+      "notion": "N8"
+    },
+    "M3": {
+      "conseil": "Avant d'écrire une fraction, vérifie que toutes les parts sont égales.",
+      "notion": "N1"
+    },
+    "M4": {
+      "conseil": "Le dénominateur est en bas : il dit en combien on coupe.",
+      "notion": "N2"
+    },
+    "M5": {
+      "conseil": "Pour une fraction égale, on multiplie le haut et le bas : on n'ajoute pas.",
+      "notion": "N5"
+    },
+    "M6": {
+      "conseil": "3/4 n'est pas 3,4 : une fraction est une division (3 : 4 = 0,75).",
+      "notion": "N10"
+    },
+    "M7": {
+      "conseil": "Relis la question : demande-t-on la part prise, ou ce qui reste ?",
+      "notion": "N1"
+    },
+    "M8": {
+      "conseil": "Pour 1/4 de 20, on DIVISE 20 par 4. On ne multiplie pas.",
+      "notion": "N7"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+# Correcteur de feuilles par caméra
+
+L'enseignant pose une caméra, fait défiler les feuilles devant, et chaque copie est corrigée en moins de 3 secondes.
+
+## Installer (une fois)
+```powershell
+cd "C:\Data\MIAGE HACKTLON"
+python -m venv .venv
+.\.venv\Scripts\python -m pip install opencv-contrib-python numpy pillow
+```
+
+## Imprimer la feuille
+```powershell
+cd correcteur
+..\.venv\Scripts\python feuille.py --questions 20 --titre "Fractions - 6e" --sortie feuille.pdf
+```
+La feuille est la même pour tous les élèves : on la photocopie. Chaque élève noircit son numéro sur 3 chiffres.
+
+## Corriger
+```powershell
+..\.venv\Scripts\python scanner.py --evaluation evaluations\fractions-6e-01.json --camera 0
+```
+- Contour **orange** : lecture en cours. **Vert** : copie validée, avec la note. **Rouge** : numéro illisible.
+- Échap pour terminer. Les résultats sont dans `resultats\<évaluation>\resultats.json`, avec l'image de chaque copie dans `copies\`.
+
+## Refaire les essais
+```powershell
+..\.venv\Scripts\python essais\essai_images.py
+..\.venv\Scripts\python essais\essai_video.py
+```
+Méthode et résultats : `docs\RAPPORT-ESSAIS.md`.
+
+## Après la correction
+
+Les paquets élèves et les fiches papier (pour les élèves sans PC) :
+```powershell
+..\.venv\Scripts\python paquet.py --evaluation evaluations\fractions-6e-01.json --resultats resultats\fractions-6e-01\resultats.json --classe "6e B"
+```
+Chaque élève glisse son `<numéro>.relais.json` sur la fenêtre de `dabord\Dabord-Relais.exe` : note, vrai blocage, conseils du coach, et séances de rattrapage placées dans son programme.
+
+Le contrôle suivant, composé selon les lacunes de la classe (sujet PDF + explication du choix) :
+```powershell
+..\.venv\Scripts\python prochain_controle.py --evaluation evaluations\fractions-6e-01.json --resultats resultats\fractions-6e-01\resultats.json --sortie evaluations\fractions-6e-02.json
+```
+
+Si le PC s'éteint pendant la correction, relancer la même commande `scanner.py` : les copies déjà lues sont reprises (`journal.jsonl`).
+
+## Console de crise (pour le jury)
+
+```powershell
+..\.venv\Scripts\python crise.py --liste
+..\.venv\Scripts\python crise.py 2 4
+```
