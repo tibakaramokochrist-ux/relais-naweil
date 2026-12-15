@@ -44,7 +44,7 @@ namespace Dabord
         public Fenetre(Moteur moteur)
         {
             m = moteur;
-            Title = "Dabord - édition Relais";
+            Title = Edition.Titre;
             Width = 1220; Height = 820; MinWidth = 980; MinHeight = 620;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
             FontFamily = Ui.Texte;

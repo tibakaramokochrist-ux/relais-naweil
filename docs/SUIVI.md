@@ -205,6 +205,10 @@ Réponse au défi DESIGN & BUDGET ZÉRO. Détail : [IDENTITE.md](IDENTITE.md).
 
 **Vérifié** : Dabord se fabrique, tests : 1 332 724 vérifications, 0 échec.
 
+**Décision de l'équipe (15/12/2026)** : deux produits.
+- **Dabord** reste le projet personnel de Regal, commencé avant le hackathon : dépôt public `dabord`, mises à jour, utilisateurs actuels. Il n'est pas modifié.
+- **L'application combinée Dabord + Relais** vit dans ce dépôt, avec Dabord à l'intérieur et branché sur Relais. Elle aura un **nouveau nom, pas encore choisi**. En attendant, le nom affiché est défini à un seul endroit : `Edition.Titre` dans `dabord/src/App.cs`.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
