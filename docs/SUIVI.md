@@ -162,6 +162,20 @@ Réponse au défi DESIGN & BUDGET ZÉRO. Détail : [IDENTITE.md](IDENTITE.md).
 - Sur un vrai téléphone. Les nouvelles icônes Android demandent une nouvelle fabrication de l'application.
 - La zone `mobile/` était celle de DeepSeek (`AGENTS.md`). Claude l'a reprise pour ce travail, car l'API DeepSeek est payante. `AGENTS.md` n'est pas encore changé : c'est à l'équipe de le décider.
 
+### 15/12/2026 — Dépôt GitHub privé et README
+
+**Ajouté**
+- `README.md` à la racine : présentation du projet, schéma de la chaîne, résultats des essais (marqués synthétiques), démarrage de chaque partie.
+- Dépôt **privé** `tibakaramokochrist-ux/relais-naweil`, à la demande de l'équipe. Branches `main` et `deepseek` poussées.
+
+**Vérifié**
+- Le dépôt est bien privé.
+- Aucune clé, aucun mot de passe, aucun `.env` dans tout l'historique (recherche de motifs de clés).
+- Le dossier `cle/` de Dabord n'est pas dans le dépôt. `dabord/src/Cle.cs` ne contient que la clé **publique**.
+
+**Pas vérifié**
+- L'affichage du README sur la page GitHub : la page est privée et je ne l'ai pas ouverte.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
