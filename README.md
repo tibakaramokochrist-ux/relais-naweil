@@ -9,9 +9,12 @@
 - **Cours lisibles d'un coup d'œil.** Une couleur par matière, une pour les professeurs, une pour les salles.
 - **Programme.** Une semaine qui mélange les cours, les tâches selon leur date limite, les révisions et les passions.
 - **Mode sombre et mode clair.** Par défaut, l'application suit le réglage de Windows.
+- **Tes couleurs.** 8 palettes toutes faites, ou la tienne avec trois couleurs au choix. Chaque matière peut aussi avoir la couleur que tu veux. Si une couleur rend un texte difficile à lire, Dabord l'ajuste un peu.
 - **Rappels.** Avant un cours, au début d'un créneau, et tant qu'une tâche du jour n'est pas faite.
 
 ![Mode sombre](apercu-sombre.png)
+
+![Palette Regal](apercu-regal.png)
 
 ![Mode concentration](apercu-concentration.png)
 
