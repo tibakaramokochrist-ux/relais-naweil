@@ -2,6 +2,22 @@
 
 Le code source est la propriété de Regal. Ne pas le publier : seul le dossier `public` est destiné aux utilisateurs.
 
+## Un seul dépôt pour Dabord et Relais (depuis le 15/12/2026)
+
+Le dépôt privé `relais-naweil` est désormais **la seule source officielle** de Dabord :
+
+| Où | Quoi |
+|---|---|
+| `dabord/src`, `dabord/tests` | Le code de Dabord, édition Relais (la plus récente). |
+| `dabord/public` | La vitrine publique (README, licence, captures), avec l'historique du dépôt public `dabord` importé. |
+| `dabord/signer.ps1` | La signature des versions. La clé privée reste hors de Git, dans `dabord/cle/` (exclu par `.gitignore`). |
+
+Le dépôt public `tibakaramokochrist-ux/dabord` **ne doit pas être supprimé** : les Dabord déjà installés y cherchent leurs mises à jour (`src/MiseAJour.cs`). On y publie seulement le README et les versions signées, copiés depuis `dabord/public`.
+
+L'ancien dossier `C:\Data\Regal-creation\Dabord` ne sert plus que pour sa clé privée (`cle/`) : la recopier dans `dabord/cle/` avant de signer.
+
+Pour l'instant, l'édition Relais garde ses mises à jour coupées et son propre dossier de données (`src/App.cs`, classe `Edition`), pour ne pas remplacer le Dabord déjà installé chez les utilisateurs.
+
 ## Fabriquer
 
 ```powershell

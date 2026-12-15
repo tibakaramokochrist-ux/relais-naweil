@@ -190,6 +190,21 @@ Réponse au défi DESIGN & BUDGET ZÉRO. Détail : [IDENTITE.md](IDENTITE.md).
 
 **Vérifié** : types et tests du mobile (5 tests).
 
+### 15/12/2026 — Fusion officielle de Dabord et Relais en un seul dépôt
+
+À la demande de l'équipe, `relais-naweil` devient la seule source officielle de Dabord et de Relais.
+
+**Ajouté**
+- `dabord/public/` : le contenu du dépôt public `dabord` (README, licence, captures), **avec son historique** (versions 0.5 à 0.7), importé par fusion Git. La mention Claude a été retirée des messages importés.
+- `dabord/signer.ps1` : le script de signature des versions, repris du dossier d'origine. Il ne contient aucun secret ; la clé privée reste hors de Git (`dabord/cle/`, exclu).
+- `dabord/NOTES-CODE.md` : où vit désormais chaque chose.
+
+**Gardé à part, volontairement**
+- Le dépôt public `tibakaramokochrist-ux/dabord` : les Dabord déjà installés y cherchent leurs mises à jour. Le supprimer les casserait.
+- L'édition Relais garde ses mises à jour coupées et son dossier de données, pour ne pas remplacer le Dabord installé chez les utilisateurs.
+
+**Vérifié** : Dabord se fabrique, tests : 1 332 724 vérifications, 0 échec.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
