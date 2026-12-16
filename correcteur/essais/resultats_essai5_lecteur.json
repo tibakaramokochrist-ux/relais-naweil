@@ -1,0 +1,3078 @@
+{
+ "glm-ocr (cpu)": {
+  "date": "2026-12-15 21:38",
+  "donnees": "synthétiques",
+  "resume": {
+   "images": 2,
+   "chargement_s": 5.6,
+   "secondes_par_image": 101.2,
+   "caracteres_justes_moyenne": 1.0,
+   "reponses_bien_lues_photo": "12/12",
+   "reponses_bien_lues": "12/12"
+  },
+  "details": [
+   {
+    "image": "copie-caveat-a-photo",
+    "type": "copie",
+    "secondes": 89.7,
+    "caracteres_justes": 1.0,
+    "lu": "\nÉlève A - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-caveat-b-photo",
+    "type": "copie",
+    "secondes": 112.8,
+    "caracteres_justes": 1.0,
+    "lu": "\nÉlève B - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   }
+  ]
+ },
+ "glm-ocr (vulkan)": {
+  "date": "2026-12-16 06:48",
+  "donnees": "synthétiques",
+  "resume": {
+   "images": 28,
+   "chargement_s": 3.0,
+   "secondes_par_image": 96.3,
+   "caracteres_justes_moyenne": 0.997,
+   "images_ratees": 0,
+   "materiel_final": "cpu",
+   "incidents": [
+    "copie-caveat-a-photo.jpg : HTTPError ; redémarrage du moteur",
+    "copie-caveat-a-scan.png : HTTPError ; redémarrage du moteur",
+    "copie-caveat-a-scan.png : HTTPError ; passage sur le processeur"
+   ],
+   "reponses_bien_lues_scan": "72/72",
+   "reponses_bien_lues_photo": "72/72",
+   "reponses_bien_lues": "144/144",
+   "secondes_par_copie_mediane": 86.2
+  },
+  "details": [
+   {
+    "image": "copie-caveat-a-photo",
+    "type": "copie",
+    "secondes": 29.3,
+    "caracteres_justes": 1.0,
+    "lu": "\nÉlève A - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-caveat-a-scan",
+    "type": "copie",
+    "secondes": 77.6,
+    "caracteres_justes": 0.995,
+    "lu": "\nÉlève A - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 × 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-caveat-b-photo",
+    "type": "copie",
+    "secondes": 415.7,
+    "caracteres_justes": 1.0,
+    "lu": "\nÉlève B - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-caveat-b-scan",
+    "type": "copie",
+    "secondes": 65.0,
+    "caracteres_justes": 1.0,
+    "lu": "\nÉlève B - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-homemade-a-photo",
+    "type": "copie",
+    "secondes": 78.1,
+    "caracteres_justes": 0.995,
+    "lu": "\nÉlève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 ; 8 = 3 et 3 x 3 = 9. Elle donne 9\nmangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-homemade-a-scan",
+    "type": "copie",
+    "secondes": 71.2,
+    "caracteres_justes": 0.991,
+    "lu": "\nÉlève A - 6e B\nControle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 ; 8 = 3 et 3 x 3 = 9. Elle donne 9\nmangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-homemade-b-photo",
+    "type": "copie",
+    "secondes": 163.0,
+    "caracteres_justes": 1.0,
+    "lu": "\nÉlève B - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-homemade-b-scan",
+    "type": "copie",
+    "secondes": 69.1,
+    "caracteres_justes": 1.0,
+    "lu": "\nÉlève B - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-indie-a-photo",
+    "type": "copie",
+    "secondes": 74.5,
+    "caracteres_justes": 0.995,
+    "lu": "\nÉlève A - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 × 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-indie-a-scan",
+    "type": "copie",
+    "secondes": 81.5,
+    "caracteres_justes": 0.995,
+    "lu": "\nÉlève A - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 × 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-indie-b-photo",
+    "type": "copie",
+    "secondes": 88.2,
+    "caracteres_justes": 1.0,
+    "lu": "\nÉlève B - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-indie-b-scan",
+    "type": "copie",
+    "secondes": 72.2,
+    "caracteres_justes": 1.0,
+    "lu": "\nÉlève B - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-kalam-a-photo",
+    "type": "copie",
+    "secondes": 87.4,
+    "caracteres_justes": 0.995,
+    "lu": "\nÉlève A - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 ; 8 = 3 et 3 x 3 = 9. Elle donne 9\nmangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-kalam-a-scan",
+    "type": "copie",
+    "secondes": 76.2,
+    "caracteres_justes": 0.995,
+    "lu": "\nÉlève A - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 ; 8 = 3 et 3 x 3 = 9. Elle donne 9\nmangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-kalam-b-photo",
+    "type": "copie",
+    "secondes": 91.7,
+    "caracteres_justes": 1.0,
+    "lu": "\nÉlève B - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-kalam-b-scan",
+    "type": "copie",
+    "secondes": 114.6,
+    "caracteres_justes": 1.0,
+    "lu": "\nÉlève B - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-patrick-a-photo",
+    "type": "copie",
+    "secondes": 92.9,
+    "caracteres_justes": 1.0,
+    "lu": "\nÉlève A - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-patrick-a-scan",
+    "type": "copie",
+    "secondes": 99.4,
+    "caracteres_justes": 1.0,
+    "lu": "\nÉlève A - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-patrick-b-photo",
+    "type": "copie",
+    "secondes": 86.2,
+    "caracteres_justes": 0.994,
+    "lu": "\nÉlève B - 6e B\nContrôle sur les fractions\n\nEx 1a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-patrick-b-scan",
+    "type": "copie",
+    "secondes": 79.8,
+    "caracteres_justes": 1.0,
+    "lu": "\nÉlève B - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-shadows-a-photo",
+    "type": "copie",
+    "secondes": 91.1,
+    "caracteres_justes": 0.991,
+    "lu": "\nÉlève A - be B\nControle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-shadows-a-scan",
+    "type": "copie",
+    "secondes": 87.0,
+    "caracteres_justes": 0.986,
+    "lu": "\nÉlève A – be B\nControle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-shadows-b-photo",
+    "type": "copie",
+    "secondes": 83.2,
+    "caracteres_justes": 0.994,
+    "lu": "\nÉlève B - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21 Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-shadows-b-scan",
+    "type": "copie",
+    "secondes": 87.4,
+    "caracteres_justes": 1.0,
+    "lu": "\nÉlève B - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "sujet-ouvert-photo",
+    "type": "sujet",
+    "secondes": 80.6,
+    "caracteres_justes": 0.995,
+    "lu": "\nContrôle de mathématiques - 6e - Les fractions\nDurée : 30 minutes. Écris tes calculs.\n\nExercice 1. Calculule : a) 3/4 + 1/8\n\nb) 2/3 - 1/6\n\nExercice 2. Simplifie la fraction 12/18.\n\nExercice 3. Range dans l'ordre croissant : 2/5 ; 1/2 ; 3/10.\n\nExercice 4. Awa a 24 mangues. Elle en donne les 3/8 à son frère. Combien de mangues donne-t-elle ? Explique.\n\nExercice 5. Écris 3/4 sous forme décimale."
+   },
+   {
+    "image": "sujet-ouvert-scan",
+    "type": "sujet",
+    "secondes": 79.0,
+    "caracteres_justes": 0.995,
+    "lu": "\nContrôle de mathématiques - 6e - Les fractions\nDurée : 30 minutes. Écris tes calculs.\n\nExercice 1. Calculule : a) 3/4 + 1/8\n\nb) 2/3 - 1/6\n\nExercice 2. Simplifie la fraction 12/18.\n\nExercice 3. Range dans l'ordre croissant : 2/5 ; 1/2 ; 3/10.\n\nExercice 4. Awa a 24 mangues. Elle en donne les 3/8 à son frère. Combien de mangues donne-t-elle ? Explique.\n\nExercice 5. Écris 3/4 sous forme décimale."
+   },
+   {
+    "image": "sujet-qcm-photo",
+    "type": "sujet",
+    "secondes": 91.7,
+    "caracteres_justes": 1.0,
+    "lu": "\nFractions - 6e\n\n1. Un gâteau est coupé en 4 parts égales. Awa mange 1 part. Quelle fraction du gâteau a-t-elle mangée ?\nA) 1/4 B) 4/1 C) 1/3 D) 3/4\n\n2. Dans la fraction 3/5, quel est le dénominateur ?\nA) 3 B) 5 C) 8 D) 2\n\n3. Quelle est la plus grande fraction ?\nA) 2/7 B) 5/7 C) 3/7 D) 4/7\n\n4. Quelle est la plus grande fraction ?\nA) 1/2 B) 1/4 C) 1/8 D) 1/3\n\n5. Koffi mange 1/3 d'une pizza. Yao mange 1/6 de la même pizza. Qui en a mangé le plus ?\nA) Yao B) Koffi C) Autant tous les deux D) On ne peut pas savoir\n\n6. Quelle fraction est égale à 1/2 ?\nA) 2/3 B) 2/4 C) 1/4 D) 3/4\n\n7. Complète : 3/4 = ?/8\nA) 6 B) 7 C) 4 D) 3\n\n8. Quelle est la forme simplifiée de 6/9 ?\nA) 2/3 B) 3/6 C) 1/3 D) 3/2"
+   },
+   {
+    "image": "sujet-qcm-scan",
+    "type": "sujet",
+    "secondes": 81.9,
+    "caracteres_justes": 1.0,
+    "lu": "\nFractions - 6e\n\n1. Un gâteau est coupé en 4 parts égales. Awa mange 1 part. Quelle fraction du gâteau a-t-elle mangée ?\nA) 1/4 B) 4/1 C) 1/3 D) 3/4\n\n2. Dans la fraction 3/5, quel est le dénominateur ?\nA) 3 B) 5 C) 8 D) 2\n\n3. Quelle est la plus grande fraction ?\nA) 2/7 B) 5/7 C) 3/7 D) 4/7\n\n4. Quelle est la plus grande fraction ?\nA) 1/2 B) 1/4 C) 1/8 D) 1/3\n\n5. Koffi mange 1/3 d'une pizza. Yao mange 1/6 de la même pizza. Qui en a mangé le plus ?\nA) Yao B) Koffi C) Autant tous les deux D) On ne peut pas savoir\n\n6. Quelle fraction est égale à 1/2 ?\nA) 2/3 B) 2/4 C) 1/4 D) 3/4\n\n7. Complète : 3/4 = ?/8\nA) 6 B) 7 C) 4 D) 3\n\n8. Quelle est la forme simplifiée de 6/9 ?\nA) 2/3 B) 3/6 C) 1/3 D) 3/2"
+   }
+  ]
+ },
+ "qwen3-vl-2b (vulkan)": {
+  "date": "2026-12-16 07:50",
+  "donnees": "synthétiques",
+  "resume": {
+   "images": 28,
+   "chargement_s": 7.4,
+   "secondes_par_image": 126.9,
+   "caracteres_justes_moyenne": 0.994,
+   "images_ratees": 0,
+   "materiel_final": "cpu",
+   "incidents": [
+    "copie-caveat-a-photo.jpg : HTTPError ; redémarrage du moteur",
+    "copie-caveat-a-photo.jpg : HTTPError ; passage sur le processeur"
+   ],
+   "reponses_bien_lues_scan": "72/72",
+   "reponses_bien_lues_photo": "67/72",
+   "reponses_bien_lues": "139/144",
+   "questions_trouvees_moyenne": 1.0,
+   "note_bareme": "questions recomptées le 16/12 : préfixe « Exercice N. » et questions regroupées acceptés",
+   "secondes_par_copie_mediane": 72.7
+  },
+  "details": [
+   {
+    "image": "copie-caveat-a-photo",
+    "type": "copie",
+    "secondes": 80.0,
+    "caracteres_justes": 1.0,
+    "lu": "Élève A - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\n\nEx 2 12/18 = 2/3\n\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-caveat-a-scan",
+    "type": "copie",
+    "secondes": 72.8,
+    "caracteres_justes": 1.0,
+    "lu": "Élève A - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\n\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-caveat-b-photo",
+    "type": "copie",
+    "secondes": 71.3,
+    "caracteres_justes": 1.0,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-caveat-b-scan",
+    "type": "copie",
+    "secondes": 69.2,
+    "caracteres_justes": 1.0,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-homemade-a-photo",
+    "type": "copie",
+    "secondes": 85.5,
+    "caracteres_justes": 0.968,
+    "lu": "Élève A - 6e B\nContrôle sur les fractions\n\nExp 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\n\nExp 2 12/18 = 2/3\nExp 3 3/10 ; 2/5 ; 1/2\nExp 4 24 . 8 = 3 et 3 x 3 = 9. Elle donne 9 margues.\nExp 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": null,
+      "ok": false
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": null,
+      "ok": false
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": null,
+      "ok": false
+     },
+     "4": {
+      "vrai": "9",
+      "lu": null,
+      "ok": false
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": null,
+      "ok": false
+     }
+    }
+   },
+   {
+    "image": "copie-homemade-a-scan",
+    "type": "copie",
+    "secondes": 78.0,
+    "caracteres_justes": 0.955,
+    "lu": "Élève A - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\n\nEx 2 12/8 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-homemade-b-photo",
+    "type": "copie",
+    "secondes": 73.2,
+    "caracteres_justes": 0.961,
+    "lu": "Élève B-6e B\nContrôle pour les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 2/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 marques.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-homemade-b-scan",
+    "type": "copie",
+    "secondes": 66.2,
+    "caracteres_justes": 1.0,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-indie-a-photo",
+    "type": "copie",
+    "secondes": 75.7,
+    "caracteres_justes": 0.995,
+    "lu": "Élève A - 6e B\nContrôle sur les fractions\n\nEx 1a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\n\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-indie-a-scan",
+    "type": "copie",
+    "secondes": 70.8,
+    "caracteres_justes": 0.995,
+    "lu": "Élève A - 6e B\nContrôle sur les fractions\n\nEx 1a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\n\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-indie-b-photo",
+    "type": "copie",
+    "secondes": 76.1,
+    "caracteres_justes": 1.0,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-indie-b-scan",
+    "type": "copie",
+    "secondes": 70.0,
+    "caracteres_justes": 1.0,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\n\nEx 2 12/18 = 6/9\n\nEx 3 1/2 ; 2/5 ; 3/10\n\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\n\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-kalam-a-photo",
+    "type": "copie",
+    "secondes": 72.5,
+    "caracteres_justes": 1.0,
+    "lu": "Élève A - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\n\nEx 2 12/18 = 2/3\n\nEx 3 3/10 ; 2/5 ; 1/2\n\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\n\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-kalam-a-scan",
+    "type": "copie",
+    "secondes": 72.7,
+    "caracteres_justes": 1.0,
+    "lu": "Élève A - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\n\nEx 2 12/18 = 2/3\n\nEx 3 3/10 ; 2/5 ; 1/2\n\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\n\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-kalam-b-photo",
+    "type": "copie",
+    "secondes": 68.2,
+    "caracteres_justes": 1.0,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-kalam-b-scan",
+    "type": "copie",
+    "secondes": 69.1,
+    "caracteres_justes": 1.0,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-patrick-a-photo",
+    "type": "copie",
+    "secondes": 75.1,
+    "caracteres_justes": 1.0,
+    "lu": "Élève A - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\n\nEx 2 12/18 = 2/3\n\nEx 3 3/10 ; 2/5 ; 1/2\n\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\n\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-patrick-a-scan",
+    "type": "copie",
+    "secondes": 74.3,
+    "caracteres_justes": 0.995,
+    "lu": "Élève A - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\n\nEx 2 12/18 = 2/3\n\nEx 3 3/10 ; 2/5 ; 1/2\n\nEx 4 24 : 8 = 3 et 3 × 3 = 9. Elle donne 9 mangues.\n\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-patrick-b-photo",
+    "type": "copie",
+    "secondes": 1528.5,
+    "caracteres_justes": 0.994,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\n\nEx 1a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-patrick-b-scan",
+    "type": "copie",
+    "secondes": 80.1,
+    "caracteres_justes": 0.994,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\n\nEx 1a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-shadows-a-photo",
+    "type": "copie",
+    "secondes": 71.7,
+    "caracteres_justes": 0.991,
+    "lu": "Elève A - 6e B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\n\nEx 2 12/18 = 2/3\n\nEx 3 3/10 ; 2/5 ; 1/2\n\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues\n\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-shadows-a-scan",
+    "type": "copie",
+    "secondes": 70.5,
+    "caracteres_justes": 0.991,
+    "lu": "Élève A - be B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\n\nEx 2 12/18 = 2/3\n\nEx 3 3/10 ; 2/5 ; 1/2\n\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues\n\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-shadows-b-photo",
+    "type": "copie",
+    "secondes": 66.0,
+    "caracteres_justes": 0.994,
+    "lu": "Élève B - be B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-shadows-b-scan",
+    "type": "copie",
+    "secondes": 66.8,
+    "caracteres_justes": 0.994,
+    "lu": "Élève B - be B\nContrôle sur les fractions\n\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\n\nEx 2 12/18 = 6/9\n\nEx 3 1/2 ; 2/5 ; 3/10\n\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\n\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "sujet-ouvert-photo",
+    "type": "sujet",
+    "secondes": 78.1,
+    "caracteres_justes": 1.0,
+    "lu": "Contrôle de mathématiques - 6e - Les fractions\nDurée : 30 minutes. Écris tes calculs.\nExercice 1. Calcule : a) 3/4 + 1/8\nb) 2/3 - 1/6\nExercice 2. Simplifie la fraction 12/18.\nExercice 3. Range dans l'ordre croissant : 2/5 ; 1/2 ; 3/10.\nExercice 4. Awa a 24 mangues. Elle en donne les 3/8 à son frère. Combien de mangues donne-t-elle ? Explique.\nExercice 5. Écris 3/4 sous forme décimale.",
+    "questions_trouvees": 1.0,
+    "secondes_comprendre": 18.6,
+    "comprendre": "```json\n[\n  {\n    \"n\": \"1\",\n    \"texte\": \"Calcule : a) 3/4 + 1/8\\n\\nb) 2/3 - 1/6\"\n  },\n  {\n    \"n\": \"2\",\n    \"texte\": \"Simplifie la fraction 12/18.\"\n  },\n  {\n    \"n\": \"3\",\n    \"texte\": \"Range dans l'ordre croissant : 2/5 ; 1/2 ; 3/10.\"\n  },\n  {\n    \"n\": \"4\",\n    \"texte\": \"Awa a 24 mangues. Elle en donne les 3/8 à son frère. Combien de mangues donne-t-elle ? Explique.\"\n  },\n  {\n    \"n\": \"5\",\n    \"texte\": \"Écris 3/4 sous forme décimale.\"\n  }\n]\n```"
+   },
+   {
+    "image": "sujet-ouvert-scan",
+    "type": "sujet",
+    "secondes": 77.6,
+    "caracteres_justes": 1.0,
+    "lu": "Contrôle de mathématiques - 6e - Les fractions\nDurée : 30 minutes. Écris tes calculs.\nExercice 1. Calcule : a) 3/4 + 1/8\nb) 2/3 - 1/6\nExercice 2. Simplifie la fraction 12/18.\nExercice 3. Range dans l'ordre croissant : 2/5 ; 1/2 ; 3/10.\nExercice 4. Awa a 24 mangues. Elle en donne les 3/8 à son frère. Combien de mangues donne-t-elle ? Explique.\nExercice 5. Écris 3/4 sous forme décimale.",
+    "questions_trouvees": 1.0,
+    "secondes_comprendre": 18.5,
+    "comprendre": "```json\n[\n  {\n    \"n\": \"1\",\n    \"texte\": \"Calcule : a) 3/4 + 1/8\\n\\nb) 2/3 - 1/6\"\n  },\n  {\n    \"n\": \"2\",\n    \"texte\": \"Simplifie la fraction 12/18.\"\n  },\n  {\n    \"n\": \"3\",\n    \"texte\": \"Range dans l'ordre croissant : 2/5 ; 1/2 ; 3/10.\"\n  },\n  {\n    \"n\": \"4\",\n    \"texte\": \"Awa a 24 mangues. Elle en donne les 3/8 à son frère. Combien de mangues donne-t-elle ? Explique.\"\n  },\n  {\n    \"n\": \"5\",\n    \"texte\": \"Écris 3/4 sous forme décimale.\"\n  }\n]\n```"
+   },
+   {
+    "image": "sujet-qcm-photo",
+    "type": "sujet",
+    "secondes": 93.0,
+    "caracteres_justes": 1.0,
+    "lu": "Fractions - 6e\n1. Un gâteau est coupé en 4 parts égales. Awa mange 1 part. Quelle fraction du gâteau a-t-elle mangée ?\nA) 1/4 B) 4/1 C) 1/3 D) 3/4\n2. Dans la fraction 3/5, quel est le dénominateur ?\nA) 3 B) 5 C) 8 D) 2\n3. Quelle est la plus grande fraction ?\nA) 2/7 B) 5/7 C) 3/7 D) 4/7\n4. Quelle est la plus grande fraction ?\nA) 1/2 B) 1/4 C) 1/8 D) 1/3\n5. Koffi mange 1/3 d'une pizza. Yao mange 1/6 de la même pizza. Qui en a mangé le plus ?\nA) Yao B) Koffi C) Autant tous les deux D) On ne peut pas savoir\n6. Quelle fraction est égale à 1/2 ?\nA) 2/3 B) 2/4 C) 1/4 D) 3/4\n7. Complète : 3/4 = ?/8\nA) 6 B) 7 C) 4 D) 3\n8. Quelle est la forme simplifiée de 6/9 ?\nA) 2/3 B) 3/6 C) 1/3 D) 3/2",
+    "questions_trouvees": 1.0,
+    "secondes_comprendre": 23.9,
+    "comprendre": "```json\n[\n  {\n    \"n\": \"1\",\n    \"texte\": \"Un gâteau est coupé en 4 parts égales. Awa mange 1 part. Quelle fraction du gâteau a-t-elle mangée ?\"\n  },\n  {\n    \"n\": \"2\",\n    \"texte\": \"Dans la fraction 3/5, quel est le dénominateur ?\"\n  },\n  {\n    \"n\": \"3\",\n    \"texte\": \"Quelle est la plus grande fraction ?\"\n  },\n  {\n    \"n\": \"4\",\n    \"texte\": \"Quelle est la plus grande fraction ?\"\n  },\n  {\n    \"n\": \"5\",\n    \"texte\": \"Koffi mange 1/3 d'une pizza. Yao mange 1/6 de la même pizza. Qui en a mangé le plus ?\"\n  },\n  {\n    \"n\": \"6\",\n    \"texte\": \"Quelle fraction est égale à 1/2 ?\"\n  },\n  {\n    \"n\": \"7\",\n    \"texte\": \"Complète : 3/4 = ?/8\"\n  },\n  {\n    \"n\": \"8\",\n    \"texte\": \"Quelle est la forme simplifiée de 6/9 ?\"\n  }\n]\n```"
+   },
+   {
+    "image": "sujet-qcm-scan",
+    "type": "sujet",
+    "secondes": 101.0,
+    "caracteres_justes": 1.0,
+    "lu": "Fractions - 6e\n1. Un gâteau est coupé en 4 parts égales. Awa mange 1 part. Quelle fraction du gâteau a-t-elle mangée ?\nA) 1/4 B) 4/1 C) 1/3 D) 3/4\n2. Dans la fraction 3/5, quel est le dénominateur ?\nA) 3 B) 5 C) 8 D) 2\n3. Quelle est la plus grande fraction ?\nA) 2/7 B) 5/7 C) 3/7 D) 4/7\n4. Quelle est la plus grande fraction ?\nA) 1/2 B) 1/4 C) 1/8 D) 1/3\n5. Koffi mange 1/3 d'une pizza. Yao mange 1/6 de la même pizza. Qui en a mangé le plus ?\nA) Yao B) Koffi C) Autant tous les deux D) On ne peut pas savoir\n6. Quelle fraction est égale à 1/2 ?\nA) 2/3 B) 2/4 C) 1/4 D) 3/4\n7. Complète : 3/4 = ?/8\nA) 6 B) 7 C) 4 D) 3\n8. Quelle est la forme simplifiée de 6/9 ?\nA) 2/3 B) 3/6 C) 1/3 D) 3/2",
+    "questions_trouvees": 1.0,
+    "secondes_comprendre": 32.1,
+    "comprendre": "```json\n[\n  {\n    \"n\": \"1\",\n    \"texte\": \"Un gâteau est coupé en 4 parts égales. Awa mange 1 part. Quelle fraction du gâteau a-t-elle mangée ?\"\n  },\n  {\n    \"n\": \"2\",\n    \"texte\": \"Dans la fraction 3/5, quel est le dénominateur ?\"\n  },\n  {\n    \"n\": \"3\",\n    \"texte\": \"Quelle est la plus grande fraction ?\"\n  },\n  {\n    \"n\": \"4\",\n    \"texte\": \"Quelle est la plus grande fraction ?\"\n  },\n  {\n    \"n\": \"5\",\n    \"texte\": \"Koffi mange 1/3 d'une pizza. Yao mange 1/6 de la même pizza. Qui en a mangé le plus ?\"\n  },\n  {\n    \"n\": \"6\",\n    \"texte\": \"Quelle fraction est égale à 1/2 ?\"\n  },\n  {\n    \"n\": \"7\",\n    \"texte\": \"Complète : 3/4 = ?/8\"\n  },\n  {\n    \"n\": \"8\",\n    \"texte\": \"Quelle est la forme simplifiée de 6/9 ?\"\n  }\n]\n```"
+   }
+  ]
+ },
+ "gemma4-e2b (vulkan)": {
+  "date": "2026-12-16 08:21",
+  "donnees": "synthétiques",
+  "resume": {
+   "images": 28,
+   "chargement_s": 70.2,
+   "secondes_par_image": 49.0,
+   "caracteres_justes_moyenne": 0.983,
+   "images_ratees": 0,
+   "materiel_final": "vulkan",
+   "incidents": [],
+   "reponses_bien_lues_scan": "72/72",
+   "reponses_bien_lues_photo": "70/72",
+   "reponses_bien_lues": "142/144",
+   "questions_trouvees_moyenne": 1.0,
+   "note_bareme": "questions recomptées le 16/12 : préfixe « Exercice N. » et questions regroupées acceptés",
+   "secondes_par_copie_mediane": 39.5
+  },
+  "details": [
+   {
+    "image": "copie-caveat-a-photo",
+    "type": "copie",
+    "secondes": 78.6,
+    "caracteres_justes": 0.982,
+    "lu": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10; 2/5; 1/2\nEx 4 24:8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-caveat-a-scan",
+    "type": "copie",
+    "secondes": 38.8,
+    "caracteres_justes": 0.995,
+    "lu": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 : 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-caveat-b-photo",
+    "type": "copie",
+    "secondes": 49.5,
+    "caracteres_justes": 0.994,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 - 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-caveat-b-scan",
+    "type": "copie",
+    "secondes": 36.3,
+    "caracteres_justes": 0.989,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2; 2/5; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-homemade-a-photo",
+    "type": "copie",
+    "secondes": 38.5,
+    "caracteres_justes": 0.977,
+    "lu": "Élève a - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10; 2/5; 1/2\nEx 4 24; 8 = 3 et 3 x 3 = 9. Elle donne 9\nmangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-homemade-a-scan",
+    "type": "copie",
+    "secondes": 39.9,
+    "caracteres_justes": 0.964,
+    "lu": "Élève a - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10, 2/5, 1/2\nEx 4 24, 8 = 3 et 3 x 3 = 9. Elle donne 9\nmanques.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-homemade-b-photo",
+    "type": "copie",
+    "secondes": 35.2,
+    "caracteres_justes": 0.972,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\nEx 1.a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2, 2/5, 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": null,
+      "ok": false
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-homemade-b-scan",
+    "type": "copie",
+    "secondes": 36.0,
+    "caracteres_justes": 0.989,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-indie-a-photo",
+    "type": "copie",
+    "secondes": 40.6,
+    "caracteres_justes": 0.977,
+    "lu": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10; 2/5; 1/2\nEx 4 24: 8 = 3 x 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-indie-a-scan",
+    "type": "copie",
+    "secondes": 38.9,
+    "caracteres_justes": 0.991,
+    "lu": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10; 2/5; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-indie-b-photo",
+    "type": "copie",
+    "secondes": 44.3,
+    "caracteres_justes": 0.989,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2; 2/5; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-indie-b-scan",
+    "type": "copie",
+    "secondes": 33.6,
+    "caracteres_justes": 0.989,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2; 2/5; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-kalam-a-photo",
+    "type": "copie",
+    "secondes": 62.7,
+    "caracteres_justes": 1.0,
+    "lu": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9\nmangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-kalam-a-scan",
+    "type": "copie",
+    "secondes": 62.1,
+    "caracteres_justes": 1.0,
+    "lu": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-kalam-b-photo",
+    "type": "copie",
+    "secondes": 39.5,
+    "caracteres_justes": 0.989,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-kalam-b-scan",
+    "type": "copie",
+    "secondes": 38.7,
+    "caracteres_justes": 1.0,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-patrick-a-photo",
+    "type": "copie",
+    "secondes": 52.0,
+    "caracteres_justes": 0.982,
+    "lu": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 = 2/5; 1/2\nEx 4 24:8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-patrick-a-scan",
+    "type": "copie",
+    "secondes": 42.5,
+    "caracteres_justes": 1.0,
+    "lu": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-patrick-b-photo",
+    "type": "copie",
+    "secondes": 36.2,
+    "caracteres_justes": 0.989,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 : 2/5 : 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-patrick-b-scan",
+    "type": "copie",
+    "secondes": 37.4,
+    "caracteres_justes": 0.983,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\nEx 1a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2; 2/5; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-shadows-a-photo",
+    "type": "copie",
+    "secondes": 58.1,
+    "caracteres_justes": 0.95,
+    "lu": "Élève A - be B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/3 = 4/3 - 1/3 = 3/3 = 1/3\nEx 2 12/18 = 2/3\nEx 3 3/10, 2/5, 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/3",
+      "ok": false
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-shadows-a-scan",
+    "type": "copie",
+    "secondes": 37.7,
+    "caracteres_justes": 0.991,
+    "lu": "Élève A - be B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues\nEx 5 3/4 = 0,75",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "7/8",
+      "lu": "7/8",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/2",
+      "lu": "1/2",
+      "ok": true
+     },
+     "2": {
+      "vrai": "2/3",
+      "lu": "2/3",
+      "ok": true
+     },
+     "3": {
+      "vrai": "3/10 ; 2/5 ; 1/2",
+      "lu": "3/10 ; 2/5 ; 1/2",
+      "ok": true
+     },
+     "4": {
+      "vrai": "9",
+      "lu": "9",
+      "ok": true
+     },
+     "5": {
+      "vrai": "0,75",
+      "lu": "0,75",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-shadows-b-photo",
+    "type": "copie",
+    "secondes": 45.1,
+    "caracteres_justes": 0.994,
+    "lu": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 : 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "copie-shadows-b-scan",
+    "type": "copie",
+    "secondes": 34.1,
+    "caracteres_justes": 0.972,
+    "lu": "Élève B - be B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2, 2/5, 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+    "reponses_lues": {
+     "1a": {
+      "vrai": "4/12",
+      "lu": "4/12",
+      "ok": true
+     },
+     "1b": {
+      "vrai": "1/3",
+      "lu": "1/3",
+      "ok": true
+     },
+     "2": {
+      "vrai": "6/9",
+      "lu": "6/9",
+      "ok": true
+     },
+     "3": {
+      "vrai": "1/2 ; 2/5 ; 3/10",
+      "lu": "1/2 ; 2/5 ; 3/10",
+      "ok": true
+     },
+     "4": {
+      "vrai": "21",
+      "lu": "21",
+      "ok": true
+     },
+     "5": {
+      "vrai": "3,4",
+      "lu": "3,4",
+      "ok": true
+     }
+    }
+   },
+   {
+    "image": "sujet-ouvert-photo",
+    "type": "sujet",
+    "secondes": 42.6,
+    "caracteres_justes": 0.99,
+    "lu": "Contrôle de mathématiques - 6e - Les fractions\nDurée : 30 minutes. Écris tes calculs.\nExercice 1. Calcule : a) 3/4 + 1/8\nb) 2/3 - 1/6\nExercice 2. Simplifie la fraction 12/18.\nExercice 3. Range dans l'ordre croissant : 2/5 ; 1/2 ; 3/10.\nExercice 4. Awa a 24 mangues. Elle en donne 3/8 à son frère. Combien de mangues donne-t-elle ? Explique.\nExercice 5. Écris 3/4 sous forme décimale.",
+    "questions_trouvees": 1.0,
+    "secondes_comprendre": 93.3,
+    "comprendre": "```json\n[\n  {\n    \"n\": \"1\",\n    \"texte\": \"Exercice 1. Calcule : a) 3/4 + 1/8\"\n  },\n  {\n    \"n\": \"2\",\n    \"texte\": \"Exercice 1. Calcule : b) 2/3 - 1/6\"\n  },\n  {\n    \"n\": \"3\",\n    \"texte\": \"Exercice 2. Simplifie la fraction 12/18.\"\n  },\n  {\n    \"n\": \"4\",\n    \"texte\": \"Exercice 3. Range dans l'ordre croissant : 2/5 ; 1/2 ; 3/10.\"\n  },\n  {\n    \"n\": \"5\",\n    \"texte\": \"Exercice 4. Awa a 24 mangues. Elle en donne 3/8 à son frère. Combien de mangues donne-t-elle ? Explique.\"\n  },\n  {\n    \"n\": \"6\",\n    \"texte\": \"Exercice 5. Écris 3/4 sous forme décimale.\"\n  }\n]\n```"
+   },
+   {
+    "image": "sujet-ouvert-scan",
+    "type": "sujet",
+    "secondes": 65.5,
+    "caracteres_justes": 0.99,
+    "lu": "Contrôle de mathématiques - 6e - Les fractions\nDurée : 30 minutes. Écris tes calculs.\nExercice 1. Calcule : a) 3/4 + 1/8\nb) 2/3 - 1/6\nExercice 2. Simplifie la fraction 12/18.\nExercice 3. Range dans l'ordre croissant : 2/5 ; 1/2 ; 3/10.\nExercice 4. Awa a 24 mangues. Elle en donne 3/8 à son frère. Combien de mangues donne-t-elle ? Explique.\nExercice 5. Écris 3/4 sous forme décimale.",
+    "questions_trouvees": 1.0,
+    "secondes_comprendre": 120.9,
+    "comprendre": "```json\n[\n  {\n    \"n\": \"1\",\n    \"texte\": \"Exercice 1. Calcule : a) 3/4 + 1/8\"\n  },\n  {\n    \"n\": \"2\",\n    \"texte\": \"Exercice 1. b) 2/3 - 1/6\"\n  },\n  {\n    \"n\": \"3\",\n    \"texte\": \"Exercice 2. Simplifie la fraction 12/18.\"\n  },\n  {\n    \"n\": \"4\",\n    \"texte\": \"Exercice 3. Range dans l'ordre croissant : 2/5 ; 1/2 ; 3/10.\"\n  },\n  {\n    \"n\": \"5\",\n    \"texte\": \"Exercice 4. Awa a 24 mangues. Elle en donne 3/8 à son frère. Combien de mangues donne-t-elle ? Explique.\"\n  },\n  {\n    \"n\": \"6\",\n    \"texte\": \"Exercice 5. Écris 3/4 sous forme décimale.\"\n  }\n]\n```"
+   },
+   {
+    "image": "sujet-qcm-photo",
+    "type": "sujet",
+    "secondes": 103.0,
+    "caracteres_justes": 0.895,
+    "lu": "Fractions - 6e\n1. Un gâteau est coupé en 4 parts égales. Ava mange 1 part. Quelle fraction du gâteau a-t-elle mangée ?\nA) 1/4 B) 4/1 C) 1/3 D) 3/4\n2. Dans la fraction 3/5, quel est le dénominateur ?\nA) 3 B) 5 C) 8 D) 2\n3. Quelle est la plus grande fraction ?\nA) 2/7 B) 5/7 C) 3/7 D) 4/7\n4. Quelle est la plus grande fraction ?\nA) 1/2 B) 1/4 C) 1/8 D) 1/3\n5. Koffi mange 1/3 d'une pizza. Yao mange 1/6 de la même pizza. Qui en a mangé le plus ?\nA) Yao B) Koffi C) Autant tous les deux D) On ne peut pas savoir\n6. Quelle fraction est égale à 1/2 ?\nA) 2/3 B) 2/4 C) 1/4 D) 3/4\n7. Complète : 3/4 = ?/8\nA) 6 B) 7 C) 4 D) 3",
+    "questions_trouvees": 1.0,
+    "secondes_comprendre": 80.6,
+    "comprendre": "```json\n[\n  {\n    \"n\": \"1\",\n    \"texte\": \"Un gâteau est coupé en 4 parts égales. Ava mange 1 part. Quelle fraction du gâteau a-t-elle mangée ?\"\n  },\n  {\n    \"n\": \"2\",\n    \"texte\": \"Dans la fraction 3/5, quel est le dénominateur ?\"\n  },\n  {\n    \"n\": \"3\",\n    \"texte\": \"Quelle est la plus grande fraction ?\"\n  },\n  {\n    \"n\": \"4\",\n    \"texte\": \"Quelle est la plus grande fraction ?\"\n  },\n  {\n    \"n\": \"5\",\n    \"texte\": \"Koffi mange 1/3 d'une pizza. Yao mange 1/6 de la même pizza. Qui en a mangé le plus ?\"\n  },\n  {\n    \"n\": \"6\",\n    \"texte\": \"Quelle fraction est égale à 1/2 ?\"\n  },\n  {\n    \"n\": \"7\",\n    \"texte\": \"Complète : 3/4 = ?/8\"\n  },\n  {\n    \"n\": \"8\",\n    \"texte\": \"Quelle est la forme simplifiée de 6/9 ?\"\n  }\n]\n```"
+   },
+   {
+    "image": "sujet-qcm-scan",
+    "type": "sujet",
+    "secondes": 103.3,
+    "caracteres_justes": 0.996,
+    "lu": "Fractions - 6e\n1. Un gâteau est coupé en 4 parts égales. Ava mange 1 part. Quelle fraction du gâteau a-t-elle mangée ?\nA) 1/4 B) 4/1 C) 1/3 D) 3/4\n2. Dans la fraction 3/5, quel est le dénominateur ?\nA) 3 B) 5 C) 8 D) 2\n3. Quelle est la plus grande fraction ?\nA) 2/7 B) 5/7 C) 3/7 D) 4/7\n4. Quelle est la plus grande fraction ?\nA) 1/2 B) 1/4 C) 1/8 D) 1/3\n5. Koffi mange 1/3 d'une pizza. Yao mange 1/6 de la même pizza. Qui en a mangé le plus ?\nA) Yao B) Koffi C) Autant tous les deux D) On ne peut pas savoir\n6. Quelle fraction est égale à 1/2 ?\nA) 2/3 B) 2/4 C) 1/4 D) 3/4\n7. Complète : 3/4 = ?\nA) 6 B) 7 C) 4 D) 3\n8. Quelle est la forme simplifiée de 6/9 ?\nA) 2/3 B) 3/6 C) 1/3 D) 3/2",
+    "questions_trouvees": 1.0,
+    "secondes_comprendre": 99.7,
+    "comprendre": "```json\n[\n  {\n    \"n\": \"1\",\n    \"texte\": \"Un gâteau est coupé en 4 parts égales. Ava mange 1 part. Quelle fraction du gâteau a-t-elle mangée ?\"\n  },\n  {\n    \"n\": \"2\",\n    \"texte\": \"Dans la fraction 3/5, quel est le dénominateur ?\"\n  },\n  {\n    \"n\": \"3\",\n    \"texte\": \"Quelle est la plus grande fraction ?\"\n  },\n  {\n    \"n\": \"4\",\n    \"texte\": \"Quelle est la plus grande fraction ?\"\n  },\n  {\n    \"n\": \"5\",\n    \"texte\": \"Koffi mange 1/3 d'une pizza. Yao mange 1/6 de la même pizza. Qui en a mangé le plus ?\"\n  },\n  {\n    \"n\": \"6\",\n    \"texte\": \"Quelle fraction est égale à 1/2 ?\"\n  },\n  {\n    \"n\": \"7\",\n    \"texte\": \"Complète : 3/4 = ? / 8\"\n  },\n  {\n    \"n\": \"8\",\n    \"texte\": \"Quelle est la forme simplifiée de 6/9 ?\"\n  }\n]\n```"
+   }
+  ]
+ }
+}

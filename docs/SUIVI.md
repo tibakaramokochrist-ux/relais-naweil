@@ -223,7 +223,7 @@ Réponse au défi DESIGN & BUDGET ZÉRO. Détail : [IDENTITE.md](IDENTITE.md).
 
 **Pas vérifié** : un autre PC, un PC sans Python, la caméra depuis le menu.
 
-### 15-16/12/2026 — Lecteur universel : banc d'essai des IA de vision (EN COURS)
+### 15-16/12/2026 — Lecteur universel : banc d'essai des IA de vision (banc terminé)
 
 But : lire la photo de **n'importe quel sujet** et de **n'importe quelle copie manuscrite**, pas seulement les ronds du QCM, avec une IA qui tourne sur le PC du professeur, sans Internet.
 
@@ -239,9 +239,16 @@ But : lire la photo de **n'importe quel sujet** et de **n'importe quelle copie m
 - Le temps est de 23 à 32 s par page avec la puce graphique Intel Iris Xe (Vulkan), et de 90 à 110 s avec le processeur seul.
 - **Incident** : le pilote Vulkan de la puce Intel a planté au milieu d'une image (« device lost »). D'où la reprise automatique ajoutée au moteur.
 
-**En cours**
-- Mesure complète des 3 modèles sur les 28 images (`resultats_essai5_lecteur.json`).
-- Ensuite : certitude de chaque réponse (probabilité de chaque caractère lu), pour envoyer au professeur ce qui est douteux.
+**Mesure complète** (16/12, 28 images, données synthétiques). Détail : `docs/RAPPORT-ESSAIS.md`, essai 5.
+- GLM-OCR : 144/144 réponses bien lues, 86 s par copie sur le processeur.
+- Qwen3-VL 2B : 139/144, et 100 % des questions des sujets retrouvées.
+- Gemma 4 E2B : 142/144, 100 % des questions retrouvées, 40 s par copie sur la puce graphique, sans aucune panne. C'est le meilleur candidat pour la chaîne.
+- Pannes du pilote graphique avec GLM-OCR et Qwen3-VL : rattrapées seules, aucune image perdue.
+- Barème de compréhension corrigé : il refusait une question retrouvée sans « Exercice 1. ».
+
+**Reste à faire**
+- La chaîne complète : sujet → corrigé validé par le professeur → copies → comparaison → certitude de chaque réponse → diagnostic.
+- Aller plus vite : la présentation dure 10 minutes en tout, et une copie prend 40 s au mieux.
 
 **Pas vérifié**
 - Aucune **vraie** copie d'élève. Une police manuscrite est plus régulière qu'une vraie écriture. Il faut 10 vraies copies, avec les noms cachés, pour savoir si ça marche vraiment.

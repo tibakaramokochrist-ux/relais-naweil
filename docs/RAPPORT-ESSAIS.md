@@ -122,6 +122,43 @@ Mêmes graines aléatoires pour tous les essais : on peut les refaire et obtenir
 
 ---
 
+## Essai 5 — Une IA locale lit-elle n'importe quel sujet et n'importe quelle copie ?
+
+**Données : images fabriquées par le programme. Copies écrites avec des polices manuscrites, pas par de vrais élèves.**
+
+### Comment on l'a fait
+- `correcteur/essais/fabriquer_lecteur.py` fabrique 28 images, chacune en version « scan » et en version « photo » (penchée, floue, ombre, compression JPEG) :
+  - 2 sujets imprimés : un QCM et un sujet à réponses ouvertes avec un problème ;
+  - 12 copies, avec 6 écritures et 2 élèves par écriture. L'élève B fait des erreurs typiques (`4/12`, `6/9`, `3,4`).
+- Trois modèles gratuits tournent sur le PC du professeur avec llama.cpp, sans Internet (`correcteur/lecteur_ia.py`).
+- PC d'essai : Intel i5-1155G7, 8 Go de mémoire, puce graphique intégrée Iris Xe, sans carte graphique.
+- On mesure :
+  - la recopie : la part de caractères justes ;
+  - les réponses : notre code retrouve la réponse finale de chaque exercice dans le texte lu. On vérifie que c'est bien celle que l'élève a écrite, juste ou fausse ;
+  - la compréhension : le modèle retrouve-t-il les questions du sujet ?
+- Script : `correcteur/essais/essai_lecteur.py`. Résultats : `resultats_essai5_lecteur.json`.
+
+### Résultats
+
+| Modèle (licence, taille) | Réponses bien lues (scan / photo) | Caractères justes | Questions du sujet retrouvées | Temps médian par copie |
+|---|---|---|---|---|
+| GLM-OCR (MIT, 0,9 milliard) | **144/144** (72/72 / 72/72) | 99,7 % | ne sait pas le faire | 86 s (processeur) |
+| Qwen3-VL 2B (Apache 2.0) | 139/144 (72/72 / 67/72) | 99,4 % | 100 % | 73 s (processeur) |
+| Gemma 4 E2B (Apache 2.0) | 142/144 (72/72 / 70/72) | 98,3 % | 100 % | **40 s** (puce graphique) |
+
+- **La puce graphique Intel n'est pas fiable avec tous les modèles.** Avec GLM-OCR et Qwen3-VL, le pilote Vulkan a planté dès la 1ʳᵉ ou la 2ᵉ image (« device lost »). Le moteur a redémarré, puis il est passé seul sur le processeur. Aucune image n'a été perdue. Avec Gemma 4, il n'y a eu aucune panne sur les 28 images.
+- Une image a pris 25 minutes pendant la nuit, avec un calcul 25 fois plus lent : le PC s'était probablement mis en veille. Elle est comptée dans les résultats.
+- Le barème « questions retrouvées » a été corrigé le 16/12. Il refusait une question retrouvée sans son préfixe « Exercice 1. », ou une question où 1 a) et 1 b) étaient regroupés. Les réponses des modèles n'ont pas changé, seul le comptage a changé.
+
+### Ce qu'on en retient
+- Sur ces images, une IA gratuite qui tient sur un PC d'école **lit des copies manuscrites et comprend un sujet**, sans Internet.
+- **Gemma 4 E2B** fait les deux tâches, et c'est le seul qui reste sur la puce graphique : c'est le meilleur candidat pour la chaîne complète. GLM-OCR reste le plus précis pour recopier.
+- **C'est trop lent pour un direct** de 10 minutes : 40 s par copie au mieux. Il faut lire les copies pendant la présentation, et accélérer (images plus petites, lecture zone par zone).
+
+### Limite
+- **Aucune vraie copie.** Une police manuscrite est bien plus régulière qu'une vraie écriture d'élève. Les chiffres réels seront plus bas. Il faut refaire cet essai sur au moins 10 vraies copies, avec les noms cachés.
+- Les réponses du sujet ouvert sont courtes (nombres, fractions). Les réponses rédigées en plusieurs phrases ne sont pas encore mesurées.
+
 ## Essai 6 — Les devoirs d'entraînement sont-ils justes ?
 
 **Données : devoirs fabriqués par le programme, vérifiés par une autre méthode. Aucun élève réel.**

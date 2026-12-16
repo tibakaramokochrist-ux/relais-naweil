@@ -105,9 +105,13 @@ def questions_trouvees(lu: str, attendues: list) -> float:
     except json.JSONDecodeError:
         return 0.0
     textes = [propre(str(q.get("texte", ""))) for q in qs if isinstance(q, dict)]
+    # On accepte une question retrouvée sans son préfixe (« Exercice 1. ») ou regroupée avec
+    # sa voisine (1 a et 1 b dans la même question) : c'est bien la question du sujet.
+    sans_prefixe = lambda s: re.sub(r"^(exercice\s*\d+\s*[.:]\s*|[a-z]\)\s*)", "", s, flags=re.I)
+    textes = [sans_prefixe(x).lower() for x in textes]
     ok = 0
     for a in attendues:
-        cible = propre(a["texte"])
+        cible = sans_prefixe(propre(a["texte"])).lower()
         if any(justesse_caracteres(t, cible) >= 0.8 or cible in t for t in textes):
             ok += 1
     return ok / len(attendues)
