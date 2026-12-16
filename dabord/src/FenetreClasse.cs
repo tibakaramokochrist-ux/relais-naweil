@@ -126,6 +126,18 @@ namespace Dabord
             });
         }
 
+        /// <summary>Les devoirs d'entraînement (un par élève, d'après ses lacunes) et la mini-feuille d'interrogation de la classe.</summary>
+        void FabriquerDevoirs(BilanClasse b)
+        {
+            string dossier = Path.Combine(b.Dossier, "entrainement");
+            Travailler("Je fabrique un devoir d'entraînement pour chaque élève, et l'interrogation…", e =>
+            {
+                Correcteur.Script("devoirs.py --evaluation \"" + Path.Combine(Correcteur.Evaluations, b.Evaluation + ".json") + "\" --resultats \"" +
+                    Path.Combine(b.Dossier, "resultats.json") + "\" --classe \"" + b.Classe + "\"");
+                return b.Eleves.Count + " devoirs d'entraînement avec leur corrigé, et une interrogation en deux sujets, prêts à imprimer.";
+            }, () => { if (!travailErreur) Montrer(dossier); });
+        }
+
         static Brush CouleurPart(double part) { return part >= 0.7 ? Ui.Accent : part >= 0.4 ? Ui.Ambre : Ui.Alerte; }
 
         static Grid Ligne(string nom, double part, Brush couleur, string detail, double largeurNom = 330)
@@ -207,7 +219,9 @@ namespace Dabord
             string feuille = Path.Combine(Correcteur.Dossier, "feuille-fractions-6e.pdf");
             Button papier = Ui.Bouton("Feuille-réponse à imprimer", () => Montrer(feuille));
             papier.IsEnabled = File.Exists(feuille);
-            h.Children.Add(Ui.Suite(principal.Marge(0, 0, 10, 8), suivant.Marge(0, 0, 10, 8), papier.Marge(0, 0, 0, 8)).Marge(0, 18, 0, 0));
+            Button devoirs = Ui.Bouton("Devoirs d'entraînement et interro", () => FabriquerDevoirs(b));
+            devoirs.IsEnabled = suivant.IsEnabled;
+            h.Children.Add(Ui.Suite(principal.Marge(0, 0, 10, 8), devoirs.Marge(0, 0, 10, 8), suivant.Marge(0, 0, 10, 8), papier.Marge(0, 0, 0, 8)).Marge(0, 18, 0, 0));
             p.Children.Add(Ui.Electrique(h));
 
             if (travail != "")
@@ -276,7 +290,11 @@ namespace Dabord
                 string dossierPaquets = Path.Combine(b.Dossier, "paquets"), fiches = Path.Combine(b.Dossier, "fiches-papier.pdf");
                 Button papiers = Ui.Bouton("Fiches papier (PDF)", () => Montrer(fiches));
                 papiers.IsEnabled = File.Exists(fiches);
-                envoi.Children.Add(Ui.Suite(Ui.Bouton("Ouvrir le dossier des paquets", () => Montrer(dossierPaquets)).Marge(0, 0, 10, 14), papiers.Marge(0, 0, 0, 14)));
+                string entrainement = Path.Combine(b.Dossier, "entrainement"), interro = Path.Combine(entrainement, "interrogation.pdf"), tous = Path.Combine(entrainement, "devoirs-classe.pdf");
+                WrapPanel gestes = Ui.Suite(Ui.Bouton("Ouvrir le dossier des paquets", () => Montrer(dossierPaquets)).Marge(0, 0, 10, 14), papiers.Marge(0, 0, 10, 14));
+                if (File.Exists(tous)) gestes.Children.Add(Ui.Bouton("Tous les devoirs (PDF)", () => Montrer(tous)).Marge(0, 0, 10, 14));
+                if (File.Exists(interro)) gestes.Children.Add(Ui.Bouton("Interrogation (PDF)", () => Montrer(interro)).Marge(0, 0, 0, 14));
+                envoi.Children.Add(gestes);
                 foreach (EleveClasse x in b.Eleves)
                 {
                     EleveClasse ici = x;
@@ -287,7 +305,11 @@ namespace Dabord
                     Button voir = Ui.Bouton("Voir comme l'élève", () => ImporterPaquet(ici.Paquet), "Lien");
                     voir.IsEnabled = x.Paquet != "";
                     voir.ToolTip = "Ouvre le résultat de cet élève dans l'espace élève de ce PC.";
-                    envoi.Children.Add(Ui.Colonnes(new double[] { 0, 0, 1, 0 }, numero, note, cause, voir).Marge(0, 2, 0, 2));
+                    string devoir = Path.Combine(entrainement, "devoir-" + x.Numero + ".pdf");
+                    Button fiche = Ui.Bouton("Son devoir", () => Montrer(devoir), "Lien");
+                    fiche.Visibility = File.Exists(devoir) ? Visibility.Visible : Visibility.Collapsed;
+                    fiche.ToolTip = "Le devoir d'entraînement fait pour cet élève, avec son corrigé.";
+                    envoi.Children.Add(Ui.Colonnes(new double[] { 0, 0, 1, 0, 0 }, numero, note, cause, fiche, voir).Marge(0, 2, 0, 2));
                 }
             }
             p.Children.Add(Ui.Panneau(envoi).Marge(0, 16, 0, 0));

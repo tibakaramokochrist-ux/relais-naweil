@@ -2,7 +2,7 @@
 
 Document commun à toutes les IA du projet et à l'équipe. Règles d'usage : skill `strategie-100` (`.claude/skills/strategie-100/SKILL.md`).
 
-**Score estimé au 16/12/2026 : 60 / 100** (59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
+**Score estimé au 16/12/2026 : 61 / 100** (60 avant I15, 59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
 
 Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hui, ni plus, ni moins.
 
@@ -28,7 +28,7 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
 - **Risque :** les correcteurs de QCM par caméra existent déjà, et le jury peut le savoir.
 - **Il manque :** la lecture de **réponses écrites à la main** sur le téléphone, sans connexion, et un effet « waouh » démontrable en direct.
 
-### C3 — Adaptation pédagogique et modélisation : 11 / 15
+### C3 — Adaptation pédagogique et modélisation : 12 / 15
 - **Le jury attend :**
   - niveau initial, lacunes et prérequis non maîtrisés ;
   - profil mis à jour **dynamiquement** ;
@@ -239,6 +239,15 @@ Classé par **avis stratégique**, puis par **points par heure**. Avis rédigé 
 - Contraintes : E1 respectée (la classe de démonstration est annoncée « élèves inventés » à l'écran), E2 à E4 respectées.
 - Avis : **FAIRE MAINTENANT** (fait). C'était la demande de l'équipe, et la démonstration se fait désormais dans une seule fenêtre.
 - Résultat : page « Classe » dans Dabord (notes, vraies causes, notions maîtrisées, idées fausses, envoi des paquets, contrôle suivant, console de crise) et carte du dernier contrôle sur « Aujourd'hui ». 35 vérifications de plus (classe de démonstration comparée à un calcul fait à part en Python). Le lanceur séparé (`LANCER-RELAIS.bat`, `Relais.exe`) est retiré. Gain estimé : **+1** (C5), score 60. Non vérifié : la caméra depuis la page Classe (pas de feuilles imprimées ici).
+
+### I15 — Devoirs d'entraînement personnalisés et mini-interrogation — FAIT le 16/12
+- Critère(s) : C3 (+1), C9 (+0,5), C1 (présentation des devoirs du système scolaire local)
+- Pourquoi : le jury attend des « parcours individualisés » et une « difficulté ajustée ». Chaque élève reçoit un devoir papier sur ses propres lacunes, qui commence par la vraie cause. Il est présenté comme les devoirs qu'il connaît et peut être photocopié pour une école sans ordinateur.
+- Coût : ~2 h   Risque : faible (les réponses sont calculées et vérifiées par l'essai 6)
+- Rapport : 0,75 pt/h
+- Contraintes : E1 respectée (classe de démonstration inventée, aucun nom d'établissement réel ni emblème), E2 à E4 respectées, tout hors connexion.
+- Avis : **FAIRE MAINTENANT** (fait). Démonstration en 30 s : bouton « Devoirs d'entraînement et interro », puis « Son devoir » d'un élève faible et d'un élève fort, qui ne reçoivent pas le même devoir.
+- Résultat : `correcteur/devoirs.py`, essai 6 (0 faute après correction de 38 ambiguïtés), boutons dans la page Classe. Gain estimé **+1** (C3), score 61. Non vérifié : avis d'un enseignant sur les devoirs.
 
 ### Gain total visé
 Si I1 à I10 sont faits : **environ 88 à 92 / 100.** Les derniers points se gagnent à la démonstration, préparée et répétée (C9), et avec de vrais essais (C8).

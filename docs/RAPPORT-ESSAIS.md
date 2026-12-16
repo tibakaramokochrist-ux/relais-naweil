@@ -122,6 +122,30 @@ Mêmes graines aléatoires pour tous les essais : on peut les refaire et obtenir
 
 ---
 
+## Essai 6 — Les devoirs d'entraînement sont-ils justes ?
+
+**Données : devoirs fabriqués par le programme, vérifiés par une autre méthode. Aucun élève réel.**
+
+### Comment on l'a fait
+- On fabrique 3 000 devoirs d'entraînement, chacun sur 1 à 4 notions tirées au hasard, et 300 interrogations.
+- Exercice 1 (vrai ou faux) : un second programme relit chaque affirmation, refait le calcul, et compare avec « Vrai » ou « Faux » du corrigé.
+- Exercice 3 (relier) : chaque flèche du corrigé doit relier deux valeurs égales, et la réponse en trop ne doit aller avec aucune expression.
+- Exercices à choix (devoir et interrogation) : 3 réponses différentes. La justesse des questions elles-mêmes est vérifiée par l'essai 4.
+- Programme : `correcteur/essais/essai_devoirs.py`.
+
+### Résultats
+- Premier passage : **38 fautes**, toutes dans l'exercice « relier ». La réponse en trop avait parfois la même valeur qu'une bonne réponse, écrite autrement (2/6 et 1/3). L'exercice était donc ambigu. Le défaut a été corrigé.
+- Après correction : **0 faute** sur 12 000 affirmations, 12 000 flèches et 300 interrogations.
+- Défauts trouvés en relisant les feuilles imprimées, puis corrigés :
+  - un accord faux (« Un pizza est coupé »), qui venait du générateur de questions ;
+  - un devoir répétitif pour un élève qui n'a qu'une lacune (4 fois la même notion) ;
+  - une consigne perdue dans l'exercice 4.
+
+### Limite
+- Les explications et l'exercice 4 viennent du corpus de rattrapage, **pas encore relu par un enseignant**.
+
+---
+
 ## Console de crise — les pannes du cahier des charges
 
 **Données : synthétiques.** Programme : `correcteur/crise.py`, que l'on peut lancer devant le jury. Résultats : `correcteur/essais/resultats_crise.json`.

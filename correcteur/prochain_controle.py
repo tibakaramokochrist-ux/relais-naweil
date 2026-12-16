@@ -23,7 +23,8 @@ from pathlib import Path
 
 import diagnostic as D
 
-OBJETS = [("gâteau", "Awa"), ("pagne", "Mariam"), ("champ de manioc", "Koffi"), ("tablette de chocolat", "Yao"), ("pizza", "Fatou"), ("terrain", "Ibrahim")]
+# (objet, prenom, feminin) : « une pizza est coupée », « de la pizza ».
+OBJETS = [("gâteau", "Awa", False), ("pagne", "Mariam", False), ("champ de manioc", "Koffi", False), ("tablette de chocolat", "Yao", True), ("pizza", "Fatou", True), ("terrain", "Ibrahim", False)]
 
 
 def fr(f: Fraction) -> str:
@@ -56,10 +57,11 @@ def _assembler(rng, n, notion, texte, bonne: str, pieges: dict[str, str | None],
 
 
 def q_N1(rng, n):
-    objet, nom = rng.choice(OBJETS)
+    objet, nom, feminin = rng.choice(OBJETS)
     parts = rng.randint(3, 8)
     k = rng.randint(1, parts - 1)
-    return _assembler(rng, n, "N1", f"Un {objet} est coupé en {parts} parts égales. {nom} en prend {k}. Quelle fraction du {objet} a été prise ?",
+    un, coupe, du = ("Une", "coupée", "de la") if feminin else ("Un", "coupé", "du")
+    return _assembler(rng, n, "N1", f"{un} {objet} est {coupe} en {parts} parts égales. {nom} en prend {k}. Quelle fraction {du} {objet} a été prise ?",
                       f"{k}/{parts}", {f"{parts}/{k}": "M4", f"{parts - k}/{parts}": "M7", f"{k}/{parts - k}": "M3"}, [f"{k}/{parts + 1}"])
 
 
