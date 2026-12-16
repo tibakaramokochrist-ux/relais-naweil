@@ -1,0 +1,633 @@
+{
+ "_": "Données synthétiques fabriquées par fabriquer_lecteur.py, pas de vraies copies.",
+ "images": {
+  "sujet-ouvert-scan": {
+   "type": "sujet",
+   "texte": "Contrôle de mathématiques - 6e - Les fractions\nDurée : 30 minutes. Écris tes calculs.\nExercice 1. Calcule : a) 3/4 + 1/8\nb) 2/3 - 1/6\nExercice 2. Simplifie la fraction 12/18.\nExercice 3. Range dans l'ordre croissant : 2/5 ; 1/2 ; 3/10.\nExercice 4. Awa a 24 mangues. Elle en donne les 3/8 à son frère. Combien\nde mangues donne-t-elle ? Explique.\nExercice 5. Écris 3/4 sous forme décimale.",
+   "questions": [
+    {
+     "n": "1a",
+     "texte": "Exercice 1. Calcule : a) 3/4 + 1/8",
+     "attendu": "7/8"
+    },
+    {
+     "n": "1b",
+     "texte": "b) 2/3 - 1/6",
+     "attendu": "1/2"
+    },
+    {
+     "n": "2",
+     "texte": "Exercice 2. Simplifie la fraction 12/18.",
+     "attendu": "2/3"
+    },
+    {
+     "n": "3",
+     "texte": "Exercice 3. Range dans l'ordre croissant : 2/5 ; 1/2 ; 3/10.",
+     "attendu": "3/10 ; 2/5 ; 1/2"
+    },
+    {
+     "n": "4",
+     "texte": "Exercice 4. Awa a 24 mangues. Elle en donne les 3/8 à son frère. Combien de mangues donne-t-elle ? Explique.",
+     "attendu": "9"
+    },
+    {
+     "n": "5",
+     "texte": "Exercice 5. Écris 3/4 sous forme décimale.",
+     "attendu": "0,75"
+    }
+   ],
+   "fichier": "sujet-ouvert-scan.png",
+   "version": "scan"
+  },
+  "sujet-ouvert-photo": {
+   "type": "sujet",
+   "texte": "Contrôle de mathématiques - 6e - Les fractions\nDurée : 30 minutes. Écris tes calculs.\nExercice 1. Calcule : a) 3/4 + 1/8\nb) 2/3 - 1/6\nExercice 2. Simplifie la fraction 12/18.\nExercice 3. Range dans l'ordre croissant : 2/5 ; 1/2 ; 3/10.\nExercice 4. Awa a 24 mangues. Elle en donne les 3/8 à son frère. Combien\nde mangues donne-t-elle ? Explique.\nExercice 5. Écris 3/4 sous forme décimale.",
+   "questions": [
+    {
+     "n": "1a",
+     "texte": "Exercice 1. Calcule : a) 3/4 + 1/8",
+     "attendu": "7/8"
+    },
+    {
+     "n": "1b",
+     "texte": "b) 2/3 - 1/6",
+     "attendu": "1/2"
+    },
+    {
+     "n": "2",
+     "texte": "Exercice 2. Simplifie la fraction 12/18.",
+     "attendu": "2/3"
+    },
+    {
+     "n": "3",
+     "texte": "Exercice 3. Range dans l'ordre croissant : 2/5 ; 1/2 ; 3/10.",
+     "attendu": "3/10 ; 2/5 ; 1/2"
+    },
+    {
+     "n": "4",
+     "texte": "Exercice 4. Awa a 24 mangues. Elle en donne les 3/8 à son frère. Combien de mangues donne-t-elle ? Explique.",
+     "attendu": "9"
+    },
+    {
+     "n": "5",
+     "texte": "Exercice 5. Écris 3/4 sous forme décimale.",
+     "attendu": "0,75"
+    }
+   ],
+   "fichier": "sujet-ouvert-photo.jpg",
+   "version": "photo"
+  },
+  "sujet-qcm-scan": {
+   "type": "sujet",
+   "texte": "Fractions - 6e\n1. Un gâteau est coupé en 4 parts égales. Awa mange 1 part. Quelle fraction du gâteau a-t-elle\nmangée ?\nA) 1/4    B) 4/1    C) 1/3    D) 3/4\n2. Dans la fraction 3/5, quel est le dénominateur ?\nA) 3    B) 5    C) 8    D) 2\n3. Quelle est la plus grande fraction ?\nA) 2/7    B) 5/7    C) 3/7    D) 4/7\n4. Quelle est la plus grande fraction ?\nA) 1/2    B) 1/4    C) 1/8    D) 1/3\n5. Koffi mange 1/3 d'une pizza. Yao mange 1/6 de la même pizza. Qui en a mangé le plus ?\nA) Yao    B) Koffi    C) Autant tous les deux    D) On ne peut pas savoir\n6. Quelle fraction est égale à 1/2 ?\nA) 2/3    B) 2/4    C) 1/4    D) 3/4\n7. Complète : 3/4 = ?/8\nA) 6    B) 7    C) 4    D) 3\n8. Quelle est la forme simplifiée de 6/9 ?\nA) 2/3    B) 3/6    C) 1/3    D) 3/2",
+   "questions": [
+    {
+     "n": "1",
+     "texte": "Un gâteau est coupé en 4 parts égales. Awa mange 1 part. Quelle fraction du gâteau a-t-elle mangée ?",
+     "options": {
+      "A": "1/4",
+      "B": "4/1",
+      "C": "1/3",
+      "D": "3/4"
+     },
+     "attendu": "A"
+    },
+    {
+     "n": "2",
+     "texte": "Dans la fraction 3/5, quel est le dénominateur ?",
+     "options": {
+      "A": "3",
+      "B": "5",
+      "C": "8",
+      "D": "2"
+     },
+     "attendu": "B"
+    },
+    {
+     "n": "3",
+     "texte": "Quelle est la plus grande fraction ?",
+     "options": {
+      "A": "2/7",
+      "B": "5/7",
+      "C": "3/7",
+      "D": "4/7"
+     },
+     "attendu": "B"
+    },
+    {
+     "n": "4",
+     "texte": "Quelle est la plus grande fraction ?",
+     "options": {
+      "A": "1/2",
+      "B": "1/4",
+      "C": "1/8",
+      "D": "1/3"
+     },
+     "attendu": "A"
+    },
+    {
+     "n": "5",
+     "texte": "Koffi mange 1/3 d'une pizza. Yao mange 1/6 de la même pizza. Qui en a mangé le plus ?",
+     "options": {
+      "A": "Yao",
+      "B": "Koffi",
+      "C": "Autant tous les deux",
+      "D": "On ne peut pas savoir"
+     },
+     "attendu": "B"
+    },
+    {
+     "n": "6",
+     "texte": "Quelle fraction est égale à 1/2 ?",
+     "options": {
+      "A": "2/3",
+      "B": "2/4",
+      "C": "1/4",
+      "D": "3/4"
+     },
+     "attendu": "B"
+    },
+    {
+     "n": "7",
+     "texte": "Complète : 3/4 = ?/8",
+     "options": {
+      "A": "6",
+      "B": "7",
+      "C": "4",
+      "D": "3"
+     },
+     "attendu": "A"
+    },
+    {
+     "n": "8",
+     "texte": "Quelle est la forme simplifiée de 6/9 ?",
+     "options": {
+      "A": "2/3",
+      "B": "3/6",
+      "C": "1/3",
+      "D": "3/2"
+     },
+     "attendu": "A"
+    }
+   ],
+   "fichier": "sujet-qcm-scan.png",
+   "version": "scan"
+  },
+  "sujet-qcm-photo": {
+   "type": "sujet",
+   "texte": "Fractions - 6e\n1. Un gâteau est coupé en 4 parts égales. Awa mange 1 part. Quelle fraction du gâteau a-t-elle\nmangée ?\nA) 1/4    B) 4/1    C) 1/3    D) 3/4\n2. Dans la fraction 3/5, quel est le dénominateur ?\nA) 3    B) 5    C) 8    D) 2\n3. Quelle est la plus grande fraction ?\nA) 2/7    B) 5/7    C) 3/7    D) 4/7\n4. Quelle est la plus grande fraction ?\nA) 1/2    B) 1/4    C) 1/8    D) 1/3\n5. Koffi mange 1/3 d'une pizza. Yao mange 1/6 de la même pizza. Qui en a mangé le plus ?\nA) Yao    B) Koffi    C) Autant tous les deux    D) On ne peut pas savoir\n6. Quelle fraction est égale à 1/2 ?\nA) 2/3    B) 2/4    C) 1/4    D) 3/4\n7. Complète : 3/4 = ?/8\nA) 6    B) 7    C) 4    D) 3\n8. Quelle est la forme simplifiée de 6/9 ?\nA) 2/3    B) 3/6    C) 1/3    D) 3/2",
+   "questions": [
+    {
+     "n": "1",
+     "texte": "Un gâteau est coupé en 4 parts égales. Awa mange 1 part. Quelle fraction du gâteau a-t-elle mangée ?",
+     "options": {
+      "A": "1/4",
+      "B": "4/1",
+      "C": "1/3",
+      "D": "3/4"
+     },
+     "attendu": "A"
+    },
+    {
+     "n": "2",
+     "texte": "Dans la fraction 3/5, quel est le dénominateur ?",
+     "options": {
+      "A": "3",
+      "B": "5",
+      "C": "8",
+      "D": "2"
+     },
+     "attendu": "B"
+    },
+    {
+     "n": "3",
+     "texte": "Quelle est la plus grande fraction ?",
+     "options": {
+      "A": "2/7",
+      "B": "5/7",
+      "C": "3/7",
+      "D": "4/7"
+     },
+     "attendu": "B"
+    },
+    {
+     "n": "4",
+     "texte": "Quelle est la plus grande fraction ?",
+     "options": {
+      "A": "1/2",
+      "B": "1/4",
+      "C": "1/8",
+      "D": "1/3"
+     },
+     "attendu": "A"
+    },
+    {
+     "n": "5",
+     "texte": "Koffi mange 1/3 d'une pizza. Yao mange 1/6 de la même pizza. Qui en a mangé le plus ?",
+     "options": {
+      "A": "Yao",
+      "B": "Koffi",
+      "C": "Autant tous les deux",
+      "D": "On ne peut pas savoir"
+     },
+     "attendu": "B"
+    },
+    {
+     "n": "6",
+     "texte": "Quelle fraction est égale à 1/2 ?",
+     "options": {
+      "A": "2/3",
+      "B": "2/4",
+      "C": "1/4",
+      "D": "3/4"
+     },
+     "attendu": "B"
+    },
+    {
+     "n": "7",
+     "texte": "Complète : 3/4 = ?/8",
+     "options": {
+      "A": "6",
+      "B": "7",
+      "C": "4",
+      "D": "3"
+     },
+     "attendu": "A"
+    },
+    {
+     "n": "8",
+     "texte": "Quelle est la forme simplifiée de 6/9 ?",
+     "options": {
+      "A": "2/3",
+      "B": "3/6",
+      "C": "1/3",
+      "D": "3/2"
+     },
+     "attendu": "A"
+    }
+   ],
+   "fichier": "sujet-qcm-photo.jpg",
+   "version": "photo"
+  },
+  "copie-caveat-a-scan": {
+   "type": "copie",
+   "ecriture": "caveat",
+   "texte": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+   "finales": {
+    "1a": "7/8",
+    "1b": "1/2",
+    "2": "2/3",
+    "3": "3/10 ; 2/5 ; 1/2",
+    "4": "9",
+    "5": "0,75"
+   },
+   "fichier": "copie-caveat-a-scan.png",
+   "version": "scan"
+  },
+  "copie-caveat-a-photo": {
+   "type": "copie",
+   "ecriture": "caveat",
+   "texte": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+   "finales": {
+    "1a": "7/8",
+    "1b": "1/2",
+    "2": "2/3",
+    "3": "3/10 ; 2/5 ; 1/2",
+    "4": "9",
+    "5": "0,75"
+   },
+   "fichier": "copie-caveat-a-photo.jpg",
+   "version": "photo"
+  },
+  "copie-caveat-b-scan": {
+   "type": "copie",
+   "ecriture": "caveat",
+   "texte": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+   "finales": {
+    "1a": "4/12",
+    "1b": "1/3",
+    "2": "6/9",
+    "3": "1/2 ; 2/5 ; 3/10",
+    "4": "21",
+    "5": "3,4"
+   },
+   "fichier": "copie-caveat-b-scan.png",
+   "version": "scan"
+  },
+  "copie-caveat-b-photo": {
+   "type": "copie",
+   "ecriture": "caveat",
+   "texte": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+   "finales": {
+    "1a": "4/12",
+    "1b": "1/3",
+    "2": "6/9",
+    "3": "1/2 ; 2/5 ; 3/10",
+    "4": "21",
+    "5": "3,4"
+   },
+   "fichier": "copie-caveat-b-photo.jpg",
+   "version": "photo"
+  },
+  "copie-homemade-a-scan": {
+   "type": "copie",
+   "ecriture": "homemade",
+   "texte": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+   "finales": {
+    "1a": "7/8",
+    "1b": "1/2",
+    "2": "2/3",
+    "3": "3/10 ; 2/5 ; 1/2",
+    "4": "9",
+    "5": "0,75"
+   },
+   "fichier": "copie-homemade-a-scan.png",
+   "version": "scan"
+  },
+  "copie-homemade-a-photo": {
+   "type": "copie",
+   "ecriture": "homemade",
+   "texte": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+   "finales": {
+    "1a": "7/8",
+    "1b": "1/2",
+    "2": "2/3",
+    "3": "3/10 ; 2/5 ; 1/2",
+    "4": "9",
+    "5": "0,75"
+   },
+   "fichier": "copie-homemade-a-photo.jpg",
+   "version": "photo"
+  },
+  "copie-homemade-b-scan": {
+   "type": "copie",
+   "ecriture": "homemade",
+   "texte": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+   "finales": {
+    "1a": "4/12",
+    "1b": "1/3",
+    "2": "6/9",
+    "3": "1/2 ; 2/5 ; 3/10",
+    "4": "21",
+    "5": "3,4"
+   },
+   "fichier": "copie-homemade-b-scan.png",
+   "version": "scan"
+  },
+  "copie-homemade-b-photo": {
+   "type": "copie",
+   "ecriture": "homemade",
+   "texte": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+   "finales": {
+    "1a": "4/12",
+    "1b": "1/3",
+    "2": "6/9",
+    "3": "1/2 ; 2/5 ; 3/10",
+    "4": "21",
+    "5": "3,4"
+   },
+   "fichier": "copie-homemade-b-photo.jpg",
+   "version": "photo"
+  },
+  "copie-indie-a-scan": {
+   "type": "copie",
+   "ecriture": "indie",
+   "texte": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+   "finales": {
+    "1a": "7/8",
+    "1b": "1/2",
+    "2": "2/3",
+    "3": "3/10 ; 2/5 ; 1/2",
+    "4": "9",
+    "5": "0,75"
+   },
+   "fichier": "copie-indie-a-scan.png",
+   "version": "scan"
+  },
+  "copie-indie-a-photo": {
+   "type": "copie",
+   "ecriture": "indie",
+   "texte": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+   "finales": {
+    "1a": "7/8",
+    "1b": "1/2",
+    "2": "2/3",
+    "3": "3/10 ; 2/5 ; 1/2",
+    "4": "9",
+    "5": "0,75"
+   },
+   "fichier": "copie-indie-a-photo.jpg",
+   "version": "photo"
+  },
+  "copie-indie-b-scan": {
+   "type": "copie",
+   "ecriture": "indie",
+   "texte": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+   "finales": {
+    "1a": "4/12",
+    "1b": "1/3",
+    "2": "6/9",
+    "3": "1/2 ; 2/5 ; 3/10",
+    "4": "21",
+    "5": "3,4"
+   },
+   "fichier": "copie-indie-b-scan.png",
+   "version": "scan"
+  },
+  "copie-indie-b-photo": {
+   "type": "copie",
+   "ecriture": "indie",
+   "texte": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+   "finales": {
+    "1a": "4/12",
+    "1b": "1/3",
+    "2": "6/9",
+    "3": "1/2 ; 2/5 ; 3/10",
+    "4": "21",
+    "5": "3,4"
+   },
+   "fichier": "copie-indie-b-photo.jpg",
+   "version": "photo"
+  },
+  "copie-kalam-a-scan": {
+   "type": "copie",
+   "ecriture": "kalam",
+   "texte": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+   "finales": {
+    "1a": "7/8",
+    "1b": "1/2",
+    "2": "2/3",
+    "3": "3/10 ; 2/5 ; 1/2",
+    "4": "9",
+    "5": "0,75"
+   },
+   "fichier": "copie-kalam-a-scan.png",
+   "version": "scan"
+  },
+  "copie-kalam-a-photo": {
+   "type": "copie",
+   "ecriture": "kalam",
+   "texte": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+   "finales": {
+    "1a": "7/8",
+    "1b": "1/2",
+    "2": "2/3",
+    "3": "3/10 ; 2/5 ; 1/2",
+    "4": "9",
+    "5": "0,75"
+   },
+   "fichier": "copie-kalam-a-photo.jpg",
+   "version": "photo"
+  },
+  "copie-kalam-b-scan": {
+   "type": "copie",
+   "ecriture": "kalam",
+   "texte": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+   "finales": {
+    "1a": "4/12",
+    "1b": "1/3",
+    "2": "6/9",
+    "3": "1/2 ; 2/5 ; 3/10",
+    "4": "21",
+    "5": "3,4"
+   },
+   "fichier": "copie-kalam-b-scan.png",
+   "version": "scan"
+  },
+  "copie-kalam-b-photo": {
+   "type": "copie",
+   "ecriture": "kalam",
+   "texte": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+   "finales": {
+    "1a": "4/12",
+    "1b": "1/3",
+    "2": "6/9",
+    "3": "1/2 ; 2/5 ; 3/10",
+    "4": "21",
+    "5": "3,4"
+   },
+   "fichier": "copie-kalam-b-photo.jpg",
+   "version": "photo"
+  },
+  "copie-patrick-a-scan": {
+   "type": "copie",
+   "ecriture": "patrick",
+   "texte": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+   "finales": {
+    "1a": "7/8",
+    "1b": "1/2",
+    "2": "2/3",
+    "3": "3/10 ; 2/5 ; 1/2",
+    "4": "9",
+    "5": "0,75"
+   },
+   "fichier": "copie-patrick-a-scan.png",
+   "version": "scan"
+  },
+  "copie-patrick-a-photo": {
+   "type": "copie",
+   "ecriture": "patrick",
+   "texte": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+   "finales": {
+    "1a": "7/8",
+    "1b": "1/2",
+    "2": "2/3",
+    "3": "3/10 ; 2/5 ; 1/2",
+    "4": "9",
+    "5": "0,75"
+   },
+   "fichier": "copie-patrick-a-photo.jpg",
+   "version": "photo"
+  },
+  "copie-patrick-b-scan": {
+   "type": "copie",
+   "ecriture": "patrick",
+   "texte": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+   "finales": {
+    "1a": "4/12",
+    "1b": "1/3",
+    "2": "6/9",
+    "3": "1/2 ; 2/5 ; 3/10",
+    "4": "21",
+    "5": "3,4"
+   },
+   "fichier": "copie-patrick-b-scan.png",
+   "version": "scan"
+  },
+  "copie-patrick-b-photo": {
+   "type": "copie",
+   "ecriture": "patrick",
+   "texte": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+   "finales": {
+    "1a": "4/12",
+    "1b": "1/3",
+    "2": "6/9",
+    "3": "1/2 ; 2/5 ; 3/10",
+    "4": "21",
+    "5": "3,4"
+   },
+   "fichier": "copie-patrick-b-photo.jpg",
+   "version": "photo"
+  },
+  "copie-shadows-a-scan": {
+   "type": "copie",
+   "ecriture": "shadows",
+   "texte": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+   "finales": {
+    "1a": "7/8",
+    "1b": "1/2",
+    "2": "2/3",
+    "3": "3/10 ; 2/5 ; 1/2",
+    "4": "9",
+    "5": "0,75"
+   },
+   "fichier": "copie-shadows-a-scan.png",
+   "version": "scan"
+  },
+  "copie-shadows-a-photo": {
+   "type": "copie",
+   "ecriture": "shadows",
+   "texte": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+   "finales": {
+    "1a": "7/8",
+    "1b": "1/2",
+    "2": "2/3",
+    "3": "3/10 ; 2/5 ; 1/2",
+    "4": "9",
+    "5": "0,75"
+   },
+   "fichier": "copie-shadows-a-photo.jpg",
+   "version": "photo"
+  },
+  "copie-shadows-b-scan": {
+   "type": "copie",
+   "ecriture": "shadows",
+   "texte": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+   "finales": {
+    "1a": "4/12",
+    "1b": "1/3",
+    "2": "6/9",
+    "3": "1/2 ; 2/5 ; 3/10",
+    "4": "21",
+    "5": "3,4"
+   },
+   "fichier": "copie-shadows-b-scan.png",
+   "version": "scan"
+  },
+  "copie-shadows-b-photo": {
+   "type": "copie",
+   "ecriture": "shadows",
+   "texte": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 ; 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+   "finales": {
+    "1a": "4/12",
+    "1b": "1/3",
+    "2": "6/9",
+    "3": "1/2 ; 2/5 ; 3/10",
+    "4": "21",
+    "5": "3,4"
+   },
+   "fichier": "copie-shadows-b-photo.jpg",
+   "version": "photo"
+  }
+ }
+}

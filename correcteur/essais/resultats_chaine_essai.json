@@ -1,0 +1,480 @@
+{
+  "_": "Images SYNTHÉTIQUES (polices manuscrites), aucun vrai élève. Ne pas présenter ces chiffres comme une mesure sur de vraies copies.",
+  "methode": "Deux passages par copie : transcription de l'image, puis relecture du texte seul pour aligner les réponses sur les questions.",
+  "date": "16/12/2026 09:12",
+  "modele": "gemma4-e2b (vulkan)",
+  "images_demandees": 6,
+  "copies_lues": 6,
+  "secondes_chargement": 19.9,
+  "secondes_mediane_copie": 26.9,
+  "secondes_totales": 183.4,
+  "notes_justes": "5/6",
+  "questions_accord": "33/36",
+  "justes_comptes_faux": 1,
+  "faux_comptes_justes": 0,
+  "a_verifier": 2,
+  "a_verifier_attendus": 0,
+  "incidents": [],
+  "copies": [
+    {
+      "fichier": "copie-caveat-a-scan.png",
+      "eleve": "Élève A - 6e B",
+      "secondes": 26.9,
+      "secondes_totales": 27.1,
+      "transcription": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 = 2/5 ; 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+      "lectures_justes": 6,
+      "sur": 6,
+      "note": "6/6",
+      "note_attendue": "6/6",
+      "a_verifier": [],
+      "a_verifier_attendus": 0,
+      "lignes": [
+        {
+          "n": "1",
+          "n_sujet": "1",
+          "lu": "7/8",
+          "attendu_eleve": "7/8",
+          "corrige": "7/8",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        },
+        {
+          "n": "2",
+          "n_sujet": "2",
+          "lu": "1/2",
+          "attendu_eleve": "1/2",
+          "corrige": "1/2",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        },
+        {
+          "n": "3",
+          "n_sujet": "3",
+          "lu": "2/3",
+          "attendu_eleve": "2/3",
+          "corrige": "2/3",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        },
+        {
+          "n": "4",
+          "n_sujet": "4",
+          "lu": "3/10 = 2/5 ; 1/2",
+          "attendu_eleve": "3/10 ; 2/5 ; 1/2",
+          "corrige": "3/10 ; 2/5 ; 1/2",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        },
+        {
+          "n": "5",
+          "n_sujet": "5",
+          "lu": "24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.",
+          "attendu_eleve": "9",
+          "corrige": "9 mangues",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        },
+        {
+          "n": "6",
+          "n_sujet": "6",
+          "lu": "3/4 = 0,75",
+          "attendu_eleve": "0,75",
+          "corrige": "0,75",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        }
+      ],
+      "lu_brut": "```json\n{\n  \"eleve\": \"Élève A - 6e B\",\n  \"reponses\": [\n    \"7/8\",\n    \"1/2\",\n    \"2/3\",\n    \"3/10 = 2/5 ; 1/2\",\n    \"24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\",\n    \"3/4 = 0,75\"\n  ]\n}\n```"
+    },
+    {
+      "fichier": "copie-caveat-b-scan.png",
+      "eleve": "Élève B - 6e B",
+      "secondes": 24.8,
+      "secondes_totales": 25.0,
+      "transcription": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2; 2/5; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+      "lectures_justes": 6,
+      "sur": 6,
+      "note": "1/6",
+      "note_attendue": "1/6",
+      "a_verifier": [],
+      "a_verifier_attendus": 0,
+      "lignes": [
+        {
+          "n": "1",
+          "n_sujet": "1",
+          "lu": "4/12",
+          "attendu_eleve": "4/12",
+          "corrige": "7/8",
+          "etat": "faux",
+          "etat_attendu": "faux",
+          "lecture_juste": true
+        },
+        {
+          "n": "2",
+          "n_sujet": "2",
+          "lu": "1/3",
+          "attendu_eleve": "1/3",
+          "corrige": "1/2",
+          "etat": "faux",
+          "etat_attendu": "faux",
+          "lecture_juste": true
+        },
+        {
+          "n": "3",
+          "n_sujet": "3",
+          "lu": "6/9",
+          "attendu_eleve": "6/9",
+          "corrige": "2/3",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        },
+        {
+          "n": "4",
+          "n_sujet": "4",
+          "lu": "1/2; 2/5; 3/10",
+          "attendu_eleve": "1/2 ; 2/5 ; 3/10",
+          "corrige": "3/10 ; 2/5 ; 1/2",
+          "etat": "faux",
+          "etat_attendu": "faux",
+          "lecture_juste": true
+        },
+        {
+          "n": "5",
+          "n_sujet": "5",
+          "lu": "21. Elle donne 21 mangues.",
+          "attendu_eleve": "21",
+          "corrige": "9 mangues",
+          "etat": "faux",
+          "etat_attendu": "faux",
+          "lecture_juste": true
+        },
+        {
+          "n": "6",
+          "n_sujet": "6",
+          "lu": "3,4",
+          "attendu_eleve": "3,4",
+          "corrige": "0,75",
+          "etat": "faux",
+          "etat_attendu": "faux",
+          "lecture_juste": true
+        }
+      ],
+      "lu_brut": "```json\n{\n  \"eleve\": \"Élève B - 6e B\",\n  \"reponses\": [\n    \"4/12\",\n    \"1/3\",\n    \"6/9\",\n    \"1/2; 2/5; 3/10\",\n    \"21. Elle donne 21 mangues.\",\n    \"3,4\"\n  ]\n}\n```"
+    },
+    {
+      "fichier": "copie-caveat-a-photo.jpg",
+      "eleve": "Élève A - 6e B",
+      "secondes": 28.3,
+      "secondes_totales": 28.5,
+      "transcription": "Élève A - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nb) 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2\nEx 2 12/18 = 2/3\nEx 3 3/10 : 2/5 : 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues.\nEx 5 3/4 = 0,75",
+      "lectures_justes": 6,
+      "sur": 6,
+      "note": "6/6",
+      "note_attendue": "6/6",
+      "a_verifier": [],
+      "a_verifier_attendus": 0,
+      "lignes": [
+        {
+          "n": "1",
+          "n_sujet": "1",
+          "lu": "7/8",
+          "attendu_eleve": "7/8",
+          "corrige": "7/8",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        },
+        {
+          "n": "2",
+          "n_sujet": "2",
+          "lu": "1/2",
+          "attendu_eleve": "1/2",
+          "corrige": "1/2",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        },
+        {
+          "n": "3",
+          "n_sujet": "3",
+          "lu": "2/3",
+          "attendu_eleve": "2/3",
+          "corrige": "2/3",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        },
+        {
+          "n": "4",
+          "n_sujet": "4",
+          "lu": "3/10 : 2/5 : 1/2",
+          "attendu_eleve": "3/10 ; 2/5 ; 1/2",
+          "corrige": "3/10 ; 2/5 ; 1/2",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        },
+        {
+          "n": "5",
+          "n_sujet": "5",
+          "lu": "3 et 3 x 3 = 9. Elle donne 9 mangues.",
+          "attendu_eleve": "9",
+          "corrige": "9 mangues",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        },
+        {
+          "n": "6",
+          "n_sujet": "6",
+          "lu": "3/4 = 0,75",
+          "attendu_eleve": "0,75",
+          "corrige": "0,75",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        }
+      ],
+      "lu_brut": "```json\n{\n  \"eleve\": \"Élève A - 6e B\",\n  \"reponses\": [\n    \"7/8\",\n    \"1/2\",\n    \"2/3\",\n    \"3/10 : 2/5 : 1/2\",\n    \"3 et 3 x 3 = 9. Elle donne 9 mangues.\",\n    \"3/4 = 0,75\"\n  ]\n}\n```"
+    },
+    {
+      "fichier": "copie-caveat-b-photo.jpg",
+      "eleve": "Élève B - 6e B",
+      "secondes": 25.4,
+      "secondes_totales": 25.5,
+      "transcription": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 - 2/5 = 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+      "lectures_justes": 5,
+      "sur": 6,
+      "note": "1/6",
+      "note_attendue": "1/6",
+      "a_verifier": [
+        "4"
+      ],
+      "a_verifier_attendus": 0,
+      "lignes": [
+        {
+          "n": "1",
+          "n_sujet": "1",
+          "lu": "4/12",
+          "attendu_eleve": "4/12",
+          "corrige": "7/8",
+          "etat": "faux",
+          "etat_attendu": "faux",
+          "lecture_juste": true
+        },
+        {
+          "n": "2",
+          "n_sujet": "2",
+          "lu": "1/3",
+          "attendu_eleve": "1/3",
+          "corrige": "1/2",
+          "etat": "faux",
+          "etat_attendu": "faux",
+          "lecture_juste": true
+        },
+        {
+          "n": "3",
+          "n_sujet": "3",
+          "lu": "6/9",
+          "attendu_eleve": "6/9",
+          "corrige": "2/3",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        },
+        {
+          "n": "4",
+          "n_sujet": "4",
+          "lu": "3/10",
+          "attendu_eleve": "1/2 ; 2/5 ; 3/10",
+          "corrige": "3/10 ; 2/5 ; 1/2",
+          "etat": "a_verifier",
+          "etat_attendu": "faux",
+          "lecture_juste": false
+        },
+        {
+          "n": "5",
+          "n_sujet": "5",
+          "lu": "21. Elle donne 21 mangues.",
+          "attendu_eleve": "21",
+          "corrige": "9 mangues",
+          "etat": "faux",
+          "etat_attendu": "faux",
+          "lecture_juste": true
+        },
+        {
+          "n": "6",
+          "n_sujet": "6",
+          "lu": "3,4",
+          "attendu_eleve": "3,4",
+          "corrige": "0,75",
+          "etat": "faux",
+          "etat_attendu": "faux",
+          "lecture_juste": true
+        }
+      ],
+      "lu_brut": "```json\n{\n  \"eleve\": \"Élève B - 6e B\",\n  \"reponses\": [\n    \"4/12\",\n    \"1/3\",\n    \"6/9\",\n    \"3/10\",\n    \"21. Elle donne 21 mangues.\",\n    \"3,4\"\n  ]\n}\n```"
+    },
+    {
+      "fichier": "copie-shadows-a-photo.jpg",
+      "eleve": "Élève A",
+      "secondes": 28.8,
+      "secondes_totales": 28.9,
+      "transcription": "Élève A - be B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 6/8 + 1/8 = 7/8\nEx 1 b) 2/3 - 1/3 = 4/3 - 1/3 = 3/3 = 1/3\nEx 2 12/18 = 2/3\nEx 3 3/10, 2/5, 1/2\nEx 4 24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues\nEx 5 3/4 = 0,75",
+      "lectures_justes": 5,
+      "sur": 6,
+      "note": "5/6",
+      "note_attendue": "6/6",
+      "a_verifier": [],
+      "a_verifier_attendus": 0,
+      "lignes": [
+        {
+          "n": "1",
+          "n_sujet": "1",
+          "lu": "7/8",
+          "attendu_eleve": "7/8",
+          "corrige": "7/8",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        },
+        {
+          "n": "2",
+          "n_sujet": "2",
+          "lu": "1/3",
+          "attendu_eleve": "1/2",
+          "corrige": "1/2",
+          "etat": "faux",
+          "etat_attendu": "juste",
+          "lecture_juste": false
+        },
+        {
+          "n": "3",
+          "n_sujet": "3",
+          "lu": "2/3",
+          "attendu_eleve": "2/3",
+          "corrige": "2/3",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        },
+        {
+          "n": "4",
+          "n_sujet": "4",
+          "lu": "3/10, 2/5, 1/2",
+          "attendu_eleve": "3/10 ; 2/5 ; 1/2",
+          "corrige": "3/10 ; 2/5 ; 1/2",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        },
+        {
+          "n": "5",
+          "n_sujet": "5",
+          "lu": "24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues",
+          "attendu_eleve": "9",
+          "corrige": "9 mangues",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        },
+        {
+          "n": "6",
+          "n_sujet": "6",
+          "lu": "3/4 = 0,75",
+          "attendu_eleve": "0,75",
+          "corrige": "0,75",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        }
+      ],
+      "lu_brut": "```json\n{\n  \"eleve\": \"Élève A\",\n  \"reponses\": [\n    \"7/8\",\n    \"1/3\",\n    \"2/3\",\n    \"3/10, 2/5, 1/2\",\n    \"24 : 8 = 3 et 3 x 3 = 9. Elle donne 9 mangues\",\n    \"3/4 = 0,75\"\n  ]\n}\n```"
+    },
+    {
+      "fichier": "copie-shadows-b-photo.jpg",
+      "eleve": "Élève B - 6e B",
+      "secondes": 27.0,
+      "secondes_totales": 27.2,
+      "transcription": "Élève B - 6e B\nContrôle sur les fractions\nEx 1 a) 3/4 + 1/8 = 4/12\nb) 2/3 - 1/6 = 1/3\nEx 2 12/18 = 6/9\nEx 3 1/2 : 2/5 ; 3/10\nEx 4 24 - 3 = 21. Elle donne 21 mangues.\nEx 5 3/4 = 3,4",
+      "lectures_justes": 5,
+      "sur": 6,
+      "note": "1/6",
+      "note_attendue": "1/6",
+      "a_verifier": [
+        "4"
+      ],
+      "a_verifier_attendus": 0,
+      "lignes": [
+        {
+          "n": "1",
+          "n_sujet": "1",
+          "lu": "4/12",
+          "attendu_eleve": "4/12",
+          "corrige": "7/8",
+          "etat": "faux",
+          "etat_attendu": "faux",
+          "lecture_juste": true
+        },
+        {
+          "n": "2",
+          "n_sujet": "2",
+          "lu": "1/3",
+          "attendu_eleve": "1/3",
+          "corrige": "1/2",
+          "etat": "faux",
+          "etat_attendu": "faux",
+          "lecture_juste": true
+        },
+        {
+          "n": "3",
+          "n_sujet": "3",
+          "lu": "6/9",
+          "attendu_eleve": "6/9",
+          "corrige": "2/3",
+          "etat": "juste",
+          "etat_attendu": "juste",
+          "lecture_juste": true
+        },
+        {
+          "n": "4",
+          "n_sujet": "4",
+          "lu": "2/5 ; 3/10",
+          "attendu_eleve": "1/2 ; 2/5 ; 3/10",
+          "corrige": "3/10 ; 2/5 ; 1/2",
+          "etat": "a_verifier",
+          "etat_attendu": "faux",
+          "lecture_juste": false
+        },
+        {
+          "n": "5",
+          "n_sujet": "5",
+          "lu": "21. Elle donne 21 mangues.",
+          "attendu_eleve": "21",
+          "corrige": "9 mangues",
+          "etat": "faux",
+          "etat_attendu": "faux",
+          "lecture_juste": true
+        },
+        {
+          "n": "6",
+          "n_sujet": "6",
+          "lu": "3,4",
+          "attendu_eleve": "3,4",
+          "corrige": "0,75",
+          "etat": "faux",
+          "etat_attendu": "faux",
+          "lecture_juste": true
+        }
+      ],
+      "lu_brut": "```json\n{\n  \"eleve\": \"Élève B - 6e B\",\n  \"reponses\": [\n    \"4/12\",\n    \"1/3\",\n    \"6/9\",\n    \"2/5 ; 3/10\",\n    \"21. Elle donne 21 mangues.\",\n    \"3,4\"\n  ]\n}\n```"
+    }
+  ]
+}

@@ -2,9 +2,7 @@
 
 Document commun à toutes les IA du projet et à l'équipe. Règles d'usage : skill `strategie-100` (`.claude/skills/strategie-100/SKILL.md`).
 
-**Score estimé au 15/12/2026 : 58 / 100.** Contraintes éliminatoires : **E3 est remplie sur l'application mobile** (identité, logo, clair/sombre, responsive — voir `mobile/DESIGN-RELAIS.md`) ; il reste à l'appliquer à Dabord et au correcteur (zone de Claude). E4 : le produit est à budget zéro, l'API DeepSeek reste payante.
-
-Une contrainte éliminatoire ne rapporte aucun point : le score ne bouge pas, mais le risque d'être éliminé baisse.
+**Score estimé au 16/12/2026 : 62 / 100** (61 avant I16, 60 avant I15, 59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
 
 Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hui, ni plus, ni moins.
 
@@ -20,17 +18,18 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
   - un récit d'utilisateur réel, par exemple un vrai enseignant interrogé ;
   - la langue africaine (voir C7).
 
-### C2 — Innovation scientifique et technologique : 9 / 15
+### C2 — Innovation scientifique et technologique : 9,5 / 15
 - **Le jury attend :** de la valeur pédagogique apportée par l'IA. Une plateforme de cours, une gestion scolaire ou un chatbot branché sur une API ne suffisent pas.
 - **On a :**
   - correction de plusieurs feuilles par vidéo, en 3 s ;
+  - lecture de **n'importe quel sujet et de copies écrites à la main**, hors connexion (Gemma 4 E2B), corrigé proposé puis validé par le professeur ;
   - vraie cause cherchée dans les classes précédentes ;
   - contrôle suivant composé tout seul ;
   - coach qui relie le temps de travail aux notes.
 - **Risque :** les correcteurs de QCM par caméra existent déjà, et le jury peut le savoir.
 - **Il manque :** la lecture de **réponses écrites à la main** sur le téléphone, sans connexion, et un effet « waouh » démontrable en direct.
 
-### C3 — Adaptation pédagogique et modélisation : 11 / 15
+### C3 — Adaptation pédagogique et modélisation : 12 / 15
 - **Le jury attend :**
   - niveau initial, lacunes et prérequis non maîtrisés ;
   - profil mis à jour **dynamiquement** ;
@@ -47,7 +46,7 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
   - la détection du **décrochage** ;
   - une **différenciation pour toute la classe** de 80 : groupes et binômes (scénario 2).
 
-### C4 — Fiabilité et contextualisation de l'IA : 5 / 10
+### C4 — Fiabilité et contextualisation de l'IA : 5,5 / 10
 - **Le jury attend :**
   - des ressources adaptées au programme et à la culture ;
   - une **vérification des connaissances, la traçabilité des sources** et la correction des erreurs générées (RAG, corpus validé…) ;
@@ -55,16 +54,17 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
 - **On a :**
   - questions générées justes par construction (0 faute sur 20 000) ;
   - les doutes sont signalés au lieu d'être devinés ;
+  - le professeur **relit et valide le corrigé** avant toute note, et la transcription de chaque copie reste dans le résultat (trace) ;
   - les ressources ne sont pas générées par une IA.
 - **Il manque :**
   - un **corpus validé** : nos ressources sont un brouillon, sans source citée ;
   - un **écran où le prof corrige ou invalide un diagnostic** ;
   - l'apprentissage à partir de ces corrections.
 
-### C5 — Architecture et qualité du prototype : 6 / 10
+### C5 — Architecture et qualité du prototype : 7 / 10
 - **Le jury attend :** une architecture modulaire documentée (composants, flux, modèles, stockage, évolution), l'accès hors connexion sur du matériel modeste ou partagé, et la **synchronisation avec gestion des conflits**.
 - **On a :**
-  - modules séparés (correcteur, Dabord, mobile) ;
+  - modules séparés (correcteur, Dabord, mobile), réunis sur PC dans **une seule application** : page « Classe » pour le professeur, journée et progrès pour l'élève (I14) ;
   - écritures sûres et journal de reprise ;
   - 1,3 million de vérifications automatiques dans Dabord, plus les essais ;
   - Git.
@@ -118,9 +118,9 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
   - la simulation à trois échelles ;
   - tout essai avec de **vraies** feuilles.
 
-### C9 — Démonstration et défense : 5 / 10
+### C9 — Démonstration et défense : 6 / 10
 - **Le jury attend :** une démonstration convaincante en 7 min, la réponse au test surprise en 4 min, une défense des choix et la reconnaissance des limites.
-- **On a :** une console de crise prête pour le test surprise, et une chaîne complète qui tourne sur PC.
+- **On a :** une console de crise prête pour le test surprise, une chaîne complète qui tourne sur PC, et une identité visuelle propre (logo, mode clair et sombre) qui rend la démonstration lisible. Preuve : `docs/IDENTITE.md`. Tout se lance en un double-clic sur `Dabord-Relais.exe` (I13, puis I14).
 - **Il manque :**
   - **pas encore essayé avec de vraies feuilles ni sur un vrai téléphone** ;
   - pas de scénario de démonstration répété ;
@@ -131,7 +131,7 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
 |---|---|
 | E1 Honnêteté | Respectée : le synthétique est signalé partout. |
 | E2 Fonction centrale démontrée | À sécuriser : faire une démonstration avec de vraies feuilles. |
-| E3 Design | **Remplie pour l'application mobile** (15/12/2026) : identité « Relais », logo vectoriel et icônes fabriqués, mode clair et sombre avec choix gardé, interface responsive. Preuves dans `mobile/DESIGN-RELAIS.md`. **Reste à faire par l'équipe :** reprendre les couleurs et le logo dans Dabord et dans le correcteur. |
+| E3 Design | **Rempli le 15/12** : logo dessiné par l'équipe, icônes fabriquées depuis ce logo, palette claire et sombre aux contrastes vérifiés (WCAG AA), police libre, écrans larges. Preuve : `docs/IDENTITE.md`. Reste à voir sur un vrai téléphone. |
 | E4 Budget zéro | Le produit est conforme. **L'API DeepSeek est payante.** L'abonnement Claude est une question à poser aux organisateurs. |
 
 ---
@@ -140,16 +140,12 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
 
 Classé par **avis stratégique**, puis par **points par heure**. Avis rédigé par Claude le 15/12/2026.
 
-### I1 — Identité « Relais » et mode sombre (défi design)
+### I1 — Identité « Relais » et mode sombre (défi design) — FAIT le 15/12
 - Critère(s) : **E3** (éliminatoire), C9 (+1)
+- Résultat : E3 rempli, C9 5 → 6. Détail et preuves : `docs/IDENTITE.md`. Non vérifié : vrai téléphone.
 - Pourquoi : exigence imposée à toutes les équipes. Sans elle, on risque une pénalité sur toute la note.
 - Coût : ~4 h   Risque : faible
 - Avis : **FAIRE MAINTENANT.** Ce n'est pas un bonus : c'est le droit de concourir.
-- **Fait le 15/12/2026, sur l'application mobile** (par DeepSeek).
-  - Livré : nom et signature, logo dessiné (piste + témoin), icônes iOS/Android/web et écran de démarrage fabriqués depuis le même dessin, deux palettes avec choix Auto/Clair/Sombre gardé, interface responsive, contrastes AA calculés, tests du thème.
-  - Gain réel : **E3 remplie sur le mobile, 0 point de barème** (une contrainte ne se note pas). Ce qui change, c'est qu'on ne peut plus nous éliminer pour le design de la partie que le jury verra au téléphone.
-  - Pas fini : Dabord et le correcteur gardent leur apparence actuelle (zone de Claude). Tant qu'ils ne suivent pas, E3 n'est remplie **qu'à moitié**.
-  - Prochain meilleur coup pour cette zone : **I8** (lire les réponses sur le téléphone : C2 +3), à commencer par la feuille à cases, sans dépendance native.
 
 ### I2 — Dossier technique et schéma d'architecture
 - Critère(s) : C5 (+2), C6 (+1), C8 (+1)
@@ -228,6 +224,43 @@ Classé par **avis stratégique**, puis par **points par heure**. Avis rédigé 
 - L'idée : chaque changement est un événement daté et signé par appareil. La fusion se fait sans rien écraser, et les vrais conflits sont montrés au prof (scénario 6).
 - Coût : ~5 h   Rapport : 0,6 pt/h   Risque : moyen
 - Avis : **PLUS TARD.** On peut d'abord le défendre à l'oral avec le journal de reprise et l'import sans doublon, qui existent déjà.
+
+### I13 — Lanceur en un clic — FAIT le 15/12
+- Critère(s) : C9 (+0,5 estimé), C5 (+0,5 estimé)
+- Pourquoi : la démonstration et le test surprise ne doivent pas dépendre de commandes tapées ; un coéquipier ou le jury lance tout sur un PC neuf.
+- Coût : ~1 h   Risque : faible (PC sans Python : le lanceur propose de l'installer)
+- Contraintes : E1 à E4 respectées (gratuit, hors connexion après la première installation).
+- Avis : **FAIRE MAINTENANT** (fait).
+- Résultat : `LANCER-RELAIS.bat` essayé sur une copie neuve du dépôt : installation, fabrication de Dabord-Relais, menu, console de crise (scénario 1 tient). Gain réel : **0 point affiché**, le score reste 59 ; c'est une réduction du risque de démonstration ratée. Non vérifié : un autre PC, un PC sans Python.
+
+### I14 — Une seule application : Relais dans Dabord — FAIT le 16/12
+- Critère(s) : C5 (+1), C9 (+0,5), E3 (cohérence de l'interface)
+- Pourquoi : le jury attend un prototype cohérent et une « architecture modulaire documentée ». Deux logiciels d'aspect différent (un lanceur et Dabord) donnaient l'image de deux projets collés.
+- Coût : ~3 h   Risque : faible (le correcteur Python ne change pas ; Dabord garde ses 1,3 million de vérifications)
+- Rapport : 0,5 pt/h
+- Contraintes : E1 respectée (la classe de démonstration est annoncée « élèves inventés » à l'écran), E2 à E4 respectées.
+- Avis : **FAIRE MAINTENANT** (fait). C'était la demande de l'équipe, et la démonstration se fait désormais dans une seule fenêtre.
+- Résultat : page « Classe » dans Dabord (notes, vraies causes, notions maîtrisées, idées fausses, envoi des paquets, contrôle suivant, console de crise) et carte du dernier contrôle sur « Aujourd'hui ». 35 vérifications de plus (classe de démonstration comparée à un calcul fait à part en Python). Le lanceur séparé (`LANCER-RELAIS.bat`, `Relais.exe`) est retiré. Gain estimé : **+1** (C5), score 60. Non vérifié : la caméra depuis la page Classe (pas de feuilles imprimées ici).
+
+### I15 — Devoirs d'entraînement personnalisés et mini-interrogation — FAIT le 16/12
+- Critère(s) : C3 (+1), C9 (+0,5), C1 (présentation des devoirs du système scolaire local)
+- Pourquoi : le jury attend des « parcours individualisés » et une « difficulté ajustée ». Chaque élève reçoit un devoir papier sur ses propres lacunes, qui commence par la vraie cause. Il est présenté comme les devoirs qu'il connaît et peut être photocopié pour une école sans ordinateur.
+- Coût : ~2 h   Risque : faible (les réponses sont calculées et vérifiées par l'essai 6)
+- Rapport : 0,75 pt/h
+- Contraintes : E1 respectée (classe de démonstration inventée, aucun nom d'établissement réel ni emblème), E2 à E4 respectées, tout hors connexion.
+- Avis : **FAIRE MAINTENANT** (fait). Démonstration en 30 s : bouton « Devoirs d'entraînement et interro », puis « Son devoir » d'un élève faible et d'un élève fort, qui ne reçoivent pas le même devoir.
+- Résultat : `correcteur/devoirs.py`, essai 6 (0 faute après correction de 38 ambiguïtés), boutons dans la page Classe. Gain estimé **+1** (C3), score 61. Non vérifié : avis d'un enseignant sur les devoirs.
+
+### I16 — Photo du sujet → corrigé validé → photo des copies → notes
+- Critère(s) : **C2 (+2)**, **C4 (+1)**, C5 (+1), C9 (+0,5 estimé)
+- Pourquoi le jury donnera ces points : à C2, il manque « la lecture de **réponses écrites à la main** sur le téléphone, sans connexion, et un effet « waouh » démontrable en direct ». À C4, « une **vérification des connaissances**, la traçabilité » et « un **enseignant qui peut modifier ou invalider** les recommandations ». Cette chaîne répond aux deux : l'IA propose, le professeur valide, la note est calculée.
+- L'idée : le professeur photographie **n'importe quel sujet** (pas seulement notre feuille à cases). Le modèle local Gemma 4 E2B propose la liste des questions et le corrigé, dans un fichier JSON qu'il relit et corrige. Il le valide. Il photographie ensuite chaque copie ; le modèle recopie la réponse finale de chaque question, et **notre code compare par le calcul** (3/4 = 6/8 = 0,75), pas par le texte. Une réponse illisible ou ambiguë est déclarée « à vérifier par le professeur » : elle n'est jamais devinée.
+- Coût : ~4 h pour la chaîne, plus ~15 min de calcul pour l'essai
+- Risque : moyen (40 s par copie à l'essai 5, le modèle peut se tromper sur un corrigé — d'où la relecture humaine — et une écriture réelle est plus difficile qu'une police manuscrite).
+- Rapport : ~0,9 pt/h estimé
+- Contraintes : E1 respectée (essai sur images **synthétiques**, annoncé partout), E4 respectée (Gemma 4 Apache 2.0, llama.cpp, 0 F par copie, hors connexion), E2/E3 non concernées.
+- Avis : **FAIRE MAINTENANT.** C'est exactement le trou de C2 : lire n'importe quelle copie, pas seulement nos ronds noircis. La validation par le professeur protège des erreurs du modèle, et le « jamais deviné » est un argument devant le jury.
+- Résultat : chaîne livrée et mesurée sur **6 copies synthétiques** : 6/6 lues, notes justes 5/6, 33/36 questions d'accord, médiane **26,9 s/copie** (max 28,9 s, Gemma 4 E2B sur Vulkan, 20 s de chargement), aucune panne. Le sujet synthétique est lu en **6 questions justes en 38 s**, validé sans correction. 2 rangements incomplets vont « à vérifier » (jamais devinés) ; 1 réponse juste (1/2, police shadows) a été lue 1/3 et comptée fausse : le modèle était sûr, la règle ne peut pas le voir sans une seconde lecture. Gain estimé : **+1** (C2 +0,5 pour la lecture d'écriture manuscrite hors connexion sur le PC, C4 +0,5 pour le corrigé modifiable et la trace), score 62. Non vérifié : vraies copies, téléphone, QCM.
 
 ### Gain total visé
 Si I1 à I10 sont faits : **environ 88 à 92 / 100.** Les derniers points se gagnent à la démonstration, préparée et répétée (C9), et avec de vrais essais (C8).
