@@ -7,6 +7,8 @@ $net = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
 $meta = "$env:WINDIR\System32\WinMetadata"
 $root = $PSScriptRoot
 $icon = Join-Path $root 'Dabord.ico'
+# L'application combinee Dabord + Relais porte le logo Relais (design/logo.svg).
+if (Test-Path (Join-Path $root 'Dabord-Relais.ico')) { $icon = Join-Path $root 'Dabord-Relais.ico' }
 
 if (-not (Test-Path $icon)) {
     # Une coche jaune neon sur un carre bleu electrique.

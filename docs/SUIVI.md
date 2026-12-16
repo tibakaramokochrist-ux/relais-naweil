@@ -273,6 +273,13 @@ Demande de l'équipe : fusionner les deux applications. Relais corrige les feuil
 
 **Nouveau dépôt (16/12/2026)** : à la demande de l'équipe, l'application fusionnée est envoyée dans un nouveau dépôt **privé**, `tibakaramokochrist-ux/dabord-relais` (même historique). L'ancien dépôt `relais-naweil` est gardé tel quel, sans ces derniers enregistrements.
 
+### 16/12/2026 — Nouvelle icône de l'application
+
+**Ajouté** : `dabord/Dabord-Relais.ico`, fabriqué à partir du logo Relais du projet (`design/sorties/logo-tuile.png`, tiré de `design/logo.svg`), en 10 tailles de 16 à 256 pixels.
+**Modifié** : `dabord/build.ps1` prend cette icône quand elle existe. L'exécutable, la fenêtre et l'icône près de l'horloge la reprennent. `Dabord.ico` (la coche jaune de Dabord) reste pour le Dabord d'origine.
+**Vérifié** : planche des 10 tailles lisible, icône lue dans `Dabord-Relais.exe`, tests : 1 332 759 vérifications, 0 échec.
+**Pas vérifié** : l'Explorateur de Windows peut garder l'ancienne icône en mémoire un moment.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
