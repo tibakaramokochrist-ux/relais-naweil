@@ -2,8 +2,8 @@
 
 1. Photo du sujet      -> questions + corrigé proposé, dans un fichier JSON modifiable.
 2. Le professeur relit ce fichier, le corrige si besoin, puis le valide (commande « valider »).
-3. Photo de chaque copie -> transcription complète, puis réponses rangées question par
-   question (deux passages : l'image, puis le texte seul).
+3. Photo de chaque copie -> transcription complète, puis réponses rangées par leur
+   étiquette en code (le modèle ne relit le texte que si la copie n'a aucune étiquette).
 4. Comparaison par le calcul : 3/4 = 6/8 = 0,75 (jamais par le texte).
 5. Une réponse illisible ou ambiguë va « à vérifier par le professeur » : jamais devinée.
 
@@ -29,6 +29,7 @@ import sys
 import time
 import unicodedata
 from fractions import Fraction
+from functools import lru_cache
 from math import gcd
 from pathlib import Path
 from statistics import median
@@ -67,7 +68,8 @@ Règles :
 
 TRANSCRIPTION_COPIE = """Recopie exactement tout le texte écrit sur cette copie d'élève,
 ligne par ligne, sans rien corriger, sans rien calculer et sans rien ajouter.
-Garde les numéros écrits par l'élève (« Ex 1 », « a) », « b) »...)."""
+Garde les étiquettes exactement comme l'élève les écrit (« Ex 1 », « Exp 2 », « Exo 3 »,
+« Exercice 2 », « 4. », « a) », « b) »...), une ligne par élément écrit."""
 
 
 def consigne_relecture(sujet: dict, transcription: str) -> str:
@@ -465,27 +467,160 @@ def reponses_lues(data, sujet: dict) -> dict[str, str]:
     return {"eleve": eleve, "reponses": lues}
 
 
+# ---------------------------------------------------------------- étiquettes
+
+MOT_EXERCICE = r"(?:exercices?|exo|exp|ex)"
+
+
+@lru_cache(maxsize=2)
+def _motif_etiquettes(accepte_num: bool) -> re.Pattern[str]:
+    """Les étiquettes qu'un élève écrit devant une réponse.
+
+    « Ex 2 », « Exp 2 : », « Exo n°2 », « Exercice 2. », « 1a) », « b) », et — quand le
+    sujet est numéroté 1, 2, 3... — « 4. » ou « 4) ». « Explique » ne suffit pas : un
+    nombre doit suivre le mot, sinon ce n'est pas une étiquette.
+    """
+    motif = (
+        r"(?P<ex>\b" + MOT_EXERCICE + r"\s*[.:]?\s*n?\s*°?\s*(?P<num>\d{1,2})"
+        r"(?:\s*[).:-]\s*|\s+)?(?P<part>[a-h])?(?![a-z0-9]))"
+        r"|(?P<num_part>(?<![\w])(?P<np_num>\d{1,2})\s*(?P<np_part>[a-h])\s*[).:]\s)"
+        r"|(?P<part_seule>(?<![\w])(?P<ps>[a-h])\s*[).:]\s)"
+    )
+    if accepte_num:
+        motif += r"|(?P<num_seul>^\s*(?P<ns>\d{1,2})\s*[).]\s)"
+    return re.compile(motif, re.I)
+
+
+def _cle_de_marque(m: re.Match, courant: str) -> str | None:
+    """L'étiquette de papier (« 1a », « 2 »...) d'une marque trouvée dans le texte."""
+    g = m.groupdict()
+    if g.get("num") is not None:
+        return g["num"] + (g.get("part") or "").lower()
+    if g.get("np_num") is not None:
+        return g["np_num"] + g["np_part"].lower()
+    if g.get("ns") is not None:
+        return g["ns"]
+    if g.get("ps") is not None:
+        return courant + g["ps"].lower() if courant else None
+    return None
+
+
+def segments_etiquetes(transcription: str, accepte_num: bool) -> list[tuple[str, str]]:
+    """Découpe la transcription en (étiquette, texte), dans l'ordre du papier.
+
+    Une ligne sans étiquette (« et 3 x 3 = 9 ») continue le morceau précédent. Une partie
+    seule (« b) ... ») reprend le numéro d'exercice de la ligne d'avant, comme un lecteur.
+    """
+    motif = _motif_etiquettes(accepte_num)
+    morceaux: list[tuple[str, str]] = []
+    courant = ""
+    for brute in transcription.splitlines():
+        ligne = brute.strip().lstrip("-*•·").strip()
+        if not ligne or ligne.startswith("```"):
+            continue
+        marques: list[tuple[int, int, str]] = []
+        for m in motif.finditer(ligne):
+            cle = _cle_de_marque(m, courant)
+            if cle is None:  # « 4. » sur un sujet à parties : ce n'est pas une étiquette
+                continue
+            courant = re.match(r"\d+", cle).group(0)  # type: ignore[union-attr]
+            marques.append((m.start(), m.end(), cle))
+        if not marques:
+            if morceaux:  # suite de la réponse précédente
+                morceaux[-1] = (morceaux[-1][0], (morceaux[-1][1] + " " + ligne).strip())
+            continue
+        avant = ligne[:marques[0][0]].strip()
+        if avant and morceaux:
+            morceaux[-1] = (morceaux[-1][0], (morceaux[-1][1] + " " + avant).strip())
+        for i, (_debut, fin, cle) in enumerate(marques):
+            fin_texte = marques[i + 1][0] if i + 1 < len(marques) else len(ligne)
+            texte = ligne[fin:fin_texte].strip()
+            morceaux.append((cle, re.sub(r"^[).:\]\s]+", "", texte)))
+    return morceaux
+
+
+def etiquette_du_texte(texte: str, defaut: str) -> str:
+    """L'étiquette du papier pour une question du sujet (« 1a », « 2 »...)."""
+    t = nettoyer(texte or "")
+    m = re.search(r"\b" + MOT_EXERCICE + r"\s*[.:]?\s*n?\s*°?\s*(\d{1,2})", t, re.I)
+    if not m:
+        return _cle_numero(defaut)
+    part = ""
+    m2 = re.search(r"\b([a-h])\)", t[m.end():], re.I)  # « Exercice 1. Calcule : a) ... »
+    if m2:
+        part = m2.group(1).lower()
+    return m.group(1) + part
+
+
+def cles_du_sujet(sujet: dict) -> dict[str, str]:
+    """Étiquette de papier -> numéro de question. Une étiquette en double reste ambiguë."""
+    vues: dict[str, list[str]] = {}
+    for q in sujet["questions"]:
+        vues.setdefault(etiquette_du_texte(q.get("texte", ""), q["n"]), []).append(q["n"])
+    return {cle: ns[0] for cle, ns in vues.items() if len(ns) == 1}
+
+
+def aligner_par_etiquettes(transcription: str, sujet: dict) -> dict[str, str] | None:
+    """Range les réponses par leur étiquette, en code : instantané, et ça ne décale pas.
+
+    Renvoie None s'il n'y a aucune étiquette exploitable : le modèle relit alors le texte.
+    Une étiquette absente donne « ILLISIBLE » pour cette question seule, jamais un décalage.
+    """
+    cles = cles_du_sujet(sujet)
+    if not cles:
+        return None
+    accepte_num = all(c.isdigit() for c in cles)
+    rep: dict[str, str] = {}
+    for cle, texte in segments_etiquetes(transcription, accepte_num):
+        n = cles.get(cle)
+        if n and texte:
+            rep[n] = nettoyer(texte)  # le dernier morceau est la réponse finale
+    if not rep:
+        return None
+    return {q["n"]: rep.get(q["n"], "ILLISIBLE") for q in sujet["questions"]}
+
+
+def nom_depuis_transcription(transcription: str) -> str:
+    """« Élève A - 6e B » en tête de copie, quand le modèle le recopie."""
+    for ligne in transcription.splitlines()[:4]:
+        m = re.search(r"(?:élève|eleve|nom)\s*[:\-]?\s*(.+)", ligne, re.I)
+        if m:
+            return m.group(1).strip(" .:-")
+    return ""
+
+
 def lire_copie(image: str | Path, sujet: dict, moteur: "Moteur") -> dict:
-    """Deux passages : (1) transcrire la copie, (2) aligner les réponses sur le texte.
+    """Un passage (transcription), puis le rangement par étiquette en code.
 
     Le premier passage est le point fort du modèle (essai 5 : 142/144 caractères justes).
-    Le second ne voit plus l'image : il ne peut pas sauter une ligne sans que la liste
-    n'ait plus le bon nombre d'éléments, et ce cas est signalé « à vérifier ».
+    Le rangement par étiquette est du calcul : il ne peut ni inventer ni décaler, et une
+    étiquette absente donne « à vérifier » pour cette question seulement. Le modèle ne
+    relit le texte (2e passage, ~13 s de plus) que si la copie n'a aucune étiquette.
     """
     transcription, s1, _ = moteur.lire(image, TRANSCRIPTION_COPIE, max_mots=600)
-    consigne = consigne_relecture(sujet, transcription)
-    brut, s2, _ = moteur.lire_texte(consigne, max_mots=700)
-    data = extraire_json(brut)
-    if data is None:
-        rappel = consigne + "\nTa réponse précédente n'était pas du JSON valide. Recommence, JSON seulement."
-        brut2, s3, _ = moteur.lire_texte(rappel, max_mots=700)
-        s2 += s3
-        brut = brut2
+    secondes, brut, passages = s1, "", 1
+    lues = aligner_par_etiquettes(transcription, sujet)
+    methode = "etiquettes"
+    if lues is None:  # aucune étiquette : secours par le modèle, sur le texte seul
+        methode, passages = "modele", 2
+        consigne = consigne_relecture(sujet, transcription)
+        brut, s2, _ = moteur.lire_texte(consigne, max_mots=700)
+        secondes += s2
         data = extraire_json(brut)
-    if data is None:
-        raise ValueError("Le modèle n'a pas répondu en JSON. Réponse brute :\n" + brut)
-    lues = reponses_lues(data, sujet)
-    return {**lues, "transcription": transcription, "secondes": s1 + s2, "lu_brut": brut}
+        if data is None:
+            rappel = consigne + "\nTa réponse précédente n'était pas du JSON valide. Recommence, JSON seulement."
+            brut2, s3, _ = moteur.lire_texte(rappel, max_mots=700)
+            secondes += s3
+            brut = brut2
+            data = extraire_json(brut)
+        if data is None:
+            raise ValueError("Le modèle n'a pas répondu en JSON. Réponse brute :\n" + brut)
+        lues = reponses_lues(data, sujet)["reponses"]
+    eleve = nom_depuis_transcription(transcription)
+    if not eleve and brut:
+        eleve = reponses_lues(extraire_json(brut) or {}, sujet)["eleve"]
+    return {"eleve": eleve, "reponses": lues, "transcription": transcription,
+            "secondes": secondes, "passages": passages, "methode": methode, "lu_brut": brut}
 
 
 def corriger(sujet: dict, reponses: dict[str, str]) -> dict:
@@ -611,6 +746,8 @@ def commande_copies(args) -> None:
                 "eleve": lecture.get("eleve", ""),
                 "secondes": round(lecture["secondes"], 1),
                 "secondes_totales": round(total, 1),
+                "passages": lecture.get("passages", 1),
+                "methode": lecture.get("methode", ""),
                 "transcription": lecture.get("transcription", ""),
                 **copie,
                 "lu_brut": lecture["lu_brut"],
@@ -734,9 +871,47 @@ def commande_autotest(_args) -> None:
         if obtenu != voulu:
             fautes += 1
             print(f"  FAUX  verifier_sujet({sujet!r}) : {obtenu} problème(s), attendu {voulu}")
-    total = len(CAS) + 2 + len(json_cas) + len(reponses_cas) + len(sujets_cas)
+    sujet_etiq = {"questions": [
+        {"n": "1", "texte": "Exercice 1. Calcule : a) 3/4 + 1/8", "reponse": "7/8"},
+        {"n": "2", "texte": "Exercice 1. b) 2/3 - 1/6", "reponse": "1/2"},
+        {"n": "3", "texte": "Exercice 2. Simplifie la fraction 12/18.", "reponse": "2/3"},
+        {"n": "4", "texte": "Exercice 3. Range : 2/5 ; 1/2 ; 3/10.", "reponse": "3/10 ; 2/5 ; 1/2"},
+        {"n": "5", "texte": "Exercice 4. Awa donne 3/8 de 24 mangues.", "reponse": "9 mangues"},
+        {"n": "6", "texte": "Exercice 5. 3/4 en décimal.", "reponse": "0,75"},
+    ]}
+    etiq_cas = [
+        ("Ex 1 a) 3/4 + 1/8 = 7/8\nb) 2/3 - 1/6 = 1/2\nEx 2 12/18 = 2/3\n"
+         "Ex 3 3/10 ; 2/5 ; 1/2\nEx 4 9 mangues\nEx 5 0,75", ["juste"] * 6),
+        # Ligne perdue : la réponse 3 manque, les suivantes ne doivent PAS glisser.
+        ("Ex 1 a) 7/8\nb) 1/2\nEx 3 3/10 ; 2/5 ; 1/2\nEx 4 9 mangues\nEx 5 0,75",
+         ["juste", "juste", "a_verifier", "juste", "juste", "juste"]),
+        # « Exp » et « Exo » doivent être reconnus (5 réponses perdues avec Qwen, dit l'équipe).
+        ("Ex 1 a) 7/8\nb) 1/2\nExp 2 12/18 = 2/3\nExo 3 3/10 ; 2/5 ; 1/2\n"
+         "Exercice 4. 9 mangues\nEx 5 0,75", ["juste"] * 6),
+    ]
+    for transcription, voulus in etiq_cas:
+        rep = aligner_par_etiquettes(transcription, sujet_etiq)
+        obtenu = [etat(rep[q["n"]], q["reponse"]) for q in sujet_etiq["questions"]] if rep else []
+        if obtenu != voulus:
+            fautes += 1
+            print(f"  FAUX  alignement : {obtenu}, attendu {voulus}")
+    if aligner_par_etiquettes("7/8\n1/2\n2/3", sujet_etiq) is not None:
+        fautes += 1
+        print("  FAUX  sans étiquette : l'alignement devrait rendre la main au modèle")
+    sujet_num = {"questions": [{"n": "1", "texte": "Question 1.", "reponse": "A"},
+                               {"n": "2", "texte": "Question 2.", "reponse": "B"}]}
+    rep = aligner_par_etiquettes("1) A\n2) B", sujet_num)
+    if not rep or [rep["1"], rep["2"]] != ["A", "B"]:
+        fautes += 1
+        print(f"  FAUX  étiquettes numériques : {rep!r}")
+    rep = aligner_par_etiquettes("Ex 2 2/3\nEx 2 9/9", sujet_etiq)
+    if not rep or rep["3"] != "9/9":
+        fautes += 1
+        print(f"  FAUX  étiquette en double : {rep!r}")
+    total = (len(CAS) + 2 + len(json_cas) + len(reponses_cas) + len(sujets_cas)
+             + len(etiq_cas) + 3)
     print(f"{total - fautes}/{total} règles justes "
-          "(comparaison, JSON, alignement et validation du corrigé)")
+          "(comparaison, JSON, alignement par étiquette et validation du corrigé)")
     if fautes:
         raise SystemExit(1)
 

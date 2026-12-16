@@ -130,6 +130,8 @@ def main() -> None:
                 "eleve": lecture.get("eleve", ""),
                 "secondes": round(lecture["secondes"], 1),
                 "secondes_totales": round(secondes, 1),
+                "passages": lecture.get("passages", 1),
+                "methode": lecture.get("methode", ""),
                 "transcription": lecture.get("transcription", ""),
                 "lectures_justes": lectures_justes,
                 "sur": len(lignes),
@@ -160,12 +162,15 @@ def main() -> None:
     resume = {
         "_": ("Images SYNTHÉTIQUES (polices manuscrites), aucun vrai élève. "
               "Ne pas présenter ces chiffres comme une mesure sur de vraies copies."),
-        "methode": ("Deux passages par copie : transcription de l'image, puis relecture "
-                    "du texte seul pour aligner les réponses sur les questions."),
+        "methode": ("Un passage (transcription de l'image), puis alignement des réponses "
+                    "par leur étiquette en code ; le modèle relit le texte seul seulement "
+                    "si la copie n'a aucune étiquette."),
         "date": time.strftime("%d/%m/%Y %H:%M"),
         "modele": f"{args.modele} ({moteur.materiel})",
         "images_demandees": len(args.images),
         "copies_lues": len(lues),
+        "copies_par_etiquettes": sum(r.get("methode") == "etiquettes" for r in lues),
+        "copies_par_modele": sum(r.get("methode") == "modele" for r in lues),
         "secondes_chargement": round(moteur.duree_chargement, 1),
         "secondes_mediane_copie": round(median(r["secondes"] for r in lues), 1) if lues else None,
         "secondes_totales": round(duree, 1),

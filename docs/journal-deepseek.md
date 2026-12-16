@@ -172,3 +172,89 @@ hors connexion sur le PC, C4 +0,5 pour le corrigé modifiable et la trace), scor
 Le « sur le téléphone » de C2 et l'écran de correction de C4 manquent encore ; c'est
 pourquoi le gain est plafonné à +1, pas aux +4,5 de la fiche.
 
+### 16/12/2026 — I16b : ranger les réponses par étiquette, en code (≈ 10 s de moins par copie)
+
+Idée reçue de l'équipe : le 2ᵉ passage (le modèle relit son propre texte) peut être remplacé
+par du code, **gratuit et instantané** : chaque réponse est retrouvée par son étiquette
+(« Ex 2 », « Exp 2 », « Exo 2 », « Exercice 2 », « 2 »), et un alignement en code ne peut
+ni inventer ni décaler. Le modèle ne relit le texte qu'en **secours**, si la copie n'a
+aucune étiquette.
+
+**Pourquoi je n'ai pas réutilisé `finales()` tel quel** : dans `correcteur/essais/essai_lecteur.py`
+(branche `main`), `PREFIXES` est écrit pour l'essai 5 seulement (`"1a"`, `"1b"`, `"2"`…`"5"`,
+motif `ex` uniquement) et la fonction ne garde que le **premier** nombre trouvé — elle
+lirait le rangement `3/10 ; 2/5 ; 1/2` comme `3/10`. J'ai donc repris **l'idée**, pas la
+fonction : une version générale, dans ma chaîne.
+
+**Ajouté**
+
+- `lecteur_chaine.py` : `segments_etiquetes` (découpe la transcription par étiquette),
+  `etiquette_du_texte` / `cles_du_sujet` (étiquette du papier → question, lue dans l'énoncé),
+  `aligner_par_etiquettes`, `nom_depuis_transcription`.
+  - étiquettes reconnues : `Ex`, `Exp`, `Exo`, `Exercice`, avec ou sans espace, `n°`, `.`,
+    `:` ; `1a)` ; une partie seule (`b)`) reprend le numéro d'exercice de la ligne d'avant ;
+  - les étiquettes purement numériques (`4.`, `4)`) ne sont acceptées que si le sujet est
+    numéroté 1, 2, 3… (sinon « 3. Elle donne 9 mangues. » serait pris pour une étiquette) ;
+  - une étiquette absente donne `ILLISIBLE` **pour cette question seulement** : jamais de
+    décalage ;
+  - étiquette en double : c'est le dernier morceau qui est gardé (la réponse finale) ;
+  - aucune étiquette : `None`, et le modèle relit le texte comme avant.
+- `passages` et `methode` (`etiquettes` ou `modele`) dans le JSON de chaque copie et dans
+  le résumé de l'essai (`copies_par_etiquettes`, `copies_par_modele`).
+
+**Modifié**
+
+- `lire_copie` : un seul appel au modèle (la transcription), puis l'alignement en code ;
+  le 2ᵉ passage n'est appelé que si l'alignement rend la main.
+- La consigne de transcription demande maintenant de **garder les étiquettes telles quelles**
+  (« Exp 2 », « Exo 3 »...).
+- `autotest` : **55/55** (contre 49), avec la ligne perdue, `Exp`/`Exo`, les étiquettes
+  numériques, l'étiquette en double et la copie sans aucune étiquette.
+- `docs/STRATEGIE-100.md` : résultat de I16 mis à jour (même score).
+
+**Retiré** : rien.
+
+**Vérifié (mêmes 6 copies synthétiques, même sujet validé)**
+
+- **5/6 notes justes**, **34/36** questions d'accord (33 avant), **1** « à vérifier » (2 avant),
+  **0 réponse fausse comptée juste**, 1 réponse juste comptée fausse (`1/2` lu `1/3`,
+  erreur de transcription que l'alignement ne peut pas voir : il range, il ne relit pas).
+- **6/6 copies rangées par étiquette**, 0 secours par le modèle.
+- Médiane **17,2 s/copie** (min 13,1 s, max 23,2 s) contre 26,9 s avant : **−9,7 s par copie**,
+  soit **128 s au lieu de 183 s** pour 6 copies. Le chargement (23 s) ne change pas.
+- Le secours a été **provoqué** (alignement neutralisé sur une copie) : `methode: modele`,
+  2 passages, 23,6 s, note 5/6 — le rangement incomplet va « à vérifier », pas décalé.
+- Contrôle hors modèle : sur les transcriptions déjà enregistrées, l'alignement par
+  étiquette redonne **exactement** les mêmes notes que la relecture par le modèle.
+
+**Pas vérifié**
+
+- Une **vraie écriture** : les étiquettes d'une vraie copie peuvent être mal transcrites
+  (« Ex 2 » reste « Ex 2 », mais un « 12/18 » peut devenir « 1.2 »). C'est le prochain
+  essai à faire, avec de vraies feuilles.
+- Le **QCM** : les étiquettes numériques sont testées à l'autotest, mais aucune copie QCM
+  n'existe.
+- Le téléphone, comme avant.
+
+**Note honnête sur le score** : pas de point de plus (le barème ne récompense pas la vitesse),
+score **62/100**. Mais 10 s de moins par copie, c'est une classe de 80 corrigée en 23 min
+au lieu de 36, et surtout moins de risque de décalage en démonstration.
+
+**Message de l'équipe, transmis à Claude (hors de ma branche)**
+
+> Son 2ᵉ passage demande au modèle de relire son propre texte. On peut le remplacer par du
+> code, gratuit et instantané : la fonction `finales()` de `correcteur/essais/essai_lecteur.py`
+> retrouve chaque réponse par son étiquette, et elle ne peut ni inventer ni décaler.
+> Chaîne conseillée : 1ᵉʳ passage, la transcription ; alignement par étiquette en code
+> (`Ex 2`, `Exp 2`, `Exo 2`, `Exercice 2`, `2`, `2.)`) ; une étiquette absente donne
+> « à vérifier » pour cette question seulement ; 2ᵉ passage par le modèle seulement en
+> secours, si la copie n'a aucune étiquette. Attention : le code ne reconnaît pas encore
+> « Exp » (5 réponses perdues avec Qwen) — il faut élargir l'expression avant de le réutiliser.
+
+À faire côté `main` (je ne touche pas à `essai_lecteur.py`) : élargir `PREFIXES` à
+`ex|exp|exo|exercice` et aux étiquettes dynamiques au lieu de `"1a"`…`"5"`, et ne pas
+réduire une réponse au premier nombre (le rangement et « 9 mangues » en ont besoin).
+La version générale est dans `lecteur_chaine.py` (`_motif_etiquettes`, `segments_etiquetes`,
+`aligner_par_etiquettes`) : elle peut être recopiée telle quelle.
+
+
