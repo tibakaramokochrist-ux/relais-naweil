@@ -1,0 +1,314 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Media;
+
+namespace Dabord
+{
+    // La page « Classe » : la partie Relais de l'enseignant, dans la même fenêtre que Dabord.
+    // Corriger les copies à la caméra, voir ce que la classe maîtrise et la vraie cause des erreurs,
+    // puis envoyer à chaque élève son paquet, qui devient du temps de rattrapage dans son Dabord.
+    partial class Fenetre
+    {
+        const int PageClasse = 5;
+
+        string classeChoisie, sujetChoisi;
+        bool occupe;
+        int pret = -1; // -1 : pas encore vérifié, 0 : à préparer, 1 : prêt
+        string travail = "";
+        bool travailErreur;
+        List<string> scenarios;
+
+        /// <summary>
+        /// Fait un travail long sans figer la fenêtre. L'action renvoie le message à afficher à la fin
+        /// (commençant par « ! » si c'est un échec) ; elle peut annoncer ses étapes.
+        /// </summary>
+        void Travailler(string message, Func<Action<string>, string> action, Action fin)
+        {
+            if (occupe) return;
+            occupe = true; travail = message; travailErreur = false;
+            if (page == PageClasse) Dessiner();
+            Action<string> etape = t => Dispatcher.BeginInvoke(new Action(() => { travail = t; if (page == PageClasse) Dessiner(); }));
+            Task.Run(() => action(etape)).ContinueWith(t => Dispatcher.BeginInvoke(new Action(() =>
+            {
+                occupe = false;
+                string r = t.Exception != null ? "!" + t.Exception.GetBaseException().Message : t.Result ?? "";
+                travailErreur = r.StartsWith("!", StringComparison.Ordinal);
+                travail = r.TrimStart('!');
+                if (fin != null) fin();
+                if (page == PageClasse) Dessiner();
+            })));
+        }
+
+        void VerifierCorrecteur()
+        {
+            Travailler("Je vérifie le correcteur…", e =>
+            {
+                bool ok = Correcteur.Pret();
+                if (ok) scenarios = Scenarios();
+                pret = ok ? 1 : 0;
+                return ok ? "" : "Le correcteur doit être préparé une fois sur ce PC avant de lire les copies.";
+            }, null);
+        }
+
+        static List<string> Scenarios()
+        {
+            try { return Correcteur.Script("crise.py --liste", 60000).Where(l => l.Length > 2 && char.IsDigit(l[0]) && l.Contains(' ')).ToList(); }
+            catch (InvalidOperationException) { return new List<string>(); }
+        }
+
+        void PreparerCorrecteur()
+        {
+            Travailler("Je prépare le correcteur…", e =>
+            {
+                string erreur = Correcteur.Preparer(e);
+                if (erreur != null) return "!" + erreur;
+                scenarios = Scenarios();
+                pret = 1;
+                return "Le correcteur est prêt. Il marche maintenant sans Internet.";
+            }, null);
+        }
+
+        static void Montrer(string chemin)
+        {
+            try { Process.Start(new ProcessStartInfo(chemin) { UseShellExecute = true }); }
+            catch (System.ComponentModel.Win32Exception) { }
+            catch (FileNotFoundException) { }
+        }
+
+        void CorrigerCamera()
+        {
+            string sujet = sujetChoisi;
+            string dossier = Path.Combine(Correcteur.Resultats, Path.GetFileNameWithoutExtension(sujet));
+            Travailler("La caméra s'ouvre. Passe les feuilles devant, une par une. Échap pour finir.", e =>
+            {
+                Correcteur.Script("scanner.py --evaluation \"" + sujet + "\" --camera 0 --sortie resultats", -1);
+                BilanClasse b = BilanClasse.Lire(dossier, Correcteur.Evaluations);
+                if (b == null || b.Eleves.Count == 0)
+                    return "!Aucune copie lue. Vérifie que la caméra est branchée et que les 4 carrés noirs des coins de la feuille sont visibles.";
+                e(b.Eleves.Count + " copies corrigées. Je prépare les paquets des élèves…");
+                Correcteur.Script("paquet.py --evaluation \"" + sujet + "\" --resultats \"" + Path.Combine(dossier, "resultats.json") + "\"");
+                return b.Eleves.Count + " copies corrigées, et un paquet prêt pour chaque élève.";
+            }, () => classeChoisie = dossier);
+        }
+
+        void PreparerPaquets(BilanClasse b)
+        {
+            Travailler("Je prépare les paquets des élèves…", e =>
+            {
+                Correcteur.Script("paquet.py --evaluation \"" + Path.Combine(Correcteur.Evaluations, b.Evaluation + ".json") + "\" --resultats \"" +
+                    Path.Combine(b.Dossier, "resultats.json") + "\" --classe \"" + b.Classe + "\"");
+                return "Un paquet est prêt pour chaque élève.";
+            }, null);
+        }
+
+        void ControleSuivant(BilanClasse b)
+        {
+            string sortie = Path.Combine(b.Dossier, "controle-suivant.json");
+            List<string> pourquoi = new List<string>();
+            Travailler("Je compose le contrôle suivant à partir des erreurs de la classe…", e =>
+            {
+                pourquoi.AddRange(Correcteur.Script("prochain_controle.py --evaluation \"" + Path.Combine(Correcteur.Evaluations, b.Evaluation + ".json") + "\" --resultats \"" +
+                    Path.Combine(b.Dossier, "resultats.json") + "\" --sortie \"" + sortie + "\""));
+                return "Le contrôle suivant est prêt : " + Path.ChangeExtension(sortie, ".sujet.pdf");
+            }, () =>
+            {
+                if (travailErreur) return;
+                Montrer(Path.ChangeExtension(sortie, ".sujet.pdf"));
+                string raisons = string.Join("\n", pourquoi.Where(l => l.StartsWith("  ", StringComparison.Ordinal)).Select(l => l.Trim()));
+                if (raisons != "") Question.Poser(this, "Pourquoi ces questions", "Le contrôle insiste sur les vraies causes de la classe :\n\n" + raisons, "OK");
+            });
+        }
+
+        static Brush CouleurPart(double part) { return part >= 0.7 ? Ui.Accent : part >= 0.4 ? Ui.Ambre : Ui.Alerte; }
+
+        static Grid Ligne(string nom, double part, Brush couleur, string detail, double largeurNom = 330)
+        {
+            TextBlock n = Ui.T(nom, 14.5), d = Ui.T(detail, 13.5, Ui.Gris);
+            n.Width = largeurNom; d.Width = 130; d.TextAlignment = TextAlignment.Right;
+            UIElement barre = Barre(part, couleur);
+            barre.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
+            return Ui.Colonnes(new double[] { 0, 1, 0 }, n.Marge(0, 0, 14, 0), barre, d.Marge(14, 0, 0, 0)).Marge(0, 5, 0, 5);
+        }
+
+        StackPanel MaClasse()
+        {
+            StackPanel p = Entete("Ma classe", "Corriger les copies à la caméra, comprendre la vraie cause des erreurs, envoyer à chaque élève son rattrapage.");
+            if (Correcteur.Racine == null)
+            {
+                p.Children.Add(Ui.Panneau(Ui.Pile(Sous("Le correcteur n'est pas là"),
+                    Ui.T("Cette page a besoin du dossier « correcteur » du projet Relais. Lance l'application depuis le dossier du projet.", 15, Ui.Gris))));
+                return p;
+            }
+            if (pret < 0 && !occupe) Dispatcher.BeginInvoke(new Action(VerifierCorrecteur));
+
+            List<string> classes = Correcteur.Classes();
+            if (classeChoisie == null || !classes.Contains(classeChoisie)) classeChoisie = classes.FirstOrDefault();
+            BilanClasse b = classeChoisie == null ? null : BilanClasse.Lire(classeChoisie, Correcteur.Evaluations);
+            List<string> sujets = Correcteur.Sujets();
+            if (sujetChoisi == null || !sujets.Contains(sujetChoisi))
+                sujetChoisi = sujets.FirstOrDefault(s => b != null && Path.GetFileNameWithoutExtension(s) == b.Evaluation) ?? sujets.FirstOrDefault();
+
+            if (classes.Count > 1)
+            {
+                WrapPanel choix = Ui.Suite();
+                foreach (string d in classes)
+                {
+                    string ici = d;
+                    BilanClasse x = BilanClasse.Lire(d, Correcteur.Evaluations);
+                    if (x != null) choix.Children.Add(Ui.Puce(x.Classe + " · " + x.Titre, "classe", d == classeChoisie, () => { classeChoisie = ici; sujetChoisi = null; Dessiner(); }));
+                }
+                p.Children.Add(choix.Marge(0, -6, 0, 16));
+            }
+
+            // Le grand panneau : la classe en un coup d'œil, et les gestes de l'enseignant.
+            StackPanel h = Ui.Pile();
+            if (b == null)
+            {
+                h.Children.Add(Ui.Titre("Aucune copie corrigée", 34, Ui.Blanc));
+                h.Children.Add(Ui.T("Imprime la feuille-réponse, fais-la remplir, puis passe les feuilles devant la caméra.", 15, Ui.Blanc).Marge(0, 8, 0, 0));
+            }
+            else
+            {
+                bool demo = b.Id.StartsWith("demo", StringComparison.OrdinalIgnoreCase);
+                h.Children.Add(Ui.T(b.Classe + " — " + b.Titre + (demo ? " — classe de démonstration, élèves inventés" : ""), 15, Ui.Blanc));
+                h.Children.Add(Ui.Titre(b.Eleves.Count + " copies, moyenne " + b.Moyenne.ToString("0.0", Temps.Fr) + "/20", 44, Ui.Blanc).Marge(0, 4, 0, 6));
+                if (b.SecondesParCopie > 0)
+                    h.Children.Add(Ui.T("Lues à la caméra en " + b.SecondesParCopie.ToString("0.0", Temps.Fr) + " s par copie, sans Internet.", 15, Ui.Blanc));
+                if (b.Causes.Count > 0)
+                {
+                    Compte c = b.Causes[0];
+                    h.Children.Add(Ui.T(c.Nombre + (c.Nombre > 1 ? " élèves bloquent" : " élève bloque") + " en réalité sur une notion de base :", 15, Ui.Blanc).Marge(0, 14, 0, 2));
+                    h.Children.Add(Ui.Titre(c.Nom, 28, Ui.Jaune));
+                }
+                if (b.AFaireVerifier > 0)
+                    h.Children.Add(Ui.T(b.AFaireVerifier + (b.AFaireVerifier > 1 ? " copies ont" : " copie a") + " une réponse peu lisible : à vérifier avant d'envoyer.", 14, Ui.Jaune).Marge(0, 8, 0, 0));
+            }
+            if (sujets.Count > 1)
+            {
+                WrapPanel s = Ui.Suite(Ui.T("Sujet à corriger :", 14, Ui.Blanc).Marge(0, 0, 10, 0));
+                foreach (string f in sujets)
+                {
+                    string ici = f;
+                    s.Children.Add(Ui.Puce(Path.GetFileNameWithoutExtension(f), "sujet", f == sujetChoisi, () => sujetChoisi = ici));
+                }
+                h.Children.Add(s.Marge(0, 18, 0, 0));
+            }
+            Button principal = pret == 0 ? Ui.Bouton("Préparer le correcteur", PreparerCorrecteur, "Fort") : Ui.Bouton("Corriger avec la caméra", CorrigerCamera, "Fort");
+            principal.IsEnabled = !occupe && pret >= 0 && (pret == 0 || sujetChoisi != null);
+            Button suivant = Ui.Bouton("Préparer le contrôle suivant", () => ControleSuivant(b));
+            suivant.IsEnabled = !occupe && pret == 1 && b != null && File.Exists(Path.Combine(Correcteur.Evaluations, b.Evaluation + ".json"));
+            string feuille = Path.Combine(Correcteur.Dossier, "feuille-fractions-6e.pdf");
+            Button papier = Ui.Bouton("Feuille-réponse à imprimer", () => Montrer(feuille));
+            papier.IsEnabled = File.Exists(feuille);
+            h.Children.Add(Ui.Suite(principal.Marge(0, 0, 10, 8), suivant.Marge(0, 0, 10, 8), papier.Marge(0, 0, 0, 8)).Marge(0, 18, 0, 0));
+            p.Children.Add(Ui.Electrique(h));
+
+            if (travail != "")
+            {
+                TextBlock g = Ui.Glyphe(occupe ? "" : travailErreur ? "" : "", 18, travailErreur ? Ui.Alerte : Ui.Accent);
+                p.Children.Add(Ui.Panneau(Ui.Colonnes(new double[] { 0, 1 }, g.Marge(0, 0, 14, 0), Ui.T(travail, 15, null, true)), 18).Marge(0, 16, 0, 0));
+            }
+            if (b == null || b.Eleves.Count == 0) return p;
+
+            // Les notes, et les vraies causes.
+            int max = Math.Max(1, b.Tranches.Max());
+            UniformGrid barres = new UniformGrid { Rows = 1, Height = 190 };
+            for (int i = 0; i < 5; i++)
+            {
+                TextBlock valeur = Ui.T(b.Tranches[i].ToString(), 13, Ui.Encre, true), nom = Ui.T(BilanClasse.NomsTranches[i], 13, Ui.Gris);
+                valeur.HorizontalAlignment = nom.HorizontalAlignment = HorizontalAlignment.Center;
+                Border colonne = new Border { Height = Math.Max(6, 120.0 * b.Tranches[i] / max), Width = 36, CornerRadius = new CornerRadius(10), Background = i < 2 ? Ui.Alerte : i == 2 ? Ui.Ambre : Ui.Bleu };
+                StackPanel col = Ui.Pile(valeur.Marge(0, 0, 0, 6), colonne, nom.Marge(0, 8, 0, 0));
+                col.VerticalAlignment = VerticalAlignment.Bottom;
+                barres.Children.Add(col);
+            }
+            StackPanel notes = Ui.Pile(Sous("Les notes").Marge(0, 0, 0, 2), Ui.T("Nombre d'élèves par note, sur 20.", 13.5, Ui.Gris), barres);
+
+            StackPanel causes = Ui.Pile(Sous("Les vraies causes").Marge(0, 0, 0, 2), Ui.T("Relais remonte de chaque erreur à la notion de base qui manque.", 13.5, Ui.Gris).Marge(0, 0, 0, 12));
+            if (b.Causes.Count == 0) causes.Children.Add(Ui.T(b.AvecPaquets ? "Aucune lacune nette dans cette classe." : "Prépare les paquets des élèves pour voir les causes.", 15, Ui.Gris));
+            foreach (Compte c in b.Causes.Take(3))
+            {
+                TextBlock n = Ui.Titre(c.Nombre.ToString(), 30, Ui.Accent);
+                n.Width = 52;
+                StackPanel t = Ui.Pile(Ui.T(c.Nom, 15.5, null, true));
+                if (c.Detail != "") t.Children.Add(Ui.T(c.Detail, 13.5, Ui.Gris).Marge(0, 2, 0, 0));
+                causes.Children.Add(Ui.Colonnes(new double[] { 0, 1 }, n.Haut(), t).Marge(0, 4, 0, 10));
+            }
+            int autres = b.Causes.Skip(3).Sum(c => c.Nombre);
+            if (autres > 0) causes.Children.Add(Ui.T("Et " + autres + (autres > 1 ? " autres élèves" : " autre élève") + " avec une cause différente : voir la liste plus bas.", 13.5, Ui.Gris).Marge(0, 2, 0, 0));
+            p.Children.Add(Ui.Colonnes(new double[] { 1, 1 }, Ui.Panneau(notes), Ui.Panneau(causes).Marge(16, 0, 0, 0)).Marge(0, 16, 0, 0));
+
+            // Ce que la classe maîtrise, notion par notion.
+            StackPanel carte = Ui.Pile(Sous("Ce que la classe maîtrise"));
+            foreach (Compte c in b.Notions) carte.Children.Add(Ligne(c.Nom, c.Part, CouleurPart(c.Part), c.Detail));
+            carte.Children.Add(Ui.T(b.AvecPaquets ? "Part des élèves pour qui la notion est acquise, d'après le diagnostic de chaque copie." : "Part de bonnes réponses sur les questions de chaque notion.", 13, Ui.Gris).Marge(0, 8, 0, 0));
+            p.Children.Add(Ui.Panneau(carte).Marge(0, 16, 0, 0));
+
+            if (b.Erreurs.Count > 0)
+            {
+                StackPanel idees = Ui.Pile(Sous("Les idées fausses repérées").Marge(0, 0, 0, 2), Ui.T("Chaque mauvaise réponse proposée trahit une idée fausse précise.", 13.5, Ui.Gris).Marge(0, 0, 0, 10));
+                foreach (Compte c in b.Erreurs) idees.Children.Add(Ligne(c.Nom, c.Part, Ui.Jaune, c.Nombre + (c.Nombre > 1 ? " élèves" : " élève"), 420));
+                p.Children.Add(Ui.Panneau(idees).Marge(0, 16, 0, 0));
+            }
+
+            // Transmettre : un petit fichier par élève, qui devient du temps de rattrapage dans son Dabord.
+            StackPanel envoi = Ui.Pile(Sous("Envoyer à chaque élève son rattrapage").Marge(0, 0, 0, 4));
+            if (!b.AvecPaquets)
+            {
+                envoi.Children.Add(Ui.T("Les paquets ne sont pas encore prêts.", 14.5, Ui.Gris).Marge(0, 0, 0, 12));
+                Button preparer = Ui.Bouton("Préparer les paquets", () => PreparerPaquets(b), "Fort");
+                preparer.IsEnabled = !occupe && pret == 1;
+                preparer.HorizontalAlignment = HorizontalAlignment.Left;
+                envoi.Children.Add(preparer);
+            }
+            else
+            {
+                double ko = b.Eleves.Where(x => x.Paquet != "").Average(x => x.Octets) / 1024.0;
+                envoi.Children.Add(Ui.T("Chaque élève reçoit un petit fichier (" + ko.ToString("0", Temps.Fr) + " Ko) : par clé USB, Bluetooth ou WhatsApp quand le réseau revient. " +
+                    "Il le glisse sur sa fenêtre : son rattrapage entre dans son programme, et ses distractions restent bloquées tant qu'il n'est pas fait. Sans ordinateur : les fiches papier.", 14, Ui.Gris).Marge(0, 0, 0, 12));
+                string dossierPaquets = Path.Combine(b.Dossier, "paquets"), fiches = Path.Combine(b.Dossier, "fiches-papier.pdf");
+                Button papiers = Ui.Bouton("Fiches papier (PDF)", () => Montrer(fiches));
+                papiers.IsEnabled = File.Exists(fiches);
+                envoi.Children.Add(Ui.Suite(Ui.Bouton("Ouvrir le dossier des paquets", () => Montrer(dossierPaquets)).Marge(0, 0, 10, 14), papiers.Marge(0, 0, 0, 14)));
+                foreach (EleveClasse x in b.Eleves)
+                {
+                    EleveClasse ici = x;
+                    TextBlock numero = Ui.T("Élève " + x.Numero, 15, null, true), note = Ui.T(x.Note + "/" + x.Sur, 15, BilanClasse.Sur20(x) < 10 ? Ui.Alerte : null, true);
+                    numero.Width = 110; note.Width = 70;
+                    StackPanel cause = Ui.Rang(Ui.T(x.Cause == "" ? "Aucune lacune nette" : (x.CauseCertaine ? "" : "piste : ") + x.Cause + (x.CauseClasse == "" ? "" : " (" + x.CauseClasse + ")"), 14.5, x.Cause == "" ? Ui.Gris : null));
+                    if (x.AVerifier > 0) cause.Children.Add(new Border { Background = Ui.Ambre, CornerRadius = new CornerRadius(9), Padding = new Thickness(9, 2, 9, 3), Margin = new Thickness(12, 0, 0, 0), Child = Ui.T("à vérifier", 12.5, Ui.Nuit, true) });
+                    Button voir = Ui.Bouton("Voir comme l'élève", () => ImporterPaquet(ici.Paquet), "Lien");
+                    voir.IsEnabled = x.Paquet != "";
+                    voir.ToolTip = "Ouvre le résultat de cet élève dans l'espace élève de ce PC.";
+                    envoi.Children.Add(Ui.Colonnes(new double[] { 0, 0, 1, 0 }, numero, note, cause, voir).Marge(0, 2, 0, 2));
+                }
+            }
+            p.Children.Add(Ui.Panneau(envoi).Marge(0, 16, 0, 0));
+
+            // La console de crise, pour le test surprise du jury.
+            StackPanel crise = Ui.Pile(Sous("Test surprise : la console de crise").Marge(0, 0, 0, 2),
+                Ui.T("Chaque scénario rejoue une panne sur la classe et montre ce que Relais garde.", 13.5, Ui.Gris).Marge(0, 0, 0, 12));
+            if (pret != 1 || scenarios == null || scenarios.Count == 0)
+                crise.Children.Add(Ui.T(pret == 1 ? "Aucun scénario trouvé." : "Prépare le correcteur pour lancer les scénarios.", 14.5, Ui.Gris));
+            else
+            {
+                WrapPanel s = Ui.Suite();
+                foreach (string l in scenarios)
+                {
+                    string numero = l.Substring(0, l.IndexOf(' ')), nom = l.Substring(l.IndexOf(' ') + 1);
+                    s.Children.Add(Ui.Bouton(numero + ". " + nom, () => Correcteur.Console("Relais - console de crise", "crise.py " + numero)).Marge(0, 0, 10, 10));
+                }
+                crise.Children.Add(s);
+            }
+            p.Children.Add(Ui.Panneau(crise).Marge(0, 16, 0, 0));
+            return p;
+        }
+    }
+}

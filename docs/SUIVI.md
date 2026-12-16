@@ -246,6 +246,31 @@ But : lire la photo de **n'importe quel sujet** et de **n'importe quelle copie m
 **Pas vérifié**
 - Aucune **vraie** copie d'élève. Une police manuscrite est plus régulière qu'une vraie écriture. Il faut 10 vraies copies, avec les noms cachés, pour savoir si ça marche vraiment.
 
+### 16/12/2026 — Une seule application : Relais dans Dabord (idée I14)
+
+Demande de l'équipe : fusionner les deux applications. Relais corrige les feuilles, analyse les erreurs et transmet les résultats ; Dabord organise le temps et fait les graphiques. Elles sont maintenant **une seule application**, `Dabord-Relais.exe`.
+
+**Ajouté**
+- `dabord/src/Classe.cs` : la lecture du bilan d'une classe à partir des fichiers du correcteur (`resultats.json` et paquets des élèves) : notes, vraies causes, notions maîtrisées, idées fausses, durée de lecture par copie. Aussi le lancement du correcteur Python sans terminal, et sa préparation une seule fois (`.venv` et bibliothèques).
+- `dabord/src/FenetreClasse.cs` : la page **Classe** du professeur, dans le menu de Dabord :
+  - correction à la caméra, puis paquets préparés tout seuls ;
+  - graphique des notes, vraies causes, carte des notions de la classe, idées fausses repérées ;
+  - envoi : dossier des paquets, fiches papier, et « Voir comme l'élève » qui ouvre le résultat dans l'espace élève ;
+  - contrôle suivant (le sujet PDF s'ouvre, avec la raison de chaque question) ;
+  - les 7 scénarios de la console de crise.
+- Page « Aujourd'hui » : une carte du dernier contrôle (note, vrai blocage, séances de rattrapage du jour), là où la correction et le temps se rejoignent.
+- Page « Progrès » : un graphique des notes des contrôles, à partir de deux contrôles reçus.
+- Tests : 35 vérifications de la page Classe. La classe de démonstration est comparée à un calcul fait à part en Python, et une classe sans paquets ni sujet est testée elle aussi.
+- `dabord/tests/Captures.cs` : mode `classe`, qui photographie la page en clair et en sombre.
+- `Dabord-Relais.exe` à la racine : l'application complète, à lancer en double-cliquant. Elle se refait avec `dabord\build.ps1 -Sortie ..\Dabord-Relais.exe`.
+
+**Retiré**
+- `LANCER-RELAIS.bat` et `outils/lancer.ps1` (le menu texte de la veille), et le lanceur graphique `Relais.exe` essayé le 15/12, qui n'a jamais été enregistré. Ils sont remplacés par la page Classe.
+
+**Vérifié** : fabrication, tests : 1 332 759 vérifications, 0 échec. Captures de la page Classe et de la carte « Aujourd'hui », en clair et en sombre. Commande du contrôle suivant essayée à la main.
+
+**Pas vérifié** : la correction à la caméra lancée depuis la page Classe (pas de feuilles imprimées ici), un autre PC.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
@@ -256,7 +281,8 @@ But : lire la photo de **n'importe quel sujet** et de **n'importe quelle copie m
 - [x] Dans Dabord : programme de la semaine adapté aux lacunes, et conseils de coach.
 - [x] Identité visuelle, mode clair et sombre (défi design).
 - [ ] Partage des données par QR code, puis Bluetooth.
-- [ ] Tableau de bord de l'enseignant (plan de classe du lendemain, binômes d'entraide).
+- [x] Tableau de bord de l'enseignant : page Classe dans Dabord-Relais (notes, vraies causes, notions, idées fausses, envoi).
+- [ ] Plan de classe du lendemain, binômes d'entraide.
 - [x] Console de crise et test d'équité crayon pâle / stylo foncé.
 - [ ] Langue africaine, calcul des coûts (matériel, photocopies).
 - [ ] Dabord : plusieurs élèves sur un même PC (aujourd'hui, un élève par compte Windows).

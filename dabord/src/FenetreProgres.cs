@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 
 namespace Dabord
@@ -31,6 +32,29 @@ namespace Dabord
         {
             Microsoft.Win32.OpenFileDialog o = new Microsoft.Win32.OpenFileDialog { Title = "Tes résultats de contrôle", Filter = "Résultats de contrôle|*.relais.json;*.json|Tous les fichiers|*.*" };
             if (o.ShowDialog(this) == true) ImporterPaquet(o.FileName);
+        }
+
+        /// <summary>
+        /// Sur la page « Aujourd'hui » : ce que le dernier contrôle a trouvé, et le rattrapage qui en découle dans la journée.
+        /// C'est le point où Relais (la correction) et Dabord (le temps) se rejoignent. Null si aucun contrôle n'a été reçu.
+        /// </summary>
+        UIElement CarteRelais(DateTime n)
+        {
+            Bilan b = m.D.Bilans.OrderBy(x => x.Date).LastOrDefault();
+            if (b == null) return null;
+            List<Tache> plan = m.D.Taches.Where(t => t.Cle.StartsWith(b.Evaluation + "/", StringComparison.Ordinal)).ToList();
+            int aujourdhui = plan.Count(t => !t.Finie && t.Date <= n.Date), faites = plan.Count(t => t.Finie), reste = plan.Count(t => !t.Finie);
+            string titre = b.Cause == "" ? "Aucune lacune nette, continue comme ça." : (b.CauseCertaine ? "Ton vrai blocage : " : "Piste à vérifier : ") + b.CauseNom + " (" + b.CauseClasse + ")";
+            string suite = aujourdhui > 1 ? aujourdhui + " séances de rattrapage sont dans ta journée. Les réseaux et les jeux restent bloqués tant qu'elles ne sont pas faites."
+                : aujourdhui == 1 ? "1 séance de rattrapage est dans ta journée. Les réseaux et les jeux restent bloqués tant qu'elle n'est pas faite."
+                : reste > 0 ? "Rien pour aujourd'hui. Prochaine séance de rattrapage : " + Temps.Jour(plan.Where(t => !t.Finie).Min(t => t.Pour)).ToString("dddd d MMMM", Temps.Fr) + "."
+                : plan.Count > 0 ? "Tout ton rattrapage est fait (" + faites + " séances). Bravo." : "";
+            StackPanel t1 = Ui.Pile(Ui.T("Dernier contrôle, " + b.Titre + " : " + b.Note + "/" + b.Sur, 14, Ui.Gris), Ui.Titre(titre, 21).Marge(0, 3, 0, 3));
+            if (suite != "") t1.Children.Add(Ui.T(suite, 14, Ui.Gris));
+            Button voir = Ui.Bouton("Voir mes progrès", () => Aller(1));
+            voir.VerticalAlignment = VerticalAlignment.Center;
+            TextBlock g = Ui.Glyphe("\uE9D9", 26, Ui.Accent);
+            return Ui.Panneau(Ui.Colonnes(new double[] { 0, 1, 0 }, g.Marge(0, 2, 18, 0).Haut(), t1, voir.Marge(18, 0, 0, 0)), 22).Marge(0, 16, 0, 0);
         }
 
         static Brush CouleurEtat(string etat) { return etat == "acquise" ? Ui.Accent : etat == "non acquise" ? Ui.Alerte : Ui.Ambre; }
@@ -118,10 +142,23 @@ namespace Dabord
             carte.Children.Add(Ui.T("La barre montre la probabilité que la notion soit acquise, d'après tes réponses.", 13, Ui.Gris).Marge(0, 8, 0, 0));
             p.Children.Add(Ui.Panneau(carte).Marge(0, 16, 0, 0));
 
-            // L'historique des notes.
+            // L'historique des notes, en graphique puis en liste.
             if (m.D.Bilans.Count > 1)
             {
                 StackPanel h = Ui.Pile(Sous("Tes contrôles"));
+                List<Bilan> suite = m.D.Bilans.OrderBy(x => x.Date).ToList();
+                UniformGrid barres = new UniformGrid { Rows = 1, Height = 170, Margin = new Thickness(0, 0, 0, 14) };
+                foreach (Bilan x in suite.Skip(Math.Max(0, suite.Count - 8)))
+                {
+                    double sur20 = 20.0 * x.Note / Math.Max(1, x.Sur);
+                    TextBlock valeur = Ui.T(x.Note + "/" + x.Sur, 13, Ui.Encre, true), nom = Ui.T(Temps.Jour(x.Date).ToString("d MMM", Temps.Fr), 13, Ui.Gris);
+                    valeur.HorizontalAlignment = nom.HorizontalAlignment = HorizontalAlignment.Center;
+                    StackPanel col = Ui.Pile(valeur.Marge(0, 0, 0, 6), new Border { Height = Math.Max(6, 110 * sur20 / 20), Width = 36, CornerRadius = new CornerRadius(10), Background = x == b ? Ui.Jaune : Ui.Bleu }, nom.Marge(0, 8, 0, 0));
+                    col.VerticalAlignment = VerticalAlignment.Bottom;
+                    col.ToolTip = x.Titre;
+                    barres.Children.Add(col);
+                }
+                h.Children.Add(barres);
                 foreach (Bilan x in m.D.Bilans.OrderByDescending(x => x.Date))
                     h.Children.Add(Ui.Colonnes(new double[] { 1, 0 }, Ui.T(x.Titre + ", " + Temps.Jour(x.Date).ToString("d MMMM", Temps.Fr), 15), Ui.T(x.Note + "/" + x.Sur, 15, null, true)).Marge(0, 4, 0, 4));
                 p.Children.Add(Ui.Panneau(h).Marge(0, 16, 0, 0));

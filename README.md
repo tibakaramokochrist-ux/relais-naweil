@@ -58,7 +58,7 @@ Un élève qui rate l'addition de fractions n'a souvent pas compris une notion p
 |---|---|---|---|
 | **Correcteur** | le professeur, sur un PC | Python, OpenCV (repères ArUco), NumPy, Pillow | [`correcteur/`](correcteur/) |
 | **Relais mobile** | professeur et élève, sur téléphone | Expo 58, React Native, Expo Router | [`mobile/`](mobile/) |
-| **Dabord, édition Relais** | l'élève, sur un PC Windows | C# 5, WPF, sans dépendance | [`dabord/`](dabord/) |
+| **Dabord, édition Relais** | **une seule application** pour l'élève (son temps, sa concentration, ses progrès) et le professeur (page « Classe » : correction, analyse, envoi), sur un PC Windows | C# 5, WPF, sans dépendance | [`dabord/`](dabord/) |
 
 Tout tourne **sur l'appareil**. Aucun service payant, aucune IA en ligne.
 
@@ -77,16 +77,20 @@ Tout tourne **sur l'appareil**. Aucun service payant, aucune IA en ligne.
 
 ## Démarrer
 
-**Il faut sur le PC :** Windows 10 ou 11, [Git](https://git-scm.com/download/win), [Python 3](https://www.python.org/downloads/) et [Node.js](https://nodejs.org/) (version LTS). Dabord se fabrique avec le compilateur déjà présent dans Windows.
+**En un clic :** double-cliquer sur **`Dabord-Relais.exe`**, à la racine du projet. C'est l'application complète :
+
+- côté élève : la journée, le programme, la concentration, le temps d'écran, et **Progrès** (la note, la vraie cause de l'erreur, le rattrapage déjà placé dans la journée) ;
+- côté professeur : la page **Classe**. On y corrige à la caméra, on voit les notes, les vraies causes, ce que la classe maîtrise et les idées fausses. On envoie à chaque élève son paquet de rattrapage, on prépare le contrôle suivant et on lance la console de crise.
+
+La classe de démonstration (6e B, élèves **inventés**) s'affiche tout de suite. Pour corriger avec la caméra, il faut une seule fois [Python 3](https://www.python.org/downloads/) et Internet : la page Classe propose « Préparer le correcteur », qui installe ses bibliothèques (environ 100 Mo). Ensuite, tout marche sans connexion.
 
 **Récupérer le projet** (après avoir accepté l'invitation GitHub) :
 
 ```powershell
 git clone https://github.com/tibakaramokochrist-ux/relais-naweil.git
 cd relais-naweil
+.\Dabord-Relais.exe
 ```
-
-**En un clic :** double-cliquer sur **`LANCER-RELAIS.bat`**. La première fois, il prépare tout seul le correcteur (Python et ses bibliothèques, environ 100 Mo) et fabrique Dabord-Relais, puis il affiche un menu : démonstration, correction par caméra, feuille à imprimer, application de l'élève, console de crise. Ensuite, il démarre directement. S'il manque Python, il propose de l'installer.
 
 Ou lancer chaque partie à la main :
 
@@ -105,7 +109,7 @@ Guide complet : [`correcteur/README.md`](correcteur/README.md).
 </details>
 
 <details>
-<summary><b>Application mobile</b></summary>
+<summary><b>Application mobile</b> (il faut <a href="https://nodejs.org/">Node.js</a> LTS)</summary>
 
 ```powershell
 cd mobile
@@ -121,7 +125,7 @@ Guide : [`mobile/README.md`](mobile/README.md).
 
 ```powershell
 cd dabord
-.\build.ps1             # fabrique Dabord-Relais.exe
+.\build.ps1 -Sortie ..\Dabord-Relais.exe   # refabrique l'application après un changement
 .\build.ps1 -Tests      # lance les tests
 ```
 </details>

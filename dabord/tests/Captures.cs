@@ -87,7 +87,7 @@ namespace Dabord
 
             bouton("Passer en clair").RaiseEvent(clic); Attendre(f, 300);
             Dire("passer en clair", !Ui.Sombre && new Stock(dossier).D.Reglages.Theme == "clair" && bouton("Passer en sombre") != null);
-            f.Aller(5); Attendre(f, 400);
+            f.Aller(6); Attendre(f, 400);
             Trouver<System.Windows.Controls.RadioButton>(f, r => (r.Content as string) == "Sombre").IsChecked = true; Attendre(f, 400);
             Dire("revenir en sombre depuis les réglages", Ui.Sombre);
             f.Aller(0); Attendre(f, 400);
@@ -320,7 +320,7 @@ namespace Dabord
                         fp.Show();
                         Photo(fp, Path.Combine(args[1], id + "-" + theme + "-0.png"));
                         fp.Aller(3); Photo(fp, Path.Combine(args[1], id + "-" + theme + "-2.png"));
-                        fp.Aller(5); Photo(fp, Path.Combine(args[1], id + "-" + theme + "-4.png"));
+                        fp.Aller(6); Photo(fp, Path.Combine(args[1], id + "-" + theme + "-4.png"));
                         fp.Close();
                     }
                 System.Diagnostics.Process.GetCurrentProcess().Kill();
@@ -348,6 +348,30 @@ namespace Dabord
                     sv.ScrollToEnd(); Attendre(fp, 300); Photo(fp, Path.Combine(args[1], "progres-3-" + theme + ".png"));
                 }
                 fp.Aller(0); Photo(fp, Path.Combine(args[1], "progres-4-aujourdhui-" + theme + ".png"));
+                System.Diagnostics.Process.GetCurrentProcess().Kill();
+            }
+            if (args[0] == "classe")
+            {
+                // classe <dossier des photos> [clair|sombre] : la page de l'enseignant, sur la classe de démonstration.
+                string theme = args.Length > 2 ? args[2] : "sombre";
+                Ui.Choisir(theme);
+                new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+                Stock sc = new Stock(Path.Combine(args[1], "donnees-" + Guid.NewGuid().ToString("N")));
+                sc.D.Reglages.Theme = theme;
+                Moteur mc = new Moteur(sc);
+                Fenetre fc = new Fenetre(mc) { WindowStartupLocation = WindowStartupLocation.Manual, Left = -6000, Top = 0, ShowInTaskbar = false, ShowActivated = false, Width = 1220, Height = 900 };
+                fc.Show();
+                fc.Aller(5); Attendre(fc, 9000); Photo(fc, Path.Combine(args[1], "classe-1-" + theme + ".png"));
+                System.Windows.Controls.ScrollViewer sv = Trouver<System.Windows.Controls.ScrollViewer>(fc, v => v.ScrollableHeight > 0);
+                if (sv != null)
+                    for (int i = 1; i <= 3; i++) { sv.ScrollToVerticalOffset(sv.ScrollableHeight * i / 3); Attendre(fc, 300); Photo(fc, Path.Combine(args[1], "classe-" + (i + 1) + "-" + theme + ".png")); }
+                // Un élève reçoit son paquet : la carte Relais apparaît dans sa journée.
+                Paquet.Importer(mc.D, File.ReadAllText(Path.Combine(Correcteur.Resultats, @"demo-6eB\paquets\001.relais.json")), DateTime.Now);
+                mc.Noter();
+                fc.Aller(0); Attendre(fc, 300);
+                sv = Trouver<System.Windows.Controls.ScrollViewer>(fc, v => true);
+                if (sv != null) sv.ScrollToTop();
+                Photo(fc, Path.Combine(args[1], "classe-5-aujourdhui-" + theme + ".png"));
                 System.Diagnostics.Process.GetCurrentProcess().Kill();
             }
             if (args[0] == "focus") { Focus(args[1], args[2]); return; }
