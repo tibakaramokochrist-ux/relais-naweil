@@ -280,6 +280,31 @@ Demande de l'équipe : fusionner les deux applications. Relais corrige les feuil
 **Vérifié** : planche des 10 tailles lisible, icône lue dans `Dabord-Relais.exe`, tests : 1 332 759 vérifications, 0 échec.
 **Pas vérifié** : l'Explorateur de Windows peut garder l'ancienne icône en mémoire un moment.
 
+### 16/12/2026 — Devoirs d'entraînement personnalisés et mini-interrogation (idée I15)
+
+Demande de l'équipe : des devoirs d'entraînement réalistes, présentés comme les devoirs de lycée qu'elle a montrés en exemple, et une mini-feuille pour les interrogations.
+
+**Ajouté**
+- `correcteur/devoirs.py` : pour chaque élève, un devoir d'entraînement sur 20 points, avec son corrigé en dernière page :
+  - en-tête : établissement à remplir, année scolaire, classe, durée, matière encadrée, numéro de l'élève ;
+  - exercice 1 : vrai ou faux, en tableau ;
+  - exercice 2 : tableau à choix A, B ou C ;
+  - exercice 3 : relier, avec une réponse en trop ;
+  - exercice 4 : situation tirée du rattrapage.
+  Il vise les notions non acquises, en commençant par la vraie cause. Un élève sans lacune reçoit un devoir d'approfondissement. Le corrigé explique l'idée fausse derrière chaque mauvaise réponse.
+- Une **interrogation écrite** de 10 minutes sur 10 points : deux sujets, A et B, sur une page A4 à couper, sur les lacunes les plus fréquentes de la classe, et le corrigé du professeur.
+- `correcteur/essais/essai_devoirs.py` : essai 6 (voir le rapport d'essais).
+- Page Classe de Dabord-Relais : bouton « Devoirs d'entraînement et interro », boutons « Tous les devoirs (PDF) » et « Interrogation (PDF) », et « Son devoir » pour chaque élève.
+
+**Modifié**
+- `correcteur/prochain_controle.py` : accord des noms féminins dans les questions (« Une pizza est coupée », « de la pizza »). Le tirage au hasard ne change pas : les sujets déjà fabriqués restent les mêmes, sauf ces mots.
+
+**Choix** : aucun nom d'établissement réel ni emblème sur les feuilles. L'établissement est une ligne à remplir, ou se donne avec `--etablissement`.
+
+**Vérifié** : essai 6, 0 faute (après correction de 38 réponses en trop ambiguës). Essai 4 toujours à 0 faute. Feuilles relues en image (élève faible, élève fort, interrogation, corrigé). Dabord : 1 332 759 vérifications, 0 échec. Page Classe photographiée.
+
+**Pas vérifié** : un vrai enseignant n'a pas relu les devoirs. L'impression n'a pas été essayée sur une vraie imprimante. Les PDF de la classe de démonstration (13 Mo) ne sont pas enregistrés dans Git : le bouton les refait.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
