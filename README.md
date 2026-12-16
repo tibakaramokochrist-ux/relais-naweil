@@ -87,8 +87,8 @@ La classe de démonstration (6e B, élèves **inventés**) s'affiche tout de sui
 **Récupérer le projet** (après avoir accepté l'invitation GitHub) :
 
 ```powershell
-git clone https://github.com/tibakaramokochrist-ux/relais-naweil.git
-cd relais-naweil
+git clone https://github.com/tibakaramokochrist-ux/dabord-relais.git
+cd dabord-relais
 .\Dabord-Relais.exe
 ```
 

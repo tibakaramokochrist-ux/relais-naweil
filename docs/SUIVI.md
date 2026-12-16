@@ -271,6 +271,8 @@ Demande de l'équipe : fusionner les deux applications. Relais corrige les feuil
 
 **Pas vérifié** : la correction à la caméra lancée depuis la page Classe (pas de feuilles imprimées ici), un autre PC.
 
+**Nouveau dépôt (16/12/2026)** : à la demande de l'équipe, l'application fusionnée est envoyée dans un nouveau dépôt **privé**, `tibakaramokochrist-ux/dabord-relais` (même historique). L'ancien dépôt `relais-naweil` est gardé tel quel, sans ces derniers enregistrements.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
