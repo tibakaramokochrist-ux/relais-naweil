@@ -128,12 +128,50 @@ namespace Dabord
             Verifier(Coach.Conseils(g, m.AddDays(3), distrait)[0].Type == "retard", "retard signalé en premier");
         }
 
+        /// <summary>La page « Classe » : le bilan d'une classe lu dans les fichiers du correcteur.</summary>
+        static void Classe()
+        {
+            // La classe de démonstration du dépôt (12 élèves inventés), comparée à un calcul fait à part en Python.
+            DirectoryInfo r = new DirectoryInfo(Environment.CurrentDirectory);
+            while (r != null && !File.Exists(Path.Combine(r.FullName, @"correcteur\scanner.py"))) r = r.Parent;
+            Verifier(r != null, "dossier du projet trouvé");
+            if (r != null)
+            {
+                string c = Path.Combine(r.FullName, "correcteur");
+                BilanClasse b = BilanClasse.Lire(Path.Combine(c, @"resultats\demo-6eB"), Path.Combine(c, "evaluations"));
+                Verifier(b != null && b.Eleves.Count == 12 && b.AvecPaquets, "démo : 12 élèves avec paquets");
+                Verifier(Math.Abs(b.Moyenne - 13.25) < 1e-9, "démo : moyenne 13,25");
+                Verifier(b.Tranches.SequenceEqual(new[] { 0, 2, 2, 6, 2 }), "démo : tranches de notes");
+                Verifier(b.Titre == "Fractions - 6e" && b.Classe == "6e B" && b.AFaireVerifier == 0, "démo : titre, classe");
+                Verifier(b.Causes.Sum(x => x.Nombre) == 9 && b.Causes[0].Nombre == 2 && b.Causes.Count == 7, "démo : vraies causes");
+                Verifier(b.Notions.Count == 10 && b.Notions[0].Nombre == 11 && b.Notions[4].Nombre == 5 && b.Notions[9].Nombre == 3, "démo : notions acquises");
+                Verifier(b.Erreurs.Count == 8 && b.Erreurs[0].Nombre == 8 && b.Erreurs.Last().Nombre == 2 && b.Erreurs.All(x => x.Nom != x.Detail), "démo : idées fausses nommées");
+                Verifier(b.SecondesParCopie > 0 && b.Eleves.All(x => x.Octets > 0 && x.Octets < 20000), "démo : durée et taille des paquets");
+            }
+
+            // Une classe sans paquets ni sujet : les notions viennent des bonnes réponses, rien ne plante.
+            string d = Path.Combine(Path.GetTempPath(), "dabord-essai-classe");
+            Directory.CreateDirectory(d);
+            File.WriteAllText(Path.Combine(d, "resultats.json"), "{\"evaluation\":\"inconnue\",\"durees_validation_s\":{},\"eleves\":[" +
+                "{\"numero\":\"002\",\"note\":5,\"sur\":10,\"a_verifier\":[3],\"erreurs\":{\"M1\":2},\"details\":[{\"notion\":\"N1\",\"juste\":true},{\"notion\":\"N1\",\"juste\":false}]}," +
+                "{\"numero\":\"001\",\"note\":20,\"sur\":20,\"a_verifier\":[],\"erreurs\":{},\"details\":[{\"notion\":\"N1\",\"juste\":true}]}]}");
+            BilanClasse e = BilanClasse.Lire(d, Path.Combine(d, "rien"));
+            Verifier(e != null && e.Eleves[0].Numero == "001" && e.Moyenne == 15 && e.AFaireVerifier == 1 && !e.AvecPaquets, "sans paquets : élèves et moyenne");
+            Verifier(e.Notions.Count == 1 && Math.Abs(e.Notions[0].Part - 2.0 / 3) < 1e-9 && e.Causes.Count == 0 && e.Erreurs[0].Nombre == 1 && e.Erreurs[0].Nom == "M1", "sans paquets : notions d'après les réponses");
+            Verifier(e.Tranches[2] == 1 && e.Tranches[4] == 1 && e.SecondesParCopie == 0 && e.Titre == "inconnue", "sans paquets : tranches");
+            Verifier(BilanClasse.Lire(Path.Combine(d, "absent"), null) == null, "dossier sans résultats");
+            File.WriteAllText(Path.Combine(d, "resultats.json"), "{pas du json");
+            Verifier(BilanClasse.Lire(d, null) == null, "résultats illisibles");
+            Directory.Delete(d, true);
+            for (int i = 0; i <= 20; i++) Verifier(BilanClasse.Tranche(i) == (i <= 4 ? 0 : (i - 1) / 4), "tranche " + i);
+        }
+
         static int Main(string[] args)
         {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
             if (args.Length == 0)
             {
-                Programmes(); Blocage(); Apprentissage();
+                Programmes(); Blocage(); Apprentissage(); Classe();
                 Console.WriteLine(faits + " vérifications, " + ratés + " échec(s)");
             }
             foreach (string f in args)

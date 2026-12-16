@@ -2,7 +2,7 @@
 
 Document commun à toutes les IA du projet et à l'équipe. Règles d'usage : skill `strategie-100` (`.claude/skills/strategie-100/SKILL.md`).
 
-**Score estimé au 15/12/2026 : 59 / 100** (58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
+**Score estimé au 16/12/2026 : 60 / 100** (59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
 
 Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hui, ni plus, ni moins.
 
@@ -59,10 +59,10 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
   - un **écran où le prof corrige ou invalide un diagnostic** ;
   - l'apprentissage à partir de ces corrections.
 
-### C5 — Architecture et qualité du prototype : 6 / 10
+### C5 — Architecture et qualité du prototype : 7 / 10
 - **Le jury attend :** une architecture modulaire documentée (composants, flux, modèles, stockage, évolution), l'accès hors connexion sur du matériel modeste ou partagé, et la **synchronisation avec gestion des conflits**.
 - **On a :**
-  - modules séparés (correcteur, Dabord, mobile) ;
+  - modules séparés (correcteur, Dabord, mobile), réunis sur PC dans **une seule application** : page « Classe » pour le professeur, journée et progrès pour l'élève (I14) ;
   - écritures sûres et journal de reprise ;
   - 1,3 million de vérifications automatiques dans Dabord, plus les essais ;
   - Git.
@@ -118,7 +118,7 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
 
 ### C9 — Démonstration et défense : 6 / 10
 - **Le jury attend :** une démonstration convaincante en 7 min, la réponse au test surprise en 4 min, une défense des choix et la reconnaissance des limites.
-- **On a :** une console de crise prête pour le test surprise, une chaîne complète qui tourne sur PC, et une identité visuelle propre (logo, mode clair et sombre) qui rend la démonstration lisible. Preuve : `docs/IDENTITE.md`. Tout se lance en un double-clic sur un PC neuf (`LANCER-RELAIS.bat`, I13).
+- **On a :** une console de crise prête pour le test surprise, une chaîne complète qui tourne sur PC, et une identité visuelle propre (logo, mode clair et sombre) qui rend la démonstration lisible. Preuve : `docs/IDENTITE.md`. Tout se lance en un double-clic sur `Dabord-Relais.exe` (I13, puis I14).
 - **Il manque :**
   - **pas encore essayé avec de vraies feuilles ni sur un vrai téléphone** ;
   - pas de scénario de démonstration répété ;
@@ -230,6 +230,15 @@ Classé par **avis stratégique**, puis par **points par heure**. Avis rédigé 
 - Contraintes : E1 à E4 respectées (gratuit, hors connexion après la première installation).
 - Avis : **FAIRE MAINTENANT** (fait).
 - Résultat : `LANCER-RELAIS.bat` essayé sur une copie neuve du dépôt : installation, fabrication de Dabord-Relais, menu, console de crise (scénario 1 tient). Gain réel : **0 point affiché**, le score reste 59 ; c'est une réduction du risque de démonstration ratée. Non vérifié : un autre PC, un PC sans Python.
+
+### I14 — Une seule application : Relais dans Dabord — FAIT le 16/12
+- Critère(s) : C5 (+1), C9 (+0,5), E3 (cohérence de l'interface)
+- Pourquoi : le jury attend un prototype cohérent et une « architecture modulaire documentée ». Deux logiciels d'aspect différent (un lanceur et Dabord) donnaient l'image de deux projets collés.
+- Coût : ~3 h   Risque : faible (le correcteur Python ne change pas ; Dabord garde ses 1,3 million de vérifications)
+- Rapport : 0,5 pt/h
+- Contraintes : E1 respectée (la classe de démonstration est annoncée « élèves inventés » à l'écran), E2 à E4 respectées.
+- Avis : **FAIRE MAINTENANT** (fait). C'était la demande de l'équipe, et la démonstration se fait désormais dans une seule fenêtre.
+- Résultat : page « Classe » dans Dabord (notes, vraies causes, notions maîtrisées, idées fausses, envoi des paquets, contrôle suivant, console de crise) et carte du dernier contrôle sur « Aujourd'hui ». 35 vérifications de plus (classe de démonstration comparée à un calcul fait à part en Python). Le lanceur séparé (`LANCER-RELAIS.bat`, `Relais.exe`) est retiré. Gain estimé : **+1** (C5), score 60. Non vérifié : la caméra depuis la page Classe (pas de feuilles imprimées ici).
 
 ### Gain total visé
 Si I1 à I10 sont faits : **environ 88 à 92 / 100.** Les derniers points se gagnent à la démonstration, préparée et répétée (C9), et avec de vrais essais (C8).

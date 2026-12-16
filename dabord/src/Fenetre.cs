@@ -16,7 +16,7 @@ namespace Dabord
 {
     partial class Fenetre : Window
     {
-        static readonly string[,] Pages = { { "Aujourd'hui", "\uE80F" }, { "Progrès", "\uE9D9" }, { "Programme", "\uE787" }, { "Cours", "\uE7BE" }, { "Écran", "\uE9D2" }, { "Réglages", "\uE713" } };
+        static readonly string[,] Pages = { { "Aujourd'hui", "\uE80F" }, { "Progrès", "\uE9D9" }, { "Programme", "\uE787" }, { "Cours", "\uE7BE" }, { "Écran", "\uE9D2" }, { "Classe", "\uE716" }, { "Réglages", "\uE713" } };
 
         [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr h, int quoi, ref int valeur, int taille);
 
@@ -61,7 +61,7 @@ namespace Dabord
             sortie.Tick += (s, e) => { sortie.Stop(); voile.Visibility = Visibility.Collapsed; };
             m.Change += Dessiner;
             m.Seconde += Battre;
-            m.Maj.Change += () => { AfficherMaj(); if (page == 5) Dessiner(); };
+            m.Maj.Change += () => { AfficherMaj(); if (page == 6) Dessiner(); };
             Habiller();
         }
 
@@ -229,7 +229,7 @@ namespace Dabord
         {
             chrono = null; anneau = null;
             Ui.Colorer(m.D.Cours.OrderBy(c => c.Nom, StringComparer.CurrentCultureIgnoreCase).Select(c => c.Nom), m.D.Reglages.Matieres);
-            StackPanel p = page == 0 ? Aujourdhui() : page == 1 ? MesProgres() : page == 2 ? MonProgramme() : page == 3 ? MesCours() : page == 4 ? TempsEcran() : PageReglages();
+            StackPanel p = page == 0 ? Aujourdhui() : page == 1 ? MesProgres() : page == 2 ? MonProgramme() : page == 3 ? MesCours() : page == 4 ? TempsEcran() : page == PageClasse ? MaClasse() : PageReglages();
             p.Margin = new Thickness(26, 6, 26, 30);
             p.MaxWidth = 1240;
             vue.Content = p;
@@ -250,6 +250,8 @@ namespace Dabord
 
             StackPanel p = new StackPanel();
             p.Children.Add(Ui.Colonnes(new double[] { 2, 1 }, Vedette(faire, finies.Count > 0), Avancement(faire.Count, finies.Count).Marge(16, 0, 0, 0)));
+            UIElement relais = CarteRelais(n);
+            if (relais != null) p.Children.Add(relais);
             p.Children.Add(Journee().Marge(0, 16, 0, 0));
             p.Children.Add(Ui.Panneau(Ajouter()).Marge(0, 16, 0, 0));
 
