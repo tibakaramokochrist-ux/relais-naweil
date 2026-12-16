@@ -18,6 +18,9 @@ Ce document liste, dans l'ordre, tout ce qui est **ajouté**, **modifié** ou **
 | Identité Relais (logo, couleurs) | Dessinée par l'équipe avec Claude, le 15/12/2026, sans image ni modèle tout fait : `design/`. |
 | Police Atkinson Hyperlegible | Braille Institute, licence libre SIL OFL 1.1, gratuite. |
 | expo-font, expo-system-ui, react-native-web, @resvg/resvg-js | Bibliothèques libres (MIT ; MPL 2.0 pour resvg), pour la police, le mode sombre sur Android, la version web de démonstration et la fabrication des icônes. |
+| llama.cpp (build b13345) | Moteur libre (licence MIT) qui fait tourner les IA de vision sur le PC, sans Internet. Téléchargé depuis son dépôt GitHub officiel, gardé hors du projet (`C:\Data\relais-ia`). |
+| GLM-OCR (Zhipu), Qwen3-VL 2B (Alibaba), Gemma 4 E2B (Google) | Modèles d'IA de vision gratuits, à poids ouverts (licences MIT et Apache 2.0), en cours d'essai pour le lecteur universel. Utilisés tels quels, sans réentraînement. Gardés hors de Git (plusieurs Go). |
+| Polices manuscrites Caveat, Patrick Hand, Kalam, Indie Flower, Shadows Into Light, Homemade Apple | Google Fonts, licences libres OFL et Apache 2.0. Servent seulement à fabriquer des copies d'essai synthétiques. |
 
 > ⚠️ Le travail a commencé le 15/12/2026, **avant le lancement officiel du 17/12**. Il faut vérifier auprès des organisateurs que c'est permis, ou le déclarer.
 
@@ -219,6 +222,29 @@ Réponse au défi DESIGN & BUDGET ZÉRO. Détail : [IDENTITE.md](IDENTITE.md).
 **Vérifié** : sur une copie neuve du dépôt, sur ce PC : installation complète en 31 s (bibliothèques prises dans le cache), menu, deuxième lancement sans réinstallation, console de crise (scénario 1 tient).
 
 **Pas vérifié** : un autre PC, un PC sans Python, la caméra depuis le menu.
+
+### 15-16/12/2026 — Lecteur universel : banc d'essai des IA de vision (EN COURS)
+
+But : lire la photo de **n'importe quel sujet** et de **n'importe quelle copie manuscrite**, pas seulement les ronds du QCM, avec une IA qui tourne sur le PC du professeur, sans Internet.
+
+**Ajouté**
+- `correcteur/lecteur_ia.py` : le moteur. Il lance llama.cpp sur le PC, qui écoute seulement en local (127.0.0.1), et lui envoie l'image. Il survit aux pannes : si la puce graphique plante, il redémarre et refait l'image ; si elle replante, il passe sur le processeur.
+- `correcteur/essais/fabriquer_lecteur.py` : 28 images d'essai **synthétiques**, toutes en version « scan » et « photo » (penchée, floue, ombre) :
+  - 2 sujets imprimés (un QCM, un sujet à réponses ouvertes) ;
+  - 12 copies écrites avec 6 polices manuscrites, avec les erreurs typiques d'élèves.
+- `correcteur/essais/essai_lecteur.py` : essai 5. Il mesure la recopie (caractères justes), les réponses finales retrouvées et comparées par le calcul, la compréhension du sujet (questions retrouvées) et le temps.
+
+**Premiers résultats** (données synthétiques, 15/12)
+- GLM-OCR, sur 8 copies : **100 % des réponses bien lues**, recopie à 99-100 %.
+- Le temps est de 23 à 32 s par page avec la puce graphique Intel Iris Xe (Vulkan), et de 90 à 110 s avec le processeur seul.
+- **Incident** : le pilote Vulkan de la puce Intel a planté au milieu d'une image (« device lost »). D'où la reprise automatique ajoutée au moteur.
+
+**En cours**
+- Mesure complète des 3 modèles sur les 28 images (`resultats_essai5_lecteur.json`).
+- Ensuite : certitude de chaque réponse (probabilité de chaque caractère lu), pour envoyer au professeur ce qui est douteux.
+
+**Pas vérifié**
+- Aucune **vraie** copie d'élève. Une police manuscrite est plus régulière qu'une vraie écriture. Il faut 10 vraies copies, avec les noms cachés, pour savoir si ça marche vraiment.
 
 ## À faire
 
