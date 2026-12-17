@@ -258,6 +258,48 @@ namespace Dabord
             Concentration.HorsEcran = true;
             Ui.Choisir("sombre");
             Fenetre.ProfilEssai = "eleve";
+            if (args[0] == "qr")
+            {
+                DrawingVisual dv = new DrawingVisual();
+                using (DrawingContext dc = dv.RenderOpen()) dc.DrawImage(Qr.Image(args[2]), new Rect(0, 0, 400, 400));
+                RenderTargetBitmap rtb = new RenderTargetBitmap(400, 400, 96, 96, PixelFormats.Pbgra32);
+                rtb.Render(dv);
+                PngBitmapEncoder enc = new PngBitmapEncoder();
+                enc.Frames.Add(BitmapFrame.Create(rtb));
+                using (FileStream fq = File.Create(args[1])) enc.Save(fq);
+                return;
+            }
+            if (args[0] == "reseau")
+            {
+                // L'envoi rapide de bout en bout, sur ce PC : prendre un paquet, dire qu'il est ouvert, puis l'envoi après un scan.
+                ServeurClasse s = new ServeurClasse();
+                int recus = 0;
+                s.Recu += n => recus++;
+                s.Demarrer(args[1]);
+                string json = ServeurClasse.Prendre("127.0.0.1", "004");
+                Console.WriteLine("paquet pris : " + (json.Contains("\"eleve\"") ? json.Length + " caractères" : "NON"));
+                ServeurClasse.DireOuvert("127.0.0.1", "004");
+                System.Threading.Thread.Sleep(300);
+                Console.WriteLine("accusés : " + string.Join(" ; ", ServeurClasse.Recus(args[1]).Select(kv => kv.Key + " " + string.Join(",", kv.Value.Keys))) + " (événements : " + recus + ")");
+                try { ServeurClasse.Prendre("127.0.0.1", "999"); Console.WriteLine("élève inconnu : servi, ANORMAL"); }
+                catch (System.Net.WebException) { Console.WriteLine("élève inconnu : refusé"); }
+                try { ServeurClasse.Prendre("127.0.0.1", "..\\resultats"); Console.WriteLine("chemin piégé : servi, ANORMAL"); }
+                catch (System.Net.WebException) { Console.WriteLine("chemin piégé : refusé"); }
+                using (System.Net.WebClient w = new System.Net.WebClient { Encoding = System.Text.Encoding.UTF8 })
+                    Console.WriteLine("page téléphone : " + (w.DownloadString("http://127.0.0.1:" + ServeurClasse.Port + "/").Contains("Élève 004") ? "liste les élèves" : "NON"));
+                s.Arreter();
+                System.Net.Sockets.TcpListener l = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback, ServeurClasse.Port + 1);
+                l.Start();
+                string recu = null;
+                System.Threading.Thread t = new System.Threading.Thread(() => recu = ServeurClasse.LirePost(l.AcceptTcpClient()));
+                t.Start();
+                string reponse;
+                using (System.Net.WebClient w = new System.Net.WebClient { Encoding = System.Text.Encoding.UTF8 }) reponse = w.UploadString("http://127.0.0.1:" + (ServeurClasse.Port + 1) + "/paquet", json);
+                t.Join();
+                l.Stop();
+                Console.WriteLine("envoi après scan : réponse « " + reponse + " », paquet " + (recu == json ? "identique" : "DIFFÉRENT"));
+                return;
+            }
             if (args[0] == "demarrage")
             {
                 const string cle = @"Software\Microsoft\Windows\CurrentVersion\Run", accord = @"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
@@ -419,13 +461,19 @@ namespace Dabord
                 sc.D.Reglages.Theme = theme;
                 Moteur mc = new Moteur(sc);
                 Fenetre fc = new Fenetre(mc) { WindowStartupLocation = WindowStartupLocation.Manual, Left = -6000, Top = 0, ShowInTaskbar = false, ShowActivated = false, Width = 1220, Height = 900 };
+                if (args.Length > 3) typeof(Fenetre).GetField("classeChoisie", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(fc, Path.Combine(Correcteur.Resultats, args[3]));
                 fc.Show();
                 fc.Aller(5); Attendre(fc, 9000); Photo(fc, Path.Combine(args[1], "classe-1-" + theme + ".png"));
                 System.Windows.Controls.ScrollViewer sv = Trouver<System.Windows.Controls.ScrollViewer>(fc, v => v.ScrollableHeight > 0);
                 if (sv != null)
                     for (int i = 1; i <= 3; i++) { sv.ScrollToVerticalOffset(sv.ScrollableHeight * i / 3); Attendre(fc, 300); Photo(fc, Path.Combine(args[1], "classe-" + (i + 1) + "-" + theme + ".png")); }
                 FieldInfo og = typeof(Fenetre).GetField("onglet", BindingFlags.NonPublic | BindingFlags.Instance);
-                for (int o = 1; o <= 3; o++) { og.SetValue(fc, o); fc.Aller(0); fc.Aller(5); Attendre(fc, 800); Photo(fc, Path.Combine(args[1], "classe-onglet" + o + "-" + theme + ".png")); }
+                for (int o = 1; o <= 7; o++)
+                {
+                    og.SetValue(fc, o); fc.Aller(0); fc.Aller(5); Attendre(fc, 1500); Photo(fc, Path.Combine(args[1], "classe-onglet" + o + "-" + theme + ".png"));
+                    System.Windows.Controls.ScrollViewer so = Trouver<System.Windows.Controls.ScrollViewer>(fc, v => v.ScrollableHeight > 0);
+                    if (so != null && (o == 5 || o == 6)) { so.ScrollToVerticalOffset(900); Attendre(fc, 400); Photo(fc, Path.Combine(args[1], "classe-onglet" + o + "b-" + theme + ".png")); so.ScrollToTop(); }
+                }
                 og.SetValue(fc, 0);
                 fc.Aller(7); Attendre(fc, 3000); Photo(fc, Path.Combine(args[1], "classe-crise-" + theme + ".png"));
                 mc.D.Reglages.Profil = "eleve"; fc.Habiller(); Attendre(fc, 300);

@@ -1,0 +1,283 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Net.NetworkInformation;
+using System.Net.Sockets;
+using System.Text;
+using System.Threading.Tasks;
+using System.Web.Script.Serialization;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Effects;
+
+namespace Dabord
+{
+    /// <summary>
+    /// L'envoi rapide, sans Internet : l'ordinateur du professeur sert les paquets de la classe sur le réseau local
+    /// (le Wi-Fi de l'école, ou le partage de connexion de son téléphone, qui ne consomme pas de forfait pour cela).
+    /// L'élève les prend depuis son Dabord ou depuis le navigateur de son téléphone. Chaque prise est notée :
+    /// c'est l'accusé de réception que le professeur voit en face de chaque élève.
+    /// </summary>
+    public class ServeurClasse
+    {
+        public const int Port = 8642;
+        TcpListener ecoute;
+        public string Dossier { get; private set; }
+        public bool Actif { get { return ecoute != null; } }
+        /// <summary>Appelé (hors du fil de l'interface) quand un élève a reçu ou ouvert son paquet.</summary>
+        public event Action<string> Recu;
+
+        public string Fichier { get { return Path.Combine(Dossier, "envois.json"); } }
+
+        public void Demarrer(string dossierClasse)
+        {
+            Arreter();
+            Dossier = dossierClasse;
+            TcpListener l = new TcpListener(IPAddress.Any, Port);
+            l.Start();
+            ecoute = l;
+            Task.Run(() =>
+            {
+                while (true)
+                {
+                    TcpClient c;
+                    try { c = l.AcceptTcpClient(); }
+                    catch (SocketException) { return; }
+                    catch (ObjectDisposedException) { return; }
+                    catch (InvalidOperationException) { return; }
+                    Task.Run(() => Servir(c));
+                }
+            });
+        }
+
+        public void Arreter()
+        {
+            if (ecoute == null) return;
+            try { ecoute.Stop(); } catch (SocketException) { }
+            ecoute = null;
+        }
+
+        /// <summary>Les adresses de ce PC sur le réseau local, celles du Wi-Fi d'abord.</summary>
+        public static List<string> Adresses()
+        {
+            List<string> r = new List<string>();
+            try
+            {
+                foreach (NetworkInterface n in NetworkInterface.GetAllNetworkInterfaces().Where(n => n.OperationalStatus == OperationalStatus.Up && n.NetworkInterfaceType != NetworkInterfaceType.Loopback)
+                    .OrderBy(n => n.NetworkInterfaceType == NetworkInterfaceType.Wireless80211 ? 0 : 1))
+                    foreach (UnicastIPAddressInformation a in n.GetIPProperties().UnicastAddresses)
+                        if (a.Address.AddressFamily == AddressFamily.InterNetwork && !a.Address.ToString().StartsWith("169.254", StringComparison.Ordinal)) r.Add(a.Address.ToString());
+            }
+            catch (NetworkInformationException) { }
+            return r.Distinct().ToList();
+        }
+
+        /// <summary>Les accusés de réception : numéro de l'élève → « reçu le … » et « ouvert le … ».</summary>
+        public static Dictionary<string, Dictionary<string, object>> Recus(string dossierClasse)
+        {
+            Dictionary<string, Dictionary<string, object>> r = new Dictionary<string, Dictionary<string, object>>();
+            string f = Path.Combine(dossierClasse, "envois.json");
+            try
+            {
+                Dictionary<string, object> d = File.Exists(f) ? new JavaScriptSerializer().DeserializeObject(File.ReadAllText(f, Encoding.UTF8)) as Dictionary<string, object> : null;
+                if (d != null) foreach (KeyValuePair<string, object> kv in d) { Dictionary<string, object> x = kv.Value as Dictionary<string, object>; if (x != null) r[kv.Key] = x; }
+            }
+            catch (IOException) { }
+            catch (ArgumentException) { }
+            catch (InvalidOperationException) { }
+            return r;
+        }
+
+        static readonly object verrouFichier = new object();
+
+        /// <summary>Note un accusé de réception dans envois.json (« recu » : fichier pris ; « ouvert » : rangé dans Dabord).</summary>
+        public static void NoterDans(string dossierClasse, string eleve, string quoi, string par)
+        {
+            lock (verrouFichier)
+            {
+                Dictionary<string, Dictionary<string, object>> r = Recus(dossierClasse);
+                Dictionary<string, object> x;
+                if (!r.TryGetValue(eleve, out x)) r[eleve] = x = new Dictionary<string, object>();
+                x[quoi] = DateTime.Now.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+                if (quoi == "ouvert" && !x.ContainsKey("recu")) x["recu"] = x[quoi];
+                x["par"] = par;
+                File.WriteAllText(Path.Combine(dossierClasse, "envois.json"), new JavaScriptSerializer().Serialize(r), new UTF8Encoding(false));
+            }
+        }
+
+        public void Noter(string eleve, string quoi, string par)
+        {
+            NoterDans(Dossier, eleve, quoi, par);
+            Action<string> a = Recu;
+            if (a != null) a(eleve);
+        }
+
+        /// <summary>Lit une requête POST (le paquet envoyé par le professeur après le scan) et répond « ok ».</summary>
+        public static string LirePost(TcpClient c)
+        {
+            using (c)
+            {
+                try
+                {
+                    c.ReceiveTimeout = c.SendTimeout = 8000;
+                    NetworkStream s = c.GetStream();
+                    string tete = LireTete(s);
+                    int n = 0;
+                    foreach (string l in tete.Split('\n'))
+                        if (l.StartsWith("Content-Length:", StringComparison.OrdinalIgnoreCase)) int.TryParse(l.Substring(15).Trim(), out n);
+                    if (!tete.StartsWith("POST /paquet", StringComparison.Ordinal) || n <= 0 || n > 5000000) { Repondre(s, 404, "text/plain", Encoding.ASCII.GetBytes("non")); return null; }
+                    byte[] corps = new byte[n];
+                    for (int lu = 0, k; lu < n; lu += k) { k = s.Read(corps, lu, n - lu); if (k <= 0) return null; }
+                    Repondre(s, 200, "text/plain", Encoding.ASCII.GetBytes("ok"));
+                    return Encoding.UTF8.GetString(corps);
+                }
+                catch (IOException) { return null; }
+                catch (SocketException) { return null; }
+            }
+        }
+
+        string Paquet(string eleve)
+        {
+            if (eleve.Length == 0 || eleve.Any(ch => !char.IsLetterOrDigit(ch) && ch != '-')) return null;
+            string f = Path.Combine(Dossier, "paquets", eleve + ".relais.json");
+            return File.Exists(f) ? f : null;
+        }
+
+        void Servir(TcpClient c)
+        {
+            using (c)
+            {
+                try
+                {
+                    c.ReceiveTimeout = c.SendTimeout = 8000;
+                    NetworkStream s = c.GetStream();
+                    string tete = LireTete(s);
+                    string[] premiere = tete.Split('\n')[0].Trim().Split(' ');
+                    if (premiere.Length < 2) return;
+                    string methode = premiere[0], chemin = Uri.UnescapeDataString(premiere[1].Split('?')[0]);
+                    string qui = ((IPEndPoint)c.Client.RemoteEndPoint).Address.ToString();
+                    string[] morceaux = chemin.Trim('/').Split('/');
+                    if (methode == "GET" && chemin == "/") { Repondre(s, 200, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(Accueil())); return; }
+                    if (methode == "GET" && morceaux.Length == 2 && morceaux[0] == "paquet")
+                    {
+                        string f = Paquet(morceaux[1]);
+                        if (f == null) { Repondre(s, 404, "text/plain; charset=utf-8", Encoding.UTF8.GetBytes("Pas de paquet pour cet élève.")); return; }
+                        Repondre(s, 200, "application/json; charset=utf-8", File.ReadAllBytes(f), "attachment; filename=\"" + morceaux[1] + ".relais.json\"");
+                        Noter(morceaux[1], "recu", qui);
+                        return;
+                    }
+                    if (methode == "POST" && morceaux.Length == 2 && morceaux[0] == "ouvert" && Paquet(morceaux[1]) != null)
+                    {
+                        Noter(morceaux[1], "ouvert", qui);
+                        Repondre(s, 200, "text/plain; charset=utf-8", Encoding.UTF8.GetBytes("ok"));
+                        return;
+                    }
+                    Repondre(s, 404, "text/plain; charset=utf-8", Encoding.UTF8.GetBytes("Introuvable."));
+                }
+                catch (IOException) { }
+                catch (SocketException) { }
+                catch (ObjectDisposedException) { }
+                catch (UnauthorizedAccessException) { }
+            }
+        }
+
+        string Accueil()
+        {
+            StringBuilder h = new StringBuilder("<!DOCTYPE html><html lang=\"fr\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"><title>Relais</title>");
+            h.Append("<body style=\"font-family:sans-serif;background:#0d1326;color:#fff;padding:20px\"><h1>Relais : ton rattrapage</h1><p>Touche ton numéro pour prendre ton fichier, puis ouvre-le dans Dabord.</p>");
+            string d = Path.Combine(Dossier, "paquets");
+            if (Directory.Exists(d))
+                foreach (string f in Directory.GetFiles(d, "*.relais.json").OrderBy(x => x, StringComparer.Ordinal))
+                {
+                    string n = Path.GetFileName(f).Replace(".relais.json", "");
+                    h.Append("<a href=\"/paquet/" + n + "\" style=\"display:inline-block;margin:6px;padding:16px 22px;border-radius:14px;background:#ffe14d;color:#111;font-size:20px;text-decoration:none\">Élève " + WebUtility.HtmlEncode(n) + "</a>");
+                }
+            return h.Append("</body></html>").ToString();
+        }
+
+        static string LireTete(Stream s)
+        {
+            List<byte> b = new List<byte>();
+            int x;
+            while (b.Count < 16384 && (x = s.ReadByte()) >= 0)
+            {
+                b.Add((byte)x);
+                int n = b.Count;
+                if (n >= 4 && b[n - 4] == 13 && b[n - 3] == 10 && b[n - 2] == 13 && b[n - 1] == 10) break;
+            }
+            return Encoding.ASCII.GetString(b.ToArray());
+        }
+
+        static void Repondre(Stream s, int code, string type, byte[] corps, string piece = null)
+        {
+            string t = "HTTP/1.1 " + code + (code == 200 ? " OK" : " Not Found") + "\r\nContent-Type: " + type + "\r\nContent-Length: " + corps.Length +
+                (piece != null ? "\r\nContent-Disposition: " + piece : "") + "\r\nConnection: close\r\n\r\n";
+            byte[] e = Encoding.ASCII.GetBytes(t);
+            s.Write(e, 0, e.Length);
+            s.Write(corps, 0, corps.Length);
+        }
+
+        /// <summary>Côté élève : prend son paquet chez le professeur, puis dit qu'il l'a ouvert. Renvoie le texte du paquet.</summary>
+        public static string Prendre(string adresse, string eleve)
+        {
+            string hote = adresse.Trim();
+            if (hote.StartsWith("http://", StringComparison.OrdinalIgnoreCase)) hote = hote.Substring(7);
+            hote = hote.TrimEnd('/');
+            if (!hote.Contains(":")) hote += ":" + Port;
+            using (WebClient w = new WebClient { Encoding = Encoding.UTF8 })
+                return w.DownloadString("http://" + hote + "/paquet/" + Uri.EscapeDataString(eleve));
+        }
+
+        public static void DireOuvert(string adresse, string eleve)
+        {
+            string hote = adresse.Trim();
+            if (hote.StartsWith("http://", StringComparison.OrdinalIgnoreCase)) hote = hote.Substring(7);
+            hote = hote.TrimEnd('/');
+            if (!hote.Contains(":")) hote += ":" + Port;
+            try { using (WebClient w = new WebClient()) w.UploadString("http://" + hote + "/ouvert/" + Uri.EscapeDataString(eleve), ""); }
+            catch (WebException) { }
+        }
+    }
+
+    /// <summary>Une petite fenêtre qui demande un texte (comme DemandeCode, mais lisible).</summary>
+    class DemandeTexte : Window
+    {
+        string[] valeurs;
+
+        DemandeTexte(Window parent, string titre, string texte, string[] noms, string[] depart)
+        {
+            WindowStyle = WindowStyle.None; ResizeMode = ResizeMode.NoResize; AllowsTransparency = true; Background = Brushes.Transparent;
+            ShowInTaskbar = false; Title = titre; FontFamily = Ui.Texte; Width = 480; SizeToContent = SizeToContent.Height;
+            if (parent != null && parent.IsVisible) { Owner = parent; WindowStartupLocation = WindowStartupLocation.CenterOwner; } else WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            Resources.MergedDictionaries.Add(Ui.Styles);
+            StackPanel champs = Ui.Pile();
+            TextBox[] t = new TextBox[noms.Length];
+            for (int i = 0; i < noms.Length; i++)
+            {
+                t[i] = new TextBox { FontSize = 18, Padding = new Thickness(12, 8, 12, 8), Background = Ui.Creux, Foreground = Ui.Encre, BorderThickness = new Thickness(0), CaretBrush = Ui.Encre, Text = depart[i] };
+                champs.Children.Add(Ui.T(noms[i], 13.5, Ui.Gris, true).Marge(0, i == 0 ? 0 : 12, 0, 4));
+                champs.Children.Add(t[i]);
+            }
+            Action valider = () => { valeurs = t.Select(x => x.Text.Trim()).ToArray(); Close(); };
+            foreach (TextBox x in t) x.KeyDown += (s, e) => { if (e.Key == System.Windows.Input.Key.Enter) valider(); };
+            WrapPanel boutons = Ui.Suite(Ui.Bouton("Valider", valider, "Fort").Marge(0, 0, 8, 0), Ui.Bouton("Annuler", Close));
+            Border b = Ui.Panneau(Ui.Pile(Ui.Titre(titre, 24), Ui.T(texte, 15, Ui.Gris).Marge(0, 8, 0, 16), champs, boutons.Marge(0, 18, 0, 0)), 28).Marge(20, 20, 20, 20);
+            b.BorderBrush = Ui.Trait; b.BorderThickness = new Thickness(1);
+            b.Effect = new DropShadowEffect { BlurRadius = 30, ShadowDepth = 4, Opacity = 0.45 };
+            Content = b;
+            PreviewKeyDown += (s, e) => { if (e.Key == System.Windows.Input.Key.Escape) Close(); };
+            Loaded += (s, e) => { Ui.Entrer(b); t[0].Focus(); t[0].SelectAll(); };
+        }
+
+        /// <summary>Les textes tapés, ou null si on annule.</summary>
+        public static string[] Demander(Window parent, string titre, string texte, string[] noms, string[] depart)
+        {
+            DemandeTexte d = new DemandeTexte(parent, titre, texte, noms, depart);
+            d.ShowDialog();
+            return d.valeurs;
+        }
+    }
+}
