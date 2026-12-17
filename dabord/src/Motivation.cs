@@ -69,6 +69,54 @@ namespace Dabord
         }
     }
 
+    /// <summary>Une fois où l'élève a expliqué une notion à un camarade. Le nom du camarade n'est pas gardé.</summary>
+    public class Aide
+    {
+        public string Notion = "", Nom = "", Le = "";
+    }
+
+    /// <summary>
+    /// Les badges de relayeur (idée I20) : dans une classe de 80, l'élève qui maîtrise une notion l'explique à celui qui bloque.
+    /// On valorise l'entraide, pas la note. Version simple : l'élève déclare son aide ; le professeur pourra la confirmer
+    /// quand les binômes d'entraide (idée I5) existeront. Une aide par notion et par jour, pour que le badge garde sa valeur.
+    /// </summary>
+    public static class Relayeur
+    {
+        public static readonly int[] Seuils = { 1, 3, 6, 10 };
+        public static readonly string[] Titres = { "Relayeur", "Relayeur confirmé", "Grand relayeur", "Pilier de la classe" };
+
+        /// <summary>Les notions que l'élève peut expliquer : acquises au dernier contrôle, les plus avancées d'abord.</summary>
+        public static List<EtatNotion> Peut(Donnees d)
+        {
+            Bilan b = d.Bilans.OrderBy(x => x.Date, StringComparer.Ordinal).LastOrDefault();
+            if (b == null) return new List<EtatNotion>();
+            return b.Notions.Where(n => n.Etat == "acquise").OrderByDescending(n => Chemin.Niveau(n.Classe)).ThenBy(n => b.Notions.IndexOf(n)).ToList();
+        }
+
+        public static bool DejaAujourdhui(Donnees d, string notion, DateTime m) { return d.Aides.Any(a => a.Notion == notion && a.Le == Temps.Cle(m)); }
+
+        /// <summary>Note une aide. Refusée si la notion n'est pas acquise, ou déjà notée aujourd'hui.</summary>
+        public static bool Noter(Donnees d, string notion, DateTime m)
+        {
+            EtatNotion n = Peut(d).FirstOrDefault(x => x.Id == notion);
+            if (n == null || DejaAujourdhui(d, notion, m)) return false;
+            d.Aides.Add(new Aide { Notion = n.Id, Nom = n.Nom, Le = Temps.Cle(m) });
+            return true;
+        }
+
+        /// <summary>Le nombre de badges gagnés (0 à 4).</summary>
+        public static int Niveau(Donnees d) { return Seuils.Count(s => d.Aides.Count >= s); }
+
+        /// <summary>Ce qu'il manque pour le badge suivant, ou "" si tous sont gagnés.</summary>
+        public static string Suivant(Donnees d)
+        {
+            int n = Niveau(d);
+            if (n >= Seuils.Length) return "";
+            int reste = Seuils[n] - d.Aides.Count;
+            return "Encore " + reste + (reste > 1 ? " aides" : " aide") + " pour devenir « " + Titres[n] + " ».";
+        }
+    }
+
     /// <summary>Une étape du chemin des notions : un « village » placé dans la colonne de sa classe.</summary>
     public class Etape
     {

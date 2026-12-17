@@ -163,6 +163,7 @@ namespace Dabord
         public Dictionary<string, Dictionary<string, int>> Temps = new Dictionary<string, Dictionary<string, int>>();
         public Dictionary<string, int> Etude = new Dictionary<string, int>();   // minutes de travail par jour
         public List<Bilan> Bilans = new List<Bilan>();                         // résultats reçus des contrôles
+        public List<Aide> Aides = new List<Aide>();                            // les fois où l'élève a aidé un camarade (Motivation.cs)
         public string Eleve = "";
         public string PausesJour = "";
         public int PausesPrises;
