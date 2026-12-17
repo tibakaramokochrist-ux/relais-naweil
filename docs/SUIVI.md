@@ -607,6 +607,14 @@ Demande de l'équipe : que le problème « e^u » ne revienne sur **aucune** cla
 
 **À faire par l'équipe** : fournir à DeepSeek le jeu d'essai du diagnostic (copies et causes attendues), et fusionner bientôt la branche `deepseek` (très en retard sur `main`).
 
+### 17/12/2026 — Jeu d'essai commun du diagnostic (pour l'application mobile)
+
+**Ajouté** : `correcteur/essais/corpus_diagnostic.py` et `correcteur/essais/diagnostic-corpus.json` (240 copies synthétiques, 120 par sujet : 6e fractions et Terminale). Pour chaque copie : les réponses et ce que `diagnostic.py` conclut (cause, certitude, probabilité de chaque hypothèse sans arrondi, état de chaque notion, idées fausses, notions à travailler). Le fichier donne aussi les constantes et les règles du calcul, pour recopier le diagnostic dans une autre langue. Cas limites inclus : tout juste, tout vide, tout faux, pièges partout, une lacune nette par notion.
+
+**Vérifié** : relu avec `diagnostic.py` (`--verifier`) : 240 copies, 0 différence ; 205 avec une cause, dont 21 « piste à vérifier ». Le sujet de 6e embarqué dans le mobile est identique à celui du PC (notions, questions, bonnes réponses, pièges).
+
+**Pas vérifié** : la version mobile elle-même (à écrire par DeepSeek).
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
