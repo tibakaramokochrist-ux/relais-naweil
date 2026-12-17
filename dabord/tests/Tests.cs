@@ -119,6 +119,49 @@ namespace Dabord
             // L'ordre d'arrivée ne compte pas : c'est la date du contrôle.
             e.Bilans.Reverse();
             Verifier(Motivation.Avancees(e).First().Id == "N5", "avancées : triées par date du contrôle");
+
+            // I18 : la flamme qui pardonne.
+            Func<int[], Donnees> jours = t => { Donnees x = new Donnees(); foreach (int i in t) x.Etude[Temps.Cle(m.Date.AddDays(-i))] = 30; return x; };
+            Verifier(Flamme.Jours(new Donnees(), m) == 0 && Flamme.Phrase(new Donnees(), m).StartsWith("Allume"), "flamme : éteinte au départ");
+            Donnees f = jours(new[] { 1, 2, 3, 4, 5 });
+            Verifier(Flamme.Jours(f, m) == 5 && Flamme.Phrase(f, m).Contains("passe à 6"), "flamme : aujourd'hui pas encore travaillé n'éteint rien");
+            f.Etude[Temps.Cle(m)] = 9;
+            Verifier(Flamme.Jours(f, m) == 5, "flamme : moins de 10 minutes ne compte pas");
+            f.Etude[Temps.Cle(m)] = 12;
+            Verifier(Flamme.Jours(f, m) == 6, "flamme : 10 minutes comptent");
+            Donnees g = new Donnees(); g.Taches.Add(new Tache { Finie = true, FinieLe = Temps.Cle(m) });
+            Verifier(Flamme.Jours(g, m) == 1, "flamme : une tâche finie compte");
+            Donnees h = jours(new[] { 0, 1, 3, 4, 5 });
+            Verifier(Flamme.Jours(h, m) == 5 && Flamme.GraceUtilisee(h, m) && Flamme.Semaine(h, m)[4].Etat == "grace", "flamme : un jour manqué est pardonné");
+            Verifier(Flamme.Jours(jours(new[] { 0, 1, 3, 5, 6 }), m) == 3, "flamme : deux jours manqués en moins de 7 jours l'éteignent");
+            Verifier(Flamme.Jours(jours(new[] { 0, 1, 4, 5 }), m) == 2, "flamme : deux jours manqués de suite l'éteignent");
+            Verifier(Flamme.Jours(jours(new[] { 0, 1, 2, 3, 4, 5, 6, 8, 9 }), m) == 9, "flamme : une grâce par semaine, pas plus");
+            Verifier(Flamme.Record(jours(new[] { 0, 1, 10, 11, 12, 13, 14, 15, 16 }), m) == 7, "flamme : record");
+            List<JourFlamme> sem = Flamme.Semaine(jours(new[] { 1, 2 }), m);
+            Verifier(sem.Count == 7 && sem[6].Jour == m.Date && sem[6].Etat == "aujourdhui" && sem[5].Etat == "travail" && sem[0].Etat == "rien", "flamme : les 7 jours");
+            Random r = new Random(11);
+            for (int k = 0; k < 3000; k++)
+            {
+                Donnees x = jours(Enumerable.Range(0, 40).Where(i => r.Next(10) < 7).ToArray());
+                int nf = Flamme.Jours(x, m);
+                List<JourFlamme> l7 = Flamme.Semaine(x, m);
+                int travailles = Enumerable.Range(0, 41).Count(i => Flamme.Travaille(x, m.Date.AddDays(-i)));
+                Verifier(nf <= travailles && l7.Count(j => j.Etat == "grace") <= 1 && Flamme.Record(x, m) >= nf, "flamme : au hasard " + k);
+                Verifier(nf == 0 || Flamme.Travaille(x, m.Date) || Flamme.Travaille(x, m.Date.AddDays(-1)) || l7[5].Etat == "grace", "flamme : vivante seulement si hier ou aujourd'hui compte, ou hier pardonné " + k);
+            }
+
+            // I18 : les signaux de décrochage.
+            Verifier(Decrochage.Signaux(new Donnees(), m) == null, "décrochage : rien sans historique");
+            Donnees dd = jours(Enumerable.Range(7, 10).ToArray()); // 10 jours de suite, finis il y a une semaine
+            Decrochage.Alerte al = Decrochage.Signaux(dd, m);
+            Verifier(al != null && al.Forte && al.Raisons.Count == 2, "décrochage : flamme éteinte et travail effondré");
+            Donnees un = jours(new[] { 2, 3, 4 });
+            al = Decrochage.Signaux(un, m);
+            Verifier(al != null && !al.Forte, "décrochage : un seul signal ne suffit pas");
+            dd.Taches.Add(new Tache { Origine = "rattrapage", Pour = Temps.Cle(m.AddDays(-3)) });
+            dd.Taches.Add(new Tache { Origine = "revision", Pour = Temps.Cle(m.AddDays(-2)) });
+            Verifier(Decrochage.Signaux(dd, m).Raisons.Count == 3, "décrochage : rattrapage en retard");
+            Verifier(Decrochage.Signaux(jours(Enumerable.Range(0, 20).ToArray()), m) == null, "décrochage : élève régulier, aucun signal");
         }
 
         static void Apprentissage()
