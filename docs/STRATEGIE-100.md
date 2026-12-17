@@ -256,5 +256,42 @@ Classé par **avis stratégique**, puis par **points par heure**. Avis rédigé 
 - Avis : **FAIRE MAINTENANT** (fait). Une diapo de la présentation : « 55 % contre 26 % des lacunes corrigées, en simulation, et voici comment on le vérifiera en vrai ».
 - Résultat : `docs/RAPPORT-ESSAIS.md` (démarche et essai 7). Gain estimé **+1** (C8), score 62.
 
+### I17 à I21 — Rendre Dabord attirant pour l'élève (demande de l'équipe, 17/12)
+Principe : un élève de 12 ans doit avoir envie d'ouvrir Dabord, pas seulement le subir. Chaque idée n'est gardée que si elle prouve aussi quelque chose au jury. Tout le nouveau code est dans `dabord/src/Motivation.cs` (calculs, testés) et `dabord/src/FenetreMotivation.cs` (affichage), un enregistrement Git par idée. **Interdit : un classement de la classe** (humilie les faibles dans une classe de 80, contraire à C7).
+
+#### I17 — Le déblocage devient une récompense, et chaque progrès se voit — FAIT le 17/12
+- Critère(s) : C3 (+0,5)
+- Pourquoi : un parcours individualisé que l'élève abandonne ne sert à rien ; le message « Fais ta séance, tu gagnes ta soirée » et le « avant / après » sur une notion rendent le progrès visible.
+- Coût : ~1 h   Risque : faible   Rapport : 0,5 pt/h
+- Contraintes : E1 à E4 respectées.
+- Avis : **FAIRE MAINTENANT**, avec I18 : presque gratuit, gros effet sur l'élève.
+- Résultat : `dabord/src/Motivation.cs` et `FenetreMotivation.cs` (message de récompense, confettis, carte « tu as avancé » entre deux contrôles), 12 vérifications de plus. Gain réel : **+0,5 non compté**, le score affiché reste 62 (on ne compte que des points entiers que le jury peut voir). Non vérifié : un vrai élève.
+
+#### I18 — La flamme qui pardonne, et l'alerte de décrochage
+- Critère(s) : C3 (+2), C7 (+1)
+- Pourquoi : le jury demande des « signaux de décrochage » (partie 05). La série de jours de travail garde 1 jour de grâce par semaine (coupure de courant, PC partagé) : on ne punit pas l'élève pour son équipement (C7). Quand elle casse et que le temps de travail s'effondre, l'alerte part, avec sa raison.
+- Coût : ~3 h   Risque : faible   Rapport : 1 pt/h
+- Contraintes : E1 à E4 respectées. Seuils écrits et présentés comme des réglages à valider sur le terrain.
+- Avis : **FAIRE MAINTENANT.** Remplace I9 côté élève.
+
+#### I19 — Le chemin des notions
+- Critère(s) : C3 (+1), C9 (+1)
+- Pourquoi : le graphe des prérequis (CE2 à 6e) devient un chemin que l'élève parcourt : on voit d'un coup d'œil la modélisation des connaissances et la vraie cause.
+- Coût : ~3 h   Risque : faible   Rapport : 0,7 pt/h
+- Avis : **FAIRE APRÈS I18.**
+
+#### I20 — Les badges de relayeur (entraide)
+- Critère(s) : C3 (+0,5), C1 (+0,5)
+- Pourquoi : dans une classe de 80, l'élève qui maîtrise une notion peut expliquer à celui qui bloque. Le badge valorise l'entraide, pas la note.
+- Coût : ~2 h   Risque : moyen (sans les binômes de I5, le badge se gagne sur la parole de l'élève)
+- Avis : **FAIRE APRÈS I19**, en version simple ; à brancher sur I5 quand il existera.
+
+#### I21 — Entendre son blocage dans sa langue (I3 côté élève)
+- Critère(s) : C7 (+1 à +3 selon la relecture humaine), C1 (+0,5)
+- Pourquoi : le correcteur met déjà le message en dioula dans le paquet (brouillon IA **non relu**), mais Dabord ne l'affiche pas. L'afficher avec son statut honnête, et faire écouter l'explication enregistrée par une vraie voix.
+- Coût : ~2 h   Risque : moyen (+3 seulement si un locuteur relit et enregistre)
+- Contraintes : E1 : le statut « brouillon non relu » reste visible tant qu'il est vrai.
+- Avis : **FAIRE APRÈS I20**, et demander à l'équipe un locuteur pour la relecture.
+
 ### Gain total visé
 Si I1 à I10 sont faits : **environ 88 à 92 / 100.** Les derniers points se gagnent à la démonstration, préparée et répétée (C9), et avec de vrais essais (C8).

@@ -88,6 +88,39 @@ namespace Dabord
                 + "{\"id\":\"N5-revision-2\",\"titre\":\"Revoir : fractions egales\",\"notion\":\"N5\",\"pour\":\"" + pour + "\",\"minutes\":10,\"explication\":\"x\",\"exercice\":\"y\",\"type\":\"revision\"}]}";
         }
 
+        // Idées I17 à I21 : ce qui rend Dabord attirant pour l'élève (Motivation.cs).
+        static void Motivations()
+        {
+            DateTime m = new DateTime(2026, 12, 17, 18, 0, 0);
+            Donnees d = new Donnees();
+            Verifier(Motivation.Recompense(d, m).StartsWith("Tout est fait"), "récompense : rien à faire, libre");
+            Tache a = new Tache { Titre = "A", Pour = Temps.Cle(m), Origine = "rattrapage" }, b = new Tache { Titre = "B", Pour = Temps.Cle(m) };
+            d.Taches.Add(a); d.Taches.Add(b);
+            Verifier(Motivation.Recompense(d, m).Contains("Encore 2 tâches") && Motivation.Recompense(d, m).Contains("soirée"), "récompense : 2 tâches, le soir");
+            Verifier(Motivation.Recompense(d, m.Date.AddHours(9)).Contains("journée"), "récompense : le matin");
+            a.Finie = true;
+            Verifier(Motivation.Bravo(d, a, m)[0] == "Une marche de plus." && Motivation.Bravo(d, a, m)[1].Contains("Encore 1 tâche"), "bravo : rattrapage, il en reste 1");
+            b.Finie = true;
+            Verifier(Motivation.Bravo(d, b, m)[1].Contains("débloqués"), "bravo : tout est fait");
+            d.Reglages.Blocage = false;
+            Verifier(!Motivation.Recompense(d, m).Contains("débloqués") && !Motivation.Bravo(d, b, m)[1].Contains("débloqués"), "sans blocage, pas de promesse de déblocage");
+
+            // Avant / après entre deux contrôles.
+            Donnees e = new Donnees();
+            Verifier(Motivation.Avancees(e).Count == 0, "avancées : aucun contrôle");
+            Func<string, string, string, EtatNotion> n = (id, nom, etat) => new EtatNotion { Id = id, Nom = nom, Etat = etat };
+            e.Bilans.Add(new Bilan { Evaluation = "ev1", Date = "2026-12-01", Notions = { n("N1", "Lire", "acquise"), n("N5", "Égales", "non acquise"), n("N6", "Simplifier", "non acquise"), n("N4", "Comparer", "incertaine") } });
+            Verifier(Motivation.Avancees(e).Count == 0, "avancées : un seul contrôle");
+            e.Bilans.Add(new Bilan { Evaluation = "ev2", Date = "2026-12-15", Notions = { n("N1", "Lire", "acquise"), n("N5", "Égales", "acquise"), n("N6", "Simplifier", "incertaine"), n("N4", "Comparer", "non acquise"), n("N9", "Additionner", "acquise") } });
+            List<Avancee> l = Motivation.Avancees(e);
+            Verifier(l.Count == 3 && l[0].Id == "N5" && l[0].Pas == 2 && l[0].Avant == "À travailler" && l[0].Apres == "Acquis", "avancées : la plus grande montée d'abord");
+            Verifier(l.Any(x => x.Id == "N6" && x.Pas == 1) && l.Last().Id == "N4" && l.Last().Pas == -1, "avancées : le recul est montré, en dernier");
+            Verifier(!l.Any(x => x.Id == "N1" || x.Id == "N9"), "avancées : ni l'inchangé ni le nouveau");
+            // L'ordre d'arrivée ne compte pas : c'est la date du contrôle.
+            e.Bilans.Reverse();
+            Verifier(Motivation.Avancees(e).First().Id == "N5", "avancées : triées par date du contrôle");
+        }
+
         static void Apprentissage()
         {
             DateTime m = new DateTime(2026, 12, 15, 16, 0, 0);
@@ -186,7 +219,7 @@ namespace Dabord
             Console.OutputEncoding = System.Text.Encoding.UTF8;
             if (args.Length == 0)
             {
-                Programmes(); Blocage(); Apprentissage(); Classe();
+                Programmes(); Blocage(); Apprentissage(); Classe(); Motivations();
                 Console.WriteLine(faits + " vérifications, " + ratés + " échec(s)");
             }
             foreach (string f in args)

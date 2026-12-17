@@ -30,6 +30,8 @@ namespace Dabord
 
         public event Action Change = delegate { };
         public event Action Seconde = delegate { };
+        /// <summary>Une tâche vient d'être finie (pour la petite fête de la fenêtre).</summary>
+        public event Action<Tache> Fini = delegate { };
         public Action Ouvrir = delegate { }, Reduire = delegate { };
 
         public Moteur(Stock s)
@@ -174,7 +176,8 @@ namespace Dabord
             t.FinieLe = Temps.Cle(DateTime.Now);
             t.Bilan = bilan;
             Noter();
-            if (D.AFaire(DateTime.Now).Count == 0) { barrage.Baisser(); Rappel.Montrer("Tout est fait pour aujourd'hui.", "Tu es libre, plus rien n'est bloqué.", null, null); }
+            if (D.AFaire(DateTime.Now).Count == 0) barrage.Baisser();
+            Fini(t);
         }
 
         public void Pause()

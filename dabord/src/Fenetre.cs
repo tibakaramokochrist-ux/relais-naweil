@@ -75,6 +75,7 @@ namespace Dabord
             sortie.Tick += (s, e) => { sortie.Stop(); voile.Visibility = Visibility.Collapsed; };
             m.Change += Dessiner;
             m.Seconde += Battre;
+            m.Fini += Feter;
             m.Maj.Change += () => { AfficherMaj(); if (page == 6) Dessiner(); };
             Habiller();
         }
@@ -305,7 +306,8 @@ namespace Dabord
                 Button b = Ui.Bouton("Me concentrer", () => m.Preparer(t), "Fort");
                 b.FontSize = 16; b.Padding = new Thickness(26, 13, 26, 13);
                 dedans = Ui.Pile(Ui.T(Majuscule(n.ToString("dddd d MMMM", Temps.Fr)) + ". D'abord :", 15, doux), Ui.Titre(t.Titre, 38, Ui.Blanc).Marge(0, 6, 0, 8),
-                    Ui.T(Majuscule(Temps.Quand(t.Date, n)) + ", encore " + Temps.Duree(t.Reste) + " de travail", 15, t.Date < n.Date ? Ui.Jaune : doux).Marge(0, 0, 0, 22), b);
+                    Ui.T(Majuscule(Temps.Quand(t.Date, n)) + ", encore " + Temps.Duree(t.Reste) + " de travail", 15, t.Date < n.Date ? Ui.Jaune : doux).Marge(0, 0, 0, 4),
+                    Ui.T(Motivation.Recompense(m.D, n), 15, Ui.Jaune, true).Marge(0, 0, 0, 20), b);
             }
             else dedans = Ui.Pile(Ui.T(Majuscule(n.ToString("dddd d MMMM", Temps.Fr)), 15, doux), Ui.Titre(dejaFini ? "Tout est fait. Profite." : "Qu'est-ce que tu dois finir ?", 38, Ui.Blanc).Marge(0, 6, 0, 8),
                 Ui.T(dejaFini ? "Plus rien n'est bloqué pour aujourd'hui." : "Écris ta première tâche juste en dessous. Tant qu'elle n'est pas finie, les réseaux et les jeux restent bloqués.", 15, doux));
