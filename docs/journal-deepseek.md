@@ -257,4 +257,75 @@ réduire une réponse au premier nombre (le rangement et « 9 mangues » en ont 
 La version générale est dans `lecteur_chaine.py` (`_motif_etiquettes`, `segments_etiquetes`,
 `aligner_par_etiquettes`) : elle peut être recopiée telle quelle.
 
+### 17/12/2026 — Application Android installable (`.apk`), sans PC ni Internet
+
+Objectif : un fichier `.apk` de Relais qui s'installe sur un téléphone Android et marche
+seul, sans PC et sans connexion.
+
+**Avant de commencer** : la branche `deepseek` avait 2 enregistrements d'avance sur
+`origin/deepseek` et aucun de retard (pas de divergence). Mais `mobile/` sur `deepseek` était
+en retard sur `main` (identité refaite côté `main` : `couleurs.ts`, police Atkinson
+Hyperlegible, nouvelles icônes). Pour ne pas créer de conflit à la fusion, `mobile/` a d'abord
+été **remis exactement comme sur `main`**, puis seulement corrigé.
+
+**Ajouté**
+
+- `mobile/eslint.config.js` (configuration `eslint-config-expo`, créée par `npx expo lint`).
+- Script `npm run lint` dans `mobile/package.json`.
+- `mobile/README.md` : connexion EAS, fabrication de l'APK, et **installation pas à pas**
+  (copier le fichier, autoriser les sources inconnues, avertissement Play Protect, essai en
+  mode avion, désinstallation).
+- Projet EAS `@regal34/relais` (compte Expo gratuit de l'équipe) : `owner` et
+  `extra.eas.projectId` dans `mobile/app.json`.
+
+**Modifié**
+
+- `mobile/` aligné sur `main` (écrans, `ui.tsx`, `couleurs.ts`, polices, icônes, `app.json`).
+- 8 erreurs de lint corrigées (apostrophes `'` → `’` dans le texte affiché de 6 fichiers) ;
+  il reste 8 avertissements (`POLICE` et `c` importés sans servir), sans effet.
+- `expo` 58.1.3 → 58.1.4 et `expo-router` 58.1.0 → 58.1.1 (`npx expo install`, versions
+  attendues par le SDK 58) : `expo-doctor` passe de 19/20 à 20/20.
+
+**Retiré** (déjà retirés sur `main`, repris pour l'alignement)
+
+- `mobile/DESIGN-RELAIS.md`, `src/theme.tsx`, `src/coeur/theme.ts`, `src/composants/Logo.tsx`,
+  `tests/theme.test.ts`, `tools/logo.py`, `assets/logo-relais.png|svg`.
+
+**Vérifié**
+
+- `npm ci` ; `npx tsc --noEmit` : 0 erreur ; `npm test` : 5/5 ; `npx expo lint` : 0 erreur ;
+  `npx expo-doctor` : 20/20.
+- `app.json` : nom affiché « Relais », paquet `com.naweil.relais` (gardé : c'est celui de
+  `main`, le changer aurait créé une 2ᵉ application), version 1.0.0, icônes Relais 1024×1024,
+  icône adaptative Android, `userInterfaceStyle: automatic` (clair et sombre).
+- **Fabrication EAS réussie** (profil `preview`, `android.buildType: apk`), build
+  `c9f34499-2836-4353-ab80-0e69da78fb73`, enregistrement `e7a4906`, 24 min de compilation.
+  Clé de signature Android créée et gardée sur les serveurs d'Expo (pas dans le dépôt).
+  - Page du build : https://expo.dev/accounts/regal34/projects/relais/builds/c9f34499-2836-4353-ab80-0e69da78fb73
+  - Fichier `.apk` : https://expo.dev/artifacts/eas/pzZavWzi57Odclk9WlsXov2gYZgC-9IpPU5qFRvjNhQ.apk
+  - Le lien du fichier **expire le 31/12/2026** : le télécharger et le garder avant.
+- Gratuit : compte Expo gratuit, aucune clé d'API, rien dans `.env`. Après l'installation,
+  l'application n'a besoin d'aucune connexion (pas d'appel réseau dans `src/`).
+
+**Pas vérifié**
+
+- **L'installation sur un vrai téléphone Android** et le parcours en mode avion : aucun
+  téléphone ici. À faire par l'équipe, en notant le modèle et les temps, marqués « réel ».
+- La caméra (scan du QR) dans l'APK, l'icône et l'écran de démarrage sur le téléphone.
+- iPhone : pas d'APK possible ; il faut un compte Apple Developer payant, ou Expo Go.
+
+**Prochaines idées (notées seulement, pas faites)**
+
+- Lire les copies avec la caméra du téléphone (I16 sur téléphone) : le téléphone photographie,
+  le PC lit par le Wi-Fi local ; ou petite IA de vision dans le téléphone.
+- L'application en langue africaine (comme I21 côté Dabord).
+- Afficher sur le téléphone de l'élève ses devoirs et le contrôle suivant.
+- Avant cela, les conseils de Claude dans `mobile/AGENTS.md` : diagnostic bayésien recopié
+  en TypeScript et vérifié sur `diagnostic-corpus.json` (240 copies), lecture des paquets
+  `relais-paquet/1` du PC (le choix du professeur passe devant), sujet de Terminale et formules.
+
+**Score proposé** (l'équipe le reporte dans `docs/STRATEGIE-100.md`, que je ne modifie plus) :
+pas de point de plus tant que l'APK n'a pas été essayée sur un vrai téléphone. Une fois
+essayée en mode avion : C6 +0,5 et C9 +0,5 estimés.
+
 
