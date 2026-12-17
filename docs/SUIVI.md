@@ -488,6 +488,7 @@ Demande de l'équipe : rendre Dabord très attirant pour les élèves, idée par
 - **Le contrôle suivant et les devoirs automatiques ne savent faire que les fractions** : lancés sur la classe de Terminale depuis la page Classe, ils fabriqueraient des questions de fractions. Pas corrigé ici, parce que `prochain_controle.py`, `devoirs.py` et `FenetreClasse.cs` étaient en cours de modification par une autre session au même moment.
 - Le dossier `resultats/demo-TleD` n'est pas dans Git : `.gitignore` n'accepte que `demo-6eB`, et ce fichier ne se change qu'à la demande de l'équipe. La classe se refabrique en une commande (voir le README du correcteur).
 - Aucun professeur de Terminale n'a relu le sujet ni les rattrapages.
+- Correction : la carte « tu as avancé » comparait deux notions sur leur seul numéro (N3 des fractions avec N3 de Terminale). Elle exige maintenant le même nom (1 vérification de plus, 1 245 183 en tout, 0 échec).
 
 ### 17/12/2026 — Page Classe claire, éditeur du professeur, envoi rapide avec accusé de réception, code de l'élève
 

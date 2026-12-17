@@ -116,6 +116,10 @@ namespace Dabord
             Verifier(l.Count == 3 && l[0].Id == "N5" && l[0].Pas == 2 && l[0].Avant == "À travailler" && l[0].Apres == "Acquis", "avancées : la plus grande montée d'abord");
             Verifier(l.Any(x => x.Id == "N6" && x.Pas == 1) && l.Last().Id == "N4" && l.Last().Pas == -1, "avancées : le recul est montré, en dernier");
             Verifier(!l.Any(x => x.Id == "N1" || x.Id == "N9"), "avancées : ni l'inchangé ni le nouveau");
+            Donnees deux = new Donnees();
+            deux.Bilans.Add(new Bilan { Evaluation = "fractions", Date = "2026-12-15", Notions = { n("N3", "Comparer avec le même dénominateur", "non acquise") } });
+            deux.Bilans.Add(new Bilan { Evaluation = "analyse-tle", Date = "2026-12-16", Notions = { n("N3", "Nombre dérivé et tangente", "acquise") } });
+            Verifier(Motivation.Avancees(deux).Count == 0, "avancées : même numéro, sujets différents, pas comparées");
             // L'ordre d'arrivée ne compte pas : c'est la date du contrôle.
             e.Bilans.Reverse();
             Verifier(Motivation.Avancees(e).First().Id == "N5", "avancées : triées par date du contrôle");

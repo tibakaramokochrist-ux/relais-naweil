@@ -70,7 +70,9 @@ namespace Dabord
             Bilan avant = b[b.Count - 2], apres = b[b.Count - 1];
             foreach (EtatNotion n in apres.Notions)
             {
-                EtatNotion v = avant.Notions.FirstOrDefault(x => x.Id == n.Id && x.Id != "") ?? avant.Notions.FirstOrDefault(x => x.Nom == n.Nom && x.Nom != "");
+                // Même notion = même nom. Deux sujets différents (fractions en 6e, exponentielle en Tle) numérotent tous les deux N1, N2… :
+                // le numéro seul ne suffit pas.
+                EtatNotion v = avant.Notions.FirstOrDefault(x => x.Nom == n.Nom && x.Nom != "" && (x.Id == n.Id || x.Id == "" || n.Id == ""));
                 if (v == null) continue;
                 int pas = Rang(n.Etat) - Rang(v.Etat);
                 if (pas != 0) l.Add(new Avancee { Id = n.Id, Nom = n.Nom, Avant = Mot(v.Etat), Apres = Mot(n.Etat), Pas = pas });
