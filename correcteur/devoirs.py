@@ -511,15 +511,82 @@ def dessiner_interro(doc: Document, y0: float, sujet: str, qs: list[dict], etabl
 
 # ---------- Programme
 
+def rendre_devoir(m: dict) -> tuple["Document", "Document"]:
+    """Dessine un devoir et son corrigé à partir de sa description (proposée par l'IA ou modifiée par le professeur)."""
+    doc = Document()
+    en_tete(doc, m["etablissement"], m["annee"], m["classe"], "1 h", m["matiere"], "DEVOIR D'ENTRAÎNEMENT", m["eleve"])
+    dessiner_devoir(doc, m["dv"], m.get("intro", ""))
+    corrige = Document()
+    dessiner_corrige(corrige, m["dv"], m["eleve"], f"Devoir d'entraînement — {m['titre']}")
+    auteur = "relu et modifié par le professeur" if m.get("par") == "professeur" else "fabriqué par Relais"
+    pied(doc, f"Devoir d'entraînement {auteur} pour l'élève n° {m['eleve']}, d'après ses erreurs. Le corrigé est à la dernière page.")
+    pied(corrige, "Les bonnes réponses sont calculées." + (" Modifié par le professeur." if m.get("par") == "professeur" else " Le contenu de l'exercice 4 est à faire relire par un enseignant."))
+    return doc, corrige
+
+
+def rendre_interro(m: dict, sortie: Path) -> None:
+    feuille_i = Document()
+    for k, (s, qs) in enumerate(m["sujets"].items()):
+        dessiner_interro(feuille_i, 50 + k * 707, s, qs, m["etablissement"], m["classe"], m["matiere"].capitalize())
+    feuille_i.trait(30, 707, LARGEUR - 30, 707, 0.8, 120)
+    feuille_i.texte(40, 688, "- - - - - - - - - - - - - - couper ici - - - - - - - - - - - - - -", police(12, "i"), 110)
+    prof = Document()
+    prof.texte(MARGE, prof.y, "Corrigé de l'interrogation (pour le professeur)", police(20, "b"))
+    prof.y += 36
+    prof.paragraphe(MARGE, f"Classe {m['classe']}. Les questions portent sur les lacunes les plus fréquentes de la classe au contrôle « {m['titre']} » : {m['noms']}.", police(14, "i"), LARGEUR - 2 * MARGE)
+    for s, qs in m["sujets"].items():
+        prof.y += 14
+        prof.souligne(MARGE, f"Sujet {s}", police(16, "b"))
+        prof.y += 28
+        for i, q in enumerate(qs):
+            prof.paragraphe(MARGE + 10, f"{i + 1}. {q['bonne']}  ({q['options']['ABC'.index(q['bonne'])]})", police(14.5, "b"), LARGEUR - 2 * MARGE - 10)
+            for l, idee in sorted(q.get("idees", {}).items()):
+                prof.paragraphe(MARGE + 30, f"{l} : {idee.lower()}.", police(13.5, "i"), LARGEUR - 2 * MARGE - 30, gris=60)
+    feuille_i.pdf(sortie / "interrogation.pdf", prof.pages)
+
+
+def lire_ou_garder(chemin: Path, propose: dict) -> dict:
+    """Garde la version du professeur si elle existe : refaire les devoirs n'efface jamais ses changements."""
+    if chemin.exists():
+        ancien = json.loads(chemin.read_text(encoding="utf-8"))
+        if ancien.get("par") == "professeur":
+            return ancien
+    chemin.write_text(json.dumps(propose, ensure_ascii=False, indent=1), encoding="utf-8")
+    return propose
+
+
+def rendre_tout(sortie: Path) -> int:
+    """Refait tous les PDF du dossier à partir des descriptions JSON (après une modification du professeur)."""
+    toutes: list[Image.Image] = []
+    fichiers = sorted(sortie.glob("devoir-*.json"))
+    for f in fichiers:
+        m = json.loads(f.read_text(encoding="utf-8"))
+        doc, corrige = rendre_devoir(m)
+        doc.pdf(sortie / f"devoir-{m['eleve']}.pdf", corrige.pages)
+        toutes += doc.pages + corrige.pages
+    if toutes:
+        toutes[0].save(sortie / "devoirs-classe.pdf", save_all=True, append_images=toutes[1:], resolution=200.0)
+    if (sortie / "interrogation.json").exists():
+        rendre_interro(json.loads((sortie / "interrogation.json").read_text(encoding="utf-8")), sortie)
+    return len(fichiers)
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--evaluation", required=True)
-    p.add_argument("--resultats", required=True)
+    p.add_argument("--evaluation")
+    p.add_argument("--resultats")
+    p.add_argument("--rendre", help="dossier entrainement : refaire seulement les PDF depuis les JSON (modifiés par le professeur)")
     p.add_argument("--classe", default="")
     p.add_argument("--etablissement", default="", help="nom de l'etablissement ; laisse vide, une ligne a remplir")
     p.add_argument("--ressources", default=str(RACINE / "ressources" / "fractions.json"))
     p.add_argument("--matiere", default="MATHÉMATIQUES")
     a = p.parse_args()
+    if a.rendre:
+        n = rendre_tout(Path(a.rendre))
+        print(f"{n} devoirs et l'interrogation refaits -> {a.rendre}")
+        return
+    if not a.evaluation or not a.resultats:
+        p.error("--evaluation et --resultats sont demandés (ou --rendre)")
     ev = json.loads(Path(a.evaluation).read_text(encoding="utf-8"))
     ress = json.loads(Path(a.ressources).read_text(encoding="utf-8"))
     bilan = json.loads(Path(a.resultats).read_text(encoding="utf-8"))
@@ -535,7 +602,6 @@ def main() -> None:
     sortie = dossier / "entrainement"
     sortie.mkdir(exist_ok=True)
 
-    toutes: list[Image.Image] = []
     poids: Counter = Counter()
     for e in sorted(bilan["eleves"], key=lambda x: x["numero"]):
         diag = D.diagnostiquer(ev, [x["reponse"] for x in e["details"]])
@@ -550,41 +616,17 @@ def main() -> None:
         noms = ", ".join(ev["notions"][n]["nom"].lower() for n in notions[:3])
         intro = (f"Tu maîtrises les bases du contrôle « {ev['titre']} ». Ce devoir t'entraîne sur les notions de ta classe : {noms}."
                  if approfondir else f"Ce devoir est fait pour toi, d'après tes réponses au contrôle « {ev['titre']} ». Il insiste sur : {noms}.")
-        doc = Document()
-        en_tete(doc, a.etablissement, annee, classe, "1 h", a.matiere, "DEVOIR D'ENTRAÎNEMENT", e["numero"])
-        dessiner_devoir(doc, dv, intro)
-        corrige = Document()
-        dessiner_corrige(corrige, dv, e["numero"], f"Devoir d'entraînement — {ev['titre']}")
-        pied(doc, f"Devoir d'entraînement fabriqué par Relais pour l'élève n° {e['numero']}, d'après ses erreurs. Le corrigé est à la dernière page.")
-        pied(corrige, "Exercices fabriqués automatiquement : les bonnes réponses sont calculées. Le contenu de l'exercice 4 est à faire relire par un enseignant.")
-        doc.pdf(sortie / f"devoir-{e['numero']}.pdf", corrige.pages)
-        toutes += doc.pages + corrige.pages
-
-    # Tous les devoirs dans un seul fichier, pour imprimer la classe d'un coup.
-    toutes[0].save(sortie / "devoirs-classe.pdf", save_all=True, append_images=toutes[1:], resolution=200.0)
+        propose = {"eleve": e["numero"], "titre": ev["titre"], "classe": classe, "annee": annee, "etablissement": a.etablissement,
+                   "matiere": a.matiere, "intro": intro, "notions": [ev["notions"][n]["nom"] for n in notions[:3]], "par": "ia", "dv": dv}
+        lire_ou_garder(sortie / f"devoir-{e['numero']}.json", propose)
 
     # La mini-feuille d'interrogation : deux sujets sur une page A4, a couper, puis le corrige.
     rng = random.Random(f"{ev['id']}-interro")
     sujets = {"A": composer_interro(ev, poids, rng), "B": composer_interro(ev, poids, rng)}
-    feuille_i = Document()
-    for k, (s, qs) in enumerate(sujets.items()):
-        dessiner_interro(feuille_i, 50 + k * 707, s, qs, a.etablissement, classe, a.matiere.capitalize())
-    feuille_i.trait(30, 707, LARGEUR - 30, 707, 0.8, 120)
-    feuille_i.texte(40, 688, "- - - - - - - - - - - - - - couper ici - - - - - - - - - - - - - -", police(12, "i"), 110)
-    prof = Document()
-    prof.texte(MARGE, prof.y, "Corrigé de l'interrogation (pour le professeur)", police(20, "b"))
-    prof.y += 36
     noms = ", ".join(ev["notions"][n]["nom"].lower() for n, _ in poids.most_common(3))
-    prof.paragraphe(MARGE, f"Classe {classe}. Les questions portent sur les lacunes les plus fréquentes de la classe au contrôle « {ev['titre']} » : {noms}.", police(14, "i"), LARGEUR - 2 * MARGE)
-    for s, qs in sujets.items():
-        prof.y += 14
-        prof.souligne(MARGE, f"Sujet {s}", police(16, "b"))
-        prof.y += 28
-        for i, q in enumerate(qs):
-            prof.paragraphe(MARGE + 10, f"{i + 1}. {q['bonne']}  ({q['options']['ABC'.index(q['bonne'])]})", police(14.5, "b"), LARGEUR - 2 * MARGE - 10)
-            for l, idee in sorted(q["idees"].items()):
-                prof.paragraphe(MARGE + 30, f"{l} : {idee.lower()}.", police(13.5, "i"), LARGEUR - 2 * MARGE - 30, gris=60)
-    feuille_i.pdf(sortie / "interrogation.pdf", prof.pages)
+    lire_ou_garder(sortie / "interrogation.json", {"titre": ev["titre"], "classe": classe, "etablissement": a.etablissement,
+                                                    "matiere": a.matiere, "noms": noms, "par": "ia", "sujets": sujets})
+    rendre_tout(sortie)
     print(f"{len(bilan['eleves'])} devoirs d'entrainement + interrogation (sujets A et B) -> {sortie}")
 
 

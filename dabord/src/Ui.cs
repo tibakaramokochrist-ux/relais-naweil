@@ -181,8 +181,8 @@ namespace Dabord
   </Style>
 
   <Style TargetType='TextBox'>
-    <Setter Property='Foreground' Value='$encre'/><Setter Property='CaretBrush' Value='$accent'/><Setter Property='SelectionBrush' Value='#3560FF'/><Setter Property='FontSize' Value='15'/><Setter Property='Background' Value='$creux'/><Setter Property='VerticalContentAlignment' Value='Center'/>
-    <Setter Property='Template'><Setter.Value><ControlTemplate TargetType='TextBox'><Border x:Name='b' Background='{TemplateBinding Background}' BorderBrush='Transparent' BorderThickness='2' CornerRadius='14' Padding='13,9'><Grid>
+    <Setter Property='Foreground' Value='$encre'/><Setter Property='CaretBrush' Value='$accent'/><Setter Property='SelectionBrush' Value='#3560FF'/><Setter Property='FontSize' Value='15'/><Setter Property='Background' Value='$creux'/><Setter Property='BorderBrush' Value='Transparent'/><Setter Property='VerticalContentAlignment' Value='Center'/>
+    <Setter Property='Template'><Setter.Value><ControlTemplate TargetType='TextBox'><Border x:Name='b' Background='{TemplateBinding Background}' BorderBrush='{TemplateBinding BorderBrush}' BorderThickness='2' CornerRadius='14' Padding='13,9'><Grid>
       <TextBlock x:Name='p' Text='{TemplateBinding Tag}' Foreground='$gris' Margin='3,0' VerticalAlignment='Center' Visibility='Collapsed' IsHitTestVisible='False' TextTrimming='CharacterEllipsis'/><ScrollViewer x:Name='PART_ContentHost' VerticalAlignment='Center'/></Grid></Border>
       <ControlTemplate.Triggers><Trigger Property='Text' Value=''><Setter TargetName='p' Property='Visibility' Value='Visible'/></Trigger><Trigger Property='IsKeyboardFocused' Value='True'><Setter TargetName='b' Property='BorderBrush' Value='$accent'/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
   </Style>
@@ -248,6 +248,7 @@ namespace Dabord
 
         public static T Marge<T>(this T e, double g, double h, double d, double b) where T : FrameworkElement { e.Margin = new Thickness(g, h, d, b); return e; }
         public static T Haut<T>(this T e) where T : FrameworkElement { e.VerticalAlignment = VerticalAlignment.Top; return e; }
+        public static T Gauche<T>(this T e) where T : FrameworkElement { e.HorizontalAlignment = HorizontalAlignment.Left; return e; }
 
         public static StackPanel Pile(params UIElement[] enfants) { return Remplir(new StackPanel(), enfants); }
         public static StackPanel Rang(params UIElement[] enfants) { return Remplir(new StackPanel { Orientation = Orientation.Horizontal }, enfants); }

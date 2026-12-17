@@ -19,13 +19,20 @@ namespace Dabord
             try { json = File.ReadAllText(fichier); }
             catch (IOException) { Question.Poser(this, "Fichier illisible", "Le fichier n'a pas pu être ouvert.", "OK"); return; }
             catch (UnauthorizedAccessException) { Question.Poser(this, "Fichier illisible", "Le fichier n'a pas pu être ouvert.", "OK"); return; }
+            ImporterTexte(json);
+        }
+
+        /// <summary>Range un paquet reçu (fichier, réseau ou scan) et dit ce qui a changé. Faux si ce n'en est pas un.</summary>
+        public bool ImporterTexte(string json)
+        {
             int n = Paquet.Importer(m.D, json, DateTime.Now);
-            if (n < 0) { Question.Poser(this, "Ce n'est pas un résultat de contrôle", "Ce fichier ne vient pas de la correction des copies.", "OK"); return; }
+            if (n < 0) { Question.Poser(this, "Ce n'est pas un résultat de contrôle", "Ce fichier ne vient pas de la correction des copies.", "OK"); return false; }
             m.Noter();
             Aller(1);
             Bilan b = m.D.Bilans.Last();
             Question.Poser(this, "Résultats reçus : " + b.Note + "/" + b.Sur,
                 n == 0 ? "Ces résultats étaient déjà là. Rien n'a été ajouté." : n + " séances de rattrapage et de révision ont été ajoutées à ton programme.", "Voir");
+            return true;
         }
 
         void ChoisirPaquet()
@@ -78,12 +85,13 @@ namespace Dabord
             StackPanel p = Entete("Mes progrès", "Ce que ton dernier contrôle dit de toi, et comment rattraper.");
             Bilan b = m.D.Bilans.OrderBy(x => x.Date).LastOrDefault();
             Button importer = Ui.Bouton("Importer mes résultats", ChoisirPaquet, b == null ? "Fort" : null);
+            WrapPanel recevoir = Ui.Suite(importer.Marge(0, 0, 10, 0), Ui.Bouton("Recevoir de mon professeur", RecevoirDuProfesseur).Marge(0, 0, 10, 0), Ui.Bouton("Mon code", MontrerMonCode));
 
             if (b == null)
             {
                 p.Children.Add(Ui.Electrique(Ui.Pile(Ui.Titre("Pas encore de contrôle reçu", 30, Ui.Blanc),
                     Ui.T("Après la correction, ton professeur te donne un fichier de résultats. Glisse-le dans cette fenêtre, ou clique ci-dessous.", 15, Ui.Blanc).Marge(0, 8, 0, 20),
-                    importer)));
+                    recevoir)));
                 return p;
             }
 
@@ -99,7 +107,7 @@ namespace Dabord
             UIElement langue = CarteLangue(b);
             if (langue != null) haut.Children.Add(langue);
             if (b.AVerifier.Count > 0) haut.Children.Add(Ui.T("Questions " + string.Join(", ", b.AVerifier) + " : réponse peu lisible, à faire vérifier par ton professeur.", 13.5, Ui.Jaune).Marge(0, 6, 0, 0));
-            haut.Children.Add(importer.Marge(0, 18, 0, 0));
+            haut.Children.Add(recevoir.Marge(0, 18, 0, 0));
             p.Children.Add(Ui.Electrique(haut));
             UIElement avance = CarteAvancees();
             if (avance != null) p.Children.Add(avance);

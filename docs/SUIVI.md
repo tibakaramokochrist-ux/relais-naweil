@@ -489,6 +489,37 @@ Demande de l'équipe : rendre Dabord très attirant pour les élèves, idée par
 - Le dossier `resultats/demo-TleD` n'est pas dans Git : `.gitignore` n'accepte que `demo-6eB`, et ce fichier ne se change qu'à la demande de l'équipe. La classe se refabrique en une commande (voir le README du correcteur).
 - Aucun professeur de Terminale n'a relu le sujet ni les rattrapages.
 
+### 17/12/2026 — Page Classe claire, éditeur du professeur, envoi rapide avec accusé de réception, code de l'élève
+
+Demande de l'équipe (vue du professeur) : on ne voyait pas ce que représentaient « 12 copies, moyenne 13,3/20 », tout avait la même taille, les actions étaient collées au résumé, on ne savait pas de quel contrôle venait la note d'un élève, on ne pouvait pas modifier ce que l'IA propose, et il manquait l'envoi direct et le scan du code de l'élève.
+
+**Ajouté**
+- Haut de la page Classe : trois chiffres avec leur nom (« Moyenne de la classe, à ce contrôle », « Copies corrigées, n élèves sous 10/20 », « Ce qui bloque vraiment »), le contrôle et sa date en titre.
+- Onglets en deux groupes : RÉSULTATS (En bref, Notions, Idées fausses, Élèves) et ACTIONS (Corriger, Devoirs et interro, Contrôle suivant, Envoyer).
+- Onglet Corriger : les trois gestes dans l'ordre, chacun expliqué (à quoi sert la feuille-réponse, le choix du sujet, la caméra).
+- Carte d'un élève : « Note au contrôle « Fractions - 6e », 15 déc. », ses notes aux autres contrôles de la classe et leur moyenne quand il y en a plusieurs ; tri « par numéro » ou « les plus en difficulté d'abord ».
+- Éditeur du professeur (`dabord/src/FenetreEditeur.cs`) : devoir de chaque élève, interrogation (sujets A et B) et contrôle suivant. L'IA propose, le professeur modifie chaque texte et coche la bonne réponse, enregistre (les PDF sont refaits), ou revient à la proposition de l'IA. Ses changements ne sont jamais effacés quand on refait les devoirs.
+- `devoirs.py` : chaque devoir et l'interrogation sont décrits en JSON (`entrainement/devoir-NNN.json`, `interrogation.json`) ; `--rendre DOSSIER` refait les PDF depuis ces fichiers. `prochain_controle.py --rendre` fait de même pour le sujet du contrôle suivant.
+- Envoi rapide (`dabord/src/Envoi.cs`) : le PC du professeur sert les paquets sur le réseau local (Wi-Fi de l'école ou partage de connexion du téléphone, sans forfait Internet), port 8642. L'élève les prend depuis Dabord (« Recevoir de mon professeur ») ou depuis le navigateur de son téléphone. Accusés de réception par élève : « reçu » (fichier pris) puis « ouvert » (rangé dans son Dabord), gardés dans `envois.json`.
+- Code de l'élève : Dabord affiche un QR code (« Mon code » : numéro + adresse, encodeur QR écrit dans `dabord/src/Qr.cs`, sans bibliothèque) ; la webcam du professeur le lit (`correcteur/code_eleve.py`, OpenCV) et Relais envoie le paquet directement à l'élève, qui répond quand il l'a rangé.
+- Boutons Bluetooth (assistant de Windows), WhatsApp et clé USB dans l'onglet Envoyer.
+
+**Modifié**
+- Les gestes « Corriger », « Devoirs », « Contrôle suivant », « Feuille-réponse » ne sont plus dans le haut de la page mais dans leurs onglets. « Lues à la caméra en 0,3 s » n'est plus en haut (petite ligne dans l'onglet Corriger).
+
+**Vérifié**
+- Tests Dabord : 0 échec.
+- QR code : relu par OpenCV pour des textes de 1 à 134 caractères ; un code d'élève est reconnu par `code_eleve.py`. La version 1 du QR (moins de 18 caractères) n'était pas relue : le code commence à la version 2.
+- Réseau, sur ce PC : paquet pris (« reçu » noté), « ouvert » noté, élève inconnu et chemin piégé refusés, page pour téléphone, envoi après scan reçu identique.
+- Éditeur : captures de tous les onglets ; modification enregistrée comme le fait l'application puis PDF refait, texte du professeur présent, proposition de l'IA gardée.
+
+**Pas vérifié**
+- Deux vrais appareils sur un vrai Wi-Fi ou partage de connexion (Windows demandera d'autoriser l'application dans le pare-feu la première fois).
+- Le scan avec une vraie webcam devant un vrai écran.
+- L'envoi par Internet entre deux réseaux différents : non fait volontairement, il faudrait un serveur (coût et souveraineté). L'envoi rapide marche sans Internet sur le même réseau.
+
+**Pour l'application mobile (zone DeepSeek)** : même protocole. Prendre son paquet : `GET http://<adresse>:8642/paquet/<numéro>` ; dire qu'il est ouvert : `POST /ouvert/<numéro>`. Code de l'élève : QR `RELAIS|<numéro>|<adresse>:8643`, le professeur envoie le paquet par `POST http://<adresse>:8643/paquet`, réponse `ok`.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).

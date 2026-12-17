@@ -232,12 +232,20 @@ def imprimer_sujet(ev: dict, chemin: Path) -> None:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--evaluation", required=True)
-    p.add_argument("--resultats", required=True)
+    p.add_argument("--evaluation")
+    p.add_argument("--resultats")
     p.add_argument("--sortie", required=True)
+    p.add_argument("--rendre", action="store_true", help="refaire seulement le sujet PDF depuis --sortie (modifié par le professeur)")
     p.add_argument("--questions", type=int, default=20)
     p.add_argument("--graine", type=int, default=1)
     a = p.parse_args()
+    if a.rendre:
+        sortie = Path(a.sortie)
+        imprimer_sujet(json.loads(sortie.read_text(encoding="utf-8")), sortie.with_suffix(".sujet.pdf"))
+        print(f"Sujet refait -> {sortie.with_suffix('.sujet.pdf')}")
+        return
+    if not a.evaluation or not a.resultats:
+        p.error("--evaluation et --resultats sont demandés (ou --rendre)")
     ev = json.loads(Path(a.evaluation).read_text(encoding="utf-8"))
     bilan = json.loads(Path(a.resultats).read_text(encoding="utf-8"))
     nouveau, pourquoi = composer(ev, bilan, a.questions, a.graine)

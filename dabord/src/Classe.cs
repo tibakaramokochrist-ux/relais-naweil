@@ -31,7 +31,7 @@ namespace Dabord
     /// <summary>Le bilan d'une classe : ce que le correcteur a trouvé sur toutes les copies d'un contrôle.</summary>
     public class BilanClasse
     {
-        public string Dossier = "", Id = "", Titre = "", Classe = "", Evaluation = "";
+        public string Dossier = "", Id = "", Titre = "", Classe = "", Evaluation = "", Date = "";
         public List<EleveClasse> Eleves = new List<EleveClasse>();
         /// <summary>Pour chaque notion, la part des élèves qui l'ont acquise.</summary>
         public List<Compte> Notions = new List<Compte>();
@@ -98,6 +98,7 @@ namespace Dabord
                     paquets[S(p, "eleve")] = p;
                     fichiers[S(p, "eleve")] = f;
                     if (b.Classe == "") b.Classe = S(p, "classe");
+                    if (b.Date == "") b.Date = S(D(V(p, "evaluation")), "date");
                 }
 
             Dictionary<string, int[]> reussite = new Dictionary<string, int[]>(); // notion -> { justes, réponses }
