@@ -367,6 +367,9 @@ namespace Dabord
                 System.Windows.Controls.ScrollViewer sv = Trouver<System.Windows.Controls.ScrollViewer>(fc, v => v.ScrollableHeight > 0);
                 if (sv != null)
                     for (int i = 1; i <= 3; i++) { sv.ScrollToVerticalOffset(sv.ScrollableHeight * i / 3); Attendre(fc, 300); Photo(fc, Path.Combine(args[1], "classe-" + (i + 1) + "-" + theme + ".png")); }
+                FieldInfo og = typeof(Fenetre).GetField("onglet", BindingFlags.NonPublic | BindingFlags.Instance);
+                for (int o = 1; o <= 3; o++) { og.SetValue(fc, o); fc.Aller(0); fc.Aller(5); Attendre(fc, 800); Photo(fc, Path.Combine(args[1], "classe-onglet" + o + "-" + theme + ".png")); }
+                og.SetValue(fc, 0);
                 fc.Aller(7); Attendre(fc, 3000); Photo(fc, Path.Combine(args[1], "classe-crise-" + theme + ".png"));
                 mc.D.Reglages.Profil = "eleve"; fc.Habiller(); Attendre(fc, 300);
                 // Un élève reçoit son paquet : la carte Relais apparaît dans sa journée.

@@ -23,7 +23,7 @@ namespace Dabord
     /// <summary>Une ligne d'un graphique : un nom, un détail, un nombre d'élèves et une part de 0 à 1.</summary>
     public class Compte
     {
-        public string Nom = "", Detail = "";
+        public string Nom = "", Detail = "", Groupe = "";
         public int Nombre;
         public double Part;
     }
@@ -171,7 +171,12 @@ namespace Dabord
             }
 
             foreach (KeyValuePair<string, int> x in idees.OrderByDescending(x => x.Value).ThenBy(x => x.Key, StringComparer.Ordinal))
-                b.Erreurs.Add(new Compte { Nom = S(erreurs, x.Key) == "" ? x.Key : S(erreurs, x.Key), Detail = x.Key, Nombre = x.Value, Part = (double)x.Value / Math.Max(1, nb) });
+            {
+                // La notion où l'idée fausse se montre : celle de la première question qui la piège.
+                Dictionary<string, object> q = L(V(sujet, "questions")).Select(z => D(z)).FirstOrDefault(z => D(V(z, "pieges")).Values.Any(v => Convert.ToString(v) == x.Key));
+                string groupe = q == null ? "" : S(D(V(notions, S(q, "notion"))), "nom");
+                b.Erreurs.Add(new Compte { Nom = S(erreurs, x.Key) == "" ? x.Key : S(erreurs, x.Key), Detail = x.Key, Groupe = groupe == "" ? "Autres" : groupe, Nombre = x.Value, Part = (double)x.Value / Math.Max(1, nb) });
+            }
 
             List<double> durees = D(V(r, "durees_validation_s")).Values.Select(v => Convert.ToDouble(v, CultureInfo.InvariantCulture)).ToList();
             b.SecondesParCopie = durees.Count == 0 ? 0 : durees.Average();
