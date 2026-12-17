@@ -16,7 +16,7 @@ namespace Dabord
     {
         public string Numero = "", Cause = "", CauseClasse = "", Paquet = "";
         public int Note, Sur = 20, AVerifier;
-        public bool CauseCertaine;
+        public bool CauseCertaine, CauseParProfesseur, AvisProfesseur;
         public long Octets;
     }
 
@@ -112,6 +112,8 @@ namespace Dabord
                     Dictionary<string, object> c = D(V(p, "cause"));
                     x.Cause = S(c, "nom"); x.CauseClasse = S(c, "classe");
                     x.CauseCertaine = V(c, "certaine") is bool && (bool)V(c, "certaine");
+                    x.CauseParProfesseur = S(c, "par") == "professeur";
+                    x.AvisProfesseur = V(p, "avis_professeur") != null;
                     x.Paquet = fichiers[x.Numero];
                     x.Octets = new FileInfo(x.Paquet).Length;
                 }

@@ -11,19 +11,19 @@
         "justes": 240,
         "fausses_non_signalees": 0,
         "signalees": 0,
-        "images_traitees_par_s": 12.3,
-        "duree_validation_moyenne_s": 0.1,
-        "duree_validation_max_s": 0.25,
+        "images_traitees_par_s": 22.4,
+        "duree_validation_moyenne_s": 0.06,
+        "duree_validation_max_s": 0.1,
         "duree_totale_s": 26.9
       },
       "paquets": 12,
       "questions_controle_suivant": 20,
       "calcul_camera_s": 46.4,
-      "calcul_diagnostic_paquets_s": 2.0,
-      "taille_paquet_moyenne_ko": 6.1
+      "calcul_diagnostic_paquets_s": 1.7,
+      "taille_paquet_moyenne_ko": 6.2
     },
     "explication": "Toute la chaine a tourne avec le reseau coupe : aucune connexion tentee. Il n'y a pas de fournisseur d'IA : lecture (vision par ordinateur), diagnostic et controle suivant sont calcules sur le PC du professeur.",
-    "duree_s": 48.4
+    "duree_s": 48.1
   },
   "Coupure de courant pendant la correction": {
     "tient": true,

@@ -27,7 +27,7 @@ namespace Dabord
         public List<EtatNotion> Notions = new List<EtatNotion>();
         public string Cause = "", CauseNom = "", CauseClasse = "";
         public double CauseCertitude;
-        public bool CauseCertaine;
+        public bool CauseCertaine, CauseParProfesseur;
         public List<string> CauseExplique = new List<string>();
         public List<Conseil> Conseils = new List<Conseil>();
         public string RecuLe = "";
@@ -81,6 +81,7 @@ namespace Dabord
             {
                 b.Cause = S(c, "notion"); b.CauseNom = S(c, "nom"); b.CauseClasse = S(c, "classe");
                 b.CauseCertitude = F(c, "certitude"); b.CauseCertaine = c.ContainsKey("certaine") && c["certaine"] is bool && (bool)c["certaine"];
+                b.CauseParProfesseur = c.ContainsKey("par") && Convert.ToString(c["par"]) == "professeur";
                 foreach (object x in L(c.ContainsKey("explique") ? c["explique"] : null)) b.CauseExplique.Add(Convert.ToString(x));
             }
             foreach (object o in L(p.ContainsKey("conseils") ? p["conseils"] : null))

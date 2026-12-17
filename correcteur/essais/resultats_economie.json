@@ -1,0 +1,91 @@
+{
+ "_": "Estimation à partir de ressources/economie.json, pas une mesure.",
+ "hypotheses": {
+  "eleves_par_classe": 80,
+  "classes_par_enseignant": 4,
+  "controles_par_an": 8,
+  "prix_page_photocopie_fcfa": 25,
+  "part_eleves_sans_telephone": 0.6,
+  "fiches_par_page": 2,
+  "pages_feuille_reponse": 1,
+  "prix_webcam_fcfa": 10000,
+  "annees_amortissement_webcam": 3,
+  "secondes_par_copie_qcm": 3,
+  "secondes_par_copie_ecrite": 40,
+  "puissance_pc_watts": 30,
+  "prix_kwh_fcfa": 90,
+  "minutes_correction_manuelle_par_copie": 2,
+  "cout_logiciel_fcfa": 0,
+  "cout_serveur_fcfa": 0
+ },
+ "qcm": [
+  {
+   "eleves": 1000,
+   "enseignants": 4,
+   "copies_par_an": 8000,
+   "pages_par_an": 10400,
+   "cout_total_par_an_fcfa": 270435,
+   "cout_par_eleve_par_an_fcfa": 270.4,
+   "dont_serveur_et_abonnements_fcfa": 0,
+   "heures_de_calcul_par_enseignant_par_an": 1.7,
+   "heures_de_correction_a_la_main_evitees_par_enseignant": 65.0
+  },
+  {
+   "eleves": 100000,
+   "enseignants": 313,
+   "copies_par_an": 800000,
+   "pages_par_an": 1040000,
+   "cout_total_par_an_fcfa": 27043467,
+   "cout_par_eleve_par_an_fcfa": 270.4,
+   "dont_serveur_et_abonnements_fcfa": 0,
+   "heures_de_calcul_par_enseignant_par_an": 2.1,
+   "heures_de_correction_a_la_main_evitees_par_enseignant": 83.1
+  },
+  {
+   "eleves": 1000000,
+   "enseignants": 3125,
+   "copies_par_an": 8000000,
+   "pages_par_an": 10400000,
+   "cout_total_par_an_fcfa": 270434667,
+   "cout_par_eleve_par_an_fcfa": 270.4,
+   "dont_serveur_et_abonnements_fcfa": 0,
+   "heures_de_calcul_par_enseignant_par_an": 2.1,
+   "heures_de_correction_a_la_main_evitees_par_enseignant": 83.2
+  }
+ ],
+ "copies_ecrites": [
+  {
+   "eleves": 1000,
+   "enseignants": 4,
+   "copies_par_an": 8000,
+   "pages_par_an": 10400,
+   "cout_total_par_an_fcfa": 270657,
+   "cout_par_eleve_par_an_fcfa": 270.7,
+   "dont_serveur_et_abonnements_fcfa": 0,
+   "heures_de_calcul_par_enseignant_par_an": 22.2,
+   "heures_de_correction_a_la_main_evitees_par_enseignant": 44.4
+  },
+  {
+   "eleves": 100000,
+   "enseignants": 313,
+   "copies_par_an": 800000,
+   "pages_par_an": 1040000,
+   "cout_total_par_an_fcfa": 27065667,
+   "cout_par_eleve_par_an_fcfa": 270.7,
+   "dont_serveur_et_abonnements_fcfa": 0,
+   "heures_de_calcul_par_enseignant_par_an": 28.4,
+   "heures_de_correction_a_la_main_evitees_par_enseignant": 56.8
+  },
+  {
+   "eleves": 1000000,
+   "enseignants": 3125,
+   "copies_par_an": 8000000,
+   "pages_par_an": 10400000,
+   "cout_total_par_an_fcfa": 270656667,
+   "cout_par_eleve_par_an_fcfa": 270.7,
+   "dont_serveur_et_abonnements_fcfa": 0,
+   "heures_de_calcul_par_enseignant_par_an": 28.4,
+   "heures_de_correction_a_la_main_evitees_par_enseignant": 56.9
+  }
+ ]
+}

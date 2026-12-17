@@ -108,6 +108,26 @@ namespace Dabord
             }, null);
         }
 
+        /// <summary>Le professeur remplace ou annule la cause trouvée par l'IA (avis.py garde la trace des deux).</summary>
+        void ChangerCause(BilanClasse b, EleveClasse x)
+        {
+            List<string> notions;
+            try { notions = Correcteur.Script("avis.py --dossier \"" + b.Dossier + "\" --liste", 60000).Where(l => l.Contains("\t")).ToList(); }
+            catch (Exception ex) { Question.Poser(this, "Changer la cause", ex.Message, "OK"); return; }
+            List<string> choix = notions.Select(l => l.Substring(l.IndexOf('\t') + 1)).ToList();
+            choix.Add("Aucune lacune");
+            if (x.AvisProfesseur) choix.Add("Revenir au choix de l'IA");
+            string actuelle = x.Cause == "" ? "aucune lacune" : x.Cause;
+            int r = Question.Poser(this, "Élève " + x.Numero + " : la vraie cause",
+                "Cause retenue : " + actuelle + (x.AvisProfesseur ? " (votre choix)." : " (proposée par l'IA).") +
+                "\nVotre choix remplace celui de l'IA. Le rattrapage de l'élève est refait aussitôt, et la proposition de l'IA reste notée.", choix.ToArray());
+            if (r < 0) return;
+            string option = r < notions.Count ? "--cause " + notions[r].Substring(0, notions[r].IndexOf('\t'))
+                : r == notions.Count ? "--cause aucune" : "--annuler";
+            Travailler("J'enregistre votre choix et je refais le paquet de l'élève " + x.Numero + "…", e =>
+                Correcteur.Script("avis.py --dossier \"" + b.Dossier + "\" --eleve " + x.Numero + " " + option, 60000).LastOrDefault() ?? "", null);
+        }
+
         void ControleSuivant(BilanClasse b)
         {
             string sortie = Path.Combine(b.Dossier, "controle-suivant.json");
@@ -300,7 +320,7 @@ namespace Dabord
                     EleveClasse ici = x;
                     TextBlock numero = Ui.T("Élève " + x.Numero, 15, null, true), note = Ui.T(x.Note + "/" + x.Sur, 15, BilanClasse.Sur20(x) < 10 ? Ui.Alerte : null, true);
                     numero.Width = 110; note.Width = 70;
-                    StackPanel cause = Ui.Rang(Ui.T(x.Cause == "" ? "Aucune lacune nette" : (x.CauseCertaine ? "" : "piste : ") + x.Cause + (x.CauseClasse == "" ? "" : " (" + x.CauseClasse + ")"), 14.5, x.Cause == "" ? Ui.Gris : null));
+                    StackPanel cause = Ui.Rang(Ui.T(x.Cause == "" ? "Aucune lacune nette" : (x.CauseCertaine ? "" : "piste : ") + x.Cause + (x.CauseClasse == "" ? "" : " (" + x.CauseClasse + ")") + (x.AvisProfesseur ? " · choix du professeur" : ""), 14.5, x.Cause == "" ? Ui.Gris : null));
                     if (x.AVerifier > 0) cause.Children.Add(new Border { Background = Ui.Ambre, CornerRadius = new CornerRadius(9), Padding = new Thickness(9, 2, 9, 3), Margin = new Thickness(12, 0, 0, 0), Child = Ui.T("à vérifier", 12.5, Ui.Nuit, true) });
                     Button voir = Ui.Bouton("Voir comme l'élève", () => ImporterPaquet(ici.Paquet), "Lien");
                     voir.IsEnabled = x.Paquet != "";
@@ -309,7 +329,10 @@ namespace Dabord
                     Button fiche = Ui.Bouton("Son devoir", () => Montrer(devoir), "Lien");
                     fiche.Visibility = File.Exists(devoir) ? Visibility.Visible : Visibility.Collapsed;
                     fiche.ToolTip = "Le devoir d'entraînement fait pour cet élève, avec son corrigé.";
-                    envoi.Children.Add(Ui.Colonnes(new double[] { 0, 0, 1, 0, 0 }, numero, note, cause, fiche, voir).Marge(0, 2, 0, 2));
+                    Button changer = Ui.Bouton("Changer la cause", () => ChangerCause(b, ici), "Lien");
+                    changer.IsEnabled = x.Paquet != "" && !occupe;
+                    changer.ToolTip = "Le professeur a le dernier mot : choisir une autre cause, ou dire qu'il n'y a pas de lacune.";
+                    envoi.Children.Add(Ui.Colonnes(new double[] { 0, 0, 1, 0, 0, 0 }, numero, note, cause, changer, fiche, voir).Marge(0, 2, 0, 2));
                 }
             }
             p.Children.Add(Ui.Panneau(envoi).Marge(0, 16, 0, 0));

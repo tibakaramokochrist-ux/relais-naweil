@@ -1,0 +1,13 @@
+{
+  "langue": "Dioula",
+  "statut": "BROUILLON écrit par une IA, NON RELU. À faire corriger par un locuteur natif avant la soutenance, puis mettre « relu par … » ici.",
+  "_": "Pour ajouter une langue (baoulé, bété, sénoufo…) : copier ce fichier sous un autre nom et traduire les phrases. Les mots de mathématiques restent en français, comme en classe.",
+  "phrases": {
+    "blocage": "I ka gɛlɛya jɔnjɔn :",
+    "piste": "A bɛ se ka kɛ ko i ka gɛlɛya ye nin ye :",
+    "aucune": "Gɛlɛya si ma ye. I ni ce, i ka taa a fɛ ten !",
+    "commencer": "A daminɛ nin de la. O kɔ fɛ, tɔw na nɔgɔya.",
+    "plan": "I ka baara labɛn (a kɛ, i ka a taamasiyɛn) :"
+  },
+  "notions": {}
+}
