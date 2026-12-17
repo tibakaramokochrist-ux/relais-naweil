@@ -1,214 +1,143 @@
-// Apparence commune : palette claire/sombre, boutons, cartes, page responsive.
-// Aucun kit d'interface : tout est écrit pour Relais.
-import { useMemo, type ReactNode } from 'react';
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-  type ScrollViewProps,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native';
+// Apparence Relais : thème clair et sombre, police, composants communs.
+// Les couleurs viennent de design/couleurs.json (fichier couleurs.ts fabriqué, contrastes vérifiés).
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Pressable, StyleSheet, Text, useColorScheme, useWindowDimensions, View, type ViewStyle } from 'react-native';
+import Svg, { Path, Rect } from 'react-native-svg';
 
-import { CHOIX_APPARENCE, LIBELLES_APPARENCE, type ChoixApparence } from './coeur/theme.ts';
-import { useTheme, type Palette } from './theme.tsx';
+import { LOGO, PALETTES, type Palette } from './couleurs.ts';
+import { choisirTheme, themeChoisi, type ChoixTheme } from './stockage.ts';
 
-export function stylesPour(C: Palette) {
+// Atkinson Hyperlegible (licence libre OFL) : dessinée pour les lecteurs fragiles, chaque lettre se distingue (I l 1, O 0).
+export const POLICE = { normale: 'Relais', grasse: 'Relais-Gras' };
+
+function styles(c: Palette) {
   return StyleSheet.create({
-    ecran: { flex: 1, backgroundColor: C.fond },
-    contenu: { padding: 16, gap: 12, paddingBottom: 40 },
-    contenuLarge: {
-      paddingHorizontal: 28,
-      paddingTop: 24,
-      paddingBottom: 56,
-      maxWidth: 880,
-      width: '100%',
-      alignSelf: 'center',
-    },
-    carte: {
-      backgroundColor: C.carte,
-      borderRadius: 16,
-      padding: 16,
-      borderWidth: 1,
-      borderColor: C.bord,
-      gap: 8,
-    },
-    hero: { backgroundColor: C.carteHaute, gap: 14, padding: 20 },
-    ligne: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-    duo: { gap: 12 },
-    duoLarge: { flexDirection: 'row', alignItems: 'stretch' },
-    duoEnfant: { flex: 1 },
-    bouton: {
-      backgroundColor: C.action,
-      borderRadius: 12,
-      minHeight: 48,
-      paddingVertical: 13,
-      paddingHorizontal: 18,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    boutonDiscret: { backgroundColor: C.actionClaire },
-    boutonTexte: { color: C.surAction, fontSize: 16, fontWeight: '700' },
-    boutonTexteDiscret: { color: C.action },
-    boutonPresse: { opacity: 0.8 },
-    boutonDesactive: { opacity: 0.45 },
-    titre: { fontSize: 20, fontWeight: '700', letterSpacing: -0.2, color: C.texte },
-    marque: { fontSize: 32, fontWeight: '800', letterSpacing: -0.8, color: C.texte },
-    surtitre: {
-      fontSize: 11,
-      fontWeight: '700',
-      letterSpacing: 1.2,
-      textTransform: 'uppercase',
-      color: C.doux,
-    },
-    sous: { fontSize: 14, lineHeight: 20, color: C.doux },
-    texte: { fontSize: 15, lineHeight: 21, color: C.texte },
-    chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    chip: {
-      minHeight: 44,
-      paddingHorizontal: 18,
-      borderRadius: 999,
-      borderWidth: 1.5,
-      borderColor: C.bord,
-      backgroundColor: C.carte,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    chipActif: { backgroundColor: C.action, borderColor: C.action },
-    chipTexte: { fontSize: 14, fontWeight: '600', color: C.texte },
-    chipTexteActif: { color: C.surAction },
-    pied: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingTop: 4 },
-    pointVert: { width: 8, height: 8, borderRadius: 4, backgroundColor: C.vert },
+    ecran: { flex: 1, backgroundColor: c.fond },
+    contenu: { padding: 16, gap: 12, paddingBottom: 40, width: '100%', maxWidth: 720, alignSelf: 'center' },
+    bouton: { backgroundColor: c.accent, borderRadius: 12, paddingVertical: 14, paddingHorizontal: 18, alignItems: 'center', minHeight: 48, justifyContent: 'center' },
+    boutonDiscret: { backgroundColor: c.accentClair },
+    boutonTexte: { color: c.surAccent, fontSize: 16, fontFamily: POLICE.grasse },
+    carte: { backgroundColor: c.carte, borderRadius: 16, padding: 16, borderWidth: 1, borderColor: c.bord, gap: 8 },
+    titre: { fontSize: 19, color: c.texte, fontFamily: POLICE.grasse },
+    sous: { fontSize: 14, color: c.doux, fontFamily: POLICE.normale, lineHeight: 20 },
+    texte: { fontSize: 16, color: c.texte, fontFamily: POLICE.normale, lineHeight: 23 },
+    gras: { fontFamily: POLICE.grasse },
   });
 }
 
-export type Styles = ReturnType<typeof stylesPour>;
+const PRETS = { clair: styles(PALETTES.clair), sombre: styles(PALETTES.sombre) };
 
-export function useUi() {
-  const { couleurs } = useTheme();
-  const { width } = useWindowDimensions();
-  const s = useMemo(() => stylesPour(couleurs), [couleurs]);
-  return { C: couleurs, s, large: width >= 720 };
+type Theme = {
+  mode: 'clair' | 'sombre';
+  choix: ChoixTheme;
+  c: Palette;
+  s: (typeof PRETS)['clair'];
+  changer: (t: ChoixTheme) => void;
+};
+
+const ContexteTheme = createContext<Theme | null>(null);
+
+export function FournisseurTheme({ children }: { children: ReactNode }) {
+  const systeme = useColorScheme();
+  const [choix, setChoix] = useState<ChoixTheme>('auto');
+  useEffect(() => {
+    themeChoisi().then(setChoix);
+  }, []);
+  const valeur = useMemo<Theme>(() => {
+    const mode = choix === 'auto' ? (systeme === 'dark' ? 'sombre' : 'clair') : choix;
+    return {
+      mode,
+      choix,
+      c: PALETTES[mode],
+      s: PRETS[mode],
+      changer: (t) => {
+        setChoix(t);
+        choisirTheme(t);
+      },
+    };
+  }, [choix, systeme]);
+  return <ContexteTheme.Provider value={valeur}>{children}</ContexteTheme.Provider>;
 }
 
-/** Une page qui se centre et s'élargit sur tablette, sans jamais coller aux bords. */
-export function Page({
-  children,
-  contenuStyle,
-  style,
-  ...reste
-}: ScrollViewProps & { contenuStyle?: StyleProp<ViewStyle> }) {
-  const { s, large } = useUi();
-  return (
-    <ScrollView
-      {...reste}
-      style={[s.ecran, style]}
-      contentContainerStyle={[s.contenu, large && s.contenuLarge, contenuStyle]}
-    >
-      {children}
-    </ScrollView>
-  );
+export function useTheme(): Theme {
+  const t = useContext(ContexteTheme);
+  if (!t) throw new Error('useTheme doit être utilisé dans FournisseurTheme');
+  return t;
 }
 
-/** Deux cartes côte à côte sur tablette, l'une sous l'autre sur téléphone. */
-export function Duo({ children }: { children: ReactNode }) {
-  const { s, large } = useUi();
-  return (
-    <View style={[s.duo, large && s.duoLarge]}>
-      {Array.isArray(children) ? (
-        children.map((enfant, i) => (
-          <View key={i} style={s.duoEnfant}>
-            {enfant}
-          </View>
-        ))
-      ) : (
-        <View style={s.duoEnfant}>{children}</View>
-      )}
-    </View>
-  );
+/** Écran large (tablette, téléphone couché) : on passe certaines listes sur deux colonnes. */
+export function useLarge() {
+  return useWindowDimensions().width >= 700;
 }
 
-export function Bouton(props: {
-  titre: string;
-  onPress: () => void;
-  discret?: boolean;
-  desactive?: boolean;
-  style?: StyleProp<ViewStyle>;
-}) {
+export function Bouton(props: { titre: string; onPress: () => void; discret?: boolean; desactive?: boolean; style?: ViewStyle }) {
   const { titre, onPress, discret, desactive, style } = props;
-  const { s } = useUi();
+  const { s, c } = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled: Boolean(desactive) }}
       disabled={desactive}
       onPress={onPress}
-      style={({ pressed }) => [
-        s.bouton,
-        discret && s.boutonDiscret,
-        desactive && s.boutonDesactive,
-        pressed && s.boutonPresse,
-        style,
-      ]}
+      style={({ pressed }) => [s.bouton, discret && s.boutonDiscret, desactive && { opacity: 0.4 }, pressed && { opacity: 0.8 }, style]}
     >
-      <Text style={[s.boutonTexte, discret && s.boutonTexteDiscret]}>{titre}</Text>
+      <Text style={[s.boutonTexte, discret && { color: c.accent }]}>{titre}</Text>
     </Pressable>
   );
 }
 
-export function Carte({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
-  const { s } = useUi();
+export function Carte({ children, style }: { children: ReactNode; style?: ViewStyle }) {
+  const { s } = useTheme();
   return <View style={[s.carte, style]}>{children}</View>;
 }
 
 export function Titre({ children }: { children: ReactNode }) {
-  const { s } = useUi();
-  return (
-    <Text accessibilityRole="header" style={s.titre}>
-      {children}
-    </Text>
-  );
-}
-
-export function Surtitre({ children }: { children: ReactNode }) {
-  const { s } = useUi();
-  return <Text style={s.surtitre}>{children}</Text>;
+  const { s } = useTheme();
+  return <Text accessibilityRole="header" style={s.titre}>{children}</Text>;
 }
 
 export function Sous({ children }: { children: ReactNode }) {
-  const { s } = useUi();
+  const { s } = useTheme();
   return <Text style={s.sous}>{children}</Text>;
 }
 
-/** Choix manuel de l'apparence : Auto (téléphone), Clair ou Sombre. */
-export function ChoixApparence({
-  valeur,
-  onChange,
-}: {
-  valeur: ChoixApparence;
-  onChange: (choix: ChoixApparence) => void;
-}) {
-  const { s } = useUi();
+/** Le logo Relais : mêmes tracés que design/logo.svg. */
+export function Logo({ taille = 40 }: { taille?: number }) {
   return (
-    <View style={s.chips} accessibilityRole="radiogroup">
-      {CHOIX_APPARENCE.map((c) => {
-        const actif = c === valeur;
-        return (
-          <Pressable
-            key={c}
-            accessibilityRole="radio"
-            accessibilityState={{ selected: actif }}
-            accessibilityLabel={`Apparence ${LIBELLES_APPARENCE[c]}`}
-            onPress={() => onChange(c)}
-            style={[s.chip, actif && s.chipActif]}
-          >
-            <Text style={[s.chipTexte, actif && s.chipTexteActif]}>{LIBELLES_APPARENCE[c]}</Text>
-          </Pressable>
-        );
-      })}
-    </View>
+    <Svg width={taille} height={taille} viewBox="0 0 512 512" accessibilityLabel="Logo Relais">
+      <Rect width={512} height={512} rx={112} fill={LOGO.indigo} />
+      <Path d="M176 140 V372" stroke={LOGO.sable} strokeWidth={58} strokeLinecap="round" fill="none" />
+      <Path d="M176 140 H262 A72 72 0 0 1 262 284 H176" stroke={LOGO.sable} strokeWidth={58} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <Path d="M308 346 L372 410" stroke={LOGO.terre} strokeWidth={58} strokeLinecap="round" fill="none" />
+    </Svg>
+  );
+}
+
+/** Bouton d'en-tête : passe de clair à sombre (et revient au réglage du téléphone en appui long). */
+export function BoutonTheme() {
+  const { mode, choix, changer, c } = useTheme();
+  const suivant = mode === 'clair' ? 'sombre' : 'clair';
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Passer en mode ${suivant}. Appui long : suivre le téléphone.`}
+      onPress={() => changer(suivant)}
+      onLongPress={() => changer('auto')}
+      hitSlop={12}
+      style={{ padding: 6 }}
+    >
+      <Svg width={24} height={24} viewBox="0 0 24 24">
+        {mode === 'clair' ? (
+          <Path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill={c.accent} />
+        ) : (
+          <Path
+            d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0-5v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+            stroke={c.accent}
+            strokeWidth={2}
+            strokeLinecap="round"
+            fill={choix === 'auto' ? 'none' : c.accent}
+          />
+        )}
+      </Svg>
+    </Pressable>
   );
 }

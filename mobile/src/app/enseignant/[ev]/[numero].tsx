@@ -1,7 +1,7 @@
 // Détail d'une copie : note, diagnostic, et le QR code à montrer à l'élève.
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, Text, View } from 'react-native';
+import { Alert, ScrollView, Text, View } from 'react-native';
 import QRCode from 'react-native-qrcode-svg';
 
 import { diagnostiquer } from '../../../coeur/diagnostic.ts';
@@ -10,19 +10,19 @@ import { encoder, type Paquet } from '../../../coeur/paquet.ts';
 import { VueDiagnostic } from '../../../composants/VueDiagnostic.tsx';
 import { EVALUATIONS } from '../../../donnees/index.ts';
 import { copies, supprimerCopie } from '../../../stockage.ts';
-import { Bouton, Carte, Page, Sous, Surtitre, Titre, useUi } from '../../../ui.tsx';
+import { Bouton, Carte, POLICE, Sous, Titre, useTheme } from '../../../ui.tsx';
 
 export default function DetailCopie() {
+  const { c, s } = useTheme();
   const { ev: id, numero } = useLocalSearchParams<{ ev: string; numero: string }>();
   const ev = EVALUATIONS[id];
-  const { s } = useUi();
   const [paquet, setPaquet] = useState<Paquet | null>(null);
 
   useEffect(() => {
     copies(id).then((t) => setPaquet(t[numero] ?? null));
   }, [id, numero]);
 
-  if (!ev || !paquet) return <Page />;
+  if (!ev || !paquet) return <ScrollView style={s.ecran} />;
   const copie = corriger(ev, paquet.numero, paquet.reponses, paquet.douteuses);
   const diag = diagnostiquer(ev, copie);
 
@@ -40,9 +40,8 @@ export default function DetailCopie() {
     ]);
 
   return (
-    <Page>
+    <ScrollView style={s.ecran} contentContainerStyle={s.contenu}>
       <Carte>
-        <Surtitre>Résultat</Surtitre>
         <Titre>
           Élève n° {copie.numero} : {copie.note}/{copie.sur}
         </Titre>
@@ -50,10 +49,10 @@ export default function DetailCopie() {
       </Carte>
 
       <Carte style={{ alignItems: 'center' }}>
-        <Surtitre>À remettre</Surtitre>
-        <Titre>Le QR du résultat</Titre>
+        <Titre>Résultat à remettre</Titre>
         <Sous>L’élève scanne ce code avec son téléphone, dans l’espace Élève.</Sous>
-        <View style={{ padding: 12, backgroundColor: '#FFFFFF', borderRadius: 12 }}>
+        {/* Toujours blanc, même en mode sombre : un QR code se lit mieux en noir sur blanc. */}
+        <View style={{ padding: 12, backgroundColor: '#fff', borderRadius: 12 }}>
           <QRCode value={encoder(paquet)} size={220} ecl="M" />
         </View>
       </Carte>
@@ -61,13 +60,13 @@ export default function DetailCopie() {
       <VueDiagnostic ev={ev} diag={diag} />
 
       <Carte>
-        <Surtitre>Réponses</Surtitre>
+        <Titre>Réponses</Titre>
         <Text style={s.texte}>
           {copie.details.map((d) => `${d.n}:${d.reponse ?? '–'}${d.juste ? '✓' : '✗'}`).join('  ')}
         </Text>
       </Carte>
 
       <Bouton titre="Supprimer la copie" discret onPress={supprimer} />
-    </Page>
+    </ScrollView>
   );
 }

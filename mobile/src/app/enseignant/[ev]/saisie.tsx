@@ -1,18 +1,20 @@
 // Corriger une copie en saisissant ses réponses.
 // C'est la voie de secours, qui marche sur tous les téléphones.
+// La lecture automatique par la caméra (repères ArUco, comme correcteur/lecture.py)
+// viendra remplir ce même écran : voir README, « Lecture des feuilles ».
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Pressable, Text, TextInput, View } from 'react-native';
+import { Alert, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
 import { OPTIONS, corriger, numeroValide, type Option } from '../../../coeur/evaluation.ts';
 import { EVALUATIONS } from '../../../donnees/index.ts';
 import { enregistrerCopie } from '../../../stockage.ts';
-import { Bouton, Carte, Page, Sous, Surtitre, Titre, useUi } from '../../../ui.tsx';
+import { Bouton, Carte, POLICE, Sous, Titre, useTheme } from '../../../ui.tsx';
 
 export default function Saisie() {
+  const { c, s } = useTheme();
   const { ev: id } = useLocalSearchParams<{ ev: string }>();
   const ev = EVALUATIONS[id];
-  const { C, s } = useUi();
   const [numero, setNumero] = useState('');
   const [reponses, setReponses] = useState<(Option | null)[]>(() => ev.questions.map(() => null));
 
@@ -32,56 +34,43 @@ export default function Saisie() {
   };
 
   return (
-    <Page keyboardShouldPersistTaps="handled">
+    <ScrollView style={s.ecran} contentContainerStyle={s.contenu} keyboardShouldPersistTaps="handled">
       <Carte>
-        <Surtitre>Élève</Surtitre>
-        <Titre>Numéro sur la feuille</Titre>
+        <Titre>Numéro de l’élève</Titre>
         <TextInput
           value={numero}
           onChangeText={(t) => setNumero(t.replace(/\D/g, '').slice(0, 3))}
           keyboardType="number-pad"
           placeholder="000"
-          placeholderTextColor={C.doux}
           maxLength={3}
-          accessibilityLabel="Numéro de l’élève, trois chiffres"
-          style={{
-            fontSize: 28,
-            letterSpacing: 8,
-            borderBottomWidth: 2,
-            borderColor: C.action,
-            paddingVertical: 4,
-            color: C.texte,
-          }}
+          style={{ fontFamily: POLICE.grasse, fontSize: 28, letterSpacing: 8, borderBottomWidth: 2, borderColor: c.accent, paddingVertical: 4, color: c.texte }}
         />
         <Sous>Touchez une lettre pour la choisir, encore une fois pour l’effacer.</Sous>
       </Carte>
 
       <Carte>
-        <Surtitre>Réponses</Surtitre>
         {ev.questions.map((q, i) => (
           <View key={q.n} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 4 }}>
-            <Text style={[s.texte, { width: 28, textAlign: 'right', fontWeight: '600' }]}>{q.n}</Text>
+            <Text style={[s.texte, { width: 28, textAlign: 'right', fontFamily: POLICE.grasse }]}>{q.n}</Text>
             {OPTIONS.map((o) => {
               const pris = reponses[i] === o;
               return (
                 <Pressable
                   key={o}
-                  accessibilityRole="button"
                   accessibilityLabel={`Question ${q.n}, réponse ${o}`}
-                  accessibilityState={{ selected: pris }}
                   onPress={() => choisir(i, o)}
                   style={{
                     width: 44,
                     height: 44,
                     borderRadius: 22,
                     borderWidth: 2,
-                    borderColor: pris ? C.action : C.bord,
-                    backgroundColor: pris ? C.action : C.carte,
+                    borderColor: pris ? c.accent : c.bord,
+                    backgroundColor: pris ? c.accent : c.carte,
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
-                  <Text style={{ color: pris ? C.surAction : C.texte, fontWeight: '700' }}>{o}</Text>
+                  <Text style={{ color: pris ? c.surAccent : c.texte, fontFamily: POLICE.grasse }}>{o}</Text>
                 </Pressable>
               );
             })}
@@ -90,6 +79,6 @@ export default function Saisie() {
       </Carte>
 
       <Bouton titre="Corriger et enregistrer" onPress={valider} desactive={!numeroValide(numero)} />
-    </Page>
+    </ScrollView>
   );
 }

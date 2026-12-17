@@ -4,18 +4,21 @@ import { Text, View } from 'react-native';
 
 import type { Diagnostic, Etat } from '../coeur/diagnostic.ts';
 import type { Evaluation } from '../coeur/evaluation.ts';
-import { Carte, Sous, Titre, useUi } from '../ui.tsx';
+import type { Palette } from '../couleurs.ts';
+import { Carte, POLICE, Sous, Titre, useTheme } from '../ui.tsx';
+
+// Chaque état a sa couleur ET son mot écrit : l'information ne dépend jamais de la couleur seule (daltonisme).
+const couleur = (c: Palette): Record<Etat, [string, string]> => ({
+  acquise: [c.ok, c.okClair],
+  fragile: [c.moyen, c.moyenClair],
+  'non acquise': [c.alerte, c.alerteClair],
+  'non evaluee': [c.doux, c.fond],
+});
 
 export function VueDiagnostic({ ev, diag }: { ev: Evaluation; diag: Diagnostic }) {
-  const { C, s } = useUi();
+  const { c, s } = useTheme();
+  const COULEUR = couleur(c);
   const nom = (id: string) => ev.notions[id]?.nom ?? id;
-  const couleur: Record<Etat, [string, string]> = {
-    acquise: [C.vert, C.vertClaire],
-    fragile: [C.moyen, C.moyenClaire],
-    'non acquise': [C.alerte, C.alerteClaire],
-    'non evaluee': [C.doux, C.fond],
-  };
-
   return (
     <View style={{ gap: 12 }}>
       <Carte>
@@ -27,8 +30,8 @@ export function VueDiagnostic({ ev, diag }: { ev: Evaluation; diag: Diagnostic }
             <View key={c.symptome} style={{ gap: 2, marginTop: 4 }}>
               <Text style={s.texte}>
                 {c.chemin.length > 1
-                  ? `« ${nom(c.symptome)} » est raté parce que « ${nom(c.cause)} » (${ev.notions[c.cause]?.classe}) n’est pas acquis.`
-                  : `« ${nom(c.cause)} » n’est pas acquis.`}
+                  ? `« ${nom(c.symptome)} » est raté parce que « ${nom(c.cause)} » (${ev.notions[c.cause]?.classe}) n'est pas acquis.`
+                  : `« ${nom(c.cause)} » n'est pas acquis.`}
               </Text>
               <Sous>Certitude {c.certitude} · chemin : {c.chemin.join(' → ')}</Sous>
             </View>
@@ -53,21 +56,10 @@ export function VueDiagnostic({ ev, diag }: { ev: Evaluation; diag: Diagnostic }
         {diag.notions
           .filter((n) => n.etat !== 'non evaluee')
           .map((n) => {
-            const [fg, bg] = couleur[n.etat];
+            const [fg, bg] = COULEUR[n.etat];
             return (
               <View key={n.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                <Text
-                  style={{
-                    backgroundColor: bg,
-                    color: fg,
-                    borderRadius: 6,
-                    paddingHorizontal: 6,
-                    fontSize: 12,
-                    fontWeight: '600',
-                    minWidth: 86,
-                    textAlign: 'center',
-                  }}
-                >
+                <Text style={{ backgroundColor: bg, color: fg, borderRadius: 6, paddingHorizontal: 6, fontSize: 12, fontFamily: POLICE.grasse, overflow: 'hidden', paddingVertical: 2, minWidth: 86, textAlign: 'center' }}>
                   {n.etat}
                 </Text>
                 <Text style={[s.texte, { flex: 1 }]}>
