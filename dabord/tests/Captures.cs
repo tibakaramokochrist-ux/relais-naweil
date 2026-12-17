@@ -357,6 +357,8 @@ namespace Dabord
                 Fenetre fm = new Fenetre(mm) { WindowStartupLocation = WindowStartupLocation.Manual, Left = -6000, Top = 0, ShowInTaskbar = false, ShowActivated = false, Width = 1220, Height = 900 };
                 fm.Show();
                 fm.Aller(1); Attendre(fm, 300); Photo(fm, Path.Combine(args[1], "motivation-1-progres-" + theme + ".png"));
+                System.Windows.Controls.ScrollViewer svm = Trouver<System.Windows.Controls.ScrollViewer>(fm, v => v.ScrollableHeight > 0);
+                if (svm != null) { svm.ScrollToVerticalOffset(400); Attendre(fm, 400); Photo(fm, Path.Combine(args[1], "motivation-1b-chemin-" + theme + ".png")); svm.ScrollToTop(); }
                 fm.Aller(0); Attendre(fm, 300); Photo(fm, Path.Combine(args[1], "motivation-2-aujourdhui-" + theme + ".png"));
                 Tache t = mm.D.AFaire(DateTime.Now).First();
                 t.Finie = true; t.FinieLe = Temps.Cle(DateTime.Now);

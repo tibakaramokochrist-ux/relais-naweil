@@ -101,6 +101,8 @@ namespace Dabord
             p.Children.Add(Ui.Electrique(haut));
             UIElement avance = CarteAvancees();
             if (avance != null) p.Children.Add(avance);
+            UIElement chemin = CarteChemin(b);
+            if (chemin != null) p.Children.Add(chemin);
 
             // Que dois-tu apprendre maintenant ? L'IA propose, le professeur propose, Dabord tranche et l'ajoute au programme.
             List<Tache> plan = m.D.Taches.Where(t => t.Cle.StartsWith(b.Evaluation + "/", StringComparison.Ordinal)).OrderBy(t => t.Date).ToList();

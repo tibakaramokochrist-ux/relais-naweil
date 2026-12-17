@@ -12,6 +12,8 @@ namespace Dabord
     {
         public string Id = "", Nom = "", Classe = "", Etat = "";
         public double Probabilite;
+        /// <summary>Les notions à maîtriser avant celle-ci (graphe des prérequis), pour le chemin des notions.</summary>
+        public List<string> Prerequis = new List<string>();
     }
 
     public class Conseil
@@ -78,7 +80,9 @@ namespace Dabord
             foreach (object o in L(p.ContainsKey("notions") ? p["notions"] : null))
             {
                 Dictionary<string, object> n = D(o);
-                b.Notions.Add(new EtatNotion { Id = S(n, "id"), Nom = S(n, "nom"), Classe = S(n, "classe"), Etat = S(n, "etat"), Probabilite = F(n, "probabilite") });
+                EtatNotion e = new EtatNotion { Id = S(n, "id"), Nom = S(n, "nom"), Classe = S(n, "classe"), Etat = S(n, "etat"), Probabilite = F(n, "probabilite") };
+                foreach (object x in L(n.ContainsKey("prerequis") ? n["prerequis"] : null)) e.Prerequis.Add(Convert.ToString(x, CultureInfo.InvariantCulture));
+                b.Notions.Add(e);
             }
             Dictionary<string, object> c = D(p.ContainsKey("cause") ? p["cause"] : null);
             if (c.Count > 0)

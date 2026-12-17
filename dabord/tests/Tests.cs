@@ -150,6 +150,28 @@ namespace Dabord
                 Verifier(nf == 0 || Flamme.Travaille(x, m.Date) || Flamme.Travaille(x, m.Date.AddDays(-1)) || l7[5].Etat == "grace", "flamme : vivante seulement si hier ou aujourd'hui compte, ou hier pardonné " + k);
             }
 
+            // I19 : le chemin des notions.
+            Func<string, string, string, string[], EtatNotion> no = (id, classe, etat, pre) => new EtatNotion { Id = id, Nom = "Notion " + id, Classe = classe, Etat = etat, Prerequis = pre.ToList() };
+            Bilan bc = new Bilan { Cause = "N5", Notions = { no("N1", "CE2", "acquise", new string[0]), no("N2", "CM1", "acquise", new[] { "N1" }), no("N4", "CM2", "incertaine", new[] { "N2" }),
+                no("N5", "CM2", "non acquise", new[] { "N2", "N4" }), no("N6", "6e", "non acquise", new[] { "N5", "N99" }), no("N3", "CM1", "acquise", new[] { "N2" }) } };
+            List<Etape> ch = Chemin.Etapes(bc, null);
+            Verifier(Chemin.Colonnes(ch) == 4 && ch.First(x => x.Id == "N1").Colonne == 0 && ch.First(x => x.Id == "N6").Colonne == 3, "chemin : une colonne par classe, dans l'ordre CE2, CM1, CM2, 6e");
+            Verifier(ch.First(x => x.Id == "N3").Rang == 1 && ch.First(x => x.Id == "N5").Rang == 1, "chemin : les notions d'une même classe empilées");
+            Verifier(ch.Count(x => x.Ici) == 1 && ch.First(x => x.Ici).Id == "N5" && ch.First(x => x.Id == "N5").Cause, "chemin : « tu es ici » sur la vraie cause");
+            Verifier(ch.First(x => x.Id == "N6").Prerequis.SequenceEqual(new[] { "N5" }), "chemin : un prérequis absent du contrôle est ignoré");
+            bc.Notions.First(x => x.Id == "N5").Etat = "acquise";
+            ch = Chemin.Etapes(bc, null);
+            Verifier(ch.First(x => x.Ici).Id == "N4", "chemin : cause acquise, la prochaine marche dont les prérequis sont acquis");
+            foreach (EtatNotion x in bc.Notions) x.Etat = "acquise";
+            Verifier(!Chemin.Etapes(bc, null).Any(x => x.Ici), "chemin : tout est allumé");
+            foreach (EtatNotion x in bc.Notions) x.Prerequis.Clear();
+            Dictionary<string, List<string>> sec = new Dictionary<string, List<string>> { { "N2", new List<string> { "N1" } } };
+            Verifier(Chemin.Etapes(bc, sec).First(x => x.Id == "N2").Prerequis.SequenceEqual(new[] { "N1" }) && Chemin.Etapes(bc, null).All(x => x.Prerequis.Count == 0), "chemin : prérequis de secours pour un ancien paquet");
+            Verifier(Chemin.Niveau("6e") > Chemin.Niveau("CM2") && Chemin.Niveau("CM2") > Chemin.Niveau("CE2") && Chemin.Niveau("inconnu") > Chemin.Niveau("3e"), "chemin : ordre des classes");
+            Donnees dp = new Donnees();
+            Verifier(Paquet.Importer(dp, PaquetEssai("8", "ev", "2026-12-15", 10, "2026-12-15").Replace("\"etat\":\"non acquise\"}", "\"etat\":\"non acquise\",\"prerequis\":[\"N3\",\"N4\"]}"), m) >= 0
+                && dp.Bilans[0].Notions[0].Prerequis.SequenceEqual(new[] { "N3", "N4" }), "chemin : prérequis lus dans le paquet");
+
             // I18 : les signaux de décrochage.
             Verifier(Decrochage.Signaux(new Donnees(), m) == null, "décrochage : rien sans historique");
             Donnees dd = jours(Enumerable.Range(7, 10).ToArray()); // 10 jours de suite, finis il y a une semaine

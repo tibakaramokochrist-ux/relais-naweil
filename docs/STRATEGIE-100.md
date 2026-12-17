@@ -2,7 +2,7 @@
 
 Document commun à toutes les IA du projet et à l'équipe. Règles d'usage : skill `strategie-100` (`.claude/skills/strategie-100/SKILL.md`).
 
-**Score estimé au 17/12/2026 : 63 / 100** (62 avant I18, 61 avant I16, 60 avant I15, 59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
+**Score estimé au 17/12/2026 : 64 / 100** (63 avant I19, 62 avant I18, 61 avant I16, 60 avant I15, 59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
 
 Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hui, ni plus, ni moins.
 
@@ -116,7 +116,7 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
   - la simulation à trois échelles ;
   - tout essai avec de **vraies** feuilles.
 
-### C9 — Démonstration et défense : 6 / 10
+### C9 — Démonstration et défense : 7 / 10
 - **Le jury attend :** une démonstration convaincante en 7 min, la réponse au test surprise en 4 min, une défense des choix et la reconnaissance des limites.
 - **On a :** une console de crise prête pour le test surprise, une chaîne complète qui tourne sur PC, et une identité visuelle propre (logo, mode clair et sombre) qui rend la démonstration lisible. Preuve : `docs/IDENTITE.md`. Tout se lance en un double-clic sur `Dabord-Relais.exe` (I13, puis I14).
 - **Il manque :**
@@ -275,11 +275,12 @@ Principe : un élève de 12 ans doit avoir envie d'ouvrir Dabord, pas seulement 
 - Avis : **FAIRE MAINTENANT.** Remplace I9 côté élève.
 - Résultat : la flamme (jours de travail de suite, 1 jour de grâce par semaine, record, les 7 derniers jours) et la carte « On reprend doucement ? » quand 2 des 3 signaux sont là (flamme éteinte après 3 jours ou plus, travail en baisse de plus de 60 %, 2 rattrapages en retard). 6 016 vérifications de plus. Gain réel : **C3 +1** (12 → 13), score 63. C7 : +0,5 non compté. Limites : l'alerte reste sur le PC de l'élève (pas encore chez le professeur), les seuils ne sont pas réglés sur de vrais élèves.
 
-#### I19 — Le chemin des notions
+#### I19 — Le chemin des notions — FAIT le 17/12
 - Critère(s) : C3 (+1), C9 (+1)
 - Pourquoi : le graphe des prérequis (CE2 à 6e) devient un chemin que l'élève parcourt : on voit d'un coup d'œil la modélisation des connaissances et la vraie cause.
 - Coût : ~3 h   Risque : faible   Rapport : 0,7 pt/h
 - Avis : **FAIRE APRÈS I18.**
+- Résultat : carte « Ton chemin, du CE2 à la 6e » sur la page Progrès (une colonne par classe, un village par notion, traits des prérequis, « Tu es ici » qui clignote sur la vraie cause). Les paquets portent désormais les prérequis (`correcteur/paquet.py`) ; pour un ancien paquet, Dabord les lit dans le sujet s'il est sur le PC. 9 vérifications de plus. Gain réel : **C9 +1** (6 → 7 : le modèle des connaissances se montre en 5 secondes pendant la démonstration), score 64. C3 inchangé (le graphe existait déjà, il est seulement montré).
 
 #### I20 — Les badges de relayeur (entraide)
 - Critère(s) : C3 (+0,5), C1 (+0,5)

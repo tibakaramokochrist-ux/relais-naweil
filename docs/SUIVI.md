@@ -408,6 +408,25 @@ Demande de l'équipe : rendre Dabord très attirant pour les élèves, idée par
 - Les seuils (10 minutes, 60 %, 2 jours) sont des choix de départ : aucun vrai élève ne les a essayés.
 - L'alerte n'arrive pas chez le professeur : elle reste sur le PC de l'élève, qui peut la montrer.
 
+### 17/12/2026 — Dabord attirant pour l'élève, étape 3 : le chemin des notions (idée I19)
+
+**Ajouté**
+- `dabord/src/Motivation.cs`, classe `Chemin` : range les notions du dernier contrôle en colonnes par classe (CP à Terminale), relie chaque notion à ses prérequis, et place « Tu es ici » sur la vraie cause (ou, si elle est acquise, sur la première notion dont tous les prérequis sont acquis).
+- `dabord/src/FenetreMotivation.cs` : la carte « Ton chemin, du CE2 à la 6e » sur la page Progrès. Village allumé = notion acquise ; trait plein = chemin déjà ouvert, pointillés = à ouvrir ; anneau jaune qui clignote sur « Tu es ici » (coupé si Windows demande moins d'animations).
+- `EtatNotion.Prerequis` (`dabord/src/Apprentissage.cs`), lu dans le paquet.
+- Tests : 9 vérifications (colonnes, « tu es ici », prérequis absents ignorés, prérequis de secours, lecture dans le paquet).
+
+**Modifié**
+- `correcteur/paquet.py` : chaque notion du paquet porte maintenant ses prérequis. Un ancien paquet reste lisible : Dabord cherche alors les prérequis dans le sujet du contrôle, s'il est sur le PC, sinon il range seulement les notions par classe.
+
+**Vérifié**
+- Tests Dabord : 1 245 168 vérifications, 0 échec.
+- Paquet fabriqué par le correcteur modifié (élève 001 de la démo, synthétique) : prérequis présents et chemin tracé, en clair et en sombre.
+
+**Pas vérifié**
+- Les paquets de la classe de démonstration n'ont pas été refabriqués : ils n'ont pas les prérequis. Dans l'application lancée depuis le dossier du projet, Dabord les lit dans le sujet ; ce cas n'a pas été photographié (l'outil de photo tourne hors du projet).
+- Un contrôle avec beaucoup de notions dans une même classe (le chemin devient haut).
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
