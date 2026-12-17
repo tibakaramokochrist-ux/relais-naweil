@@ -232,6 +232,49 @@ def cibles(ev: dict, diag: dict) -> tuple[list[str], bool]:
 
 # ---------- Le devoir d'un eleve
 
+CONTEXTES = [
+    {"intro": "Au marché, Maman Adjoua a {T} mangues. Elle en vend les {a} le matin et le {b} l'après-midi.",
+     "objet": "mangues", "q1": "Combien de mangues a-t-elle vendues le matin ?"},
+    {"intro": "Une coopérative de Bouaké a récolté {T} sacs de riz. Elle livre les {a} des sacs à l'école et le {b} au marché.",
+     "objet": "sacs", "q1": "Combien de sacs ont été livrés à l'école ?"},
+    {"intro": "Dans une classe de {T} élèves, les {a} viennent à l'école à pied et le {b} en gbaka.",
+     "objet": "élèves", "q1": "Combien d'élèves viennent à pied ?"},
+]
+
+
+def ecrire(f) -> str:
+    """Une fraction simplifiée (« 5/8 ») ou un entier."""
+    return str(f.numerator) if f.denominator == 1 else f"{f.numerator}/{f.denominator}"
+
+
+def decimal(f) -> str:
+    """Écriture décimale exacte avec une virgule (les dénominateurs utilisés ici tombent juste)."""
+    return f"{float(f):.3f}".rstrip("0").rstrip(".").replace(".", ",")
+
+
+def situation_probleme(rng: random.Random) -> dict:
+    """Un problème comme dans les devoirs : un contexte, puis 4 questions dont chaque réponse est calculée."""
+    from fractions import Fraction as Fr
+    c = rng.choice(CONTEXTES)
+    T = rng.choice([16, 24, 32, 40, 48])
+    a = Fr(rng.choice([1, 3]), 8)
+    b = Fr(1, 4)
+    total = a + b
+    reste = 1 - total
+    noms = {Fr(1, 8): "1/8", Fr(3, 8): "3/8"}
+    intro = c["intro"].format(T=T, a=noms[a], b="quart")
+    questions = [
+        (c["q1"], f"{noms[a]} de {T} = {T} ÷ 8 × {a.numerator} = {int(T * a)} {c['objet']}."),
+        ("Quelle fraction du total représentent ces deux parts ensemble ? Donne le résultat simplifié.",
+         f"{noms[a]} + 1/4 = {noms[a]} + 2/8 = {ecrire(total)}."),
+        ("Écris cette fraction en nombre décimal.", f"{ecrire(total)} = {decimal(total)}."),
+        (f"Combien de {c['objet']} reste-t-il ? Est-ce plus ou moins de la moitié ? Justifie.",
+         f"Il reste {ecrire(reste)} du total, soit {int(T * reste)} {c['objet']}. "
+         + (f"C'est moins de la moitié, car {ecrire(reste)} < 1/2 = 4/8." if reste < Fr(1, 2) else f"C'est plus de la moitié, car {ecrire(reste)} > 1/2 = 4/8.")),
+    ]
+    return {"intro": intro, "questions": questions}
+
+
 def composer_devoir(ev: dict, ress: dict, notions: list[str], rng: random.Random) -> dict:
     deja: set = set()
     # Exercice 1 : vrai ou faux (4 points). La moitie environ est fausse, avec une idee fausse connue.
@@ -286,41 +329,50 @@ def composer_devoir(ev: dict, ress: dict, notions: list[str], rng: random.Random
         consigne, morceaux[0] = [x.strip() for x in morceaux[0].split(":", 1)]
         consigne += " :"
     situation = {"notion": n, "nom": ev["notions"][n]["nom"], "classe": ev["notions"][n]["classe"], "consigne": consigne,
-                 "items": morceaux, "methode": r.get("explication", "")}
+                 "items": morceaux, "methode": r.get("explication", ""), "probleme": situation_probleme(rng)}
     return {"vf": vf, "qcm": qcm, "relier": relier, "situation": situation}
 
 
 def en_tete(doc: Document, etablissement: str, annee: str, classe: str, duree: str, matiere: str, titre: str, eleve: str) -> None:
+    """Comme les devoirs des lycées : le logo et l'établissement à gauche, un cadre à droite, le titre au centre."""
     pt, pb = police(15), police(15, "b")
-    doc.texte(MARGE, doc.y, "Établissement : " + (etablissement or "……………………………………"), pt)
-    doc.texte(LARGEUR - MARGE - doc.long("Année scolaire : " + annee, pb), doc.y, "Année scolaire : " + annee, pb)
-    doc.y += 24
-    doc.texte(MARGE, doc.y, "Classe : " + classe, pb)
-    doc.texte(LARGEUR - MARGE - doc.long("Durée : " + duree, pb), doc.y, "Durée : " + duree, pb)
+    y0 = doc.y
+    logo = RACINE.parent / "design" / "sorties" / "logo-noir.png"
+    if logo.exists():
+        brut = Image.open(logo).convert("RGBA")
+        fond = Image.new("RGBA", brut.size, (255, 255, 255, 255))
+        img = Image.alpha_composite(fond, brut).convert("L")  # la transparence devient du blanc, pas du noir
+        h = 70 * S
+        img = img.resize((int(img.width * h / img.height), h))
+        doc.pages[-1].paste(img, (int(MARGE * S), int(y0 * S)))
+    doc.texte(MARGE, y0 + 80, etablissement or "Établissement : ……………………………", pt)
+    lignes = [f"Année scolaire {annee}", f"Durée : {duree}", f"Classe : {classe}"]
+    largeur = max(doc.long(l, pb) for l in lignes) + 40
+    x = LARGEUR - MARGE - largeur
+    doc.cadre(x, y0, LARGEUR - MARGE, y0 + 104, 1.2)
+    for i, l in enumerate(lignes):
+        doc.texte(x + 20, y0 + 14 + i * 30, l, pb)
+    doc.y = y0 + 136
+    grand = police(20, "b")
+    doc.texte((LARGEUR - doc.long(titre, grand)) / 2, doc.y, titre, grand)
     doc.y += 36
-    grand = police(26, "b")
-    l = doc.long(matiere, grand) + 70
-    x = (LARGEUR - l) / 2
-    doc.cadre(x, doc.y, x + l, doc.y + 52, 1.2)
-    doc.cadre(x + 4, doc.y + 4, x + l - 4, doc.y + 48, 0.6)
-    doc.texte(x + 35, doc.y + 11, matiere, grand)
-    doc.y += 72
-    st = police(17, "b")
-    doc.souligne((LARGEUR - doc.long(titre, st)) / 2, titre, st)
-    doc.y += 34
+    st = police(18, "b")
+    m = matiere.capitalize()
+    doc.souligne((LARGEUR - doc.long(m, st)) / 2, m, st)
+    doc.y += 42
     doc.texte(MARGE, doc.y, "Nom et prénoms : ……………………………………………………", pt)
     doc.texte(LARGEUR - MARGE - doc.long(f"Élève n° {eleve}", pb), doc.y, f"Élève n° {eleve}", pb)
-    doc.y += 28
-    doc.texte(MARGE, doc.y, "NB : l'élève traitera tous les exercices sur sa feuille de copie.", police(14, "bi"))
-    doc.y += 34
+    doc.y += 30
+    doc.texte(MARGE, doc.y, "NB : l'élève traitera obligatoirement tous les exercices sur sa feuille de copie.", police(14, "bi"))
+    doc.y += 36
 
 
 def titre_exercice(doc: Document, numero: int, points: str, consigne: str) -> None:
     doc.place(80)
     f = police(16, "b")
-    t = f"EXERCICE {numero}"
+    t = f"EXERCICE {numero} :"
     doc.souligne(MARGE, t, f)
-    doc.texte(MARGE + doc.long(t, f) + 6, doc.y, f"({points})", police(16))
+    doc.texte(MARGE + doc.long(t, f) + 8, doc.y, f"({points})", police(16, "b"))
     doc.y += 24
     doc.paragraphe(MARGE, consigne, police(15, "b"), LARGEUR - 2 * MARGE)
     doc.y += 8
@@ -328,8 +380,6 @@ def titre_exercice(doc: Document, numero: int, points: str, consigne: str) -> No
 
 def dessiner_devoir(doc: Document, dv: dict, intro: str) -> None:
     pt = police(15)
-    doc.paragraphe(MARGE, intro, police(14, "i"), LARGEUR - 2 * MARGE)
-    doc.y += 12
     titre_exercice(doc, 1, "4 points", "Recopie le numéro de chaque affirmation suivi de Vrai ou de Faux.")
     doc.tableau(MARGE, [60, LARGEUR - 2 * MARGE - 60], [["N°", "AFFIRMATIONS"]] + [[str(i + 1), a["texte"]] for i, a in enumerate(dv["vf"])], pt, police(15, "b"), {0})
     doc.y += 22
@@ -356,11 +406,12 @@ def dessiner_devoir(doc: Document, dv: dict, intro: str) -> None:
         doc.texte(620, y, f"{'abcde'[i]})  {t}", pt)
     doc.y += hauteur + 6
     s = dv["situation"]
-    titre_exercice(doc, 4, "6 points", f"Situation : pour préparer le prochain devoir, ton professeur te demande de t'entraîner sur « {s['nom'].lower()} ».")
-    if s["consigne"]:
-        doc.paragraphe(MARGE + 10, s["consigne"], pt, LARGEUR - 2 * MARGE - 10)
-    for i, t in enumerate(s["items"]):
-        doc.paragraphe(MARGE + 10, f"{i + 1}. {t}", pt, LARGEUR - 2 * MARGE - 10, 1.45)
+    pr = s["probleme"]
+    titre_exercice(doc, 4, "6 points", "Lis la situation, puis réponds aux questions.")
+    doc.paragraphe(MARGE + 10, pr["intro"], police(15, "i"), LARGEUR - 2 * MARGE - 10)
+    doc.y += 6
+    for i, (q, _) in enumerate(pr["questions"]):
+        doc.paragraphe(MARGE + 10, f"{i + 1}. {q}", pt, LARGEUR - 2 * MARGE - 10, 1.45)
 
 
 def dessiner_corrige(doc: Document, dv: dict, eleve: str, titre: str) -> None:
@@ -394,12 +445,12 @@ def dessiner_corrige(doc: Document, dv: dict, eleve: str, titre: str) -> None:
     reste = [r["droite"][k] for k in range(len(r["droite"])) if k not in r["solution"]]
     if reste:
         doc.paragraphe(MARGE + 30, f"La réponse en trop était « {reste[0]} » : c'est le résultat d'une erreur fréquente.", pi, w - 20, gris=60)
-    bloc("Exercice 4 (6 points)")
+    bloc("Exercice 4 (1,5 point par question)")
+    for i, (_, r4) in enumerate(dv["situation"]["probleme"]["questions"]):
+        doc.paragraphe(MARGE + 10, f"{i + 1}. {r4}", pb, w)
     s = dv["situation"]
-    doc.paragraphe(MARGE + 10, f"Notion travaillée : {s['nom']} ({s['classe']}).", pb, w)
     if s["methode"]:
-        doc.paragraphe(MARGE + 10, "La méthode : " + s["methode"], pt, w)
-    doc.paragraphe(MARGE + 10, "Vérifie chaque réponse avec la méthode. Si tu bloques encore, montre ta copie à ton professeur.", pi, w)
+        doc.paragraphe(MARGE + 10, f"Pour retravailler « {s['nom'].lower()} » : " + s["methode"], pi, w, gris=60)
 
 
 def pied(doc: Document, texte: str) -> None:

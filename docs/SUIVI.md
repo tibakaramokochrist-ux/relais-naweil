@@ -342,3 +342,26 @@ Demande de l'équipe : des devoirs d'entraînement réalistes, présentés comme
 
 **Vérifié** : tests de Dabord 1 332 759 vérifications, 0 échec ; console de crise scénario 1 « tient » (240/240, 0 connexion) ; avis testé sur une copie de la démo (autre cause, aucune lacune, retour à l'IA, notion inconnue refusée) ; fiche papier dessinée et relue.
 **Non vérifié** : le bouton « Changer la cause » cliqué dans la fenêtre (compilé et testé par le code seulement) ; la justesse du dioula.
+
+## 17/12/2026 — Refonte demandée par l'équipe (vue du professeur)
+
+**Ajouté**
+- Trois profils au lancement : élève, professeur, administrateur. Le professeur et l'administrateur ont un code (empreinte SHA256 seulement). L'élève ne voit pas la page Classe ; la console de crise est réservée à l'administrateur (page « Crise »).
+- Page Classe en onglets : « En bref » (notes, vraies causes, 3 choses à faire), « Notions » (à reprendre, fragiles, acquises), « Idées fausses » (une carte par notion, avec barres), « Élèves » (une carte par élève avec sa note, sa cause et qui l'a choisie).
+- Page Progrès de l'élève : trois cartes côte à côte, « L'IA propose », « Ton professeur propose », « Le plus important maintenant » (le choix du professeur passe devant, la séance est déjà dans le programme, bouton Commencer). Notions en pastilles. L'explication n'est montrée que pour la prochaine séance.
+- Devoirs d'entraînement au format des devoirs de lycée fournis par l'équipe : logo et établissement à gauche, cadre « Année scolaire / Durée / Classe » à droite, titre centré, « EXERCICE n : (points) ». L'exercice 4 est un vrai problème de la vie courante (marché, coopérative, classe) en 4 questions qui s'enchaînent ; son corrigé est calculé.
+
+**Modifié**
+- Programme : un rattrapage ou une révision est placé à son jour, jamais plus tôt (avant, toutes les séances s'empilaient le premier matin). Un paquet reçu en retard décale tout le plan au lieu de tout mettre aujourd'hui.
+
+**Retiré**
+- La phrase « Ce devoir est fait pour toi » en haut des devoirs (elle reste en pied de page).
+
+**Vérifié**
+- Tests Dabord : 1 239 131 vérifications, 0 échec (dont : séance à son jour, paquet en retard sur au moins 4 jours, 2 séances au plus aujourd'hui).
+- Captures des pages Classe (4 onglets), Progrès (avec un avis du professeur sur une copie de la démo), choix du profil.
+- Exercice 4 : 500 problèmes tirés au hasard, toutes les réponses du corrigé justes.
+
+**Pas vérifié**
+- Les boutons « Changer la cause » et le code du professeur cliqués dans la vraie fenêtre (seulement en capture et en test).
+- `Dabord-Relais.exe` à la racine n'est pas reconstruit : le fichier était ouvert sur le PC. À refaire une fois l'application fermée.
