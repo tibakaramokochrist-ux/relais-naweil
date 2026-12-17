@@ -17,6 +17,7 @@ import json
 from pathlib import Path
 
 import diagnostic as D
+import formules as FO
 from scanner import ecrire_sur
 
 FORMAT = "relais-paquet/1"
@@ -143,6 +144,8 @@ def en_langue(langue: dict | None, cause: dict | None) -> dict | None:
 
 def fabriquer(ev: dict, res: dict, classe: str, aujourdhui: dt.date, ress: dict, avis: dict | None = None,
               langue: dict | None = None) -> dict:
+    # Un contenu mal écrit (formule hors des $, commande inconnue…) arrête tout ici : rien ne part vers les élèves. Voir FORMULES.md.
+    FO.exiger(ev, ress, langue)
     reponses = [d["reponse"] for d in res["details"]]
     diag = D.diagnostiquer(ev, reponses)
     decision = appliquer_avis(ev, diag, avis)
@@ -184,16 +187,10 @@ def imprimer_fiches(paquets: list[dict], chemin: Path) -> None:
     gros, moyen, petit = F._police(26 * s), F._police(17 * s), F._police(14 * s)
     locale = police_langues(14 * s) or petit
 
-    def couper(texte: str, police, largeur: int, d) -> list[str]:
-        lignes, ligne = [], ""
-        for mot in texte.split():
-            essai = (ligne + " " + mot).strip()
-            if d.textlength(essai, font=police) > largeur * s and ligne:
-                lignes.append(ligne)
-                ligne = mot
-            else:
-                ligne = essai
-        return lignes + [ligne] if ligne else lignes
+    def ecrire(d, x: float, y: float, texte: str, taille: int, largeur: float = 860, fill=0, police=None) -> float:
+        """Écrit un texte avec ses formules (FORMULES.md), en coordonnées de page ; renvoie le y suivant."""
+        choix = police or F._police
+        return FO.dessiner(d, x * s, y * s, texte, choix, taille * s, largeur * s, fill, interligne=1.2) / s
 
     pages = []
     for i in range(0, len(paquets), 2):
@@ -205,24 +202,17 @@ def imprimer_fiches(paquets: list[dict], chemin: Path) -> None:
                 d.line([(30 * s, (y0 - 25) * s), (970 * s, (y0 - 25) * s)], fill=120, width=2 * s)
                 d.text((40 * s, (y0 - 45) * s), "- - - découper ici - - -", font=petit, fill=120)
             y = y0
-            d.text((60 * s, y * s), f"Élève n° {p['eleve']}   {p['evaluation']['titre']}   {p['note']}/{p['sur']}", font=gros, fill=0)
-            y += 44
+            y = ecrire(d, 60, y, f"Élève n° {p['eleve']}   {p['evaluation']['titre']}   {p['note']}/{p['sur']}", 26) + 6
             c = p.get("cause")
             if c:
                 titre = ("Ton vrai blocage : " if c.get("certaine") else "Piste à vérifier : ") + f"{c['nom']} ({c['classe']})"
-                d.text((60 * s, y * s), titre, font=moyen, fill=0)
-                y += 30
+                y = ecrire(d, 60, y, titre, 17) + 4
             loc = p.get("langue_eleve")
             if loc:
-                for l in couper(f"{loc['langue']} : {loc['titre']}", locale, 860, d):
-                    d.text((60 * s, y * s), l, font=locale, fill=40)
-                    y += 22
-                y += 4
+                y = ecrire(d, 60, y, f"{loc['langue']} : {loc['titre']}", 14, fill=40, police=lambda t: police_langues(t) or F._police(t)) + 4
             for cons in p["conseils"][:3]:
-                for j, l in enumerate(couper(cons["texte"], petit, 860, d)):
-                    d.text(((60 if j == 0 else 78) * s, y * s), ("• " if j == 0 else "") + l, font=petit, fill=0)
-                    y += 22
-                y += 4
+                d.text((60 * s, y * s), "•", font=petit, fill=0)
+                y = ecrire(d, 78, y, cons["texte"], 14, 842) + 4
             y += 8
             d.text((60 * s, y * s), "Ton plan (coche quand c'est fait) :", font=moyen, fill=0)
             if loc:
@@ -233,12 +223,9 @@ def imprimer_fiches(paquets: list[dict], chemin: Path) -> None:
                     break
                 jour = dt.date.fromisoformat(t["pour"])
                 ligne = f"[  ]  {JOURS[jour.weekday()]} {jour.day}/{jour.month} - {t['titre']} ({t['minutes']} min)"
-                d.text((70 * s, y * s), ligne, font=petit, fill=0)
-                y += 22
+                y = ecrire(d, 70, y, ligne, 14, 850)
                 if t.get("type") == "rattrapage" and t.get("exercice"):
-                    for l in couper("Exercice : " + t["exercice"], petit, 820, d):
-                        d.text((110 * s, y * s), l, font=petit, fill=80)
-                        y += 22
+                    y = ecrire(d, 110, y, "Exercice : " + t["exercice"], 14, 820, fill=80)
         pages.append(img)
     if pages:
         pages[0].save(chemin, save_all=True, append_images=pages[1:], resolution=200.0)

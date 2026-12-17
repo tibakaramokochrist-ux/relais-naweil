@@ -368,6 +368,35 @@ namespace Dabord
                     }
                 System.Diagnostics.Process.GetCurrentProcess().Kill();
             }
+            if (args[0] == "formules")
+            {
+                // Le jeu d'essai des formules (toutes les matières), dessiné par l'afficheur de Dabord : captures formules <dossier> <corpus.json>
+                new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+                var corpus = (System.Collections.Generic.Dictionary<string, object>)new System.Web.Script.Serialization.JavaScriptSerializer().DeserializeObject(File.ReadAllText(args[2], System.Text.Encoding.UTF8));
+                foreach (string theme in new[] { "sombre", "clair" })
+                {
+                    Ui.Choisir(theme);
+                    System.Windows.Controls.StackPanel liste = new System.Windows.Controls.StackPanel { Margin = new Thickness(30) };
+                    liste.Children.Add(Ui.Titre("Formules : le jeu d'essai", 26));
+                    foreach (object o in (object[])corpus["valides"])
+                    {
+                        var v = (System.Collections.Generic.Dictionary<string, object>)o;
+                        System.Windows.Controls.Grid g = new System.Windows.Controls.Grid { Margin = new Thickness(0, 6, 0, 0) };
+                        g.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition { Width = new GridLength(200) });
+                        g.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition());
+                        System.Windows.Controls.TextBlock mat = Ui.T((string)v["matiere"], 13, Ui.Gris);
+                        System.Windows.Controls.TextBlock tx = Ui.T((string)v["texte"], 18);
+                        System.Windows.Controls.Grid.SetColumn(tx, 1);
+                        g.Children.Add(mat); g.Children.Add(tx);
+                        liste.Children.Add(g);
+                    }
+                    Window fw = new Window { Content = liste, Width = 900, Height = 900, Background = Ui.Fond, WindowStartupLocation = WindowStartupLocation.Manual, Left = -6000, ShowInTaskbar = false, ShowActivated = false };
+                    fw.Show();
+                    Photo(fw, Path.Combine(args[1], "formules-" + theme + ".png"));
+                    fw.Close();
+                }
+                System.Diagnostics.Process.GetCurrentProcess().Kill();
+            }
             if (args[0] == "motivation")
             {
                 // motivation <dossier des photos> <paquet .relais.json> [clair|sombre]

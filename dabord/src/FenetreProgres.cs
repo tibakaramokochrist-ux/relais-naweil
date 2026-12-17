@@ -204,7 +204,7 @@ namespace Dabord
                     valeur.HorizontalAlignment = nom.HorizontalAlignment = HorizontalAlignment.Center;
                     StackPanel col = Ui.Pile(valeur.Marge(0, 0, 0, 6), new Border { Height = Math.Max(6, 110 * sur20 / 20), Width = 36, CornerRadius = new CornerRadius(10), Background = x == b ? Ui.Jaune : Ui.Bleu }, nom.Marge(0, 8, 0, 0));
                     col.VerticalAlignment = VerticalAlignment.Bottom;
-                    col.ToolTip = x.Titre;
+                    col.ToolTip = Formules.Lineaire(x.Titre);
                     barres.Children.Add(col);
                 }
                 h.Children.Add(barres);

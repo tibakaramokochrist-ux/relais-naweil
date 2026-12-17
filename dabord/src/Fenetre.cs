@@ -817,7 +817,7 @@ namespace Dabord
         static UIElement Barre(string nom, int min, int max, Brush couleur)
         {
             double part = max == 0 ? 0 : (double)min / max;
-            TextBlock n = Ui.T(nom, 14.5); n.Width = 200; n.TextTrimming = TextTrimming.CharacterEllipsis; n.TextWrapping = TextWrapping.NoWrap; n.ToolTip = nom;
+            TextBlock n = Ui.T(nom, 14.5); n.Width = 200; n.TextTrimming = TextTrimming.CharacterEllipsis; n.TextWrapping = TextWrapping.NoWrap; n.ToolTip = Formules.Lineaire(nom);
             TextBlock d = Ui.T(Temps.Duree(min), 14.5, null, true); d.Width = 78; d.TextAlignment = TextAlignment.Right;
             Grid piste = Ui.Dessus(new Border { Background = Ui.Creux, CornerRadius = new CornerRadius(5), Height = 10 }, Ui.Colonnes(new[] { Math.Max(0.02, part), Math.Max(0.0001, 1 - part) }, new Border { Background = couleur, CornerRadius = new CornerRadius(5), Height = 10 }, new Border()));
             return Ui.Colonnes(new double[] { 0, 1, 0 }, n, piste, d).Marge(0, 6, 0, 6);

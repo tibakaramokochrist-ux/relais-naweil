@@ -200,20 +200,58 @@ namespace Dabord
         public static TextBlock T(string texte, double taille = 15, Brush couleur = null, bool gras = false)
         {
             TextBlock t = new TextBlock { Text = texte, FontSize = taille, Foreground = couleur ?? Encre, FontWeight = gras ? FontWeights.SemiBold : FontWeights.Normal, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
-            if (texte != null && texte.IndexOf('^') >= 0) Exposants(t, texte, taille);
+            if (texte != null && texte.IndexOf('$') >= 0) Formule(t, texte, taille, couleur ?? Encre);
             return t;
         }
 
-        /// <summary>Écriture mathématique : « e^(3x) » devient e avec 3x petit et en haut (Ecriture, dans Motivation.cs).</summary>
-        static void Exposants(TextBlock t, string texte, double taille)
+        /// <summary>
+        /// Les formules du contenu (LaTeX entre $, règle : correcteur/FORMULES.md) dessinées comme en maths :
+        /// exposants et indices petits, fractions empilées, racines. Un texte mal écrit reste affiché tel quel.
+        /// </summary>
+        static void Formule(TextBlock t, string texte, double taille, Brush encre)
         {
+            List<KeyValuePair<string, List<NoeudFormule>>> morceaux;
+            try { morceaux = Formules.Lire(texte); }
+            catch (ErreurFormule) { return; }
             t.Inlines.Clear();
-            foreach (string[] m in Ecriture.Morceaux(texte))
+            foreach (KeyValuePair<string, List<NoeudFormule>> m in morceaux)
+                t.Inlines.Add(m.Value == null ? (System.Windows.Documents.Inline)new System.Windows.Documents.Run(m.Key) : RenduFormule(m.Value, taille, encre));
+        }
+
+        static System.Windows.Documents.Span RenduFormule(List<NoeudFormule> noeuds, double taille, Brush encre)
+        {
+            System.Windows.Documents.Span s = new System.Windows.Documents.Span();
+            foreach (NoeudFormule n in noeuds)
             {
-                System.Windows.Documents.Run r = new System.Windows.Documents.Run(m[0]);
-                if (m[1] != "") { r.FontSize = taille * 0.7; r.BaselineAlignment = BaselineAlignment.TextTop; }
-                t.Inlines.Add(r);
+                if (n.Type == "t") s.Inlines.Add(new System.Windows.Documents.Run(n.Texte));
+                else if (n.Type == "sup" || n.Type == "sub")
+                {
+                    System.Windows.Documents.Span e = RenduFormule(n.A, taille * 0.7, encre);
+                    e.FontSize = taille * 0.7;
+                    e.BaselineAlignment = n.Type == "sup" ? BaselineAlignment.TextTop : BaselineAlignment.Subscript;
+                    s.Inlines.Add(e);
+                }
+                else if (n.Type == "frac")
+                {
+                    StackPanel p = new StackPanel { Margin = new Thickness(2, 0, 2, 0) };
+                    foreach (List<NoeudFormule> partie in new[] { n.A, n.B })
+                    {
+                        TextBlock tb = new TextBlock { FontSize = taille * 0.8, Foreground = encre, HorizontalAlignment = HorizontalAlignment.Center };
+                        tb.Inlines.Add(RenduFormule(partie, taille * 0.8, encre));
+                        p.Children.Add(tb);
+                        if (partie == n.A) p.Children.Add(new Border { Height = Math.Max(1, Math.Round(taille / 15)), Background = encre, Margin = new Thickness(0, 1, 0, 1) });
+                    }
+                    s.Inlines.Add(new System.Windows.Documents.InlineUIContainer(p) { BaselineAlignment = BaselineAlignment.Center });
+                }
+                else if (n.Type == "sqrt")
+                {
+                    s.Inlines.Add(new System.Windows.Documents.Run("√"));
+                    System.Windows.Documents.Span dedans = RenduFormule(n.A, taille, encre);
+                    dedans.TextDecorations = TextDecorations.OverLine;
+                    s.Inlines.Add(dedans);
+                }
             }
+            return s;
         }
 
         public static TextBlock Titre(string texte, double taille = 30, Brush couleur = null)
@@ -236,7 +274,7 @@ namespace Dabord
         public static Button Icone(string glyphe, string nom, Action clic, string style = "Icone")
         {
             Button b = Bouton(glyphe, clic, style);
-            b.ToolTip = nom;
+            b.ToolTip = Formules.Lineaire(nom);
             AutomationProperties.SetName(b, nom);
             return b;
         }

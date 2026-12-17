@@ -2,7 +2,7 @@
 
 Document commun à toutes les IA du projet et à l'équipe. Règles d'usage : skill `strategie-100` (`.claude/skills/strategie-100/SKILL.md`).
 
-**Score estimé au 17/12/2026 : 67 / 100** (65 avant I24, 64 avant I22, 63 avant I19, 62 avant I18, 61 avant I16, 60 avant I15, 59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
+**Score estimé au 17/12/2026 : 68 / 100** (67 avant I23, 65 avant I24, 64 avant I22, 63 avant I19, 62 avant I18, 61 avant I16, 60 avant I15, 59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
 
 Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hui, ni plus, ni moins.
 
@@ -59,12 +59,13 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
   - un **corpus validé** : nos ressources sont un brouillon, sans source citée ;
   - l'apprentissage à partir de ces corrections.
 
-### C5 — Architecture et qualité du prototype : 7 / 10
+### C5 — Architecture et qualité du prototype : 8 / 10
 - **Le jury attend :** une architecture modulaire documentée (composants, flux, modèles, stockage, évolution), l'accès hors connexion sur du matériel modeste ou partagé, et la **synchronisation avec gestion des conflits**.
 - **On a :**
   - modules séparés (correcteur, Dabord, mobile), réunis sur PC dans **une seule application** : page « Classe » pour le professeur, journée et progrès pour l'élève (I14) ;
   - écritures sûres et journal de reprise ;
   - 1,3 million de vérifications automatiques dans Dabord, plus les essais ;
+  - une règle unique pour les formules de toutes les matières (LaTeX, `correcteur/FORMULES.md`), un contrôleur qui refuse le contenu mal écrit avant de l'envoyer, et un jeu d'essai commun au correcteur et à Dabord (I23) ;
   - Git.
 - **Il manque :**
   - un **schéma d'architecture** et le **dossier technique**, qui est un livrable obligatoire ;
@@ -306,13 +307,14 @@ Principe : un élève de 12 ans doit avoir envie d'ouvrir Dabord, pas seulement 
 - Avis : **FAIRE MAINTENANT, en version courte** : sujet, explications, classe de démonstration et paquets. Le contrôle suivant et les devoirs pour la Terminale passent après.
 - Résultat : sujet « Dérivation et exponentielle - Terminale » (10 notions de la 2de à la Tle, 20 questions vérifiées par le calcul), rattrapages, `correcteur/demo_classe.py` (classe d'élèves inventés pour n'importe quel sujet), classe `demo-TleD` de 40 élèves, paquets en dioula, fiches papier ; Dabord dit « de la 2de à la Tle ». Le diagnostic retrouve la vraie lacune de **17 élèves sur 28 (61 %, synthétique)**, contre 74 % en 6e. Gain réel : **C3 +1** (13 → 14 : le même modèle marche à un autre niveau), score 65. **Danger pour la démonstration :** les boutons « Contrôle suivant » et « Devoirs » de la page Classe fabriqueraient des questions de fractions pour cette classe ; ils ne doivent pas être montrés sur la Terminale tant qu'ils ne sont pas adaptés.
 
-### I23 — Formules en LaTeX pour toutes les classes (demande de l'équipe, 17/12)
+### I23 — Formules en LaTeX pour toutes les classes (demande de l'équipe, 17/12) — FAIT
 - Critère(s) : C5 (+0,5), C9 (+0,5), sécurise **E2** pour tout niveau autre que la 6e
 - Pourquoi : le contenu était du texte simple sans règle ; « e^u » s'affichait tel quel. Le problème aurait touché chaque nouvelle matière (exposants, indices de chimie, racines, suites). Le jury peut demander un autre niveau au test surprise.
 - Correction à la source : une règle (LaTeX entre `$`, `correcteur/FORMULES.md`), un contrôleur qui refuse le contenu mal écrit avant toute fabrication, un afficheur par sortie (Dabord, fiches papier, sujet PDF), un jeu d'essai commun aux deux lecteurs.
 - Coût : ~4 h   Risque : moyen (afficheur maison : seulement les signes courants, le reste est refusé clairement)
 - Contraintes : E4 respectée (rien à télécharger). Mobile : zone DeepSeek, règle transmise.
 - Avis : **FAIRE MAINTENANT.** Ce n'est pas un point de plus, c'est la condition pour montrer n'importe quelle classe sans risque.
+- Résultat : C5 7 → 8 (68/100). Preuves : `correcteur/essais/essai_formules.py` (37 essais, 0 échec), tests Dabord sur le même jeu d'essai (0 échec), capture `formules` de Dabord, fiches papier et sujet de Terminale dessinés. C9 non compté : à confirmer en répétition. Reste : le mobile (DeepSeek) doit suivre la même règle.
 
 ### I24 — Page Classe lisible, éditeur du professeur, envoi rapide avec accusé de réception, code de l'élève (demande de l'équipe, 17/12) — FAIT
 - Critère(s) : **C4 (+2)**, C6 (+0,5), C9 (+0,5), C5 (+0,5)

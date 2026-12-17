@@ -47,7 +47,7 @@ if (-not $SansApp) {
     "OK : $Sortie"
 }
 if ($Tests) {
-    $coeur = 'Coeur.cs', 'Apprentissage.cs', 'Classe.cs', 'Motivation.cs', 'Lecteur.cs', 'Tableau.cs', 'Ocr.cs' | ForEach-Object { "$root\src\$_" }
+    $coeur = 'Coeur.cs', 'Apprentissage.cs', 'Classe.cs', 'Motivation.cs', 'Formules.cs', 'Lecteur.cs', 'Tableau.cs', 'Ocr.cs' | ForEach-Object { "$root\src\$_" }
     & "$net\csc.exe" @common /target:exe "/out:$Tests" @coeur "$root\tests\Tests.cs"
     if ($LASTEXITCODE) { exit 1 }
     "OK : $Tests"
