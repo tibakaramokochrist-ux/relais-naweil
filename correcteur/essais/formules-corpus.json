@@ -1,0 +1,161 @@
+{
+ "_": "Jeu d'essai des formules, passé par formules.py (Python) ET par Formules.cs (Dabord). Mêmes résultats attendus des deux côtés.",
+ "valides": [
+  {
+   "matiere": "texte simple",
+   "texte": "Fractions égales",
+   "structure": "Fractions égales",
+   "lineaire": "Fractions égales"
+  },
+  {
+   "matiere": "fractions 6e",
+   "texte": "Combien font 3/4 de 20 mangues ?",
+   "structure": "Combien font 3/4 de 20 mangues ?",
+   "lineaire": "Combien font 3/4 de 20 mangues ?"
+  },
+  {
+   "matiere": "fractions",
+   "texte": "$\\frac{3}{4} + \\frac{1}{4} = 1$",
+   "structure": "[frac 3|4] + [frac 1|4] = 1",
+   "lineaire": "3/4 + 1/4 = 1"
+  },
+  {
+   "matiere": "exponentielle",
+   "texte": "Dériver $e^{u}$",
+   "structure": "Dériver e[^u]",
+   "lineaire": "Dériver eᵘ"
+  },
+  {
+   "matiere": "exponentielle",
+   "texte": "$f'(x) = 3e^{3x}$",
+   "structure": "f'(x) = 3e[^3x]",
+   "lineaire": "f'(x) = 3e³ˣ"
+  },
+  {
+   "matiere": "exposant sans accolades",
+   "texte": "$x^2 + 1$",
+   "structure": "x[^2] + 1",
+   "lineaire": "x² + 1"
+  },
+  {
+   "matiere": "exposant composé",
+   "texte": "$e^{x^{2}}$",
+   "structure": "e[^x[^2]]",
+   "lineaire": "e^(x²)"
+  },
+  {
+   "matiere": "exposant négatif",
+   "texte": "$e^{-x}$",
+   "structure": "e[^-x]",
+   "lineaire": "e⁻ˣ"
+  },
+  {
+   "matiere": "suites",
+   "texte": "$u_{n+1} = 2u_{n}$",
+   "structure": "u[_n+1] = 2u[_n]",
+   "lineaire": "uₙ₊₁ = 2uₙ"
+  },
+  {
+   "matiere": "chimie",
+   "texte": "La molécule $H_{2}O$ et le gaz $CO_{2}$",
+   "structure": "La molécule H[_2]O et le gaz CO[_2]",
+   "lineaire": "La molécule H₂O et le gaz CO₂"
+  },
+  {
+   "matiere": "racines",
+   "texte": "$\\sqrt{2} \\approx 1,41$",
+   "structure": "[sqrt 2] ≈ 1,41",
+   "lineaire": "√2 ≈ 1,41"
+  },
+  {
+   "matiere": "racine d'une expression",
+   "texte": "$\\sqrt{x + 1}$",
+   "structure": "[sqrt x + 1]",
+   "lineaire": "√(x + 1)"
+  },
+  {
+   "matiere": "unités, physique",
+   "texte": "Une surface de 12 $m^{2}$ et une vitesse en $m \\cdot s^{-1}$",
+   "structure": "Une surface de 12 m[^2] et une vitesse en m · s[^-1]",
+   "lineaire": "Une surface de 12 m² et une vitesse en m · s⁻¹"
+  },
+  {
+   "matiere": "limites",
+   "texte": "Limite en $+\\infty$ de $\\frac{e^{x}}{x^{2}}$",
+   "structure": "Limite en +∞ de [frac e[^x]|x[^2]]",
+   "lineaire": "Limite en +∞ de (eˣ)/(x²)"
+  },
+  {
+   "matiere": "ensembles",
+   "texte": "Pour tout $x \\in \\mathbb{R}$, $e^{x} > 0$",
+   "structure": "Pour tout x ∈ ℝ, e[^x] > 0",
+   "lineaire": "Pour tout x ∈ ℝ, eˣ > 0"
+  },
+  {
+   "matiere": "inégalités",
+   "texte": "$x \\leq 3$ ou $x \\geq 5$",
+   "structure": "x ≤ 3 ou x ≥ 5",
+   "lineaire": "x ≤ 3 ou x ≥ 5"
+  },
+  {
+   "matiere": "texte dans une formule",
+   "texte": "$v = \\frac{d}{t} \\text{ en km/h}$",
+   "structure": "v = [frac d|t] en km/h",
+   "lineaire": "v = d/t en km/h"
+  },
+  {
+   "matiere": "parenthèses LaTeX",
+   "texte": "$\\left( x + 1 \\right)^{2}$",
+   "structure": "( x + 1 )[^2]",
+   "lineaire": "( x + 1 )²"
+  },
+  {
+   "matiere": "langue africaine",
+   "texte": "I ka gɛlɛya jɔnjɔn : Dériver $e^{u}$.",
+   "structure": "I ka gɛlɛya jɔnjɔn : Dériver e[^u].",
+   "lineaire": "I ka gɛlɛya jɔnjɔn : Dériver eᵘ."
+  }
+ ],
+ "refuses": [
+  {
+   "texte": "Dériver e^u",
+   "erreur": "hors d'une formule"
+  },
+  {
+   "texte": "H_2O",
+   "erreur": "hors d'une formule"
+  },
+  {
+   "texte": "$e^{u}",
+   "erreur": "impair"
+  },
+  {
+   "texte": "$e^{3x$",
+   "erreur": "non fermée"
+  },
+  {
+   "texte": "$e^{u}}$",
+   "erreur": "en trop"
+  },
+  {
+   "texte": "$\\integrale{x}$",
+   "erreur": "inconnue"
+  },
+  {
+   "texte": "$\\frac{1}$",
+   "erreur": "dénominateur"
+  },
+  {
+   "texte": "$\\frac 12$",
+   "erreur": "accolades"
+  },
+  {
+   "texte": "$x^$",
+   "erreur": "manque"
+  },
+  {
+   "texte": "$$",
+   "erreur": "vide"
+  }
+ ]
+}

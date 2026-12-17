@@ -222,7 +222,7 @@ namespace Dabord
             temps = Ui.Titre("", 24);
             anneau = new Anneau(46, 1) { Epaisseur = 6, Plein = Couleur() };
             TextBlock nom = Ui.T(m.But == "" ? tache.Titre : m.But, 13.5, Ui.Gris);
-            nom.TextWrapping = TextWrapping.NoWrap; nom.TextTrimming = TextTrimming.CharacterEllipsis; nom.ToolTip = tache.Titre;
+            nom.TextWrapping = TextWrapping.NoWrap; nom.TextTrimming = TextTrimming.CharacterEllipsis; nom.ToolTip = Formules.Lineaire(tache.Titre);
             return Ui.Colonnes(new double[] { 0, 1, 0 }, anneau, Ui.Pile(temps, nom).Marge(14, 0, 6, 0),
                 Ui.Rang(Ui.Icone(m.SeanceArretee ? "" : "", m.SeanceArretee ? "Reprendre" : "Mettre en pause", m.Suspendre), Ui.Icone("", "Agrandir", Agrandir)));
         }

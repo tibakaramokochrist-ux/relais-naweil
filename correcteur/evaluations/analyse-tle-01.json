@@ -46,7 +46,7 @@
       ]
     },
     "N7": {
-      "nom": "Dériver e^u",
+      "nom": "Dériver $e^{u}$",
       "classe": "Tle",
       "prerequis": [
         "N4",
@@ -81,11 +81,11 @@
   "erreurs": {
     "M1": "Écrit (a + b)² = a² + b²",
     "M2": "Dérive un produit en multipliant les dérivées",
-    "M3": "Écrit e^(a+b) = e^a + e^b",
-    "M4": "Dérive e^u en oubliant de multiplier par u'",
+    "M3": "Écrit $e^{a+b} = e^{a} + e^{b}$",
+    "M4": "Dérive $e^{u}$ en oubliant de multiplier par u'",
     "M5": "Confond le signe de f et le signe de f' (les variations)",
     "M6": "Croit que l'exponentielle peut être négative ou nulle",
-    "M7": "Croit qu'une puissance de x l'emporte sur e^x en +∞",
+    "M7": "Croit qu'une puissance de x l'emporte sur $e^{x}$ en $+\\infty$",
     "M8": "Change le sens de l'inégalité en passant à l'exponentielle"
   },
   "questions": [
@@ -230,12 +230,12 @@
     {
       "n": 11,
       "notion": "N6",
-      "texte": "Pour tout réel x, e^(x + 2) est égal à :",
+      "texte": "Pour tout réel x, $e^{x+2}$ est égal à :",
       "options": [
-        "e^(2x)",
-        "e^x × e²",
-        "e^x + e²",
-        "2e^x"
+        "$e^{2x}$",
+        "$e^{x} \\times e^{2}$",
+        "$e^{x} + e^{2}$",
+        "$2e^{x}$"
       ],
       "bonne": "B",
       "pieges": {
@@ -245,7 +245,7 @@
     {
       "n": 12,
       "notion": "N6",
-      "texte": "Pour tout réel x, le nombre e^x est :",
+      "texte": "Pour tout réel x, le nombre $e^{x}$ est :",
       "options": [
         "supérieur à 1",
         "positif ou nul",
@@ -261,12 +261,12 @@
     {
       "n": 13,
       "notion": "N7",
-      "texte": "Dérivée de f(x) = e^(3x) :",
+      "texte": "Dérivée de $f(x) = e^{3x}$ :",
       "options": [
-        "f'(x) = 3e^(3x)",
-        "f'(x) = e³",
-        "f'(x) = e^(3x)",
-        "f'(x) = 3x e^(3x − 1)"
+        "$f'(x) = 3e^{3x}$",
+        "$f'(x) = e^{3}$",
+        "$f'(x) = e^{3x}$",
+        "$f'(x) = 3x e^{3x-1}$"
       ],
       "bonne": "A",
       "pieges": {
@@ -276,12 +276,12 @@
     {
       "n": 14,
       "notion": "N7",
-      "texte": "Dérivée de f(x) = e^(x²) :",
+      "texte": "Dérivée de $f(x) = e^{x^{2}}$ :",
       "options": [
-        "f'(x) = 2e^(x²)",
-        "f'(x) = x² e^(x² − 1)",
-        "f'(x) = e^(x²)",
-        "f'(x) = 2x e^(x²)"
+        "$f'(x) = 2e^{x^{2}}$",
+        "$f'(x) = x^{2} e^{x^{2}-1}$",
+        "$f'(x) = e^{x^{2}}$",
+        "$f'(x) = 2x e^{x^{2}}$"
       ],
       "bonne": "D",
       "pieges": {
@@ -291,7 +291,7 @@
     {
       "n": 15,
       "notion": "N8",
-      "texte": "Limite de e^x / x² quand x tend vers +∞ :",
+      "texte": "Limite de $\\frac{e^{x}}{x^{2}}$ quand x tend vers $+\\infty$ :",
       "options": [
         "−∞",
         "1",
@@ -306,7 +306,7 @@
     {
       "n": 16,
       "notion": "N8",
-      "texte": "Limite de e^x quand x tend vers −∞ :",
+      "texte": "Limite de $e^{x}$ quand x tend vers $-\\infty$ :",
       "options": [
         "0",
         "−∞",
@@ -321,12 +321,12 @@
     {
       "n": 17,
       "notion": "N9",
-      "texte": "f(x) = x e^x. Sa dérivée est :",
+      "texte": "$f(x) = x e^{x}$. Sa dérivée est :",
       "options": [
-        "f'(x) = (x + 1)e^x",
-        "f'(x) = e^x",
-        "f'(x) = x e^x",
-        "f'(x) = (x − 1)e^x"
+        "$f'(x) = (x+1)e^{x}$",
+        "$f'(x) = e^{x}$",
+        "$f'(x) = x e^{x}$",
+        "$f'(x) = (x-1)e^{x}$"
       ],
       "bonne": "A",
       "pieges": {
@@ -336,7 +336,7 @@
     {
       "n": 18,
       "notion": "N9",
-      "texte": "f(x) = x e^x. Pour quelle valeur de x f atteint-elle son minimum ?",
+      "texte": "$f(x) = x e^{x}$. Pour quelle valeur de x f atteint-elle son minimum ?",
       "options": [
         "x = 0",
         "f n'a pas de minimum",
@@ -349,7 +349,7 @@
     {
       "n": 19,
       "notion": "N10",
-      "texte": "Résoudre e^(2x) = e^6 :",
+      "texte": "Résoudre $e^{2x} = e^{6}$ :",
       "options": [
         "x = 12",
         "x = 4",
@@ -362,9 +362,9 @@
     {
       "n": 20,
       "notion": "N10",
-      "texte": "L'inéquation e^x < e³ équivaut à :",
+      "texte": "L'inéquation $e^{x} < e^{3}$ équivaut à :",
       "options": [
-        "x < e³",
+        "$x < e^{3}$",
         "x < 3",
         "x > 3",
         "elle est vraie pour tout réel x"

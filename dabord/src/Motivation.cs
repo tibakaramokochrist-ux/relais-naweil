@@ -81,58 +81,6 @@ namespace Dabord
         }
     }
 
-    /// <summary>
-    /// L'écriture mathématique à l'écran : « e^u », « e^(3x) » se lisent mal. Ce découpage sépare le texte normal
-    /// des exposants, que l'affichage pose en petit et en haut (eᵘ, e³ˣ). Les parenthèses qui entourent un exposant disparaissent.
-    /// </summary>
-    public static class Ecriture
-    {
-        /// <summary>Les morceaux du texte, dans l'ordre : { texte, "1" si c'est un exposant, sinon "" }.</summary>
-        public static List<string[]> Morceaux(string texte)
-        {
-            List<string[]> l = new List<string[]>();
-            System.Text.StringBuilder normal = new System.Text.StringBuilder();
-            string s = texte ?? "";
-            int i = 0;
-            while (i < s.Length)
-            {
-                if (s[i] == '^' && i + 1 < s.Length)
-                {
-                    string exp = null;
-                    int fin = i + 1;
-                    if (s[i + 1] == '(')
-                    {
-                        int prof = 0;
-                        for (int k = i + 1; k < s.Length; k++)
-                        {
-                            if (s[k] == '(') prof++;
-                            else if (s[k] == ')' && --prof == 0) { exp = s.Substring(i + 2, k - i - 2); fin = k + 1; break; }
-                        }
-                    }
-                    else
-                    {
-                        while (fin < s.Length && (char.IsLetterOrDigit(s[fin]) || s[fin] == '²' || s[fin] == '³')) fin++;
-                        if (fin > i + 1) exp = s.Substring(i + 1, fin - i - 1);
-                    }
-                    if (!string.IsNullOrEmpty(exp))
-                    {
-                        if (normal.Length > 0) { l.Add(new[] { normal.ToString(), "" }); normal.Clear(); }
-                        l.Add(new[] { exp, "1" });
-                        i = fin;
-                        continue;
-                    }
-                }
-                normal.Append(s[i]);
-                i++;
-            }
-            if (normal.Length > 0 || l.Count == 0) l.Add(new[] { normal.ToString(), "" });
-            return l;
-        }
-
-        /// <summary>Le même texte sans « ^ » ni parenthèses d'exposant, pour une lecture à voix haute ou une infobulle.</summary>
-        public static string Simple(string texte) { return string.Concat(Morceaux(texte).Select(m => m[0])); }
-    }
-
     /// <summary>Une fois où l'élève a expliqué une notion à un camarade. Le nom du camarade n'est pas gardé.</summary>
     public class Aide
     {

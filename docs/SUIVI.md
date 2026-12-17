@@ -546,6 +546,41 @@ Demande de l'équipe : « Dériver e^u » se lit mal.
 
 **Limite** : le mode cahier suppose que l'IA locale lit les réponses écrites ; cette lecture est moins sûre que la feuille à cases (voir le rapport d'essais).
 
+### 17/12/2026 — Formules en LaTeX pour toutes les classes : correction à la source (idée I23)
+
+Demande de l'équipe : que le problème « e^u » ne revienne sur **aucune** classe, au lieu de le corriger écran par écran.
+
+**Cause trouvée**
+1. Aucune règle d'écriture des formules dans le contenu : « e^u » était du texte simple, rien ne le vérifiait.
+2. Chaque sortie (Dabord, fiches papier, sujet PDF, mobile) affichait le texte tel quel.
+3. Tout avait été conçu et essayé avec les fractions de 6e, sans formule.
+4. La correction d'avant (découpeur de « ^ ») devinait où finit l'exposant, et seulement dans Dabord.
+
+**Ajouté**
+- `correcteur/FORMULES.md` : la règle. Une formule s'écrit en LaTeX entre deux `$` (`$e^{u}$`, `$\frac{3}{4}$`, `$H_{2}O$`, `$\sqrt{2}$`), avec la liste des commandes connues.
+- `correcteur/formules.py` : lecteur LaTeX (sans rien télécharger), **contrôleur** de contenu (`python formules.py <fichiers>`), texte simple (eᵘ, √2) et dessin des formules sur papier (exposants, indices, fractions empilées, racines).
+- `paquet.fabriquer` appelle le contrôleur : un sujet, un rattrapage ou une langue mal écrits arrêtent la fabrication, avec l'endroit de la faute. Rien de mal écrit ne part vers les élèves.
+- `correcteur/essais/formules-corpus.json` : jeu d'essai **commun** au correcteur et à Dabord (19 textes de plusieurs matières : fractions, exponentielle, suites, chimie, racines, unités, ensembles, dioula ; 10 textes mal écrits qui doivent être refusés). `essais/essai_formules.py` le passe et contrôle tout le contenu réel du projet.
+- `dabord/src/Formules.cs` : le même lecteur en C#. `Ui.T` dessine les formules sur tous les écrans ; les infobulles reçoivent le texte simple. Un texte illisible s'affiche tel quel, Dabord ne plante jamais.
+- Captures : mode `formules` qui dessine tout le jeu d'essai dans Dabord.
+
+**Modifié**
+- Fiches papier (`paquet.imprimer_fiches`) et sujet imprimé (`prochain_controle.imprimer_sujet`) dessinent les formules. Les colonnes A) B) C) D) gardent leurs espaces.
+- Sujet de Terminale et rattrapages réécrits en LaTeX (mêmes questions, mêmes bonnes réponses), classe de démonstration refaite (40 élèves inventés, 17 vraies lacunes sur 28 retrouvées, comme avant).
+
+**Retiré**
+- Le découpeur qui devinait les exposants (`Ecriture`, dans `Motivation.cs`) et ses 6 vérifications.
+
+**Vérifié**
+- Essai formules (Python) : 37 essais dont 8 fichiers de contenu, 0 échec.
+- Tests Dabord : 1 245 242 vérifications, 0 échec, dont le jeu d'essai commun (mêmes résultats qu'en Python).
+- Regardé à l'œil : sujet imprimé de Terminale, fiches papier de deux élèves, page Progrès et Aujourd'hui en clair et en sombre, jeu d'essai complet dans Dabord.
+
+**Pas vérifié / reste à faire**
+- Application mobile : zone de DeepSeek. Elle doit suivre la même règle (`correcteur/FORMULES.md`) et passer le même jeu d'essai (`correcteur/essais/formules-corpus.json`).
+- L'éditeur du professeur dans Dabord montre et enregistre le LaTeX tel quel ; il ne le contrôle pas encore pendant la saisie.
+- Seules les commandes de la liste sont connues ; les autres sont refusées clairement, pas dessinées.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).

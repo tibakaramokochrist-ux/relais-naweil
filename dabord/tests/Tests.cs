@@ -206,14 +206,27 @@ namespace Dabord
             Paquet.Importer(lg3, PaquetEssai("9", "ev", "2026-12-15", 10, "2026-12-15"), m);
             Verifier(lg3.Bilans[0].LangueTitre == "" && !Motivation.LangueRelue(lg3.Bilans[0]), "langue : paquet sans langue");
 
-            // Écriture mathématique : les exposants.
-            Func<string, string> vu = x => string.Join("|", Ecriture.Morceaux(x).Select(z => (z[1] != "" ? "^" : "") + z[0]));
-            Verifier(vu("Dériver e^u") == "Dériver e|^u", "exposant : une lettre");
-            Verifier(vu("f'(x) = 3e^(3x)") == "f'(x) = 3e|^3x", "exposant : parenthèses retirées");
-            Verifier(vu("e^(x + 2) = e^x × e²") == "e|^x + 2| = e|^x| × e²", "exposant : deux exposants");
-            Verifier(vu("e^(x²)") == "e|^x²" && vu("e^(1 − (x²))") == "e|^1 − (x²)", "exposant : carré et parenthèses imbriquées");
-            Verifier(vu("Fractions égales") == "Fractions égales" && vu("") == "" && vu("a^") == "a^" && vu("a^(b") == "a^(b", "exposant : texte sans exposant ou mal formé inchangé");
-            Verifier(Ecriture.Simple("Dériver e^(3x)") == "Dériver e3x", "exposant : texte simple");
+            // Formules en LaTeX : le même jeu d'essai que le correcteur (correcteur/essais/formules-corpus.json).
+            string corpusF = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\correcteur\essais\formules-corpus.json");
+            Verifier(System.IO.File.Exists(corpusF), "formules : jeu d'essai commun trouvé");
+            if (System.IO.File.Exists(corpusF))
+            {
+                var corpus = (Dictionary<string, object>)new System.Web.Script.Serialization.JavaScriptSerializer().DeserializeObject(System.IO.File.ReadAllText(corpusF, System.Text.Encoding.UTF8));
+                foreach (object o in (object[])corpus["valides"])
+                {
+                    var v = (Dictionary<string, object>)o;
+                    string tx = (string)v["texte"];
+                    Verifier(Formules.Erreur(tx) == null && Formules.Structure(tx) == (string)v["structure"], "formules : structure de « " + tx + " »");
+                    Verifier(Formules.Lineaire(tx) == (string)v["lineaire"], "formules : texte simple de « " + tx + " » (" + Formules.Lineaire(tx) + ")");
+                }
+                foreach (object o in (object[])corpus["refuses"])
+                {
+                    var rf = (Dictionary<string, object>)o;
+                    string ef = Formules.Erreur((string)rf["texte"]);
+                    Verifier(ef != null && ef.Contains((string)rf["erreur"]), "formules : refus de « " + rf["texte"] + " » (" + ef + ")");
+                    Verifier(Formules.Lineaire((string)rf["texte"]) == (string)rf["texte"], "formules : un texte mal écrit reste tel quel, sans planter");
+                }
+            }
 
             // I18 : les signaux de décrochage.
             Verifier(Decrochage.Signaux(new Donnees(), m) == null, "décrochage : rien sans historique");

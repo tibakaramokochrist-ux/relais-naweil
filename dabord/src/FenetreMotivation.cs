@@ -193,7 +193,7 @@ namespace Dabord
                         Width = rayon * 2, Height = rayon * 2, CornerRadius = new CornerRadius(rayon),
                         Background = acquise ? Ui.Accent : presque ? Ui.Ambre : Ui.Carte,
                         BorderBrush = acquise ? Ui.Accent : presque ? Ui.Ambre : Ui.Alerte, BorderThickness = new Thickness(acquise || presque ? 0 : 2.5),
-                        ToolTip = x.Nom + " (" + x.Classe + ") : " + Motivation.Mot(x.Etat).ToLowerInvariant() + (x.Cause ? ". C'est ton vrai blocage." : "")
+                        ToolTip = Formules.Lineaire(x.Nom) + " (" + x.Classe + ") : " + Motivation.Mot(x.Etat).ToLowerInvariant() + (x.Cause ? ". C'est ton vrai blocage." : "")
                     };
                     if (acquise) { village.Child = Centre(Ui.Glyphe("\uE73E", 15, Ui.Nuit)); if (Ui.Sombre) village.Effect = Ui.Lueur(Ui.Accent, 16); }
                     else if (x.Cause) village.Child = Centre(Ui.Glyphe("\uE72E", 14, presque ? Ui.Nuit : Ui.Alerte));
