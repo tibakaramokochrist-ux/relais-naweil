@@ -20,6 +20,11 @@ namespace Dabord
         {
             string[] b = Motivation.Bravo(m.D, t, DateTime.Now);
             Rappel.Montrer(b[0], b[1], null, null);
+            Pluie();
+        }
+
+        void Pluie()
+        {
             Grid tout = Content as Grid;
             if (tout == null || !Ui.Anime || !IsVisible || WindowState == WindowState.Minimized) return;
 
@@ -219,6 +224,54 @@ namespace Dabord
                 Ui.T(phrase, 14, Ui.Gris).Marge(0, 0, 0, 8), k,
                 Ui.Rang(Legende("Acquis", Ui.Accent), Legende("Presque", Ui.Ambre), Ui.Rang(new Border { Width = 12, Height = 12, CornerRadius = new CornerRadius(6), BorderBrush = Ui.Alerte, BorderThickness = new Thickness(2) }, Ui.T("À travailler", 13.5, Ui.Gris).Marge(8, 0, 22, 0)), Ui.Rang(new Border { Width = 22, Height = 4, CornerRadius = new CornerRadius(2), Background = Ui.Accent }, Ui.T("Chemin déjà ouvert", 13.5, Ui.Gris).Marge(8, 0, 0, 0))).Marge(0, 6, 0, 0));
             return Ui.Panneau(p).Marge(0, 16, 0, 0);
+        }
+
+        // ---------- I20 : les badges de relayeur
+
+        /// <summary>Aider un camarade sur une notion acquise : des badges qui valorisent l'entraide, pas la note. Null sans contrôle reçu.</summary>
+        UIElement CarteRelayeur()
+        {
+            List<EtatNotion> peut = Relayeur.Peut(m.D);
+            if (peut.Count == 0 && m.D.Aides.Count == 0) return null;
+            DateTime n = DateTime.Now;
+            int niveau = Relayeur.Niveau(m.D);
+
+            StackPanel badges = Ui.Rang();
+            for (int i = 0; i < Relayeur.Seuils.Length; i++)
+            {
+                bool gagne = i < niveau;
+                Border medaille = new Border { Width = 46, Height = 46, CornerRadius = new CornerRadius(23), Background = gagne ? Ui.Jaune : Ui.Creux, HorizontalAlignment = HorizontalAlignment.Center,
+                    Child = Centre(Ui.Glyphe(gagne ? "\uE735" : "\uE734", 20, gagne ? Ui.Nuit : Ui.Gris)), ToolTip = Relayeur.Titres[i] + " : " + Relayeur.Seuils[i] + (Relayeur.Seuils[i] > 1 ? " aides" : " aide") };
+                if (gagne && Ui.Sombre) medaille.Effect = Ui.Lueur(Ui.Jaune, 14);
+                TextBlock nom = Ui.T(Relayeur.Titres[i], 12, gagne ? null : Ui.Gris, gagne);
+                nom.TextAlignment = TextAlignment.Center; nom.TextWrapping = TextWrapping.Wrap; nom.Width = 86;
+                badges.Children.Add(Ui.Pile(medaille, nom.Marge(0, 6, 0, 0)).Marge(0, 0, 6, 0));
+            }
+
+            StackPanel texte = Ui.Pile(Ui.Rang(Ui.Glyphe("\uE716", 20, Ui.Accent).Marge(0, 0, 10, 0), Ui.Titre("Tu peux aider tes camarades", 19)),
+                Ui.T("Tu maîtrises ces notions. Explique-en une à un camarade qui bloque dessus : celui qui explique retient encore mieux.", 14, Ui.Gris).Marge(0, 6, 0, 4),
+                Ui.T(m.D.Aides.Count == 0 ? "Pas encore d'aide notée." : m.D.Aides.Count + (m.D.Aides.Count > 1 ? " aides notées. " : " aide notée. ") + Relayeur.Suivant(m.D), 13.5, null, true).Marge(0, 0, 0, 10));
+            foreach (EtatNotion x in peut.Take(4))
+            {
+                EtatNotion ici = x;
+                bool deja = Relayeur.DejaAujourdhui(m.D, x.Id, n);
+                int fois = m.D.Aides.Count(a => a.Notion == x.Id);
+                StackPanel nom = Ui.Pile(Ui.T(x.Nom, 15, null, true), Ui.T(x.Classe + (fois > 0 ? " · expliquée " + fois + " fois" : ""), 13, Ui.Gris));
+                UIElement action;
+                if (deja) action = Ui.T("Notée aujourd'hui", 13.5, Ui.Gris);
+                else action = Ui.Bouton("Je l'ai expliquée", () =>
+                {
+                    if (Question.Poser(this, "Tu as expliqué « " + ici.Nom + " » à un camarade ?", "Note-le seulement si c'est vrai : ton professeur pourra te demander de lui montrer. Le nom de ton camarade n'est pas gardé.", "Pas encore", "Oui, je l'ai aidé") != 1) return;
+                    int avant = Relayeur.Niveau(m.D);
+                    if (!Relayeur.Noter(m.D, ici.Id, DateTime.Now)) return;
+                    m.Noter();
+                    if (Relayeur.Niveau(m.D) > avant) { Rappel.Montrer("Nouveau badge : " + Relayeur.Titres[avant] + " !", "Merci d'aider ta classe. " + Relayeur.Suivant(m.D), null, null); Pluie(); }
+                });
+                ((FrameworkElement)action).VerticalAlignment = VerticalAlignment.Center;
+                texte.Children.Add(Ui.Colonnes(new double[] { 1, 0 }, nom, action).Marge(0, 5, 0, 5));
+            }
+            badges.VerticalAlignment = VerticalAlignment.Top;
+            return Ui.Panneau(Ui.Colonnes(new double[] { 1, 0 }, texte, badges.Marge(24, 4, 0, 0))).Marge(0, 16, 0, 0);
         }
 
         // ---------- I17 : ce qui a avancé depuis le dernier contrôle

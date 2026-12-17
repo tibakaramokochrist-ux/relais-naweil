@@ -172,6 +172,18 @@ namespace Dabord
             Verifier(Paquet.Importer(dp, PaquetEssai("8", "ev", "2026-12-15", 10, "2026-12-15").Replace("\"etat\":\"non acquise\"}", "\"etat\":\"non acquise\",\"prerequis\":[\"N3\",\"N4\"]}"), m) >= 0
                 && dp.Bilans[0].Notions[0].Prerequis.SequenceEqual(new[] { "N3", "N4" }), "chemin : prérequis lus dans le paquet");
 
+            // I20 : les badges de relayeur.
+            Donnees rl = new Donnees();
+            Verifier(Relayeur.Peut(rl).Count == 0 && !Relayeur.Noter(rl, "N1", m) && Relayeur.Niveau(rl) == 0, "relayeur : rien sans contrôle");
+            rl.Bilans.Add(new Bilan { Date = "2026-12-15", Notions = { no("N1", "CE2", "acquise", new string[0]), no("N8", "CM2", "acquise", new string[0]), no("N5", "CM2", "non acquise", new string[0]) } });
+            Verifier(Relayeur.Peut(rl).Select(x => x.Id).SequenceEqual(new[] { "N8", "N1" }), "relayeur : notions acquises, les plus avancées d'abord");
+            Verifier(!Relayeur.Noter(rl, "N5", m), "relayeur : pas d'aide sur une notion non acquise");
+            Verifier(Relayeur.Noter(rl, "N8", m) && !Relayeur.Noter(rl, "N8", m) && Relayeur.Niveau(rl) == 1, "relayeur : une aide par notion et par jour, premier badge");
+            Verifier(Relayeur.Noter(rl, "N1", m) && Relayeur.Noter(rl, "N8", m.AddDays(1)) && Relayeur.Niveau(rl) == 2 && Relayeur.Suivant(rl).Contains("Encore 3 aides"), "relayeur : deuxième badge à 3 aides");
+            for (int i = 2; i < 20; i++) Relayeur.Noter(rl, "N1", m.AddDays(i));
+            Verifier(Relayeur.Niveau(rl) == 4 && Relayeur.Suivant(rl) == "", "relayeur : tous les badges");
+            Verifier(rl.Aides.All(a2 => a2.Nom != "" && a2.Le != ""), "relayeur : aide datée, sans nom de camarade");
+
             // I18 : les signaux de décrochage.
             Verifier(Decrochage.Signaux(new Donnees(), m) == null, "décrochage : rien sans historique");
             Donnees dd = jours(Enumerable.Range(7, 10).ToArray()); // 10 jours de suite, finis il y a une semaine

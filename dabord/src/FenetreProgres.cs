@@ -159,6 +159,8 @@ namespace Dabord
                 carte.Children.Add(Ui.Colonnes(new double[] { 0, 1 }, t.Marge(0, 4, 0, 0).Haut(), pastilles).Marge(0, 2, 0, 6));
             }
             p.Children.Add(Ui.Panneau(carte).Marge(0, 16, 0, 0));
+            UIElement relayeur = CarteRelayeur();
+            if (relayeur != null) p.Children.Add(relayeur);
 
             // Le plan : une ligne par séance. L'explication n'est montrée que pour la prochaine.
             if (plan.Count > 0)

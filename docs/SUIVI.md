@@ -427,6 +427,25 @@ Demande de l'équipe : rendre Dabord très attirant pour les élèves, idée par
 - Les paquets de la classe de démonstration n'ont pas été refabriqués : ils n'ont pas les prérequis. Dans l'application lancée depuis le dossier du projet, Dabord les lit dans le sujet ; ce cas n'a pas été photographié (l'outil de photo tourne hors du projet).
 - Un contrôle avec beaucoup de notions dans une même classe (le chemin devient haut).
 
+### 17/12/2026 — Dabord attirant pour l'élève, étape 4 : les badges de relayeur (idée I20)
+
+**Ajouté**
+- `dabord/src/Motivation.cs`, classes `Aide` et `Relayeur` : les notions que l'élève peut expliquer (acquises au dernier contrôle, les plus avancées d'abord), l'aide notée (une par notion et par jour), 4 badges : Relayeur (1 aide), Relayeur confirmé (3), Grand relayeur (6), Pilier de la classe (10).
+- `dabord/src/FenetreMotivation.cs` : la carte « Tu peux aider tes camarades » sur la page Progrès, avec confirmation (« Note-le seulement si c'est vrai ») et une fête quand un badge est gagné.
+- Tests : 7 vérifications.
+
+**Modifié**
+- `dabord/src/Coeur.cs` : un champ `Aides` dans les données de l'élève (une ligne).
+- La pluie de confettis est devenue une fonction à part (`Pluie`), utilisée par la fête et par les badges.
+
+**Vérifié**
+- Tests Dabord : 1 245 175 vérifications, 0 échec.
+- Capture de la carte avec 3 aides (2 badges), en clair et en sombre.
+
+**Pas vérifié**
+- L'aide est déclarée par l'élève, sans contrôle : elle deviendra vérifiable avec les binômes d'entraide (idée I5).
+- Le bouton cliqué dans la vraie fenêtre (seulement en test et en capture).
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).

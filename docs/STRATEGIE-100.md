@@ -282,11 +282,12 @@ Principe : un élève de 12 ans doit avoir envie d'ouvrir Dabord, pas seulement 
 - Avis : **FAIRE APRÈS I18.**
 - Résultat : carte « Ton chemin, du CE2 à la 6e » sur la page Progrès (une colonne par classe, un village par notion, traits des prérequis, « Tu es ici » qui clignote sur la vraie cause). Les paquets portent désormais les prérequis (`correcteur/paquet.py`) ; pour un ancien paquet, Dabord les lit dans le sujet s'il est sur le PC. 9 vérifications de plus. Gain réel : **C9 +1** (6 → 7 : le modèle des connaissances se montre en 5 secondes pendant la démonstration), score 64. C3 inchangé (le graphe existait déjà, il est seulement montré).
 
-#### I20 — Les badges de relayeur (entraide)
+#### I20 — Les badges de relayeur (entraide) — FAIT le 17/12 (version simple)
 - Critère(s) : C3 (+0,5), C1 (+0,5)
 - Pourquoi : dans une classe de 80, l'élève qui maîtrise une notion peut expliquer à celui qui bloque. Le badge valorise l'entraide, pas la note.
 - Coût : ~2 h   Risque : moyen (sans les binômes de I5, le badge se gagne sur la parole de l'élève)
 - Avis : **FAIRE APRÈS I19**, en version simple ; à brancher sur I5 quand il existera.
+- Résultat : carte « Tu peux aider tes camarades » sur la page Progrès : les notions acquises, un bouton « Je l'ai expliquée », 4 badges (1, 3, 6 et 10 aides). Une aide par notion et par jour ; le nom du camarade n'est pas gardé. 7 vérifications de plus. Gain réel : **+1 non compté** (C3 +0,5, C1 +0,5), le score reste 64. Limite : l'aide est déclarée par l'élève ; elle sera vérifiable avec les binômes de I5.
 
 #### I21 — Entendre son blocage dans sa langue (I3 côté élève)
 - Critère(s) : C7 (+1 à +3 selon la relecture humaine), C1 (+0,5)
