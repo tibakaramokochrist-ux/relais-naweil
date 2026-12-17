@@ -240,11 +240,25 @@ def s7_budget(tmp: Path) -> dict:
         for _ in range(10):
             L.lire_image(img, 20)
         par_image = (time.perf_counter() - t0) / 10
-    return {"tient": r.tentatives == 0, "mesures": {"appels_payants_par_copie": 0, "serveur": "aucun",
-                                                    "calcul_par_image_s_sur_ce_pc": round(par_image, 3)},
-            "explication": "Il n'y a ni serveur, ni abonnement, ni appel a une IA payante : chaque ecole calcule sur son propre PC. "
-                           "Un million d'eleves ne coute donc rien de plus cote serveur, et une baisse de 80 % du budget ne coupe "
-                           "rien. LIMITE : la distribution du logiciel et du papier (photocopies) a un cout, non chiffre ici."}
+    # Le cout reel, avec les hypotheses de ressources/economie.json : normal, puis budget reduit de 80 %.
+    import economie as E
+    h = E.charger()
+    normal = E.simulation(h, 1_000_000)
+    reduit = dict(h, pages_feuille_reponse=0, prix_webcam_fcfa=0, part_eleves_sans_telephone=0)  # cahier, telephone du professeur
+    serre = E.simulation(reduit, 1_000_000, copies_ecrites=True)
+    tient = r.tentatives == 0 and serre["cout_par_eleve_par_an_fcfa"] <= 0.2 * normal["cout_par_eleve_par_an_fcfa"]
+    return {"tient": tient, "mesures": {"appels_payants_par_copie": 0, "serveur": "aucun",
+                                        "calcul_par_image_s_sur_ce_pc": round(par_image, 3),
+                                        "cout_par_eleve_par_an_fcfa": normal["cout_par_eleve_par_an_fcfa"],
+                                        "cout_1_million_eleves_fcfa": normal["cout_total_par_an_fcfa"],
+                                        "cout_par_eleve_budget_reduit_fcfa": serre["cout_par_eleve_par_an_fcfa"]},
+            "explication": f"Il n'y a ni serveur, ni abonnement, ni appel à une IA payante : chaque école calcule sur son propre PC. "
+                           f"Pour 1 million d'élèves, le coût est de {E.fcfa(normal['cout_par_eleve_par_an_fcfa'])} par élève et par an "
+                           f"({E.fcfa(normal['cout_total_par_an_fcfa'])} en tout), presque tout en photocopies. Si le budget baisse de 80 %, "
+                           f"on passe au mode économique : l'élève répond dans son cahier (aucune photocopie), le téléphone du professeur "
+                           f"remplace la webcam et les paquets passent par le réseau ou le Bluetooth. Il ne reste que l'électricité du PC : "
+                           f"{str(serre['cout_par_eleve_par_an_fcfa']).replace('.', ',')} F par élève et par an. "
+                           f"Hypothèses dans ressources/economie.json (chaque valeur dit si elle est mesurée ou supposée)."}
 
 
 SCENARIOS = [("Internet coupé et IA du fournisseur en panne", s1_hors_ligne),
