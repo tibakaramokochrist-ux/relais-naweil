@@ -199,7 +199,21 @@ namespace Dabord
 
         public static TextBlock T(string texte, double taille = 15, Brush couleur = null, bool gras = false)
         {
-            return new TextBlock { Text = texte, FontSize = taille, Foreground = couleur ?? Encre, FontWeight = gras ? FontWeights.SemiBold : FontWeights.Normal, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
+            TextBlock t = new TextBlock { Text = texte, FontSize = taille, Foreground = couleur ?? Encre, FontWeight = gras ? FontWeights.SemiBold : FontWeights.Normal, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
+            if (texte != null && texte.IndexOf('^') >= 0) Exposants(t, texte, taille);
+            return t;
+        }
+
+        /// <summary>Écriture mathématique : « e^(3x) » devient e avec 3x petit et en haut (Ecriture, dans Motivation.cs).</summary>
+        static void Exposants(TextBlock t, string texte, double taille)
+        {
+            t.Inlines.Clear();
+            foreach (string[] m in Ecriture.Morceaux(texte))
+            {
+                System.Windows.Documents.Run r = new System.Windows.Documents.Run(m[0]);
+                if (m[1] != "") { r.FontSize = taille * 0.7; r.BaselineAlignment = BaselineAlignment.TextTop; }
+                t.Inlines.Add(r);
+            }
         }
 
         public static TextBlock Titre(string texte, double taille = 30, Brush couleur = null)
