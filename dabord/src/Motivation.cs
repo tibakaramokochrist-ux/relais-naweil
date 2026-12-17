@@ -69,6 +69,57 @@ namespace Dabord
         }
     }
 
+    /// <summary>Une étape du chemin des notions : un « village » placé dans la colonne de sa classe.</summary>
+    public class Etape
+    {
+        public string Id = "", Nom = "", Classe = "", Etat = "";
+        public int Colonne, Rang;
+        public List<string> Prerequis = new List<string>();
+        public bool Cause, Ici;     // la vraie cause ; « tu es ici » (la prochaine marche à monter)
+    }
+
+    /// <summary>
+    /// Le chemin des notions (idée I19) : le graphe des prérequis du diagnostic, dessiné comme un chemin
+    /// qui monte de classe en classe (CE2, CM1, CM2, 6e…). L'élève voit où il est et pourquoi on commence par là.
+    /// </summary>
+    public static class Chemin
+    {
+        static readonly string[] Ordre = { "CP", "CE1", "CE2", "CM1", "CM2", "6e", "5e", "4e", "3e", "2de", "1re", "Tle" };
+
+        public static int Niveau(string classe)
+        {
+            int i = Array.FindIndex(Ordre, x => string.Equals(x, (classe ?? "").Trim(), StringComparison.OrdinalIgnoreCase));
+            return i < 0 ? Ordre.Length : i;
+        }
+
+        /// <summary>
+        /// Les étapes du dernier bilan. Les prérequis viennent du paquet ; s'il n'en a pas (ancien paquet), de « secours »
+        /// (le sujet du contrôle, s'il est sur ce PC) ; sinon les notions sont seulement rangées par classe, sans liens.
+        /// </summary>
+        public static List<Etape> Etapes(Bilan b, Dictionary<string, List<string>> secours)
+        {
+            List<Etape> l = new List<Etape>();
+            if (b == null) return l;
+            List<string> classes = b.Notions.Select(n => n.Classe).Distinct().OrderBy(Niveau).ThenBy(c => c, StringComparer.Ordinal).ToList();
+            foreach (EtatNotion n in b.Notions)
+            {
+                List<string> pre = n.Prerequis.Count > 0 ? n.Prerequis : secours != null && secours.ContainsKey(n.Id) ? secours[n.Id] : new List<string>();
+                Etape e = new Etape { Id = n.Id, Nom = n.Nom, Classe = n.Classe, Etat = n.Etat, Colonne = classes.IndexOf(n.Classe), Cause = n.Id == b.Cause && b.Cause != "" };
+                e.Prerequis = pre.Where(p => p != n.Id && b.Notions.Any(x => x.Id == p)).Distinct().ToList();
+                e.Rang = l.Count(x => x.Colonne == e.Colonne);
+                l.Add(e);
+            }
+            // « Tu es ici » : la vraie cause si elle n'est pas acquise ; sinon la première notion non acquise dont tous les prérequis le sont.
+            Etape ici = l.FirstOrDefault(e => e.Cause && e.Etat != "acquise")
+                ?? l.Where(e => e.Etat != "acquise" && e.Prerequis.All(p => l.First(x => x.Id == p).Etat == "acquise")).OrderBy(e => e.Colonne).ThenBy(e => e.Rang).FirstOrDefault();
+            if (ici != null) ici.Ici = true;
+            return l;
+        }
+
+        /// <summary>Le nombre de classes (colonnes) du chemin.</summary>
+        public static int Colonnes(List<Etape> l) { return l.Count == 0 ? 0 : l.Max(e => e.Colonne) + 1; }
+    }
+
     /// <summary>Un jour des 7 derniers, pour les petits ronds de la flamme.</summary>
     public class JourFlamme
     {

@@ -134,7 +134,8 @@ def fabriquer(ev: dict, res: dict, classe: str, aujourdhui: dt.date, ress: dict,
         "format": FORMAT, "eleve": res["numero"], "classe": classe,
         "evaluation": {"id": ev["id"], "titre": ev["titre"], "date": aujourdhui.isoformat()},
         "note": res["note"], "sur": res["sur"], "a_verifier": res["a_verifier"],
-        "notions": [{"id": n, "nom": m["nom"], "classe": m["classe"], "probabilite": m["probabilite"], "etat": m["etat"]}
+        "notions": [{"id": n, "nom": m["nom"], "classe": m["classe"], "probabilite": m["probabilite"], "etat": m["etat"],
+                     "prerequis": ev["notions"].get(n, {}).get("prerequis", [])}  # pour le chemin des notions dans Dabord
                     for n, m in diag["maitrise"].items()],
         "cause": diag["cause"], "hypotheses": diag["hypotheses"],
         "conseils": conseils(ev, res, diag, ress),

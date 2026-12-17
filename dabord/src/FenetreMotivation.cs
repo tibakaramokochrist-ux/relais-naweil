@@ -110,6 +110,117 @@ namespace Dabord
             return Ui.Panneau(Ui.Colonnes(new double[] { 0, 1 }, Ui.Glyphe("\uE7BA", 26, Ui.Ambre).Marge(0, 2, 18, 0).Haut(), p), 20, null).Marge(0, 16, 0, 0);
         }
 
+        // ---------- I19 : le chemin des notions
+
+        /// <summary>Les prérequis lus dans le sujet du contrôle, quand le paquet est ancien et que le sujet est sur ce PC.</summary>
+        static Dictionary<string, List<string>> PrerequisDuSujet(string evaluation)
+        {
+            Dictionary<string, List<string>> r = new Dictionary<string, List<string>>();
+            try
+            {
+                if (Correcteur.Racine == null || evaluation == "") return r;
+                string f = System.IO.Path.Combine(Correcteur.Evaluations, evaluation + ".json");
+                if (!System.IO.File.Exists(f)) return r;
+                Dictionary<string, object> sujet = new System.Web.Script.Serialization.JavaScriptSerializer().DeserializeObject(System.IO.File.ReadAllText(f, System.Text.Encoding.UTF8)) as Dictionary<string, object>;
+                object notions;
+                if (sujet == null || !sujet.TryGetValue("notions", out notions) || !(notions is Dictionary<string, object>)) return r;
+                foreach (KeyValuePair<string, object> n in (Dictionary<string, object>)notions)
+                {
+                    Dictionary<string, object> info = n.Value as Dictionary<string, object>;
+                    object pre;
+                    if (info != null && info.TryGetValue("prerequis", out pre) && pre is object[]) r[n.Key] = ((object[])pre).Select(x => Convert.ToString(x)).ToList();
+                }
+            }
+            catch (System.IO.IOException) { }
+            catch (UnauthorizedAccessException) { }
+            catch (ArgumentException) { }
+            catch (InvalidOperationException) { }
+            return r;
+        }
+
+        /// <summary>
+        /// Le chemin des notions : une colonne par classe (CE2, CM1, CM2, 6e), un village par notion, allumé quand elle est acquise.
+        /// Les traits relient chaque notion à ce qu'il faut savoir avant. « Tu es ici » montre la prochaine marche.
+        /// </summary>
+        UIElement CarteChemin(Bilan b)
+        {
+            List<Etape> l = Chemin.Etapes(b, b.Notions.Any(x => x.Prerequis.Count > 0) ? null : PrerequisDuSujet(b.Evaluation));
+            if (l.Count < 2) return null;
+            int cols = Chemin.Colonnes(l), lignes = l.Max(e => e.Rang) + 1, allumes = l.Count(e => e.Etat == "acquise");
+            List<string> classes = Enumerable.Range(0, cols).Select(c => l.First(e => e.Colonne == c).Classe).ToList();
+            Etape ici = l.FirstOrDefault(e => e.Ici);
+
+            const double haut = 46, pas = 104, rayon = 19;
+            Canvas k = new Canvas { Height = haut + lignes * pas + 8 };
+            k.SizeChanged += (s, e) =>
+            {
+                if (!e.WidthChanged) return;
+                k.Children.Clear();
+                double cw = k.ActualWidth / cols;
+                Func<Etape, Point> centre = x => new Point((x.Colonne + 0.5) * cw, haut + x.Rang * pas + rayon + 6);
+                for (int c = 0; c < cols; c++)
+                {
+                    if (c > 0) k.Children.Add(Poser(new Border { Width = 1, Height = k.Height - 20, Background = Ui.Trait }, c * cw, 10));
+                    TextBlock t = Ui.T(classes[c], 14, Ui.Gris, true);
+                    t.Width = cw; t.TextAlignment = TextAlignment.Center;
+                    k.Children.Add(Poser(t, c * cw, 10));
+                }
+                // Les traits d'abord, les villages par-dessus.
+                foreach (Etape x in l)
+                    foreach (string id in x.Prerequis)
+                    {
+                        Etape pre = l.First(z => z.Id == id);
+                        Point a = centre(pre), z2 = centre(x);
+                        bool vivant = pre.Etat == "acquise" && x.Etat == "acquise";
+                        PathFigure fig = new PathFigure { StartPoint = a };
+                        double mx = (a.X + z2.X) / 2;
+                        fig.Segments.Add(new BezierSegment(new Point(mx, a.Y), new Point(mx, z2.Y), z2, true));
+                        System.Windows.Shapes.Path trait = new System.Windows.Shapes.Path { Data = new PathGeometry(new[] { fig }), Stroke = vivant ? Ui.Accent : Ui.Trait, StrokeThickness = vivant ? 4 : 2.5, IsHitTestVisible = false };
+                        if (!vivant) trait.StrokeDashArray = new DoubleCollection { 3, 2.5 };
+                        k.Children.Add(trait);
+                    }
+                foreach (Etape x in l)
+                {
+                    Point c = centre(x);
+                    bool acquise = x.Etat == "acquise", presque = x.Etat != "acquise" && x.Etat != "non acquise";
+                    Border village = new Border
+                    {
+                        Width = rayon * 2, Height = rayon * 2, CornerRadius = new CornerRadius(rayon),
+                        Background = acquise ? Ui.Accent : presque ? Ui.Ambre : Ui.Carte,
+                        BorderBrush = acquise ? Ui.Accent : presque ? Ui.Ambre : Ui.Alerte, BorderThickness = new Thickness(acquise || presque ? 0 : 2.5),
+                        ToolTip = x.Nom + " (" + x.Classe + ") : " + Motivation.Mot(x.Etat).ToLowerInvariant() + (x.Cause ? ". C'est ton vrai blocage." : "")
+                    };
+                    if (acquise) { village.Child = Centre(Ui.Glyphe("\uE73E", 15, Ui.Nuit)); if (Ui.Sombre) village.Effect = Ui.Lueur(Ui.Accent, 16); }
+                    else if (x.Cause) village.Child = Centre(Ui.Glyphe("\uE72E", 14, presque ? Ui.Nuit : Ui.Alerte));
+                    k.Children.Add(Poser(village, c.X - rayon, c.Y - rayon));
+                    if (x.Ici)
+                    {
+                        Border anneauIci = new Border { Width = rayon * 2 + 14, Height = rayon * 2 + 14, CornerRadius = new CornerRadius(rayon + 7), BorderBrush = Ui.Jaune, BorderThickness = new Thickness(3), IsHitTestVisible = false };
+                        if (Ui.Anime) anneauIci.BeginAnimation(OpacityProperty, new DoubleAnimation(1, 0.25, TimeSpan.FromSeconds(0.9)) { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever });
+                        k.Children.Add(Poser(anneauIci, c.X - rayon - 7, c.Y - rayon - 7));
+                        Border tag = new Border { Background = Ui.Jaune, CornerRadius = new CornerRadius(9), Padding = new Thickness(8, 1, 8, 2), Child = Ui.T("Tu es ici", 12, Ui.Nuit, true), IsHitTestVisible = false };
+                        tag.Measure(new Size(200, 50));
+                        k.Children.Add(Poser(tag, c.X + rayon + 4, c.Y - rayon - 12));
+                    }
+                    TextBlock nom = Ui.T(x.Nom, 12.5, acquise ? null : Ui.Gris, x.Ici || x.Cause);
+                    nom.TextAlignment = TextAlignment.Center; nom.TextWrapping = TextWrapping.Wrap; nom.MaxHeight = 36; nom.TextTrimming = TextTrimming.CharacterEllipsis;
+                    nom.MaxWidth = Math.Max(60, cw - 24);
+                    // Le nom sur un fond de la couleur de la carte, pour que les traits ne passent pas dessus.
+                    Border etiquette = new Border { Background = Ui.Carte, CornerRadius = new CornerRadius(6), Padding = new Thickness(5, 1, 5, 2), Child = nom, IsHitTestVisible = false };
+                    etiquette.Measure(new Size(cw, 60));
+                    k.Children.Add(Poser(etiquette, c.X - etiquette.DesiredSize.Width / 2, c.Y + rayon + 4));
+                }
+            };
+
+            string phrase = ici == null ? "Tout le chemin est allumé. Bravo !"
+                : "Prochaine marche : " + ici.Nom + " (" + ici.Classe + ")" + (ici.Cause ? ". C'est ton vrai blocage : une fois allumé, les villages d'après s'allument plus vite." : ".");
+            StackPanel p = Ui.Pile(Ui.Colonnes(new double[] { 1, 0 }, Sous("Ton chemin, du " + classes.First() + " à la " + classes.Last()).Marge(0, 0, 0, 2),
+                    Ui.T(allumes + " villages allumés sur " + l.Count, 14, null, true)),
+                Ui.T(phrase, 14, Ui.Gris).Marge(0, 0, 0, 8), k,
+                Ui.Rang(Legende("Acquis", Ui.Accent), Legende("Presque", Ui.Ambre), Ui.Rang(new Border { Width = 12, Height = 12, CornerRadius = new CornerRadius(6), BorderBrush = Ui.Alerte, BorderThickness = new Thickness(2) }, Ui.T("À travailler", 13.5, Ui.Gris).Marge(8, 0, 22, 0)), Ui.Rang(new Border { Width = 22, Height = 4, CornerRadius = new CornerRadius(2), Background = Ui.Accent }, Ui.T("Chemin déjà ouvert", 13.5, Ui.Gris).Marge(8, 0, 0, 0))).Marge(0, 6, 0, 0));
+            return Ui.Panneau(p).Marge(0, 16, 0, 0);
+        }
+
         // ---------- I17 : ce qui a avancé depuis le dernier contrôle
 
         static Border Pastille(string mot)
