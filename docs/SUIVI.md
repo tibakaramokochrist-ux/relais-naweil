@@ -312,6 +312,20 @@ Demande de l'équipe : des devoirs d'entraînement réalistes, présentés comme
 
 **Pas vérifié** : un vrai enseignant n'a pas relu les devoirs. L'impression n'a pas été essayée sur une vraie imprimante. Les PDF de la classe de démonstration (13 Mo) ne sont pas enregistrés dans Git : le bouton les refait.
 
+### 17/12/2026 — Exigences du cahier des charges : coût par élève, dernier mot au professeur, langue de l'élève
+
+**Ajouté**
+- `correcteur/economie.py` et `ressources/economie.json` : coût par élève et par an, simulation à 1 000, 100 000 et 1 000 000 d'élèves. **Estimation, pas une mesure** : chaque hypothèse dit si elle est mesurée par nos essais ou supposée (prix de la photocopie, de la webcam, du courant : à vérifier). Résultat avec les hypothèses de base : 270 F CFA par élève et par an, dont 0 F de logiciel et de serveur, le même à toutes les tailles. Le papier fait 96 % du coût. En lisant les cahiers avec l'IA locale, avec le téléphone du professeur et les QR : 0 F (option `--cahier --webcam 0 --sans-telephone 0`).
+- `correcteur/avis.py` et bouton « Changer la cause » dans la page Classe de Dabord : le professeur remplace la cause trouvée par l'IA, ou l'annule (« Aucune lacune »), ou revient au choix de l'IA. La décision est gardée dans `avis-professeur.json` avec la cause proposée par l'IA, le paquet de l'élève est refait aussitôt, et l'élève lit « Cause choisie par ton professeur ». Le choix survit quand on refait tous les paquets.
+- `correcteur/ressources/langues/dioula.json` : le message principal de la fiche papier aussi en dioula (police Ebrima de Windows, qui a les lettres ɛ, ɔ, ɲ). **Les phrases sont un brouillon écrit par une IA, non relu** : à faire corriger par un locuteur natif de l'équipe. Une autre langue s'ajoute en copiant le fichier.
+
+**Modifié**
+- `correcteur/paquet.py` : décision du professeur, langue de l'élève (`--langue`, dioula par défaut, `aucune` pour le français seul).
+- Paquets et fiches papier de la classe de démonstration refaits (même date).
+
+**Vérifié** : tests de Dabord 1 332 759 vérifications, 0 échec ; console de crise scénario 1 « tient » (240/240, 0 connexion) ; avis testé sur une copie de la démo (autre cause, aucune lacune, retour à l'IA, notion inconnue refusée) ; fiche papier dessinée et relue.
+**Non vérifié** : le bouton « Changer la cause » cliqué dans la fenêtre (compilé et testé par le code seulement) ; la justesse du dioula.
+
 ### 17/12/2026 — Refonte demandée par l'équipe (vue du professeur)
 
 **Ajouté**
@@ -351,17 +365,3 @@ Demande de l'équipe : des devoirs d'entraînement réalistes, présentés comme
 - [ ] Langue africaine, calcul des coûts (matériel, photocopies).
 - [ ] Dabord : plusieurs élèves sur un même PC (aujourd'hui, un élève par compte Windows).
 - [ ] Faire relire les explications et les exercices de rattrapage par un enseignant.
-
-### 17/12/2026 — Exigences du cahier des charges : coût par élève, dernier mot au professeur, langue de l'élève
-
-**Ajouté**
-- `correcteur/economie.py` et `ressources/economie.json` : coût par élève et par an, simulation à 1 000, 100 000 et 1 000 000 d'élèves. **Estimation, pas une mesure** : chaque hypothèse dit si elle est mesurée par nos essais ou supposée (prix de la photocopie, de la webcam, du courant : à vérifier). Résultat avec les hypothèses de base : 270 F CFA par élève et par an, dont 0 F de logiciel et de serveur, le même à toutes les tailles. Le papier fait 96 % du coût. En lisant les cahiers avec l'IA locale, avec le téléphone du professeur et les QR : 0 F (option `--cahier --webcam 0 --sans-telephone 0`).
-- `correcteur/avis.py` et bouton « Changer la cause » dans la page Classe de Dabord : le professeur remplace la cause trouvée par l'IA, ou l'annule (« Aucune lacune »), ou revient au choix de l'IA. La décision est gardée dans `avis-professeur.json` avec la cause proposée par l'IA, le paquet de l'élève est refait aussitôt, et l'élève lit « Cause choisie par ton professeur ». Le choix survit quand on refait tous les paquets.
-- `correcteur/ressources/langues/dioula.json` : le message principal de la fiche papier aussi en dioula (police Ebrima de Windows, qui a les lettres ɛ, ɔ, ɲ). **Les phrases sont un brouillon écrit par une IA, non relu** : à faire corriger par un locuteur natif de l'équipe. Une autre langue s'ajoute en copiant le fichier.
-
-**Modifié**
-- `correcteur/paquet.py` : décision du professeur, langue de l'élève (`--langue`, dioula par défaut, `aucune` pour le français seul).
-- Paquets et fiches papier de la classe de démonstration refaits (même date).
-
-**Vérifié** : tests de Dabord 1 332 759 vérifications, 0 échec ; console de crise scénario 1 « tient » (240/240, 0 connexion) ; avis testé sur une copie de la démo (autre cause, aucune lacune, retour à l'IA, notion inconnue refusée) ; fiche papier dessinée et relue.
-**Non vérifié** : le bouton « Changer la cause » cliqué dans la fenêtre (compilé et testé par le code seulement) ; la justesse du dioula.
