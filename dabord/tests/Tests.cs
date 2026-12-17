@@ -206,6 +206,15 @@ namespace Dabord
             Paquet.Importer(lg3, PaquetEssai("9", "ev", "2026-12-15", 10, "2026-12-15"), m);
             Verifier(lg3.Bilans[0].LangueTitre == "" && !Motivation.LangueRelue(lg3.Bilans[0]), "langue : paquet sans langue");
 
+            // Écriture mathématique : les exposants.
+            Func<string, string> vu = x => string.Join("|", Ecriture.Morceaux(x).Select(z => (z[1] != "" ? "^" : "") + z[0]));
+            Verifier(vu("Dériver e^u") == "Dériver e|^u", "exposant : une lettre");
+            Verifier(vu("f'(x) = 3e^(3x)") == "f'(x) = 3e|^3x", "exposant : parenthèses retirées");
+            Verifier(vu("e^(x + 2) = e^x × e²") == "e|^x + 2| = e|^x| × e²", "exposant : deux exposants");
+            Verifier(vu("e^(x²)") == "e|^x²" && vu("e^(1 − (x²))") == "e|^1 − (x²)", "exposant : carré et parenthèses imbriquées");
+            Verifier(vu("Fractions égales") == "Fractions égales" && vu("") == "" && vu("a^") == "a^" && vu("a^(b") == "a^(b", "exposant : texte sans exposant ou mal formé inchangé");
+            Verifier(Ecriture.Simple("Dériver e^(3x)") == "Dériver e3x", "exposant : texte simple");
+
             // I18 : les signaux de décrochage.
             Verifier(Decrochage.Signaux(new Donnees(), m) == null, "décrochage : rien sans historique");
             Donnees dd = jours(Enumerable.Range(7, 10).ToArray()); // 10 jours de suite, finis il y a une semaine

@@ -521,6 +521,23 @@ Demande de l'équipe (vue du professeur) : on ne voyait pas ce que représentaie
 
 **Pour l'application mobile (zone DeepSeek)** : même protocole. Prendre son paquet : `GET http://<adresse>:8642/paquet/<numéro>` ; dire qu'il est ouvert : `POST /ouvert/<numéro>`. Code de l'élève : QR `RELAIS|<numéro>|<adresse>:8643`, le professeur envoie le paquet par `POST http://<adresse>:8643/paquet`, réponse `ok`.
 
+### 17/12/2026 — Écriture mathématique à l'écran : de vrais exposants
+
+Demande de l'équipe : « Dériver e^u » se lit mal.
+
+**Ajouté**
+- `dabord/src/Motivation.cs`, classe `Ecriture` : sépare le texte normal des exposants (« e^u », « e^(3x) », parenthèses imbriquées), sans rien changer à un texte sans exposant ou mal formé.
+- `dabord/src/Ui.cs` : tous les textes de Dabord passent par `Ui.T` ; un exposant y est posé en petit, collé en haut de la lettre (eᵘ, e³ˣ). Un seul endroit corrigé, tous les écrans en profitent.
+- Tests : 6 vérifications.
+
+**Vérifié**
+- Tests Dabord : 1 245 189 vérifications, 0 échec.
+- Captures de la page Progrès d'un élève de Terminale (titre, message en dioula, chemin, cartes, pastilles), en clair et en sombre.
+
+**Pas vérifié**
+- Les fiches papier et les PDF du correcteur écrivent encore « e^u » : ils sont dessinés par un autre programme (Python).
+- Les infobulles gardent l'écriture avec « ^ ».
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
