@@ -219,7 +219,7 @@ namespace Dabord
 
             string phrase = ici == null ? "Tout le chemin est allumé. Bravo !"
                 : "Prochaine marche : " + ici.Nom + " (" + ici.Classe + ")" + (ici.Cause ? ". C'est ton vrai blocage : une fois allumé, les villages d'après s'allument plus vite." : ".");
-            StackPanel p = Ui.Pile(Ui.Colonnes(new double[] { 1, 0 }, Sous("Ton chemin, du " + classes.First() + " à la " + classes.Last()).Marge(0, 0, 0, 2),
+            StackPanel p = Ui.Pile(Ui.Colonnes(new double[] { 1, 0 }, Sous(Chemin.Titre(l)).Marge(0, 0, 0, 2),
                     Ui.T(allumes + " villages allumés sur " + l.Count, 14, null, true)),
                 Ui.T(phrase, 14, Ui.Gris).Marge(0, 0, 0, 8), k,
                 Ui.Rang(Legende("Acquis", Ui.Accent), Legende("Presque", Ui.Ambre), Ui.Rang(new Border { Width = 12, Height = 12, CornerRadius = new CornerRadius(6), BorderBrush = Ui.Alerte, BorderThickness = new Thickness(2) }, Ui.T("À travailler", 13.5, Ui.Gris).Marge(8, 0, 22, 0)), Ui.Rang(new Border { Width = 22, Height = 4, CornerRadius = new CornerRadius(2), Background = Ui.Accent }, Ui.T("Chemin déjà ouvert", 13.5, Ui.Gris).Marge(8, 0, 0, 0))).Marge(0, 6, 0, 0));

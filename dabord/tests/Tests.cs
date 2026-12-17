@@ -167,6 +167,9 @@ namespace Dabord
             foreach (EtatNotion x in bc.Notions) x.Prerequis.Clear();
             Dictionary<string, List<string>> sec = new Dictionary<string, List<string>> { { "N2", new List<string> { "N1" } } };
             Verifier(Chemin.Etapes(bc, sec).First(x => x.Id == "N2").Prerequis.SequenceEqual(new[] { "N1" }) && Chemin.Etapes(bc, null).All(x => x.Prerequis.Count == 0), "chemin : prérequis de secours pour un ancien paquet");
+            Verifier(Chemin.Titre(Chemin.Etapes(bc, null)) == "Ton chemin, du CE2 à la 6e", "chemin : titre du primaire au collège");
+            Bilan bl = new Bilan { Notions = { no("A", "2de", "acquise", new string[0]), no("B", "1re", "acquise", new[] { "A" }), no("C", "Tle", "non acquise", new[] { "B" }) } };
+            Verifier(Chemin.Titre(Chemin.Etapes(bl, null)) == "Ton chemin, de la 2de à la Tle" && Chemin.Du("CM1") == "du CM1" && Chemin.Au("CM2") == "au CM2", "chemin : titre au lycée");
             Verifier(Chemin.Niveau("6e") > Chemin.Niveau("CM2") && Chemin.Niveau("CM2") > Chemin.Niveau("CE2") && Chemin.Niveau("inconnu") > Chemin.Niveau("3e"), "chemin : ordre des classes");
             Donnees dp = new Donnees();
             Verifier(Paquet.Importer(dp, PaquetEssai("8", "ev", "2026-12-15", 10, "2026-12-15").Replace("\"etat\":\"non acquise\"}", "\"etat\":\"non acquise\",\"prerequis\":[\"N3\",\"N4\"]}"), m) >= 0

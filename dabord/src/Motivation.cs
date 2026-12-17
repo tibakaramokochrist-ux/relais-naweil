@@ -174,6 +174,19 @@ namespace Dabord
             return l;
         }
 
+        /// <summary>« du CE2 », « de la 2de » : les classes du primaire sont masculines (le CE2), celles du secondaire féminines (la 6e, la Tle).</summary>
+        public static string Du(string classe) { return (Niveau(classe) <= Niveau("CM2") ? "du " : "de la ") + classe; }
+
+        /// <summary>« au CM2 », « à la Tle ».</summary>
+        public static string Au(string classe) { return (Niveau(classe) <= Niveau("CM2") ? "au " : "à la ") + classe; }
+
+        /// <summary>Le titre de la carte : « Ton chemin, du CE2 à la 6e », « Ton chemin, de la 2de à la Tle ».</summary>
+        public static string Titre(List<Etape> l)
+        {
+            List<string> c = l.OrderBy(e => e.Colonne).Select(e => e.Classe).Distinct().ToList();
+            return c.Count == 0 ? "Ton chemin" : c.Count == 1 ? "Ton chemin en " + c[0] : "Ton chemin, " + Du(c.First()) + " " + Au(c.Last());
+        }
+
         /// <summary>Le nombre de classes (colonnes) du chemin.</summary>
         public static int Colonnes(List<Etape> l) { return l.Count == 0 ? 0 : l.Max(e => e.Colonne) + 1; }
     }
