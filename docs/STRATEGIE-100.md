@@ -2,7 +2,7 @@
 
 Document commun à toutes les IA du projet et à l'équipe. Règles d'usage : skill `strategie-100` (`.claude/skills/strategie-100/SKILL.md`).
 
-**Score estimé au 16/12/2026 : 61 / 100** (60 avant I15, 59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
+**Score estimé au 17/12/2026 : 62 / 100** (61 avant I16, 60 avant I15, 59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
 
 Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hui, ni plus, ni moins.
 
@@ -101,7 +101,7 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
   - rien pour le handicap ni pour les faibles lecteurs ;
   - pas de comparaison d'équité entre groupes d'élèves.
 
-### C8 — Rigueur scientifique et faisabilité économique : 3 / 8
+### C8 — Rigueur scientifique et faisabilité économique : 4 / 8
 - **Le jury attend :**
   - une **hypothèse**, des variables, des indicateurs ;
   - une **comparaison avec l'approche classique** ;
@@ -248,6 +248,13 @@ Classé par **avis stratégique**, puis par **points par heure**. Avis rédigé 
 - Contraintes : E1 respectée (classe de démonstration inventée, aucun nom d'établissement réel ni emblème), E2 à E4 respectées, tout hors connexion.
 - Avis : **FAIRE MAINTENANT** (fait). Démonstration en 30 s : bouton « Devoirs d'entraînement et interro », puis « Son devoir » d'un élève faible et d'un élève fort, qui ne reçoivent pas le même devoir.
 - Résultat : `correcteur/devoirs.py`, essai 6 (0 faute après correction de 38 ambiguïtés), boutons dans la page Classe. Gain estimé **+1** (C3), score 61. Non vérifié : avis d'un enseignant sur les devoirs.
+
+### I16 — Hypothèse principale comparée à la méthode classique (essai 7) — FAIT le 17/12
+- Critère(s) : C8 (+1), C3 (+0,5)
+- Pourquoi : l'exigence 08 demande une hypothèse, des variables et des indicateurs, et une comparaison avec une approche conventionnelle, en séparant le réel, le simulé et le projeté.
+- Coût : ~1 h   Risque : faible (tout est annoncé comme simulation)
+- Avis : **FAIRE MAINTENANT** (fait). Une diapo de la présentation : « 55 % contre 26 % des lacunes corrigées, en simulation, et voici comment on le vérifiera en vrai ».
+- Résultat : `docs/RAPPORT-ESSAIS.md` (démarche et essai 7). Gain estimé **+1** (C8), score 62.
 
 ### Gain total visé
 Si I1 à I10 sont faits : **environ 88 à 92 / 100.** Les derniers points se gagnent à la démonstration, préparée et répétée (C9), et avec de vrais essais (C8).

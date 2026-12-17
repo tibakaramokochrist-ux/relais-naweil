@@ -6,6 +6,64 @@ Ce rapport explique comment chaque fonction a été testée, avec quelles donné
 
 ---
 
+## Démarche scientifique : l'hypothèse principale
+
+> Exigence 08 du cahier des charges : une hypothèse principale, des variables et des indicateurs, une comparaison avec une approche conventionnelle, un protocole reproductible, en distinguant le réel, le simulé et le projeté.
+
+**Hypothèse principale (H1).** À temps de rattrapage égal, cibler chaque élève sur la **vraie cause** de ses erreurs, trouvée grâce au graphe des notions, corrige **plus de lacunes** que la remédiation classique. Et cela sans demander plus de temps au professeur.
+
+**Hypothèse nulle (H0).** Le ciblage par la vraie cause ne fait pas mieux que de revoir les notions les plus ratées.
+
+| | |
+|---|---|
+| **Variable indépendante** | La méthode de rattrapage : classique collective, classique individuelle ou Relais |
+| **Variables dépendantes** | Part des lacunes corrigées ; note au contrôle suivant (sur 20) |
+| **Variables contrôlées** | Mêmes élèves, même contrôle, même budget (2 séances de rattrapage par élève), même efficacité d'une séance |
+| **Indicateurs secondaires** | Cause juste trouvée (essai 3) ; temps de correction par copie (essais 1 et 2) ; erreurs non signalées (biais, crayon pâle) |
+
+**La méthode conventionnelle de référence** est ce que fait un professeur avec 80 copies : il note, repère les 2 notions les plus ratées par la classe, et les revoit avec tout le monde (« classique collective »). Une seconde référence, plus exigeante, donne à chaque élève les 2 notions où il a fait le plus de fautes (« classique individuelle »). À la main, elle est irréaliste pour 80 copies, mais elle isole l'apport du graphe.
+
+## Essai 7 — Relais contre la méthode classique
+
+**Données : entièrement synthétiques (simulation). Ce ne sont pas des résultats réels.**
+
+### Comment on l'a fait
+- 50 classes de 80 élèves virtuels. 20 % n'ont pas de lacune, les autres en ont une, tirée au hasard. Les élèves répondent comme dans l'essai 3.
+- Chaque méthode donne 2 séances de rattrapage par élève.
+- Modèle de rattrapage, qui est une **hypothèse à vérifier sur le terrain** :
+  - une séance sur la notion qui manque vraiment la corrige 6 fois sur 10 ;
+  - une séance sur une notion qui en dépend la corrige 15 fois sur 100 ;
+  - une séance sur une autre notion ne change rien.
+- Chaque élève repasse ensuite le contrôle.
+- On fait varier les hypothèses pour voir si la conclusion tient.
+- Programme : `correcteur/essais/essai_comparaison.py` (graines fixées, résultats identiques à chaque lancement). Résultats : `resultats_essai7_comparaison.json`.
+
+### Résultats (note avant rattrapage : 13,9/20)
+| Réglage | Classique collective | Classique individuelle | **Relais** |
+|---|---|---|---|
+| Référence | 26 % corrigées, 15,1/20 | 48 %, 15,8/20 | **55 %, 16,3/20** |
+| Élèves différents du modèle | 23 %, 14,2/20 | 37 %, 14,5/20 | **41 %, 14,8/20** |
+| Rattrapage indirect efficace (40 %) | 45 %, 16,3/20 | 59 %, 16,6/20 | **61 %, 16,7/20** |
+| Rattrapage moins efficace (40 %) | 22 %, 15,0/20 | 35 %, 15,5/20 | **40 %, 15,8/20** |
+
+### Ce qu'on en retient
+- Dans les 4 réglages, Relais corrige le plus de lacunes : **2,1 fois plus** que la révision collective, la vraie méthode d'aujourd'hui, dans le réglage de référence. H0 est rejetée **dans cette simulation**.
+- L'avance sur la méthode « individuelle » est plus faible, de +4 à +7 points. Elle diminue quand une séance indirecte devient efficace. L'essentiel du gain vient d'abord de **l'individualisation**, que seule la correction automatique rend possible pour 80 élèves, puis du graphe.
+- **Limite importante :** les élèves virtuels suivent les mêmes hypothèses que le diagnostic, et le modèle de rattrapage est supposé. La simulation montre que l'idée tient sous ces hypothèses. Elle **ne prouve pas** l'efficacité réelle.
+
+### Temps du professeur (projection, à mesurer)
+- Mesuré (essai 2, synthétique) : 0,11 s de lecture par feuille. Il faut ajouter le temps de présenter la feuille à la caméra, estimé à environ 3 s. Pour 80 copies, cela fait **environ 5 min**.
+- Correction à la main : hypothèse de 1 à 2 min par copie de QCM, soit **1 h 20 à 2 h 40** pour 80 copies. C'est une hypothèse, à mesurer avec un vrai professeur.
+
+### Comment le vérifier en vrai (protocole terrain)
+1. Deux classes de 6e comparables, même professeur ou même niveau, avec l'autorisation de l'établissement et des parents. Les élèves sont repérés par un numéro, sans nom.
+2. Même contrôle de départ pour les deux classes.
+3. Classe A : remédiation classique. Classe B : paquets et rattrapage Relais. Même temps de rattrapage : 2 séances.
+4. Même contrôle suivant, une semaine après. On compare la progression des notes, la part des notions passées à « acquise », et le temps de correction chronométré.
+5. Avec deux classes seulement, le résultat est un **premier signal**, pas une preuve statistique. On le dira.
+
+---
+
 ## Essai 1 — Lecture d'images fixes
 
 **Date :** 15/12/2026  **Données :** synthétiques  **Programme :** `correcteur/essais/essai_images.py`  **Résultats bruts :** `correcteur/essais/resultats_essai1_images.json`

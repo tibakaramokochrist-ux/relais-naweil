@@ -349,6 +349,16 @@ Demande de l'équipe : des devoirs d'entraînement réalistes, présentés comme
 - Les boutons « Changer la cause » et le code du professeur cliqués dans la vraie fenêtre (seulement en capture et en test).
 - `Dabord-Relais.exe` à la racine n'est pas reconstruit : le fichier était ouvert sur le PC. À refaire une fois l'application fermée.
 
+### 17/12/2026 — Hypothèse principale et comparaison avec la méthode classique (essai 7)
+
+**Ajouté**
+- `docs/RAPPORT-ESSAIS.md` : section « Démarche scientifique » (hypothèse H1 et H0, variables, indicateurs, méthode conventionnelle de référence, protocole terrain), et essai 7.
+- `correcteur/essais/essai_comparaison.py` et `resultats_essai7_comparaison.json` : simulation de 50 classes de 80 élèves virtuels. Trois méthodes de rattrapage avec le même budget, et quatre réglages des hypothèses.
+
+**Résultat (simulation, pas réel)** : Relais corrige 55 % des lacunes, contre 26 % pour la révision collective et 48 % pour la révision individuelle des notions ratées. Il reste en tête dans les 4 réglages.
+
+**Pas vérifié** : l'efficacité réelle d'une séance de rattrapage, qui est supposée. Le temps de correction à la main est une hypothèse. Il faut le protocole terrain décrit dans le rapport.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
