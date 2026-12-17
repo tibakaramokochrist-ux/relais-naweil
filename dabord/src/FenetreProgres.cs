@@ -45,8 +45,8 @@ namespace Dabord
             List<Tache> plan = m.D.Taches.Where(t => t.Cle.StartsWith(b.Evaluation + "/", StringComparison.Ordinal)).ToList();
             int aujourdhui = plan.Count(t => !t.Finie && t.Date <= n.Date), faites = plan.Count(t => t.Finie), reste = plan.Count(t => !t.Finie);
             string titre = b.Cause == "" ? "Aucune lacune nette, continue comme ça." : (b.CauseCertaine ? "Ton vrai blocage : " : "Piste à vérifier : ") + b.CauseNom + " (" + b.CauseClasse + ")";
-            string suite = aujourdhui > 1 ? aujourdhui + " séances de rattrapage sont dans ta journée. Les réseaux et les jeux restent bloqués tant qu'elles ne sont pas faites."
-                : aujourdhui == 1 ? "1 séance de rattrapage est dans ta journée. Les réseaux et les jeux restent bloqués tant qu'elle n'est pas faite."
+            string suite = aujourdhui > 1 ? aujourdhui + " séances de rattrapage sont dans ta journée : c'est par elles que tu avances."
+                : aujourdhui == 1 ? "1 séance de rattrapage est dans ta journée : c'est par elle que tu avances."
                 : reste > 0 ? "Rien pour aujourd'hui. Prochaine séance de rattrapage : " + Temps.Jour(plan.Where(t => !t.Finie).Min(t => t.Pour)).ToString("dddd d MMMM", Temps.Fr) + "."
                 : plan.Count > 0 ? "Tout ton rattrapage est fait (" + faites + " séances). Bravo." : "";
             StackPanel t1 = Ui.Pile(Ui.T("Dernier contrôle, " + b.Titre + " : " + b.Note + "/" + b.Sur, 14, Ui.Gris), Ui.Titre(titre, 21).Marge(0, 3, 0, 3));
@@ -99,6 +99,8 @@ namespace Dabord
             if (b.AVerifier.Count > 0) haut.Children.Add(Ui.T("Questions " + string.Join(", ", b.AVerifier) + " : réponse peu lisible, à faire vérifier par ton professeur.", 13.5, Ui.Jaune).Marge(0, 6, 0, 0));
             haut.Children.Add(importer.Marge(0, 18, 0, 0));
             p.Children.Add(Ui.Electrique(haut));
+            UIElement avance = CarteAvancees();
+            if (avance != null) p.Children.Add(avance);
 
             // Que dois-tu apprendre maintenant ? L'IA propose, le professeur propose, Dabord tranche et l'ajoute au programme.
             List<Tache> plan = m.D.Taches.Where(t => t.Cle.StartsWith(b.Evaluation + "/", StringComparison.Ordinal)).OrderBy(t => t.Date).ToList();

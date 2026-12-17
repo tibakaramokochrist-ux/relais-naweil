@@ -359,6 +359,33 @@ Demande de l'équipe : des devoirs d'entraînement réalistes, présentés comme
 
 **Pas vérifié** : l'efficacité réelle d'une séance de rattrapage, qui est supposée. Le temps de correction à la main est une hypothèse. Il faut le protocole terrain décrit dans le rapport.
 
+### 17/12/2026 — Dabord attirant pour l'élève, étape 1 : la récompense et la fête (idée I17)
+
+Demande de l'équipe : rendre Dabord très attirant pour les élèves, idée par idée, sans toucher au travail des autres IA. Tout le nouveau code est dans deux fichiers neufs de la zone de Claude ; les fichiers existants ne reçoivent que quelques lignes de branchement. Fiches I17 à I21 ajoutées à `docs/STRATEGIE-100.md`.
+
+**Ajouté**
+- `dabord/src/Motivation.cs` (calculs, sans affichage, testés) : la phrase de récompense, le message de fête après une tâche, la comparaison « avant / après » de chaque notion entre les deux derniers contrôles.
+- `dabord/src/FenetreMotivation.cs` (affichage) : une pluie de confettis de 3 s quand une tâche est finie (coupée si Windows demande moins d'animations), et la carte « Depuis ton dernier contrôle, tu as avancé » sur la page Progrès.
+- Tests : 12 vérifications (récompense le matin et le soir, sans blocage pas de promesse de déblocage, montées et reculs, tri par date du contrôle).
+- Captures : mode `motivation` de `tests/Captures.cs` (deux contrôles du même élève, puis la fête), en clair et en sombre.
+
+**Modifié**
+- Page Aujourd'hui : sous la tâche du moment, « Finis cette tâche et ta soirée est libre : réseaux et jeux débloqués » au lieu de seulement « restent bloqués ». Le blocage lui-même ne change pas.
+- `Moteur.Terminer` annonce chaque tâche finie (événement `Fini`) ; le message « Tout est fait » est remplacé par le message de fête, qui dit ce qui reste.
+- `dabord/build.ps1` : `Motivation.cs` entre dans le programme de test.
+
+**Retiré**
+- La phrase « Les réseaux et les jeux restent bloqués tant qu'elle n'est pas faite » de la carte du dernier contrôle (remplacée par « c'est par elle que tu avances »).
+
+**Vérifié**
+- Tests Dabord : 1 239 143 vérifications, 0 échec.
+- Captures des pages Progrès, Aujourd'hui, de la fête et du message, en clair et en sombre.
+
+**Pas vérifié**
+- La fête dans la vraie fenêtre, après un vrai clic sur « J'ai fini la tâche » (seulement en capture).
+- L'effet réel sur la motivation des élèves : aucun élève ne l'a encore essayé.
+- Le premier contrôle des captures est fabriqué à partir de l'élève 001 de la classe de démonstration (synthétique).
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).

@@ -326,6 +326,44 @@ namespace Dabord
                     }
                 System.Diagnostics.Process.GetCurrentProcess().Kill();
             }
+            if (args[0] == "motivation")
+            {
+                // motivation <dossier des photos> <paquet .relais.json> [clair|sombre]
+                // Deux contrôles du même élève (le premier est fabriqué, plus faible) pour voir l'avant / après, puis la fête.
+                string theme = args.Length > 3 ? args[3] : "sombre";
+                Ui.Choisir(theme);
+                new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+                Stock sm = new Stock(Path.Combine(args[1], "donnees-" + Guid.NewGuid().ToString("N")));
+                sm.D.Reglages.Theme = theme; sm.D.Reglages.Profil = "eleve";
+                Moteur mm = new Moteur(sm);
+                var js = new System.Web.Script.Serialization.JavaScriptSerializer();
+                string json = File.ReadAllText(args[2]);
+                var avant = (System.Collections.Generic.Dictionary<string, object>)js.DeserializeObject(json);
+                var ev = (System.Collections.Generic.Dictionary<string, object>)avant["evaluation"];
+                ev["id"] = "essai-avant"; ev["date"] = "2026-12-01";
+                foreach (object o in (object[])avant["notions"])
+                {
+                    var n = (System.Collections.Generic.Dictionary<string, object>)o;
+                    string id = (string)n["id"];
+                    if (id == "N3" || id == "N7") n["etat"] = "non acquise";
+                    if (id == "N8" || id == "N4") n["etat"] = "incertaine";
+                }
+                avant["taches"] = new object[0];
+                Paquet.Importer(mm.D, js.Serialize(avant), DateTime.Now.AddDays(-14));
+                Paquet.Importer(mm.D, json, DateTime.Now);
+                mm.Noter();
+                Fenetre fm = new Fenetre(mm) { WindowStartupLocation = WindowStartupLocation.Manual, Left = -6000, Top = 0, ShowInTaskbar = false, ShowActivated = false, Width = 1220, Height = 900 };
+                fm.Show();
+                fm.Aller(1); Attendre(fm, 300); Photo(fm, Path.Combine(args[1], "motivation-1-progres-" + theme + ".png"));
+                fm.Aller(0); Attendre(fm, 300); Photo(fm, Path.Combine(args[1], "motivation-2-aujourdhui-" + theme + ".png"));
+                Tache t = mm.D.AFaire(DateTime.Now).First();
+                t.Finie = true; t.FinieLe = Temps.Cle(DateTime.Now);
+                typeof(Fenetre).GetMethod("Feter", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(fm, new object[] { t });
+                Attendre(fm, 1100); Photo(fm, Path.Combine(args[1], "motivation-3-fete-" + theme + ".png"));
+                Window rappel = Application.Current.Windows.Cast<Window>().FirstOrDefault(w => w is Rappel);
+                if (rappel != null) { Attendre(rappel, 600); Photo(rappel, Path.Combine(args[1], "motivation-4-bravo-" + theme + ".png")); }
+                System.Diagnostics.Process.GetCurrentProcess().Kill();
+            }
             if (args[0] == "progres")
             {
                 // progres <dossier des photos> <paquet .relais.json> [clair|sombre]
