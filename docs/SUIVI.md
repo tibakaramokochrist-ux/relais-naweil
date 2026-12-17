@@ -446,6 +446,26 @@ Demande de l'équipe : rendre Dabord très attirant pour les élèves, idée par
 - L'aide est déclarée par l'élève, sans contrôle : elle deviendra vérifiable avec les binômes d'entraide (idée I5).
 - Le bouton cliqué dans la vraie fenêtre (seulement en test et en capture).
 
+### 17/12/2026 — Dabord attirant pour l'élève, étape 5 : le blocage dans sa langue, à lire et à écouter (idée I21)
+
+**Ajouté**
+- `dabord/src/FenetreMotivation.cs` : dans le grand panneau de la page Progrès, le vrai blocage dans la langue de l'élève (aujourd'hui le dioula), avec l'étiquette « Brouillon, pas encore relu » ou « Relu par un locuteur », et un bouton « Écouter l'explication » quand une vraie personne l'a enregistrée.
+- `dabord/src/Motivation.cs` : `LangueRelue`, qui ne montre jamais un brouillon comme relu.
+- `correcteur/paquet.py` : la voix enregistrée (`ressources/langues/voix/<langue>/<notion>.wav`, 700 Ko au plus) est jointe au paquet de l'élève dont c'est la vraie cause, avec le nom de la personne (`voix_par`). Jamais de voix de synthèse.
+- `correcteur/README.md` : comment relire le texte et enregistrer une voix.
+- Tests : 5 vérifications dans Dabord (texte et voix lus, brouillon jamais montré comme relu, son illisible ignoré, paquet sans langue) ; essai du correcteur dans un dossier temporaire (voix jointe, voix trop grosse refusée, notion sans voix).
+
+**Modifié**
+- `dabord/src/Apprentissage.cs` : le bilan garde la langue, le statut, le texte et la voix.
+
+**Vérifié**
+- Tests Dabord : 1 245 180 vérifications, 0 échec.
+- Capture de la page Progrès avec le dioula (lettres ɛ, ɔ, ɲ bien affichées). Le bouton « Écouter » de la capture utilise un son vide d'essai, marqué comme tel.
+
+**Pas vérifié**
+- **Aucune vraie voix n'est enregistrée, et le texte dioula est toujours un brouillon écrit par une IA, non relu.** Il faut un locuteur de l'équipe.
+- La lecture d'un vrai son dans la fenêtre (seulement le chargement, en test).
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).

@@ -107,7 +107,24 @@ def charger_langue(code: str) -> dict | None:
     if not code:
         return None
     f = RACINE / "ressources" / "langues" / f"{code}.json"
-    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+    if not f.exists():
+        return None
+    langue = json.loads(f.read_text(encoding="utf-8"))
+    langue["code"] = code
+    return langue
+
+
+VOIX_MAX = 700_000  # octets : environ 40 s de voix en WAV 8 kHz, pour garder des paquets légers
+
+
+def voix(langue: dict, notion: str) -> dict:
+    """L'explication enregistrée par une vraie personne : ressources/langues/voix/<langue>/<notion>.wav, si elle existe.
+    Jamais de voix de synthèse : aucune n'existe hors connexion pour ces langues, et elle casserait le sens."""
+    f = RACINE / "ressources" / "langues" / "voix" / langue.get("code", "") / f"{notion}.wav"
+    if not langue.get("code") or not f.exists() or f.stat().st_size > VOIX_MAX:
+        return {}
+    import base64
+    return {"audio": base64.b64encode(f.read_bytes()).decode("ascii"), "voix_par": langue.get("voix_par", "")}
 
 
 def en_langue(langue: dict | None, cause: dict | None) -> dict | None:
@@ -120,7 +137,8 @@ def en_langue(langue: dict | None, cause: dict | None) -> dict | None:
     else:
         nom = langue.get("notions", {}).get(cause["notion"]) or cause["nom"]
         titre = (ph["blocage"] if cause.get("certaine") else ph["piste"]) + f" {nom}. " + ph["commencer"]
-    return {"langue": langue["langue"], "statut": langue.get("statut", ""), "titre": titre, "plan": ph["plan"]}
+    return {"langue": langue["langue"], "statut": langue.get("statut", ""), "titre": titre, "plan": ph["plan"],
+            **(voix(langue, cause["notion"]) if cause else {})}
 
 
 def fabriquer(ev: dict, res: dict, classe: str, aujourdhui: dt.date, ress: dict, avis: dict | None = None,

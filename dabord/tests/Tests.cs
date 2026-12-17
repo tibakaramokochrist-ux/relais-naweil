@@ -184,6 +184,21 @@ namespace Dabord
             Verifier(Relayeur.Niveau(rl) == 4 && Relayeur.Suivant(rl) == "", "relayeur : tous les badges");
             Verifier(rl.Aides.All(a2 => a2.Nom != "" && a2.Le != ""), "relayeur : aide datée, sans nom de camarade");
 
+            // I21 : le message dans la langue de l'élève.
+            Donnees lg = new Donnees();
+            string son = Convert.ToBase64String(new byte[200]);
+            string avecLangue = PaquetEssai("9", "ev", "2026-12-15", 10, "2026-12-15").Replace("\"format\":", "\"langue_eleve\":{\"langue\":\"Dioula\",\"statut\":\"BROUILLON écrit par une IA, NON RELU\",\"titre\":\"I ka gɛlɛya\",\"plan\":\"p\",\"audio\":\"" + son + "\",\"voix_par\":\"Awa\"},\"format\":");
+            Verifier(Paquet.Importer(lg, avecLangue, m) >= 0 && lg.Bilans[0].Langue == "Dioula" && lg.Bilans[0].LangueTitre == "I ka gɛlɛya" && lg.Bilans[0].LangueAudio == son && lg.Bilans[0].LangueVoixPar == "Awa", "langue : message et voix lus");
+            Verifier(!Motivation.LangueRelue(lg.Bilans[0]), "langue : un brouillon n'est jamais montré comme relu");
+            lg.Bilans[0].LangueStatut = "Relu par M. Koné, 18/12/2026";
+            Verifier(Motivation.LangueRelue(lg.Bilans[0]), "langue : relu");
+            Donnees lg2 = new Donnees();
+            Paquet.Importer(lg2, avecLangue.Replace(son, "pas du base64 !"), m);
+            Verifier(lg2.Bilans[0].LangueAudio == "" && lg2.Bilans[0].LangueTitre != "", "langue : son illisible ignoré, texte gardé");
+            Donnees lg3 = new Donnees();
+            Paquet.Importer(lg3, PaquetEssai("9", "ev", "2026-12-15", 10, "2026-12-15"), m);
+            Verifier(lg3.Bilans[0].LangueTitre == "" && !Motivation.LangueRelue(lg3.Bilans[0]), "langue : paquet sans langue");
+
             // I18 : les signaux de décrochage.
             Verifier(Decrochage.Signaux(new Donnees(), m) == null, "décrochage : rien sans historique");
             Donnees dd = jours(Enumerable.Range(7, 10).ToArray()); // 10 jours de suite, finis il y a une semaine

@@ -226,6 +226,44 @@ namespace Dabord
             return Ui.Panneau(p).Marge(0, 16, 0, 0);
         }
 
+        // ---------- I21 : entendre son blocage dans sa langue
+
+        System.Media.SoundPlayer lecteur;
+
+        /// <summary>
+        /// Le message du diagnostic dans la langue de l'élève, dans le grand panneau bleu de la page Progrès.
+        /// Si une personne a enregistré l'explication, un bouton la fait écouter. Null si le paquet n'a pas de langue.
+        /// </summary>
+        UIElement CarteLangue(Bilan b)
+        {
+            if (b.LangueTitre == "") return null;
+            bool relue = Motivation.LangueRelue(b);
+            StackPanel p = Ui.Pile(Ui.Rang(Ui.Glyphe("\uE774", 15, Ui.Jaune).Marge(0, 0, 8, 0), Ui.T("En " + b.Langue.ToLowerInvariant(), 14, Ui.Jaune, true),
+                    new Border { Background = relue ? Ui.Jaune : Ui.B("#33FFFFFF"), CornerRadius = new CornerRadius(9), Padding = new Thickness(8, 1, 8, 2), Margin = new Thickness(10, 0, 0, 0),
+                        Child = Ui.T(relue ? "Relu par un locuteur" : "Brouillon, pas encore relu", 12, relue ? Ui.Nuit : Ui.Blanc, true), ToolTip = b.LangueStatut }),
+                Ui.T(b.LangueTitre, 17, Ui.Blanc).Marge(0, 6, 0, 0));
+            ((TextBlock)p.Children[1]).TextWrapping = TextWrapping.Wrap;
+            if (b.LangueAudio != "")
+            {
+                Button ecouter = null;
+                ecouter = Ui.Bouton("Écouter l'explication", () =>
+                {
+                    try
+                    {
+                        if (lecteur != null) lecteur.Stop();
+                        lecteur = new System.Media.SoundPlayer(new System.IO.MemoryStream(Convert.FromBase64String(b.LangueAudio)));
+                        lecteur.Play();
+                    }
+                    catch (InvalidOperationException) { Question.Poser(this, "Lecture impossible", "Le son reçu n'a pas pu être lu.", "OK"); }
+                    catch (FormatException) { Question.Poser(this, "Lecture impossible", "Le son reçu n'a pas pu être lu.", "OK"); }
+                }, "Fort");
+                ecouter.HorizontalAlignment = HorizontalAlignment.Left;
+                p.Children.Add(Ui.Rang(ecouter, Ui.T(b.LangueVoixPar == "" ? "Voix d'une vraie personne, pas d'une machine." : "Voix de " + b.LangueVoixPar + ".", 13, Ui.Doux).Marge(12, 0, 0, 0)).Marge(0, 10, 0, 0));
+                ((FrameworkElement)((StackPanel)p.Children[2]).Children[1]).VerticalAlignment = VerticalAlignment.Center;
+            }
+            return new Border { Background = Ui.B("#22000000"), CornerRadius = new CornerRadius(14), Padding = new Thickness(16, 12, 16, 14), Child = p, Margin = new Thickness(0, 14, 0, 0) };
+        }
+
         // ---------- I20 : les badges de relayeur
 
         /// <summary>Aider un camarade sur une notion acquise : des badges qui valorisent l'entraide, pas la note. Null sans contrôle reçu.</summary>

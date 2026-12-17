@@ -49,6 +49,16 @@ namespace Dabord
         }
 
         /// <summary>
+        /// Le message dans la langue de l'élève est-il relu par un locuteur ? Tant que le statut dit « brouillon » ou « non relu »,
+        /// l'écran le dit aussi (règle du cahier des charges : ne jamais présenter un brouillon comme validé).
+        /// </summary>
+        public static bool LangueRelue(Bilan b)
+        {
+            string s = (b.LangueStatut ?? "").ToUpperInvariant();
+            return b.LangueTitre != "" && s != "" && !s.Contains("NON RELU") && !s.Contains("BROUILLON");
+        }
+
+        /// <summary>
         /// Ce qui a bougé entre l'avant-dernier et le dernier contrôle, sur les notions présentes dans les deux.
         /// Les progrès d'abord ; une notion qui recule est gardée, pour rester honnête.
         /// </summary>

@@ -289,12 +289,13 @@ Principe : un élève de 12 ans doit avoir envie d'ouvrir Dabord, pas seulement 
 - Avis : **FAIRE APRÈS I19**, en version simple ; à brancher sur I5 quand il existera.
 - Résultat : carte « Tu peux aider tes camarades » sur la page Progrès : les notions acquises, un bouton « Je l'ai expliquée », 4 badges (1, 3, 6 et 10 aides). Une aide par notion et par jour ; le nom du camarade n'est pas gardé. 7 vérifications de plus. Gain réel : **+1 non compté** (C3 +0,5, C1 +0,5), le score reste 64. Limite : l'aide est déclarée par l'élève ; elle sera vérifiable avec les binômes de I5.
 
-#### I21 — Entendre son blocage dans sa langue (I3 côté élève)
+#### I21 — Entendre son blocage dans sa langue (I3 côté élève) — FAIT le 17/12 (sans voix enregistrée)
 - Critère(s) : C7 (+1 à +3 selon la relecture humaine), C1 (+0,5)
 - Pourquoi : le correcteur met déjà le message en dioula dans le paquet (brouillon IA **non relu**), mais Dabord ne l'affiche pas. L'afficher avec son statut honnête, et faire écouter l'explication enregistrée par une vraie voix.
 - Coût : ~2 h   Risque : moyen (+3 seulement si un locuteur relit et enregistre)
 - Contraintes : E1 : le statut « brouillon non relu » reste visible tant qu'il est vrai.
 - Avis : **FAIRE APRÈS I20**, et demander à l'équipe un locuteur pour la relecture.
+- Résultat : Dabord affiche le message dans la langue de l'élève sur la page Progrès, avec « Brouillon, pas encore relu » tant que c'est vrai. Le correcteur joint la voix enregistrée par une personne (`ressources/langues/voix/<langue>/<notion>.wav`) et Dabord la fait écouter. 5 vérifications de plus. Gain réel : **0 compté pour l'instant**, le score reste 64. **Prochain pas qui rapporte (C7 +2 à +3) : un locuteur du dioula relit le texte et enregistre « Fractions égales » (N5).** Ce n'est pas un travail d'IA : il faut l'équipe.
 
 ### Gain total visé
 Si I1 à I10 sont faits : **environ 88 à 92 / 100.** Les derniers points se gagnent à la démonstration, préparée et répétée (C9), et avec de vrais essais (C8).
