@@ -16,7 +16,21 @@ namespace Dabord
 {
     partial class Fenetre : Window
     {
-        static readonly string[,] Pages = { { "Aujourd'hui", "\uE80F" }, { "Progrès", "\uE9D9" }, { "Programme", "\uE787" }, { "Cours", "\uE7BE" }, { "Écran", "\uE9D2" }, { "Classe", "\uE716" }, { "Réglages", "\uE713" } };
+        static readonly string[,] Pages = { { "Aujourd'hui", "\uE80F" }, { "Progrès", "\uE9D9" }, { "Programme", "\uE787" }, { "Cours", "\uE7BE" }, { "Écran", "\uE9D2" }, { "Classe", "\uE716" }, { "Réglages", "\uE713" }, { "Crise", "\uE7BA" } };
+        const int PageReglagesN = 6, PageCrise = 7;
+
+        /// <summary>Ce que chaque profil voit : l'élève n'a jamais la page Classe, la console de crise est à l'administrateur.</summary>
+        internal static string ProfilEssai = ""; // pour les photos d'écran automatiques seulement
+
+        bool Visible(int n)
+        {
+            if (m.D.Reglages.Profil == "" && ProfilEssai != "") m.D.Reglages.Profil = ProfilEssai;
+            string pr = m.D.Reglages.Profil;
+            if (pr == "eleve") return n <= 4 || n == PageReglagesN;
+            if (pr == "professeur") return n == PageClasse || n == PageReglagesN;
+            if (pr == "admin") return n == PageClasse || n == PageCrise || n == PageReglagesN;
+            return false;
+        }
 
         [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr h, int quoi, ref int valeur, int taille);
 
@@ -83,6 +97,7 @@ namespace Dabord
             Background = Ui.Fond;
             Bords();
 
+            if (!Visible(page)) page = m.D.Reglages.Profil == "eleve" ? 0 : PageClasse;
             menu = new List<RadioButton>();
             StackPanel liens = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             for (int i = 0; i < Pages.GetLength(0); i++)
@@ -90,6 +105,7 @@ namespace Dabord
                 int n = i;
                 RadioButton r = new RadioButton { Content = Pages[i, 0], Tag = Pages[i, 1], GroupName = "menu", IsChecked = i == page, Style = (Style)Ui.Styles["Menu"] };
                 r.Checked += (s, e) => Aller(n);
+                r.Visibility = Visible(i) ? Visibility.Visible : Visibility.Collapsed;
                 menu.Add(r);
                 liens.Children.Add(r);
             }
@@ -229,7 +245,7 @@ namespace Dabord
         {
             chrono = null; anneau = null;
             Ui.Colorer(m.D.Cours.OrderBy(c => c.Nom, StringComparer.CurrentCultureIgnoreCase).Select(c => c.Nom), m.D.Reglages.Matieres);
-            StackPanel p = page == 0 ? Aujourdhui() : page == 1 ? MesProgres() : page == 2 ? MonProgramme() : page == 3 ? MesCours() : page == 4 ? TempsEcran() : page == PageClasse ? MaClasse() : PageReglages();
+            StackPanel p = m.D.Reglages.Profil == "" ? ChoixProfil() : page == PageCrise ? PageDeCrise() : page == 0 ? Aujourdhui() : page == 1 ? MesProgres() : page == 2 ? MonProgramme() : page == 3 ? MesCours() : page == 4 ? TempsEcran() : page == PageClasse ? MaClasse() : PageReglages();
             p.Margin = new Thickness(26, 6, 26, 30);
             p.MaxWidth = 1240;
             vue.Content = p;
@@ -804,10 +820,61 @@ namespace Dabord
 
         // ---------- Réglages
 
+        // ---------- Le profil : élève, professeur ou administrateur
+
+        StackPanel ChoixProfil()
+        {
+            StackPanel p = Ui.Pile(Ui.Titre("Bienvenue. Qui es-tu ?", 40).Marge(0, 40, 0, 8),
+                Ui.T("Choisis une fois. Tu pourras changer dans les réglages.", 16, Ui.Gris).Marge(0, 0, 0, 30));
+            Func<string, string, string, string, Border> carte = (icone, titre, texte, profil) =>
+            {
+                Button b = Ui.Bouton("Je suis " + titre.ToLowerInvariant(), () => Devenir(profil), "Fort");
+                b.HorizontalAlignment = HorizontalAlignment.Left;
+                Border c = Ui.Panneau(Ui.Pile(Ui.Glyphe(icone, 40, Ui.Accent).Marge(0, 0, 0, 14), Ui.Titre(titre, 26), Ui.T(texte, 15, Ui.Gris).Marge(0, 6, 0, 20), b), 28);
+                c.Width = 300; c.Margin = new Thickness(0, 0, 18, 18);
+                return c;
+            };
+            p.Children.Add(Ui.Suite(
+                carte("\uE77B", "Élève", "Ta journée, ton programme, tes progrès et ton rattrapage.", "eleve"),
+                carte("\uE716", "Professeur", "Corriger les copies, voir ce que ta classe a compris, aider chaque élève.", "professeur"),
+                carte("\uE7BA", "Administrateur", "Tester l'application sur des pannes : la console de crise.", "admin")));
+            p.Children.Add(Ui.T("Le professeur et l'administrateur ont un code : un élève ne peut pas ouvrir la page de la classe.", 14, Ui.Gris).Marge(0, 10, 0, 0));
+            return p;
+        }
+
+        void Devenir(string profil)
+        {
+            Reglages r = m.D.Reglages;
+            if (profil != "eleve")
+            {
+                if (r.Code == "")
+                {
+                    string a = DemandeCode.Demander(this, "Choisis ton code", "Ce code protège la page de la classe. Garde-le pour toi : il sera demandé à chaque changement de profil.");
+                    if (string.IsNullOrEmpty(a)) return;
+                    if (a.Length < 4) { Question.Poser(this, "Code trop court", "Il faut au moins 4 caractères.", "OK"); return; }
+                    if (DemandeCode.Demander(this, "Encore une fois", "Retape le même code pour vérifier.") != a) { Question.Poser(this, "Les deux codes sont différents", "Recommence.", "OK"); return; }
+                    r.Code = DemandeCode.Empreinte(a);
+                }
+                else
+                {
+                    string a = DemandeCode.Demander(this, profil == "admin" ? "Code administrateur" : "Code du professeur", "Tape ton code.");
+                    if (a == null) return;
+                    if (DemandeCode.Empreinte(a) != r.Code) { Question.Poser(this, "Code faux", "Ce n'est pas le bon code.", "OK"); return; }
+                }
+            }
+            r.Profil = profil;
+            page = profil == "eleve" ? 0 : PageClasse;
+            m.Enregistrer();
+            Habiller();
+        }
+
         StackPanel PageReglages()
         {
             Reglages r = m.D.Reglages;
             StackPanel p = Ui.Pile(Ui.Titre("Réglages", 36).Marge(0, 0, 0, 20));
+            string nomProfil = r.Profil == "eleve" ? "Élève" : r.Profil == "professeur" ? "Professeur" : "Administrateur";
+            p.Children.Add(Ui.Panneau(Ui.Colonnes(new double[] { 1, 0 }, Ui.Pile(Ui.T("Profil : " + nomProfil, 16, null, true), Ui.T("Chaque profil voit ses propres pages.", 13.5, Ui.Gris).Marge(0, 3, 0, 0)),
+                Ui.Bouton("Changer de profil", () => { r.Profil = ""; m.Enregistrer(); Habiller(); }))).Marge(0, 0, 0, 16));
 
             WrapPanel themes = new WrapPanel();
             foreach (string x in new[] { "auto", "sombre", "clair" }) { string t = x; themes.Children.Add(Ui.Puce(t == "auto" ? "Comme Windows" : Majuscule(t), "theme", r.Theme == t, () => { r.Theme = t; m.Enregistrer(); Dispatcher.BeginInvoke(new Action(Habiller)); })); }

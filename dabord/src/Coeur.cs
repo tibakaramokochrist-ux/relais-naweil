@@ -147,6 +147,8 @@ namespace Dabord
         public Dictionary<string, string> Matieres = new Dictionary<string, string>(); // la couleur choisie pour une matière
         public List<string> Choix = new List<string>(); // la feuille et les groupes choisis à la dernière importation
         public bool Accueilli;
+        public string Profil = "";      // « eleve », « professeur » ou « admin » ; vide : à choisir au lancement
+        public string Code = "";        // empreinte du code du professeur (jamais le code lui-même)
         public bool MisesAJour = true;  // chercher une nouvelle version une fois par jour
         public bool DemarrageVu;        // le lancement avec Windows a déjà été mis en place une fois
     }
@@ -302,7 +304,10 @@ namespace Dabord
             {
                 int reste = t.Reste;
                 DateTime limite = t.Date < m.Date ? m.Date : t.Date;
-                foreach (DateTime j in jours.Where(j => j <= limite))
+                // Un rattrapage ou une révision espacée se fait LE jour prévu, pas avant : l'espacement est
+                // ce qui fait retenir. Une tâche écrite par l'élève a une date limite : on peut l'avancer.
+                bool aSonJour = t.Origine == "rattrapage" || t.Origine == "revision";
+                foreach (DateTime j in jours.Where(j => j <= limite && (!aSonJour || j == limite)))
                 {
                     // Une tâche pour le jour même passe avant la limite quotidienne.
                     while (reste > 0 && (etude[j] < r.EtudeMax || j == limite))

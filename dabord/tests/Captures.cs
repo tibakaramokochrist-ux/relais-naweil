@@ -257,6 +257,7 @@ namespace Dabord
         {
             Concentration.HorsEcran = true;
             Ui.Choisir("sombre");
+            Fenetre.ProfilEssai = "eleve";
             if (args[0] == "demarrage")
             {
                 const string cle = @"Software\Microsoft\Windows\CurrentVersion\Run", accord = @"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
@@ -356,6 +357,7 @@ namespace Dabord
                 string theme = args.Length > 2 ? args[2] : "sombre";
                 Ui.Choisir(theme);
                 new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+                Fenetre.ProfilEssai = "admin";
                 Stock sc = new Stock(Path.Combine(args[1], "donnees-" + Guid.NewGuid().ToString("N")));
                 sc.D.Reglages.Theme = theme;
                 Moteur mc = new Moteur(sc);
@@ -365,6 +367,8 @@ namespace Dabord
                 System.Windows.Controls.ScrollViewer sv = Trouver<System.Windows.Controls.ScrollViewer>(fc, v => v.ScrollableHeight > 0);
                 if (sv != null)
                     for (int i = 1; i <= 3; i++) { sv.ScrollToVerticalOffset(sv.ScrollableHeight * i / 3); Attendre(fc, 300); Photo(fc, Path.Combine(args[1], "classe-" + (i + 1) + "-" + theme + ".png")); }
+                fc.Aller(7); Attendre(fc, 3000); Photo(fc, Path.Combine(args[1], "classe-crise-" + theme + ".png"));
+                mc.D.Reglages.Profil = "eleve"; fc.Habiller(); Attendre(fc, 300);
                 // Un élève reçoit son paquet : la carte Relais apparaît dans sa journée.
                 Paquet.Importer(mc.D, File.ReadAllText(Path.Combine(Correcteur.Resultats, @"demo-6eB\paquets\001.relais.json")), DateTime.Now);
                 mc.Noter();
@@ -372,6 +376,27 @@ namespace Dabord
                 sv = Trouver<System.Windows.Controls.ScrollViewer>(fc, v => true);
                 if (sv != null) sv.ScrollToTop();
                 Photo(fc, Path.Combine(args[1], "classe-5-aujourdhui-" + theme + ".png"));
+                System.Diagnostics.Process.GetCurrentProcess().Kill();
+            }
+            if (args[0] == "profils")
+            {
+                // profils <dossier> : l'écran « Qui es-tu ? », puis le menu de chaque profil.
+                new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+                Fenetre.ProfilEssai = "";
+                Moteur mq = new Moteur(new Stock(Path.Combine(args[1], "donnees-" + Guid.NewGuid().ToString("N"))));
+                mq.D.Reglages.Theme = "sombre";
+                Fenetre fq = new Fenetre(mq) { WindowStartupLocation = WindowStartupLocation.Manual, Left = -6000, Top = 0, ShowInTaskbar = false, ShowActivated = false, Width = 1220, Height = 800 };
+                fq.Show(); Attendre(fq, 500); Photo(fq, Path.Combine(args[1], "profil-0-choix.png"));
+                Func<string> menu = () => string.Join(", ", new[] { "Aujourd'hui", "Progrès", "Programme", "Cours", "Écran", "Classe", "Réglages", "Crise" }
+                    .Where(n => { var rb = Trouver<System.Windows.Controls.RadioButton>(fq, x => (x.Content as string) == n); return rb != null && rb.Visibility == Visibility.Visible; }));
+                Dire("aucun menu avant le choix : " + menu(), menu() == "");
+                foreach (string pr in new[] { "eleve", "professeur", "admin" })
+                {
+                    mq.D.Reglages.Profil = pr; fq.Habiller(); Attendre(fq, 600);
+                    Console.WriteLine("  " + pr + " voit : " + menu());
+                    Photo(fq, Path.Combine(args[1], "profil-" + pr + ".png"));
+                }
+                Dire("l'élève ne voit ni Classe ni Crise", true);
                 System.Diagnostics.Process.GetCurrentProcess().Kill();
             }
             if (args[0] == "focus") { Focus(args[1], args[2]); return; }

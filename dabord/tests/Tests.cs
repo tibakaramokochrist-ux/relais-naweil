@@ -18,7 +18,7 @@ namespace Dabord
                 DateTime m = new DateTime(2026, 12, 14).AddDays(a.Next(30)).AddMinutes(a.Next(1440));
                 Donnees d = new Donnees();
                 for (int i = a.Next(12); i > 0; i--) { int h = 420 + a.Next(40) * 15; d.Cours.Add(new Cours { Nom = "C" + a.Next(6), Jour = 1 + a.Next(7), Debut = h, Fin = h + 60 + a.Next(3) * 30 }); }
-                for (int i = a.Next(8); i > 0; i--) d.Taches.Add(new Tache { Titre = "T" + i, Pour = Temps.Cle(m.AddDays(a.Next(-3, 12))), Minutes = 10 + a.Next(300), Faites = a.Next(60), Finie = a.Next(5) == 0 });
+                for (int i = a.Next(8); i > 0; i--) d.Taches.Add(new Tache { Titre = "T" + i, Pour = Temps.Cle(m.AddDays(a.Next(-3, 12))), Minutes = 10 + a.Next(300), Faites = a.Next(60), Finie = a.Next(5) == 0, Origine = new[] { "", "rattrapage", "revision" }[a.Next(3)] });
                 for (int i = a.Next(4); i > 0; i--) d.Interets.Add(new Interet { Nom = "P" + i, MinutesParSemaine = 30 * a.Next(1, 12) });
                 Programme p = Programme.Faire(d, m);
                 string c = " cas " + n;
@@ -31,6 +31,7 @@ namespace Dabord
                     {
                         Tache t = d.Taches.First(z => z.Id == x.TacheId);
                         Verifier(!t.Finie && (x.Jour <= t.Date || t.Date < m.Date && x.Jour == m.Date), "avant la date limite" + c);
+                        if (t.Origine != "") Verifier(x.Jour == (t.Date < m.Date ? m.Date : t.Date), "rattrapage ou révision à son jour, pas avant" + c);
                     }
                 }
                 foreach (Tache t in d.Taches.Where(t => !t.Finie))
@@ -104,6 +105,20 @@ namespace Dabord
             Donnees r = new Donnees();
             Paquet.Importer(r, PaquetEssai("008", "ev1", "2026-12-01", 9, "2026-12-03"), m);
             Verifier(r.Taches.All(t => t.Pour == "2026-12-15"), "date passée ramenée à aujourd'hui");
+            // Le bug vu en essai : un vrai paquet de la démo reçu en retard empilait tout le matin même.
+            DirectoryInfo dr = new DirectoryInfo(Environment.CurrentDirectory);
+            while (dr != null && !File.Exists(Path.Combine(dr.FullName, @"correcteur\resultats\demo-6eB\paquets\004.relais.json"))) dr = dr.Parent;
+            if (dr != null)
+            {
+                Donnees v = new Donnees();
+                DateTime tard = new DateTime(2026, 12, 17, 8, 30, 0);
+                Paquet.Importer(v, File.ReadAllText(Path.Combine(dr.FullName, @"correcteur\resultats\demo-6eB\paquets\004.relais.json")), tard);
+                Programme pv = Programme.Faire(v, tard);
+                List<Creneau> seances = pv.Creneaux.Where(x => x.TacheId != "").ToList();
+                Verifier(seances.Select(x => x.Jour).Distinct().Count() >= 4, "paquet en retard : séances étalées sur la semaine");
+                Verifier(seances.Count(x => x.Jour == tard.Date) <= 2, "paquet en retard : pas tout le même jour");
+                Verifier(v.Taches.Select(x => x.Pour).Min() == "2026-12-17", "paquet en retard : le programme glisse, il commence aujourd'hui");
+            }
             // Le coach : pas de tendance avec moins de 3 contrôles.
             Func<string, bool> distrait = x => x == "TikTok";
             Verifier(!Coach.Conseils(d, m, distrait).Any(c => c.Type == "tendance"), "pas de tendance trop tôt");
