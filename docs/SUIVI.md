@@ -466,6 +466,8 @@ Demande de l'équipe : rendre Dabord très attirant pour les élèves, idée par
 - **Aucune vraie voix n'est enregistrée, et le texte dioula est toujours un brouillon écrit par une IA, non relu.** Il faut un locuteur de l'équipe.
 - La lecture d'un vrai son dans la fenêtre (seulement le chargement, en test).
 
+`Dabord-Relais.exe` (racine) refabriqué le 17/12 après les étapes 1 à 5 : il contient la récompense, la flamme, le chemin, les badges et la langue. Pas encore ouvert pour l'essayer à la main.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
