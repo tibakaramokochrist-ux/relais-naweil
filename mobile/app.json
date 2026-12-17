@@ -41,6 +41,17 @@
       "expo-font"
     ],
     "scheme": "relais",
-    "backgroundColor": "#F7F1E8"
+    "backgroundColor": "#F7F1E8",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "8175d879-8df9-4c76-bccd-cd1f8b83a14d"
+      }
+    },
+    "owner": "regal34"
   }
 }
