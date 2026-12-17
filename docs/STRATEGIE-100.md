@@ -2,7 +2,7 @@
 
 Document commun à toutes les IA du projet et à l'équipe. Règles d'usage : skill `strategie-100` (`.claude/skills/strategie-100/SKILL.md`).
 
-**Score estimé au 17/12/2026 : 65 / 100** (64 avant I22, 63 avant I19, 62 avant I18, 61 avant I16, 60 avant I15, 59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
+**Score estimé au 17/12/2026 : 67 / 100** (65 avant I24, 64 avant I22, 63 avant I19, 62 avant I18, 61 avant I16, 60 avant I15, 59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
 
 Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hui, ni plus, ni moins.
 
@@ -45,7 +45,7 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
   - que l'alerte de décrochage **arrive chez le professeur** : aujourd'hui elle s'affiche seulement chez l'élève (I18, `dabord/src/Motivation.cs`, classe `Decrochage`) ;
   - une **différenciation pour toute la classe** de 80 : groupes et binômes (scénario 2).
 
-### C4 — Fiabilité et contextualisation de l'IA : 5 / 10
+### C4 — Fiabilité et contextualisation de l'IA : 7 / 10
 - **Le jury attend :**
   - des ressources adaptées au programme et à la culture ;
   - une **vérification des connaissances, la traçabilité des sources** et la correction des erreurs générées (RAG, corpus validé…) ;
@@ -53,10 +53,10 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
 - **On a :**
   - questions générées justes par construction (0 faute sur 20 000) ;
   - les doutes sont signalés au lieu d'être devinés ;
-  - les ressources ne sont pas générées par une IA.
+  - les ressources ne sont pas générées par une IA ;
+  - le professeur **change ou annule la cause** trouvée par l'IA (la proposition de l'IA reste notée) et **modifie** les devoirs, l'interrogation et le contrôle suivant avant de les imprimer ou de les envoyer, ou revient à la proposition de l'IA (I24).
 - **Il manque :**
   - un **corpus validé** : nos ressources sont un brouillon, sans source citée ;
-  - un **écran où le prof corrige ou invalide un diagnostic** ;
   - l'apprentissage à partir de ces corrections.
 
 ### C5 — Architecture et qualité du prototype : 7 / 10
@@ -305,6 +305,22 @@ Principe : un élève de 12 ans doit avoir envie d'ouvrir Dabord, pas seulement 
 - Contraintes : E1 : classe d'élèves inventés, annoncée comme telle ; sujet et explications marqués « brouillon, à faire valider par un professeur ». E2 à E4 respectées.
 - Avis : **FAIRE MAINTENANT, en version courte** : sujet, explications, classe de démonstration et paquets. Le contrôle suivant et les devoirs pour la Terminale passent après.
 - Résultat : sujet « Dérivation et exponentielle - Terminale » (10 notions de la 2de à la Tle, 20 questions vérifiées par le calcul), rattrapages, `correcteur/demo_classe.py` (classe d'élèves inventés pour n'importe quel sujet), classe `demo-TleD` de 40 élèves, paquets en dioula, fiches papier ; Dabord dit « de la 2de à la Tle ». Le diagnostic retrouve la vraie lacune de **17 élèves sur 28 (61 %, synthétique)**, contre 74 % en 6e. Gain réel : **C3 +1** (13 → 14 : le même modèle marche à un autre niveau), score 65. **Danger pour la démonstration :** les boutons « Contrôle suivant » et « Devoirs » de la page Classe fabriqueraient des questions de fractions pour cette classe ; ils ne doivent pas être montrés sur la Terminale tant qu'ils ne sont pas adaptés.
+
+### I23 — Formules en LaTeX pour toutes les classes (demande de l'équipe, 17/12)
+- Critère(s) : C5 (+0,5), C9 (+0,5), sécurise **E2** pour tout niveau autre que la 6e
+- Pourquoi : le contenu était du texte simple sans règle ; « e^u » s'affichait tel quel. Le problème aurait touché chaque nouvelle matière (exposants, indices de chimie, racines, suites). Le jury peut demander un autre niveau au test surprise.
+- Correction à la source : une règle (LaTeX entre `$`, `correcteur/FORMULES.md`), un contrôleur qui refuse le contenu mal écrit avant toute fabrication, un afficheur par sortie (Dabord, fiches papier, sujet PDF), un jeu d'essai commun aux deux lecteurs.
+- Coût : ~4 h   Risque : moyen (afficheur maison : seulement les signes courants, le reste est refusé clairement)
+- Contraintes : E4 respectée (rien à télécharger). Mobile : zone DeepSeek, règle transmise.
+- Avis : **FAIRE MAINTENANT.** Ce n'est pas un point de plus, c'est la condition pour montrer n'importe quelle classe sans risque.
+
+### I24 — Page Classe lisible, éditeur du professeur, envoi rapide avec accusé de réception, code de l'élève (demande de l'équipe, 17/12) — FAIT
+- Critère(s) : **C4 (+2)**, C6 (+0,5), C9 (+0,5), C5 (+0,5)
+- Pourquoi le jury donnera ces points : le cahier des charges exige qu'un **enseignant puisse modifier ou invalider** les recommandations. Il le voit en direct : l'IA propose le devoir, l'interrogation et le contrôle suivant, le professeur corrige un texte, coche une autre bonne réponse, enregistre, et le PDF change ; il peut revenir à la proposition de l'IA. L'envoi rapide et le code QR de l'élève marchent sans Internet (réseau de la classe), avec un accusé de réception par élève.
+- Coût : ~5 h   Risque : moyen (pas encore essayé entre deux vrais appareils)
+- Contraintes : E1 : classes de démonstration annoncées comme telles. E4 : aucune bibliothèque téléchargée (QR écrit dans le projet). Pas d'envoi par Internet entre deux réseaux : il faudrait un serveur.
+- Avis : **FAIT.** Le danger signalé dans I22 est fermé : pour un sujet autre que les fractions, les onglets Devoirs et Contrôle suivant disent « pas encore disponible » et Python refuse aussi.
+- Résultat : voir `docs/SUIVI.md` (17/12, « Page Classe claire… »). Tests Dabord 0 échec, QR relu par OpenCV, circuit réseau essayé sur un PC, aller-retour de l'éditeur vers le PDF vérifié. Gain réel : **C4 +2** (5 → 7), score 67. Les demi-points (C5, C6, C9) ne sont pas comptés. **Prochain pas qui rapporte : essayer l'envoi et le scan sur deux vrais appareils pendant une répétition de la démonstration (C9), et faire relire un devoir par un enseignant (C4, C8).**
 
 ### Gain total visé
 Si I1 à I10 sont faits : **environ 88 à 92 / 100.** Les derniers points se gagnent à la démonstration, préparée et répétée (C9), et avec de vrais essais (C8).

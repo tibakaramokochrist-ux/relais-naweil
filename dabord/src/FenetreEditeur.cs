@@ -147,9 +147,20 @@ namespace Dabord
             return Ui.Pile(Ui.T(t, 17, null, true), Ui.T(consigne, 13.5, Ui.Gris).Marge(0, 2, 0, 10)).Marge(0, 18, 0, 0);
         }
 
+        /// <summary>Les fabricants de questions ne connaissent que les fractions de 6e (même règle que prochain_controle.sait_fabriquer).</summary>
+        static bool SaitFabriquer(BilanClasse b) { return b.Evaluation.StartsWith("fractions-", StringComparison.Ordinal); }
+
+        static FrameworkElement PasEncore(string quoi, BilanClasse b)
+        {
+            return Ui.Panneau(Ui.Pile(Sous(quoi),
+                Ui.T("Pas encore disponible pour « " + b.Titre + " ». L'IA ne sait fabriquer ces exercices que pour les fractions (6e). " +
+                     "Pour ce sujet, le diagnostic, les notes, les causes et les paquets des élèves marchent déjà.", 15, Ui.Gris)));
+        }
+
         /// <summary>L'onglet « Devoirs et interro » : un devoir par élève et l'interrogation, à relire et modifier.</summary>
         FrameworkElement PanneauDevoirs(BilanClasse b)
         {
+            if (!SaitFabriquer(b)) return PasEncore("Devoirs d'entraînement et interrogation", b);
             string dossier = Path.Combine(b.Dossier, "entrainement");
             string[] fichiers = Directory.Exists(dossier) ? Directory.GetFiles(dossier, "devoir-*.json").OrderBy(f => f, StringComparer.Ordinal).ToArray() : new string[0];
             if (fichiers.Length == 0)
@@ -262,6 +273,7 @@ namespace Dabord
         /// <summary>L'onglet « Contrôle suivant » : l'IA propose les questions, le professeur les relit et les change.</summary>
         FrameworkElement PanneauControle(BilanClasse b)
         {
+            if (!SaitFabriquer(b)) return PasEncore("Le contrôle suivant", b);
             string fichier = Path.Combine(b.Dossier, "controle-suivant.json");
             Button proposer = Ui.Bouton(File.Exists(fichier) ? "Nouvelle proposition de l'IA" : "Laisser l'IA proposer le contrôle suivant", () =>
             {

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import math
 import random
 from collections import Counter
@@ -22,6 +23,7 @@ from fractions import Fraction
 from pathlib import Path
 
 import diagnostic as D
+import formules as FO
 
 # (objet, prenom, feminin) : « une pizza est coupée », « de la pizza ».
 OBJETS = [("gâteau", "Awa", False), ("pagne", "Mariam", False), ("champ de manioc", "Koffi", False), ("tablette de chocolat", "Yao", True), ("pizza", "Fatou", True), ("terrain", "Ibrahim", False)]
@@ -146,6 +148,12 @@ def q_N10(rng, n):
 GENERATEURS = {f"N{i}": globals()[f"q_N{i}"] for i in range(1, 11)}
 
 
+def sait_fabriquer(ev: dict) -> bool:
+    """Les fabricants de questions ne connaissent que les fractions de 6e. Pour un autre sujet, les mêmes numéros
+    de notions (N1, N2…) désignent autre chose : on refuse au lieu de fabriquer des questions fausses."""
+    return str(ev.get("id", "")).startswith("fractions-")
+
+
 def composer(ev: dict, bilan: dict, nb_questions: int = 20, graine: int = 1) -> tuple[dict, dict]:
     """Repartit les questions selon les lacunes de la classe. Renvoie l'evaluation et l'explication du choix."""
     rng = random.Random(graine)
@@ -221,11 +229,10 @@ def imprimer_sujet(ev: dict, chemin: Path) -> None:
             pages.append(img)
             img, d = nouvelle()
             y = 60
-        d.text((70 * s, y * s), f"{q['n']}. {q['texte']}", font=moyen, fill=0)
-        y += 32
+        # Énoncés et choix avec leurs formules (FORMULES.md) : exposants, fractions, racines dessinés, pas « e^u ».
+        y = FO.dessiner(d, 70 * s, y * s, f"{q['n']}. {q['texte']}", F._police, 20 * s, 860 * s, 0) / s + 4
         ligne = "     ".join(f"{l})  {o}" for l, o in zip("ABCD", q["options"]))
-        d.text((100 * s, y * s), ligne, font=petit, fill=0)
-        y += 46
+        y = FO.dessiner(d, 100 * s, y * s, ligne, F._police, 17 * s, 830 * s, 0) / s + 18
     pages.append(img)
     pages[0].save(chemin, save_all=True, append_images=pages[1:], resolution=200.0)
 
@@ -247,6 +254,8 @@ def main() -> None:
     if not a.evaluation or not a.resultats:
         p.error("--evaluation et --resultats sont demandés (ou --rendre)")
     ev = json.loads(Path(a.evaluation).read_text(encoding="utf-8"))
+    if not sait_fabriquer(ev):
+        sys.exit(f"Le contrôle suivant ne sait pas encore être fabriqué pour « {ev.get('titre', ev.get('id'))} » : seulement pour les fractions.")
     bilan = json.loads(Path(a.resultats).read_text(encoding="utf-8"))
     nouveau, pourquoi = composer(ev, bilan, a.questions, a.graine)
     sortie = Path(a.sortie)

@@ -538,19 +538,27 @@ Demande de l'équipe : « Dériver e^u » se lit mal.
 - Les fiches papier et les PDF du correcteur écrivent encore « e^u » : ils sont dessinés par un autre programme (Python).
 - Les infobulles gardent l'écriture avec « ^ ».
 
+### 17/12/2026 — Console de crise : le scénario 7 donne le vrai coût
+
+**Modifié** : le scénario 7 (« 1 million d'utilisateurs, budget -80 % ») ne dit plus « non chiffré ». Il reprend `economie.py` : 270 F par élève et par an pour 1 million d'élèves (270 434 667 F en tout, presque tout en photocopies), puis le mode économique quand le budget baisse de 80 % (réponses dans le cahier, téléphone du professeur à la place de la webcam, envoi par réseau ou Bluetooth) : 0,2 F par élève et par an, l'électricité du PC. Le texte affiché a ses accents.
+
+**Vérifié** : `crise.py 7` → TIENT.
+
+**Limite** : le mode cahier suppose que l'IA locale lit les réponses écrites ; cette lecture est moins sûre que la feuille à cases (voir le rapport d'essais).
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
 - [x] Diagnostic de chaque élève : remonter le graphe des notions jusqu'à la cause, avec un degré de certitude (première version, dans `mobile/`).
 - [ ] Essayer l'application mobile sur un vrai Android et un vrai iPhone (Expo Go).
 - [ ] Lecture des feuilles par la caméra du téléphone.
-- [x] Envoi des notes et du diagnostic vers le Dabord de chaque élève (fichier paquet ; QR et Bluetooth pas encore faits).
+- [x] Envoi des notes et du diagnostic vers le Dabord de chaque élève : fichier paquet, envoi rapide sur le réseau local avec accusé de réception, code QR de l'élève scanné par la webcam, Bluetooth (assistant de Windows).
 - [x] Dans Dabord : programme de la semaine adapté aux lacunes, et conseils de coach.
 - [x] Identité visuelle, mode clair et sombre (défi design).
-- [ ] Partage des données par QR code, puis Bluetooth.
+- [x] Partage par QR code (code de l'élève) et Bluetooth (assistant de Windows). Reste : essai entre deux vrais appareils, et le même geste dans l'application mobile.
 - [x] Tableau de bord de l'enseignant : page Classe dans Dabord-Relais (notes, vraies causes, notions, idées fausses, envoi).
 - [ ] Plan de classe du lendemain, binômes d'entraide.
 - [x] Console de crise et test d'équité crayon pâle / stylo foncé.
-- [ ] Langue africaine, calcul des coûts (matériel, photocopies).
+- [x] Langue africaine (dioula, brouillon à faire relire par un locuteur) et calcul des coûts (`economie.py`, branché sur le scénario 7 de la console de crise).
 - [ ] Dabord : plusieurs élèves sur un même PC (aujourd'hui, un élève par compte Windows).
 - [ ] Faire relire les explications et les exercices de rattrapage par un enseignant.

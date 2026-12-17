@@ -588,6 +588,8 @@ def main() -> None:
     if not a.evaluation or not a.resultats:
         p.error("--evaluation et --resultats sont demandés (ou --rendre)")
     ev = json.loads(Path(a.evaluation).read_text(encoding="utf-8"))
+    if not P.sait_fabriquer(ev):
+        p.error(f"les devoirs ne savent pas encore être fabriqués pour « {ev.get('titre', ev.get('id'))} » : seulement pour les fractions.")
     ress = json.loads(Path(a.ressources).read_text(encoding="utf-8"))
     bilan = json.loads(Path(a.resultats).read_text(encoding="utf-8"))
     dossier = Path(a.resultats).parent
