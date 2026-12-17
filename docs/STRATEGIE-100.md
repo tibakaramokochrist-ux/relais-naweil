@@ -2,7 +2,7 @@
 
 Document commun à toutes les IA du projet et à l'équipe. Règles d'usage : skill `strategie-100` (`.claude/skills/strategie-100/SKILL.md`).
 
-**Score estimé au 17/12/2026 : 64 / 100** (63 avant I19, 62 avant I18, 61 avant I16, 60 avant I15, 59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
+**Score estimé au 17/12/2026 : 65 / 100** (64 avant I22, 63 avant I19, 62 avant I18, 61 avant I16, 60 avant I15, 59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
 
 Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hui, ni plus, ni moins.
 
@@ -28,7 +28,7 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
 - **Risque :** les correcteurs de QCM par caméra existent déjà, et le jury peut le savoir.
 - **Il manque :** la lecture de **réponses écrites à la main** sur le téléphone, sans connexion, et un effet « waouh » démontrable en direct.
 
-### C3 — Adaptation pédagogique et modélisation : 13 / 15
+### C3 — Adaptation pédagogique et modélisation : 14 / 15
 - **Le jury attend :**
   - niveau initial, lacunes et prérequis non maîtrisés ;
   - profil mis à jour **dynamiquement** ;
@@ -296,6 +296,15 @@ Principe : un élève de 12 ans doit avoir envie d'ouvrir Dabord, pas seulement 
 - Contraintes : E1 : le statut « brouillon non relu » reste visible tant qu'il est vrai.
 - Avis : **FAIRE APRÈS I20**, et demander à l'équipe un locuteur pour la relecture.
 - Résultat : Dabord affiche le message dans la langue de l'élève sur la page Progrès, avec « Brouillon, pas encore relu » tant que c'est vrai. Le correcteur joint la voix enregistrée par une personne (`ressources/langues/voix/<langue>/<notion>.wav`) et Dabord la fait écouter. 5 vérifications de plus. Gain réel : **0 compté pour l'instant**, le score reste 64. **Prochain pas qui rapporte (C7 +2 à +3) : un locuteur du dioula relit le texte et enregistre « Fractions égales » (N5).** Ce n'est pas un travail d'IA : il faut l'équipe.
+
+### I22 — La même démonstration pour une classe de Terminale (demande de l'équipe, 17/12) — FAIT en version courte
+- Critère(s) : C3 (+0,5), C1 (+0,5), C9 (+0,5)
+- Pourquoi le jury donnera ces points : il voit que le modèle des connaissances n'est pas écrit pour les fractions seulement. Le même diagnostic remonte d'une erreur de Terminale à une lacune de 1re ou de 2de ; c'est le même problème des classes chargées au lycée. Utile aussi au test surprise (« et pour un autre niveau ? »).
+- Coût : ~3 h   Risque : moyen (questions de maths à écrire sans erreur ; le contrôle suivant et les devoirs, écrits pour les fractions, ne suivront pas tout de suite)
+- Rapport : ~0,5 pt/h
+- Contraintes : E1 : classe d'élèves inventés, annoncée comme telle ; sujet et explications marqués « brouillon, à faire valider par un professeur ». E2 à E4 respectées.
+- Avis : **FAIRE MAINTENANT, en version courte** : sujet, explications, classe de démonstration et paquets. Le contrôle suivant et les devoirs pour la Terminale passent après.
+- Résultat : sujet « Dérivation et exponentielle - Terminale » (10 notions de la 2de à la Tle, 20 questions vérifiées par le calcul), rattrapages, `correcteur/demo_classe.py` (classe d'élèves inventés pour n'importe quel sujet), classe `demo-TleD` de 40 élèves, paquets en dioula, fiches papier ; Dabord dit « de la 2de à la Tle ». Le diagnostic retrouve la vraie lacune de **17 élèves sur 28 (61 %, synthétique)**, contre 74 % en 6e. Gain réel : **C3 +1** (13 → 14 : le même modèle marche à un autre niveau), score 65. **Danger pour la démonstration :** les boutons « Contrôle suivant » et « Devoirs » de la page Classe fabriqueraient des questions de fractions pour cette classe ; ils ne doivent pas être montrés sur la Terminale tant qu'ils ne sont pas adaptés.
 
 ### Gain total visé
 Si I1 à I10 sont faits : **environ 88 à 92 / 100.** Les derniers points se gagnent à la démonstration, préparée et répétée (C9), et avec de vrais essais (C8).

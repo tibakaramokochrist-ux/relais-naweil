@@ -62,3 +62,13 @@ Pour que l'élève **entende** l'explication, une vraie personne l'enregistre (j
 2. la ranger sous `ressources/langues/voix/<langue>/<notion>.wav`, par exemple `voix/dioula/N5.wav` pour « Fractions égales » ;
 3. écrire qui a enregistré dans `ressources/langues/<langue>.json` : `"voix_par": "M. Koné, professeur de mathématiques"` ;
 4. refaire les paquets : l'élève dont la vraie cause est cette notion reçoit la voix, et Dabord montre un bouton « Écouter l'explication ».
+
+## Une classe de démonstration pour un autre sujet (élèves inventés)
+
+`demo_classe.py` fabrique une classe d'élèves **inventés** pour n'importe quel sujet, sans caméra : chaque élève a une vraie lacune tirée au hasard, répond en conséquence, puis tout passe par le vrai programme (correction, diagnostic, paquets en dioula, fiches papier). `verite.json` garde la vraie lacune de chaque élève pour mesurer le diagnostic.
+
+```powershell
+..\.venv\Scripts\python demo_classe.py --evaluation evaluations\analyse-tle-01.json --ressources ressources\terminale-analyse.json --classe "Tle D" --dossier resultats\demo-TleD --jour 2026-12-16
+```
+
+Sujet de Terminale (dérivation et exponentielle, 10 notions de la 2de à la Tle) : `evaluations/analyse-tle-01.json` ; rattrapages : `ressources/terminale-analyse.json`. Les deux sont des **brouillons à faire relire par un professeur de Terminale**. Le contrôle suivant et les devoirs automatiques ne savent faire que les fractions pour l'instant.

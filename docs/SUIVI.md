@@ -468,6 +468,27 @@ Demande de l'équipe : rendre Dabord très attirant pour les élèves, idée par
 
 `Dabord-Relais.exe` (racine) refabriqué le 17/12 après les étapes 1 à 5 : il contient la récompense, la flamme, le chemin, les badges et la langue. Pas encore ouvert pour l'essayer à la main.
 
+### 17/12/2026 — La même démonstration pour une classe de Terminale (idée I22)
+
+**Ajouté**
+- `correcteur/evaluations/analyse-tle-01.json` : « Dérivation et exponentielle - Terminale », 10 notions de la 2de à la Tle reliées par leurs prérequis, 8 idées fausses, 20 questions à 4 choix (bonnes réponses placées au hasard). **Brouillon écrit avec une IA**, à faire relire par un professeur de Terminale.
+- `correcteur/ressources/terminale-analyse.json` : explication, exercice et durée du rattrapage de chaque notion, conseil pour chaque idée fausse. Brouillon, même remarque.
+- `correcteur/demo_classe.py` : fabrique une classe d'élèves **inventés** pour n'importe quel sujet, sans caméra, puis passe par le vrai programme (correction, diagnostic, paquets, fiches papier). `verite.json` garde la vraie lacune de chaque élève.
+- Classe `correcteur/resultats/demo-TleD` : 40 élèves inventés, note moyenne 14,1/20, paquets en dioula, fiches papier.
+- Dabord : le titre du chemin s'accorde (« du CE2 à la 6e », « de la 2de à la Tle »), avec 2 vérifications.
+- `correcteur/README.md` : comment fabriquer une classe de démonstration.
+
+**Vérifié**
+- Les 18 questions de calcul vérifiées numériquement (dérivées, limites, signes, équations) ; les 2 questions de cours relues.
+- Diagnostic sur la classe inventée : vraie lacune retrouvée pour 17 élèves sur 28 (61 %), données synthétiques.
+- Fiche papier et page Progrès d'un élève de Terminale (élève 003 : bloqué sur « Propriétés de l'exponentielle », notion de 1re) : capture.
+- Tests Dabord : 1 245 182 vérifications, 0 échec.
+
+**Pas vérifié / limites**
+- **Le contrôle suivant et les devoirs automatiques ne savent faire que les fractions** : lancés sur la classe de Terminale depuis la page Classe, ils fabriqueraient des questions de fractions. Pas corrigé ici, parce que `prochain_controle.py`, `devoirs.py` et `FenetreClasse.cs` étaient en cours de modification par une autre session au même moment.
+- Le dossier `resultats/demo-TleD` n'est pas dans Git : `.gitignore` n'accepte que `demo-6eB`, et ce fichier ne se change qu'à la demande de l'équipe. La classe se refabrique en une commande (voir le README du correcteur).
+- Aucun professeur de Terminale n'a relu le sujet ni les rattrapages.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
