@@ -19,6 +19,7 @@ namespace Dabord
         const int PageClasse = 5;
 
         string classeChoisie, sujetChoisi;
+        int onglet; // 0 en bref, 1 notions, 2 idées fausses, 3 élèves
         bool occupe;
         int pret = -1; // -1 : pas encore vérifié, 0 : à préparer, 1 : prêt
         string travail = "";
@@ -251,46 +252,45 @@ namespace Dabord
             }
             if (b == null || b.Eleves.Count == 0) return p;
 
-            // Les notes, et les vraies causes.
-            int max = Math.Max(1, b.Tranches.Max());
-            UniformGrid barres = new UniformGrid { Rows = 1, Height = 190 };
-            for (int i = 0; i < 5; i++)
-            {
-                TextBlock valeur = Ui.T(b.Tranches[i].ToString(), 13, Ui.Encre, true), nom = Ui.T(BilanClasse.NomsTranches[i], 13, Ui.Gris);
-                valeur.HorizontalAlignment = nom.HorizontalAlignment = HorizontalAlignment.Center;
-                Border colonne = new Border { Height = Math.Max(6, 120.0 * b.Tranches[i] / max), Width = 36, CornerRadius = new CornerRadius(10), Background = i < 2 ? Ui.Alerte : i == 2 ? Ui.Ambre : Ui.Bleu };
-                StackPanel col = Ui.Pile(valeur.Marge(0, 0, 0, 6), colonne, nom.Marge(0, 8, 0, 0));
-                col.VerticalAlignment = VerticalAlignment.Bottom;
-                barres.Children.Add(col);
-            }
-            StackPanel notes = Ui.Pile(Sous("Les notes").Marge(0, 0, 0, 2), Ui.T("Nombre d'élèves par note, sur 20.", 13.5, Ui.Gris), barres);
+            // Des onglets : une chose à la fois, au lieu d'une longue page.
+            string[] noms = { "En bref", "Notions", "Idées fausses", "Élèves" };
+            WrapPanel onglets = Ui.Suite();
+            for (int i = 0; i < noms.Length; i++) { int n = i; onglets.Children.Add(Ui.Puce(noms[i] + (i == 3 ? " (" + b.Eleves.Count + ")" : ""), "ongletclasse", onglet == i, () => { onglet = n; Dessiner(); }).Marge(0, 0, 8, 0)); }
+            p.Children.Add(onglets.Marge(0, 20, 0, 0));
 
-            StackPanel causes = Ui.Pile(Sous("Les vraies causes").Marge(0, 0, 0, 2), Ui.T("Relais remonte de chaque erreur à la notion de base qui manque.", 13.5, Ui.Gris).Marge(0, 0, 0, 12));
-            if (b.Causes.Count == 0) causes.Children.Add(Ui.T(b.AvecPaquets ? "Aucune lacune nette dans cette classe." : "Prépare les paquets des élèves pour voir les causes.", 15, Ui.Gris));
-            foreach (Compte c in b.Causes.Take(3))
+            if (onglet == 0)
             {
-                TextBlock n = Ui.Titre(c.Nombre.ToString(), 30, Ui.Accent);
-                n.Width = 52;
-                StackPanel t = Ui.Pile(Ui.T(c.Nom, 15.5, null, true));
-                if (c.Detail != "") t.Children.Add(Ui.T(c.Detail, 13.5, Ui.Gris).Marge(0, 2, 0, 0));
-                causes.Children.Add(Ui.Colonnes(new double[] { 0, 1 }, n.Haut(), t).Marge(0, 4, 0, 10));
-            }
-            int autres = b.Causes.Skip(3).Sum(c => c.Nombre);
-            if (autres > 0) causes.Children.Add(Ui.T("Et " + autres + (autres > 1 ? " autres élèves" : " autre élève") + " avec une cause différente : voir la liste plus bas.", 13.5, Ui.Gris).Marge(0, 2, 0, 0));
-            p.Children.Add(Ui.Colonnes(new double[] { 1, 1 }, Ui.Panneau(notes), Ui.Panneau(causes).Marge(16, 0, 0, 0)).Marge(0, 16, 0, 0));
+                // Les notes, et les vraies causes.
+                int max = Math.Max(1, b.Tranches.Max());
+                UniformGrid barres = new UniformGrid { Rows = 1, Height = 190 };
+                for (int i = 0; i < 5; i++)
+                {
+                    TextBlock valeur = Ui.T(b.Tranches[i].ToString(), 13, Ui.Encre, true), nom = Ui.T(BilanClasse.NomsTranches[i], 13, Ui.Gris);
+                    valeur.HorizontalAlignment = nom.HorizontalAlignment = HorizontalAlignment.Center;
+                    Border colonne = new Border { Height = Math.Max(6, 120.0 * b.Tranches[i] / max), Width = 36, CornerRadius = new CornerRadius(10), Background = i < 2 ? Ui.Alerte : i == 2 ? Ui.Ambre : Ui.Bleu };
+                    StackPanel col = Ui.Pile(valeur.Marge(0, 0, 0, 6), colonne, nom.Marge(0, 8, 0, 0));
+                    col.VerticalAlignment = VerticalAlignment.Bottom;
+                    barres.Children.Add(col);
+                }
+                StackPanel notes = Ui.Pile(Sous("Les notes").Marge(0, 0, 0, 2), Ui.T("Nombre d'élèves par note, sur 20.", 13.5, Ui.Gris), barres);
 
-            // Ce que la classe maîtrise, notion par notion.
-            StackPanel carte = Ui.Pile(Sous("Ce que la classe maîtrise"));
-            foreach (Compte c in b.Notions) carte.Children.Add(Ligne(c.Nom, c.Part, CouleurPart(c.Part), c.Detail));
-            carte.Children.Add(Ui.T(b.AvecPaquets ? "Part des élèves pour qui la notion est acquise, d'après le diagnostic de chaque copie." : "Part de bonnes réponses sur les questions de chaque notion.", 13, Ui.Gris).Marge(0, 8, 0, 0));
-            p.Children.Add(Ui.Panneau(carte).Marge(0, 16, 0, 0));
-
-            if (b.Erreurs.Count > 0)
-            {
-                StackPanel idees = Ui.Pile(Sous("Les idées fausses repérées").Marge(0, 0, 0, 2), Ui.T("Chaque mauvaise réponse proposée trahit une idée fausse précise.", 13.5, Ui.Gris).Marge(0, 0, 0, 10));
-                foreach (Compte c in b.Erreurs) idees.Children.Add(Ligne(c.Nom, c.Part, Ui.Jaune, c.Nombre + (c.Nombre > 1 ? " élèves" : " élève"), 420));
-                p.Children.Add(Ui.Panneau(idees).Marge(0, 16, 0, 0));
+                StackPanel causes = Ui.Pile(Sous("Les vraies causes").Marge(0, 0, 0, 2), Ui.T("Relais remonte de chaque erreur à la notion de base qui manque.", 13.5, Ui.Gris).Marge(0, 0, 0, 12));
+                if (b.Causes.Count == 0) causes.Children.Add(Ui.T(b.AvecPaquets ? "Aucune lacune nette dans cette classe." : "Prépare les paquets des élèves pour voir les causes.", 15, Ui.Gris));
+                foreach (Compte c in b.Causes.Take(3))
+                {
+                    TextBlock n = Ui.Titre(c.Nombre.ToString(), 30, Ui.Accent);
+                    n.Width = 52;
+                    StackPanel t = Ui.Pile(Ui.T(c.Nom, 15.5, null, true));
+                    if (c.Detail != "") t.Children.Add(Ui.T(c.Detail, 13.5, Ui.Gris).Marge(0, 2, 0, 0));
+                    causes.Children.Add(Ui.Colonnes(new double[] { 0, 1 }, n.Haut(), t).Marge(0, 4, 0, 10));
+                }
+                int autres = b.Causes.Skip(3).Sum(c => c.Nombre);
+                if (autres > 0) causes.Children.Add(Ui.T("Et " + autres + (autres > 1 ? " autres élèves" : " autre élève") + " avec une cause différente : voir l'onglet Élèves.", 13.5, Ui.Gris).Marge(0, 2, 0, 0));
+                p.Children.Add(Ui.Colonnes(new double[] { 1, 1 }, Ui.Panneau(notes), Ui.Panneau(causes).Marge(16, 0, 0, 0)).Marge(0, 16, 0, 0));
+                p.Children.Add(Ui.Panneau(AFaireMaintenant(b)).Marge(0, 16, 0, 0));
             }
+            if (onglet == 1) p.Children.Add(PanneauNotions(b).Marge(0, 16, 0, 0));
+            if (onglet == 2) p.Children.Add(PanneauIdees(b).Marge(0, 16, 0, 0));
 
             // Transmettre : un petit fichier par élève, qui devient du temps de rattrapage dans son Dabord.
             StackPanel envoi = Ui.Pile(Sous("Envoyer à chaque élève son rattrapage").Marge(0, 0, 0, 4));
@@ -315,29 +315,99 @@ namespace Dabord
                 if (File.Exists(tous)) gestes.Children.Add(Ui.Bouton("Tous les devoirs (PDF)", () => Montrer(tous)).Marge(0, 0, 10, 14));
                 if (File.Exists(interro)) gestes.Children.Add(Ui.Bouton("Interrogation (PDF)", () => Montrer(interro)).Marge(0, 0, 0, 14));
                 envoi.Children.Add(gestes);
-                foreach (EleveClasse x in b.Eleves)
-                {
-                    EleveClasse ici = x;
-                    TextBlock numero = Ui.T("Élève " + x.Numero, 15, null, true), note = Ui.T(x.Note + "/" + x.Sur, 15, BilanClasse.Sur20(x) < 10 ? Ui.Alerte : null, true);
-                    numero.Width = 110; note.Width = 70;
-                    StackPanel cause = Ui.Rang(Ui.T(x.Cause == "" ? "Aucune lacune nette" : (x.CauseCertaine ? "" : "piste : ") + x.Cause + (x.CauseClasse == "" ? "" : " (" + x.CauseClasse + ")") + (x.AvisProfesseur ? " · choix du professeur" : ""), 14.5, x.Cause == "" ? Ui.Gris : null));
-                    if (x.AVerifier > 0) cause.Children.Add(new Border { Background = Ui.Ambre, CornerRadius = new CornerRadius(9), Padding = new Thickness(9, 2, 9, 3), Margin = new Thickness(12, 0, 0, 0), Child = Ui.T("à vérifier", 12.5, Ui.Nuit, true) });
-                    Button voir = Ui.Bouton("Voir comme l'élève", () => ImporterPaquet(ici.Paquet), "Lien");
-                    voir.IsEnabled = x.Paquet != "";
-                    voir.ToolTip = "Ouvre le résultat de cet élève dans l'espace élève de ce PC.";
-                    string devoir = Path.Combine(entrainement, "devoir-" + x.Numero + ".pdf");
-                    Button fiche = Ui.Bouton("Son devoir", () => Montrer(devoir), "Lien");
-                    fiche.Visibility = File.Exists(devoir) ? Visibility.Visible : Visibility.Collapsed;
-                    fiche.ToolTip = "Le devoir d'entraînement fait pour cet élève, avec son corrigé.";
-                    Button changer = Ui.Bouton("Changer la cause", () => ChangerCause(b, ici), "Lien");
-                    changer.IsEnabled = x.Paquet != "" && !occupe;
-                    changer.ToolTip = "Le professeur a le dernier mot : choisir une autre cause, ou dire qu'il n'y a pas de lacune.";
-                    envoi.Children.Add(Ui.Colonnes(new double[] { 0, 0, 1, 0, 0, 0 }, numero, note, cause, changer, fiche, voir).Marge(0, 2, 0, 2));
-                }
+                UniformGrid grille = new UniformGrid { Columns = 3 };
+                foreach (EleveClasse x in b.Eleves) grille.Children.Add(CarteEleve(b, x, entrainement));
+                envoi.Children.Add(grille);
             }
-            p.Children.Add(Ui.Panneau(envoi).Marge(0, 16, 0, 0));
+            if (onglet == 3) p.Children.Add(Ui.Panneau(envoi).Marge(0, 16, 0, 0));
 
             return p;
+        }
+
+        /// <summary>Trois gestes, dans l'ordre : ce que le professeur fait ensuite.</summary>
+        StackPanel AFaireMaintenant(BilanClasse b)
+        {
+            StackPanel s = Ui.Pile(Sous("Et maintenant ?").Marge(0, 0, 0, 10));
+            Compte c = b.Causes.FirstOrDefault();
+            string[] etapes =
+            {
+                c == null ? "Aucune lacune commune : continuez le programme." : "Reprenez « " + c.Nom + " » avec toute la classe : c'est la cause n° 1.",
+                b.AFaireVerifier > 0 ? "Vérifiez " + b.AFaireVerifier + (b.AFaireVerifier > 1 ? " copies peu lisibles" : " copie peu lisible") + " avant d'envoyer." : "Toutes les copies ont été lues sans doute.",
+                b.AvecPaquets ? "Envoyez à chaque élève son rattrapage : onglet Élèves." : "Préparez les paquets des élèves : onglet Élèves.",
+            };
+            for (int i = 0; i < etapes.Length; i++)
+            {
+                TextBlock n = Ui.Titre((i + 1).ToString(), 24, Ui.Accent); n.Width = 40;
+                s.Children.Add(Ui.Colonnes(new double[] { 0, 1 }, n, Ui.T(etapes[i], 16)).Marge(0, 4, 0, 8));
+            }
+            return s;
+        }
+
+        /// <summary>Les notions rangées en trois groupes : à reprendre, fragiles, acquises.</summary>
+        FrameworkElement PanneauNotions(BilanClasse b)
+        {
+            StackPanel s = Ui.Pile();
+            string[] titres = { "À reprendre en classe", "Fragiles", "Acquises" };
+            string[] sous = { "Moins de 4 élèves sur 10 la maîtrisent.", "Entre 4 et 7 élèves sur 10 la maîtrisent.", "Au moins 7 élèves sur 10 la maîtrisent." };
+            Brush[] couleurs = { Ui.Alerte, Ui.Ambre, Ui.Accent };
+            List<Compte>[] listes = { b.Notions.Where(c => c.Part < 0.4).ToList(), b.Notions.Where(c => c.Part >= 0.4 && c.Part < 0.7).ToList(), b.Notions.Where(c => c.Part >= 0.7).ToList() };
+            for (int i = 0; i < 3; i++)
+            {
+                if (listes[i].Count == 0) continue;
+                Border pastille = new Border { Width = 14, Height = 14, CornerRadius = new CornerRadius(7), Background = couleurs[i], Margin = new Thickness(0, 0, 10, 0) };
+                StackPanel bloc = Ui.Pile(Ui.Rang(pastille, Ui.Titre(titres[i] + " (" + listes[i].Count + ")", 21)), Ui.T(sous[i], 13.5, Ui.Gris).Marge(24, 2, 0, 12));
+                foreach (Compte c in listes[i]) bloc.Children.Add(Ligne(c.Nom, c.Part, couleurs[i], c.Detail));
+                s.Children.Add(Ui.Panneau(bloc).Marge(0, 0, 0, 16));
+            }
+            return s;
+        }
+
+        /// <summary>Les idées fausses regroupées par notion : une carte par notion, une barre par idée fausse.</summary>
+        FrameworkElement PanneauIdees(BilanClasse b)
+        {
+            if (b.Erreurs.Count == 0) return Ui.Panneau(Ui.T("Aucune idée fausse repérée.", 15, Ui.Gris));
+            UniformGrid g = new UniformGrid { Columns = 2 };
+            foreach (IGrouping<string, Compte> gr in b.Erreurs.GroupBy(c => c.Groupe).OrderByDescending(x => x.Sum(c => c.Nombre)))
+            {
+                int total = gr.Sum(c => c.Nombre);
+                StackPanel carte = Ui.Pile(Ui.T(gr.Key, 18, null, true), Ui.T(total + (total > 1 ? " erreurs" : " erreur") + " de ce type dans la classe", 13, Ui.Gris).Marge(0, 2, 0, 12));
+                foreach (Compte c in gr.OrderByDescending(c => c.Nombre))
+                {
+                    TextBlock nb = Ui.Titre(c.Nombre.ToString(), 26, Ui.Jaune); nb.Width = 44;
+                    UIElement barre = Barre(c.Part, Ui.Jaune); barre.SetValue(FrameworkElement.MarginProperty, new Thickness(0, 6, 0, 0));
+                    StackPanel droite = Ui.Pile(Ui.T(c.Nom, 14.5), barre);
+                    carte.Children.Add(Ui.Colonnes(new double[] { 0, 1 }, nb.Haut(), droite).Marge(0, 4, 0, 10));
+                }
+                g.Children.Add(Ui.Panneau(carte).Marge(0, 0, 16, 16));
+            }
+            return Ui.Pile(Ui.T("Le nombre : combien d'élèves ont cette idée fausse.", 14, Ui.Gris).Marge(0, 0, 0, 12), g);
+        }
+
+        /// <summary>Un élève, une carte : sa note en grand, sa vraie cause, et ce qu'on peut faire pour lui.</summary>
+        FrameworkElement CarteEleve(BilanClasse b, EleveClasse x, string entrainement)
+        {
+            double sur20 = BilanClasse.Sur20(x);
+            Brush couleur = sur20 < 10 ? Ui.Alerte : sur20 < 14 ? Ui.Ambre : Ui.Accent;
+            Grid haut = Ui.Colonnes(new double[] { 1, 0 }, Ui.T("Élève " + x.Numero, 16, null, true), Ui.Titre(x.Note + "/" + x.Sur, 26, couleur));
+            StackPanel c = Ui.Pile(haut);
+            c.Children.Add(Ui.T(x.Cause == "" ? "Pas de lacune nette" : x.Cause, 14.5, x.Cause == "" ? Ui.Gris : null).Marge(0, 8, 0, 0));
+            string etiquette = x.AvisProfesseur ? "votre choix" : x.Cause == "" ? "" : x.CauseCertaine ? "cause trouvée par l'IA" : "piste de l'IA, à confirmer";
+            if (etiquette != "") c.Children.Add(Ui.T(etiquette, 12.5, Ui.Gris).Marge(0, 2, 0, 0));
+            if (x.AVerifier > 0) c.Children.Add(new Border { Background = Ui.Ambre, CornerRadius = new CornerRadius(9), Padding = new Thickness(9, 2, 9, 3), Margin = new Thickness(0, 8, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, Child = Ui.T("réponse à vérifier", 12.5, Ui.Nuit, true) });
+            EleveClasse ici = x;
+            WrapPanel gestes = Ui.Suite();
+            Button changer = Ui.Bouton("Changer la cause", () => ChangerCause(b, ici), "Lien");
+            changer.IsEnabled = x.Paquet != "" && !occupe;
+            Button voir = Ui.Bouton("Voir comme l'élève", () => ImporterPaquet(ici.Paquet), "Lien");
+            voir.IsEnabled = x.Paquet != "";
+            string devoir = Path.Combine(entrainement, "devoir-" + x.Numero + ".pdf");
+            gestes.Children.Add(changer.Marge(0, 0, 12, 0));
+            if (File.Exists(devoir)) gestes.Children.Add(Ui.Bouton("Son devoir", () => Montrer(devoir), "Lien").Marge(0, 0, 12, 0));
+            gestes.Children.Add(voir);
+            c.Children.Add(gestes.Marge(0, 12, 0, 0));
+            Border carte = Ui.Panneau(c, 18, Ui.Creux);
+            carte.Margin = new Thickness(0, 0, 12, 12);
+            return carte;
         }
 
         /// <summary>La console de crise : réservée à l'administrateur (et au test surprise du jury).</summary>
