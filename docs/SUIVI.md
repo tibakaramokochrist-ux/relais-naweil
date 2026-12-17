@@ -589,6 +589,18 @@ Demande de l'équipe : que le problème « e^u » ne revienne sur **aucune** cla
 
 **Pas vérifié** : relecture par l'équipe ; impression papier. L'application mobile est décrite comme « en cours », sans chiffres (branche DeepSeek non fusionnée).
 
+### 17/12/2026 — Devoirs, interrogation et contrôle suivant pour tous les sujets (plus seulement les fractions)
+
+**Ajouté** : `correcteur/banque.py`. Sans générateur dédié, l'application fabrique elle-même les questions à partir de la **banque du sujet** (les questions de `evaluations/<id>.json`) : réponses mélangées, la bonne lettre et les pièges suivent ; tirage sans répétition dans un devoir. Il trouve aussi tout seul le fichier de rattrapages qui va avec le sujet.
+
+**Modifié** : `devoirs.py` (fabricants du sujet, formules dessinées dans le PDF et jamais coupées, vrai ou faux et relier pour tout énoncé, exercice 4 = exercice de rattrapage du sujet), `prochain_controle.py` (fabricants du sujet), `paquet.py` (rattrapages trouvés d'après le sujet : avant, Dabord fabriquait les paquets de Terminale avec les rattrapages des fractions), Dabord : message « Pas encore disponible » retiré.
+
+**Retiré** : le refus hors fractions (`sait_fabriquer`).
+
+**Vérifié** : Terminale de démonstration, 40 devoirs + interrogation + contrôle suivant : 190 questions comparées au sujet, 0 réponse fausse ; PDF et corrigé regardés (formules en exposant). Fractions : essai des devoirs 0 faute sur 12 000 affirmations et 12 000 flèches ; contrôle suivant 0 faute. Dabord : 1 245 242 vérifications, 0 échec ; onglets de Terminale photographiés.
+
+**Limite** : hors fractions, les énoncés ne changent pas (réponses mélangées seulement) ; l'exercice 4 n'a pas de réponse calculée, il est corrigé par le professeur.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).

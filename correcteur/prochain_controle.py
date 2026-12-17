@@ -148,16 +148,13 @@ def q_N10(rng, n):
 GENERATEURS = {f"N{i}": globals()[f"q_N{i}"] for i in range(1, 11)}
 
 
-def sait_fabriquer(ev: dict) -> bool:
-    """Les fabricants de questions ne connaissent que les fractions de 6e. Pour un autre sujet, les mêmes numéros
-    de notions (N1, N2…) désignent autre chose : on refuse au lieu de fabriquer des questions fausses."""
-    return str(ev.get("id", "")).startswith("fractions-")
-
 
 def composer(ev: dict, bilan: dict, nb_questions: int = 20, graine: int = 1) -> tuple[dict, dict]:
     """Repartit les questions selon les lacunes de la classe. Renvoie l'evaluation et l'explication du choix."""
+    import banque as B
     rng = random.Random(graine)
     notions = ev["notions"]
+    gen = B.generateurs(ev)
     fragiles, causes = Counter(), Counter()
     for e in bilan["eleves"]:
         d = D.diagnostiquer(ev, [x["reponse"] for x in e["details"]])
@@ -172,7 +169,7 @@ def composer(ev: dict, bilan: dict, nb_questions: int = 20, graine: int = 1) -> 
     if sum(poids.values()) == 0:
         poids = {n: 1 for n in notions}
     # Au moins une question par notion travaillee, le reste au prorata.
-    retenues = [n for n in notions if poids[n] > 0]
+    retenues = [n for n in notions if poids[n] > 0 and n in gen] or list(gen)
     repartition = {n: 1 for n in retenues}
     reste = nb_questions - len(retenues)
     total = sum(poids[n] for n in retenues)
@@ -191,7 +188,7 @@ def composer(ev: dict, bilan: dict, nb_questions: int = 20, graine: int = 1) -> 
         textes = set()
         for _ in range(repartition[n]):
             for _essai in range(20):
-                q = GENERATEURS[n](rng, len(questions) + 1)
+                q = gen[n](rng, len(questions) + 1)
                 # Meme texte ET memes reponses = meme question : on en tire une autre.
                 cle = (q["texte"], tuple(sorted(q["options"])))
                 if cle not in textes:
@@ -254,8 +251,6 @@ def main() -> None:
     if not a.evaluation or not a.resultats:
         p.error("--evaluation et --resultats sont demandés (ou --rendre)")
     ev = json.loads(Path(a.evaluation).read_text(encoding="utf-8"))
-    if not sait_fabriquer(ev):
-        sys.exit(f"Le contrôle suivant ne sait pas encore être fabriqué pour « {ev.get('titre', ev.get('id'))} » : seulement pour les fractions.")
     bilan = json.loads(Path(a.resultats).read_text(encoding="utf-8"))
     nouveau, pourquoi = composer(ev, bilan, a.questions, a.graine)
     sortie = Path(a.sortie)

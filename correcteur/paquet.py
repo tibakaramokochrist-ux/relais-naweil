@@ -236,13 +236,14 @@ def main() -> None:
     p.add_argument("--evaluation", required=True)
     p.add_argument("--resultats", required=True)
     p.add_argument("--classe", default="")
-    p.add_argument("--ressources", default=str(RACINE / "ressources" / "fractions.json"))
+    p.add_argument("--ressources", help="rattrapages du sujet ; par défaut, trouvés d'après le sujet (banque.ressources_pour)")
     p.add_argument("--date", default=None, help="aaaa-mm-jj, aujourd'hui par defaut")
     p.add_argument("--langue", default="dioula", help="langue de l'élève (ressources/langues/<langue>.json), « aucune » pour le français seul")
     a = p.parse_args()
     langue = charger_langue("" if a.langue == "aucune" else a.langue)
     ev = json.loads(Path(a.evaluation).read_text(encoding="utf-8"))
-    ress = json.loads(Path(a.ressources).read_text(encoding="utf-8"))
+    import banque as B
+    ress = json.loads(Path(a.ressources or B.ressources_pour(ev)).read_text(encoding="utf-8"))
     bilan = json.loads(Path(a.resultats).read_text(encoding="utf-8"))
     jour = dt.date.fromisoformat(a.date) if a.date else dt.date.today()
     dossier = Path(a.resultats).parent / "paquets"
