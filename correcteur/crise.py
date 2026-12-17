@@ -247,12 +247,12 @@ def s7_budget(tmp: Path) -> dict:
                            "rien. LIMITE : la distribution du logiciel et du papier (photocopies) a un cout, non chiffre ici."}
 
 
-SCENARIOS = [("Internet coupe et IA du fournisseur en panne", s1_hors_ligne),
+SCENARIOS = [("Internet coupé et IA du fournisseur en panne", s1_hors_ligne),
              ("Coupure de courant pendant la correction", s2_coupure_courant),
              ("Synchronisation interrompue", s3_synchro_interrompue),
-             ("Biais : crayon pale contre stylo fonce", s4_biais),
-             ("Classe de 80 eleves", s5_classe_de_80),
-             ("10 PC pour 300 eleves", s6_dix_pc),
+             ("Biais : crayon pâle contre stylo foncé", s4_biais),
+             ("Classe de 80 élèves", s5_classe_de_80),
+             ("10 PC pour 300 élèves", s6_dix_pc),
              ("1 million d'utilisateurs, budget -80 %", s7_budget)]
 
 
