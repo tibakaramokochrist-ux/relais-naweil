@@ -1,0 +1,62 @@
+{
+  "reference (eleves conformes, P_cible 0,6, P_indirect 0,15)": {
+    "note_avant": 13.9,
+    "classique collective": {
+      "lacunes_corrigees": 0.263,
+      "note_moyenne": 15.12
+    },
+    "classique individuelle": {
+      "lacunes_corrigees": 0.475,
+      "note_moyenne": 15.79
+    },
+    "relais": {
+      "lacunes_corrigees": 0.55,
+      "note_moyenne": 16.32
+    }
+  },
+  "eleves differents du modele (80 % / 40 %)": {
+    "note_avant": 13.56,
+    "classique collective": {
+      "lacunes_corrigees": 0.233,
+      "note_moyenne": 14.24
+    },
+    "classique individuelle": {
+      "lacunes_corrigees": 0.367,
+      "note_moyenne": 14.54
+    },
+    "relais": {
+      "lacunes_corrigees": 0.405,
+      "note_moyenne": 14.82
+    }
+  },
+  "rattrapage indirect efficace (P_indirect 0,4)": {
+    "note_avant": 13.9,
+    "classique collective": {
+      "lacunes_corrigees": 0.453,
+      "note_moyenne": 16.26
+    },
+    "classique individuelle": {
+      "lacunes_corrigees": 0.594,
+      "note_moyenne": 16.58
+    },
+    "relais": {
+      "lacunes_corrigees": 0.614,
+      "note_moyenne": 16.73
+    }
+  },
+  "rattrapage moins efficace (P_cible 0,4)": {
+    "note_avant": 13.91,
+    "classique collective": {
+      "lacunes_corrigees": 0.222,
+      "note_moyenne": 14.95
+    },
+    "classique individuelle": {
+      "lacunes_corrigees": 0.349,
+      "note_moyenne": 15.47
+    },
+    "relais": {
+      "lacunes_corrigees": 0.399,
+      "note_moyenne": 15.78
+    }
+  }
+}
