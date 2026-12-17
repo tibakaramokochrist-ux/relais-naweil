@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Relais — Dossier technique synthétique</title>
+<style>
+@font-face { font-family: "Atkinson"; src: url("../../design/polices/AtkinsonHyperlegible-Regular.ttf"); }
+@font-face { font-family: "Atkinson"; src: url("../../design/polices/AtkinsonHyperlegible-Bold.ttf"); font-weight: bold; }
+@page { size: A4; margin: 16mm 16mm 18mm 16mm; }
+:root { --encre: #1B1E2B; --doux: #5B5E6E; --bord: #E4DBCD; --indigo: #2E3A8C; --indigo-clair: #E4E7F7; --terre: #A23F21; --terre-clair: #F8E2D8; --ok: #1D7347; --ok-clair: #DCF0E3; --moyen: #865600; --moyen-clair: #FAEED3; --alerte: #B3261E; --alerte-clair: #FBE2DF; --sable: #F7F1E8; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", sans-serif; color: var(--encre); font-size: 10.3pt; line-height: 1.42; margin: 0; }
+h1, h2, h3, .phrase { font-family: "Atkinson", "Segoe UI", sans-serif; }
+h1 { font-size: 30pt; margin: 0 0 4mm; color: var(--indigo); line-height: 1.1; }
+h2 { font-size: 15pt; color: var(--indigo); margin: 0 0 3mm; padding-bottom: 1.5mm; border-bottom: 2px solid var(--terre); break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 4mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.2mm; }
+ul { margin: 0 0 2.5mm; padding-left: 5mm; }
+li { margin-bottom: 0.8mm; }
+section { break-before: page; }
+section.suite { break-before: auto; margin-top: 7mm; }
+table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 3.5mm; font-size: 9.2pt; break-inside: auto; }
+th { background: var(--indigo); color: #fff; text-align: left; padding: 1.6mm 2mm; font-weight: bold; }
+td { padding: 1.5mm 2mm; border-bottom: 1px solid var(--bord); vertical-align: top; }
+tr { break-inside: avoid; }
+tr:nth-child(even) td { background: #FBF8F3; }
+.num { text-align: right; white-space: nowrap; }
+.etiq { display: inline-block; border-radius: 3mm; padding: 0.2mm 2mm; font-size: 8.3pt; font-weight: bold; white-space: nowrap; }
+.fait { background: var(--ok-clair); color: var(--ok); }
+.partiel { background: var(--moyen-clair); color: var(--moyen); }
+.non { background: var(--alerte-clair); color: var(--alerte); }
+.synth { background: var(--terre-clair); color: var(--terre); }
+.encadre { border-left: 4px solid var(--terre); background: var(--sable); padding: 2.5mm 4mm; margin: 2mm 0 4mm; border-radius: 0 2mm 2mm 0; }
+.encadre.bleu { border-color: var(--indigo); background: var(--indigo-clair); }
+.petit { font-size: 8.6pt; color: var(--doux); }
+.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+code { font-family: Consolas, monospace; font-size: 8.6pt; background: #F1ECE4; padding: 0 1mm; border-radius: 1mm; }
+.couverture { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.couverture .titre { margin-top: 30mm; }
+.couverture .sous { font-size: 15pt; color: var(--doux); margin-bottom: 10mm; }
+.couverture .phrase { font-size: 17pt; font-weight: bold; color: var(--terre); }
+.sommaire { columns: 2; column-gap: 10mm; font-size: 10.5pt; }
+.sommaire div { margin-bottom: 1.5mm; }
+.chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 3mm 0 4mm; }
+.chiffres div { background: var(--indigo-clair); border-radius: 2mm; padding: 2.5mm 3mm; }
+.chiffres b { display: block; font-size: 16pt; color: var(--indigo); line-height: 1.1; }
+.chiffres span { font-size: 8.4pt; color: var(--doux); }
+svg text { font-family: "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+
+<!-- ======================= COUVERTURE ======================= -->
+<div class="couverture">
+  <div class="haut" style="display:flex; align-items:center; gap:5mm"><img src="../../design/sorties/logo-tuile.png" alt="" style="width:22mm"><span style="font-family:'Atkinson'; font-weight:bold; font-size:34pt; color:#1B1E2B">relais<span style="color:#EC7A4E">.</span></span></div>
+  <div class="titre">
+    <h1>Dossier technique synthétique</h1>
+    <div class="sous">Spécifications · architecture · modèles d'IA · données · souveraineté · biais · résultats · économie</div>
+    <div class="phrase">Chaque erreur a une cause. Relais la retrouve.</div>
+    <p style="margin-top:6mm; font-size:11.5pt">Corriger une classe de 80 copies en quelques minutes, comprendre <b>pourquoi</b> chaque élève se trompe, lui remettre un rattrapage ciblé, sans Internet, sans abonnement, sur le matériel de l'école.</p>
+  </div>
+  <div>
+    <div class="encadre">
+      <b>Règle d'honnêteté.</b> Tous les résultats chiffrés de ce dossier viennent de <b>données synthétiques</b> (fabriquées par nos programmes) ou de <b>simulations</b>. Aucun n'est un essai sur le terrain. Chaque tableau le précise. Les fonctions non faites sont signalées comme telles.
+    </div>
+    <p><b>NAWEIL Hackathon</b>, décembre 2026 — soutenance du 19/12/2026<br>
+    Équipe Relais-Dabord, étudiants MIAGE, Université Félix Houphouët-Boigny (Abidjan)<br>
+    <span class="petit">Version du 17/12/2026. Code source : dépôt Git privé du projet. Journal détaillé : <code>docs/SUIVI.md</code> ; essais : <code>docs/RAPPORT-ESSAIS.md</code>.</span></p>
+    <div class="sommaire">
+      <div>1. Le problème et les spécifications</div>
+      <div>2. Architecture</div>
+      <div>3. Modèles d'IA</div>
+      <div>4. Données</div>
+      <div>5. Souveraineté et gouvernance</div>
+      <div>6. Analyse des biais</div>
+      <div>7. Résultats expérimentaux</div>
+      <div>8. Faisabilité économique</div>
+      <div>9. Les 7 scénarios de référence</div>
+      <div>10. Limites, perspectives, outils déclarés</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= 1. PROBLÈME ======================= -->
+<section>
+<h2>1. Le problème et les spécifications</h2>
+<p>Au collège, en Côte d'Ivoire comme dans une grande partie de l'Afrique de l'Ouest, un professeur a souvent <b>80 élèves par classe</b> et plusieurs classes. Corriger un contrôle lui prend des soirées entières. Quand les notes arrivent, on sait <b>qui</b> a raté, mais pas <b>pourquoi</b>. Un élève de 6e qui rate l'addition de fractions n'a souvent pas compris une notion plus ancienne, vue au CM2 (les fractions égales). Sans ce diagnostic, le rattrapage tombe à côté, et l'élève décroche.</p>
+<p><b>Relais</b> répond à ce problème en quatre gestes : <b>lire</b> les copies à la caméra, <b>comprendre</b> la vraie cause de chaque erreur avec un graphe des notions, <b>rendre</b> à chaque élève son rattrapage (fichier, réseau local, code QR, Bluetooth ou papier), <b>relancer</b> avec un programme de la semaine, des devoirs ciblés et un contrôle suivant fabriqué sur les lacunes de la classe. Le professeur relit, modifie ou annule tout ce que l'IA propose.</p>
+
+<h3>Utilisateurs</h3>
+<table>
+<tr><th style="width:22%">Profil</th><th>Ce qu'il fait</th><th style="width:26%">Où</th></tr>
+<tr><td><b>Professeur</b></td><td>Corrige à la caméra, voit les notes, les vraies causes, les notions et les idées fausses de la classe ; change la cause d'un élève ; relit et modifie devoirs, interrogation et contrôle suivant ; envoie les paquets avec accusé de réception.</td><td>Page « Classe » de Dabord-Relais (PC Windows), protégée par un code</td></tr>
+<tr><td><b>Élève</b></td><td>Reçoit son résultat, voit ce que l'IA propose, ce que son professeur propose et « le plus important maintenant » ; suit son programme ; ses distractions (réseaux, jeux) restent bloquées tant que le rattrapage du jour n'est pas fait.</td><td>Dabord (PC), fiche papier, ou téléphone (application mobile en cours)</td></tr>
+<tr><td><b>Administrateur</b></td><td>Lance la console de crise : rejoue les pannes du cahier des charges sur la classe de démonstration.</td><td>Page « Crise », protégée par un code</td></tr>
+</table>
+
+<h3>Exigences du cahier des charges et état</h3>
+<table>
+<tr><th style="width:30%">Exigence</th><th>Réponse de Relais</th><th style="width:13%">État</th></tr>
+<tr><td>03 — Lacunes et prérequis, profil mis à jour</td><td>Graphe de prérequis (CE2 → 6e, et 2de → Terminale) ; diagnostic bayésien par élève avec degré de certitude ; profil mis à jour à chaque contrôle importé.</td><td><span class="etiq fait">fait</span></td></tr>
+<tr><td>03 — Parcours individualisés, remédiation</td><td>Paquet par élève : rattrapage sur la vraie cause puis révisions espacées, placées dans son programme ; devoir d'entraînement personnel ; contrôle suivant sur les lacunes de la classe.</td><td><span class="etiq fait">fait</span></td></tr>
+<tr><td>03 — Décrochage, incertitude</td><td>Flamme des jours de travail (avec jour de grâce), alerte « On reprend doucement ? » quand 2 signaux sur 3 sont présents ; certitude affichée, « piste à vérifier » sous 50 %.</td><td><span class="etiq partiel">élève seulement</span></td></tr>
+<tr><td>04 — Ressources adaptées, vérifiées</td><td>Exercices fabriqués par règles, réponses calculées puis revérifiées par un 2ᵉ programme (0 faute sur 20 000 questions) ; format des devoirs de lycée ivoiriens ; contextes locaux (pagne, attiéké, gbaka, coopérative de Bouaké).</td><td><span class="etiq partiel">corpus non relu</span></td></tr>
+<tr><td>04 — Enseignant qui modifie ou invalide</td><td>Changer ou annuler la cause d'un élève (la proposition de l'IA reste notée) ; éditeur des devoirs, de l'interrogation et du contrôle suivant ; retour à la proposition de l'IA.</td><td><span class="etiq fait">fait</span></td></tr>
+<tr><td>05 — Langue africaine</td><td>Phrase du blocage en dioula sur la fiche papier et dans Dabord, avec la mention « brouillon, pas encore relu » ; voix enregistrée par une personne jointe au paquet quand elle existe.</td><td><span class="etiq partiel">à faire relire</span></td></tr>
+<tr><td>05 — Équipement, handicap, biais</td><td>Fiche papier pour l'élève sans appareil ; police très lisible, contrastes vérifiés ; biais crayon pâle trouvé et corrigé.</td><td><span class="etiq partiel">partiel</span></td></tr>
+<tr><td>06 — Hors connexion, conflits</td><td>Tout tourne sans Internet ; journal de reprise ; import sans doublon ; paquets coupés refusés. Conflits entre plusieurs personnes : non traités.</td><td><span class="etiq partiel">partiel</span></td></tr>
+<tr><td>07 — Souveraineté, explicabilité</td><td>Aucun fournisseur d'IA, formats JSON ouverts, modèle de vision remplaçable ; un « Pourquoi » derrière chaque conseil.</td><td><span class="etiq fait">fait</span></td></tr>
+<tr><td>08 — Démarche scientifique, coûts</td><td>Hypothèse H1/H0, comparaison simulée avec la méthode classique ; coût par élève ; simulation à 1 000, 100 000, 1 000 000.</td><td><span class="etiq synth">simulé</span></td></tr>
+</table>
+</section>
+
+<!-- ======================= 2. ARCHITECTURE ======================= -->
+<section>
+<h2>2. Architecture</h2>
+<p>Trois modules indépendants, qui ne se parlent que par des <b>fichiers JSON ouverts</b>. Chacun marche seul, sans serveur.</p>
+
+<svg viewBox="0 0 760 430" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma d'architecture de Relais">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B5E6E"/></marker>
+  </defs>
+  <!-- PC du professeur -->
+  <rect x="8" y="8" width="470" height="300" rx="14" fill="#E4E7F7" stroke="#2E3A8C" stroke-width="1.5"/>
+  <text x="22" y="30" font-size="13" font-weight="bold" fill="#2E3A8C">PC du professeur : correcteur (Python) et page « Classe »</text>
+  <g font-size="11">
+    <rect x="22" y="44" width="100" height="52" rx="8" fill="#fff" stroke="#2E3A8C"/><text x="72" y="64" text-anchor="middle" font-weight="bold">Caméra</text><text x="72" y="80" text-anchor="middle">webcam ou</text><text x="72" y="92" text-anchor="middle">téléphone</text>
+    <rect x="142" y="44" width="150" height="52" rx="8" fill="#fff" stroke="#2E3A8C"/><text x="217" y="64" text-anchor="middle" font-weight="bold">Lecture des feuilles</text><text x="217" y="80" text-anchor="middle">OpenCV, repères ArUco</text><text x="217" y="92" text-anchor="middle">scanner.py, lecture.py</text>
+    <rect x="312" y="44" width="152" height="52" rx="8" fill="#fff" stroke="#2E3A8C"/><text x="388" y="64" text-anchor="middle" font-weight="bold">Diagnostic</text><text x="388" y="80" text-anchor="middle">bayésien sur le graphe</text><text x="388" y="92" text-anchor="middle">diagnostic.py</text>
+    <rect x="142" y="118" width="150" height="52" rx="8" fill="#FBF8F3" stroke="#A23F21" stroke-dasharray="4 3"/><text x="217" y="138" text-anchor="middle" font-weight="bold">Lecteur IA (option)</text><text x="217" y="154" text-anchor="middle">llama.cpp + Gemma 4 E2B</text><text x="217" y="166" text-anchor="middle">copies écrites, local</text>
+    <rect x="312" y="118" width="152" height="52" rx="8" fill="#fff" stroke="#2E3A8C"/><text x="388" y="138" text-anchor="middle" font-weight="bold">Avis du professeur</text><text x="388" y="154" text-anchor="middle">change / annule la cause</text><text x="388" y="166" text-anchor="middle">avis.py, éditeur</text>
+    <rect x="22" y="192" width="140" height="100" rx="8" fill="#fff" stroke="#2E3A8C"/><text x="92" y="212" text-anchor="middle" font-weight="bold">Fabrication</text><text x="92" y="230" text-anchor="middle">paquets élèves</text><text x="92" y="246" text-anchor="middle">fiches papier (dioula)</text><text x="92" y="262" text-anchor="middle">devoirs, interrogation</text><text x="92" y="278" text-anchor="middle">contrôle suivant</text>
+    <rect x="182" y="192" width="134" height="100" rx="8" fill="#fff" stroke="#2E3A8C"/><text x="249" y="212" text-anchor="middle" font-weight="bold">Ressources</text><text x="249" y="230" text-anchor="middle">graphe des notions</text><text x="249" y="246" text-anchor="middle">rattrapages</text><text x="249" y="262" text-anchor="middle">langues, voix</text><text x="249" y="278" text-anchor="middle">economie.json</text>
+    <rect x="336" y="192" width="128" height="100" rx="8" fill="#fff" stroke="#2E3A8C"/><text x="400" y="212" text-anchor="middle" font-weight="bold">Envoi</text><text x="400" y="230" text-anchor="middle">réseau local :8642</text><text x="400" y="246" text-anchor="middle">QR de l'élève :8643</text><text x="400" y="262" text-anchor="middle">Bluetooth, WhatsApp</text><text x="400" y="278" text-anchor="middle">accusés de réception</text>
+  </g>
+  <line x1="122" y1="70" x2="140" y2="70" stroke="#5B5E6E" stroke-width="1.5" marker-end="url(#f)"/>
+  <line x1="292" y1="70" x2="310" y2="70" stroke="#5B5E6E" stroke-width="1.5" marker-end="url(#f)"/>
+  <line x1="217" y1="118" x2="217" y2="98" stroke="#A23F21" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#f)"/>
+  <line x1="388" y1="96" x2="388" y2="116" stroke="#5B5E6E" stroke-width="1.5" marker-end="url(#f)"/>
+  <path d="M388,170 L388,182 L92,182 L92,190" fill="none" stroke="#5B5E6E" stroke-width="1.5" marker-end="url(#f)"/>
+  <line x1="182" y1="242" x2="164" y2="242" stroke="#5B5E6E" stroke-width="1.5" marker-end="url(#f)"/>
+  <path d="M92,292 L92,300 L400,300 L400,294" fill="none" stroke="#5B5E6E" stroke-width="1.5" marker-end="url(#f)"/>
+
+  <!-- Élève -->
+  <rect x="500" y="8" width="252" height="300" rx="14" fill="#DCF0E3" stroke="#1D7347" stroke-width="1.5"/>
+  <text x="514" y="30" font-size="13" font-weight="bold" fill="#1D7347">Élève</text>
+  <g font-size="11">
+    <rect x="514" y="44" width="224" height="104" rx="8" fill="#fff" stroke="#1D7347"/>
+    <text x="626" y="64" text-anchor="middle" font-weight="bold">Dabord (C# 5, WPF, PC Windows)</text>
+    <text x="626" y="82" text-anchor="middle">importe le paquet (sans doublon)</text>
+    <text x="626" y="98" text-anchor="middle">IA propose / professeur propose</text>
+    <text x="626" y="114" text-anchor="middle">programme de la semaine, coach</text>
+    <text x="626" y="130" text-anchor="middle">distractions bloquées jusqu'au rattrapage</text>
+    <rect x="514" y="160" width="224" height="58" rx="8" fill="#fff" stroke="#1D7347" stroke-dasharray="4 3"/>
+    <text x="626" y="180" text-anchor="middle" font-weight="bold">Application mobile (Expo)</text>
+    <text x="626" y="196" text-anchor="middle">Android et iPhone, hors connexion</text>
+    <text x="626" y="210" text-anchor="middle">en cours, branche séparée</text>
+    <rect x="514" y="230" width="224" height="62" rx="8" fill="#fff" stroke="#1D7347"/>
+    <text x="626" y="250" text-anchor="middle" font-weight="bold">Fiche papier</text>
+    <text x="626" y="266" text-anchor="middle">2 élèves par page A4, sans appareil</text>
+    <text x="626" y="282" text-anchor="middle">cause + plan + phrase en dioula</text>
+  </g>
+  <path d="M464,230 L490,230 L490,96 L512,96" fill="none" stroke="#1D7347" stroke-width="1.8" marker-end="url(#f)"/>
+  <path d="M490,190 L512,190" fill="none" stroke="#1D7347" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#f)"/>
+  <path d="M164,262 L170,262 L170,322 L626,322 L626,294" fill="none" stroke="#1D7347" stroke-width="1.8" marker-end="url(#f)"/>
+  <text x="300" y="317" font-size="10.5" fill="#1D7347">fiches imprimées et distribuées en classe</text>
+
+  <!-- Formats -->
+  <rect x="8" y="338" width="744" height="84" rx="12" fill="#F7F1E8" stroke="#E4DBCD"/>
+  <text x="22" y="358" font-size="12" font-weight="bold" fill="#A23F21">Formats ouverts échangés (JSON, PDF) — aucune base de données, aucun serveur</text>
+  <g font-size="10.5" fill="#1B1E2B">
+    <text x="22" y="378">evaluations/*.json : sujet, notions, prérequis, idées fausses</text>
+    <text x="22" y="394">resultats.json : réponses lues, notes, réponses à vérifier</text>
+    <text x="22" y="410">avis-professeur.json : choix du professeur et proposition de l'IA</text>
+    <text x="392" y="378">*.relais.json (relais-paquet/1) : note, cause, plan, conseils</text>
+    <text x="392" y="394">devoir-NNN.json, controle-suivant.json : « ia » ou « professeur »</text>
+    <text x="392" y="410">envois.json : reçu / ouvert, par élève et par heure</text>
+  </g>
+</svg>
+
+<h3>Composants</h3>
+<table>
+<tr><th style="width:17%">Module</th><th style="width:20%">Technologie</th><th>Rôle</th><th style="width:22%">Stockage</th></tr>
+<tr><td><b>Correcteur</b><br><code>correcteur/</code></td><td>Python 3, OpenCV, NumPy, Pillow</td><td>Feuille-réponse, lecture vidéo, diagnostic, paquets, fiches papier, devoirs, contrôle suivant, avis du professeur, coûts, console de crise, lecture du code QR de l'élève.</td><td>Fichiers JSON et PDF dans le dossier de la classe</td></tr>
+<tr><td><b>Dabord-Relais</b><br><code>dabord/</code></td><td>C# 5, WPF, .NET Framework 4 (livré avec Windows), aucune bibliothèque externe</td><td>Une seule application à trois profils : élève (journée, programme, progrès, blocage des distractions), professeur (page Classe, éditeur, envoi), administrateur (crise).</td><td>Données de l'élève en JSON local, écritures sûres (fichier temporaire puis remplacement)</td></tr>
+<tr><td><b>Relais mobile</b><br><code>mobile/</code></td><td>Expo 58, React Native</td><td>La même chaîne sur téléphone, hors connexion. Lecture des copies par le téléphone en cours.</td><td>AsyncStorage (sur l'appareil)</td></tr>
+<tr><td><b>Lecteur IA</b> (option)</td><td>llama.cpp, modèles à poids ouverts (GGUF)</td><td>Lire n'importe quel sujet et des copies écrites à la main, sur le PC, sans Internet.</td><td>Modèles hors du dépôt (plusieurs Go)</td></tr>
+</table>
+
+<h3>Continuité pédagogique et compromis</h3>
+<ul>
+<li><b>Hors connexion d'abord.</b> Toutes les fonctions essentielles marchent sans Internet. Internet ne sert qu'une fois, pour installer les bibliothèques Python (environ 100 Mo).</li>
+<li><b>Reprise après panne.</b> Chaque copie validée est écrite tout de suite dans un journal ; après une coupure de courant, la correction reprend là où elle s'est arrêtée. Un paquet coupé pendant un transfert est refusé, l'ancien reste intact ; importer deux fois le même paquet n'ajoute rien.</li>
+<li><b>Transport sans infrastructure.</b> Clé USB, Bluetooth, WhatsApp quand le réseau revient, <b>réseau local</b> de la classe (Wi-Fi de l'école ou partage de connexion du téléphone du professeur, sans forfait), code QR de l'élève scanné par la webcam, ou papier.</li>
+<li><b>Compromis assumés.</b> La feuille à cases (QCM) est lue en moins d'une seconde et sans erreur dans nos essais ; la copie écrite librement demande l'IA locale (40 s par copie au mieux) et reste moins sûre. Nous avons choisi la feuille à cases pour le cœur du système, l'IA locale comme extension. Dabord reste en C# 5 sans dépendance pour tourner sur de vieux PC Windows.</li>
+</ul>
+</section>
+
+<!-- ======================= 3. MODÈLES D'IA ======================= -->
+<section>
+<h2>3. Modèles d'IA</h2>
+<p>Relais combine quatre « intelligences ». Aucune n'appelle un service en ligne, et aucune ne produit seule un contenu pédagogique non vérifié.</p>
+
+<h3>3.1 Lecture des feuilles : vision par ordinateur classique</h3>
+<p>Quatre repères ArUco aux coins de la feuille donnent sa position même penchée ; chaque rond est comparé à <b>l'encre de l'élève</b> (et non à un seuil fixe), ce qui a corrigé le biais du crayon pâle. Le correcteur travaille sur la vidéo : il garde les images nettes parmi celles où la feuille passe. Quand une réponse est douteuse, elle est <b>signalée au professeur</b> au lieu d'être devinée.</p>
+
+<h3>3.2 Diagnostic : raisonnement bayésien sur un graphe de prérequis</h3>
+<p>Les notions sont reliées par un graphe (par exemple : partager en parts égales (CE2) → lire une fraction (CM1) → fractions égales (CM2) → additionner avec des dénominateurs différents (6e)). Si une notion manque, toutes celles qui en dépendent deviennent fragiles. Le diagnostic compare des hypothèses :</p>
+<div class="deux">
+<div>
+<ul>
+<li><b>H0</b> : pas de lacune (probabilité a priori 30 %) ;</li>
+<li><b>Hk</b> : la lacune d'origine est la notion k, et tout ce qui en dépend est fragile.</li>
+</ul>
+</div>
+<div>
+<ul>
+<li>notion solide : réponse juste 90 % du temps ;</li>
+<li>notion fragile : réponse juste 25 % du temps (il devine parmi 4) ;</li>
+<li>question vide : compte un peu moins qu'une erreur (poids 0,6).</li>
+</ul>
+</div>
+</div>
+<p>L'hypothèse la plus probable donne la <b>vraie cause</b>, et sa probabilité donne le <b>degré de certitude</b>. Sous 50 %, la cause est présentée comme « piste à vérifier ». Les pièges des questions sont reliés à des <b>idées fausses nommées</b> (« inverse le numérateur et le dénominateur »), ce qui explique l'erreur à l'élève et au professeur. <b>Limite :</b> le modèle suppose une seule lacune d'origine ; avec deux lacunes, il trouve la plus importante (71 % de causes justes dans ce cas, essai 3). Le même modèle sert en Terminale (dérivation et exponentielle, notions de la 2de à la Tle).</p>
+
+<h3>3.3 Génération d'exercices : règles et calcul, puis vérification indépendante</h3>
+<p>Les questions du contrôle suivant, les devoirs d'entraînement et l'interrogation sont fabriqués par des <b>générateurs à règles</b>, pas par un modèle de langue. Chaque bonne réponse est calculée, puis <b>recalculée par un second programme</b> à partir du texte de la question : 0 faute sur 20 000 questions (essai 4), 0 faute sur 12 000 affirmations et 12 000 flèches (essai 6). Il n'y a donc pas d'« hallucination » possible dans les réponses. Pour un sujet que les générateurs ne connaissent pas encore (la Terminale), l'application <b>refuse</b> de fabriquer au lieu de produire des questions fausses.</p>
+
+<h3>3.4 Lecteur universel (extension) : modèles de vision à poids ouverts</h3>
+<p>Pour lire n'importe quel sujet imprimé et des copies écrites à la main, trois modèles gratuits ont été essayés sur un PC d'école (i5, 8 Go, sans carte graphique), via llama.cpp, sans Internet : <b>Gemma 4 E2B</b> (Apache 2.0, 142/144 réponses bien lues, 40 s par copie), Qwen3-VL 2B (139/144), GLM-OCR (144/144, recopie seulement). Le modèle est un simple fichier : on peut le <b>remplacer</b> sans changer le reste.</p>
+
+<h3>3.5 Supervision humaine</h3>
+<div class="encadre bleu">Les décisions importantes restent au professeur. Il <b>change ou annule</b> la cause trouvée par l'IA (la proposition de l'IA reste notée à côté, pour la traçabilité) ; il <b>relit et modifie</b> chaque devoir, l'interrogation et le contrôle suivant avant d'imprimer ou d'envoyer, ou revient à la proposition de l'IA. Côté élève, la page Progrès montre côte à côte « L'IA propose », « Ton professeur propose » et « Le plus important maintenant » : le choix du professeur passe devant.</div>
+</section>
+
+<!-- ======================= 4. DONNÉES / 5. SOUVERAINETÉ ======================= -->
+<section>
+<h2>4. Données</h2>
+<table>
+<tr><th style="width:24%">Données</th><th>Provenance et qualité</th><th style="width:22%">Limites</th></tr>
+<tr><td>Classes de démonstration (6e B : 12 élèves ; Tle D : 40 élèves)</td><td><span class="etiq synth">synthétiques</span> Élèves inventés par programme, annoncés comme tels dans l'application (« Démonstration : élèves inventés »).</td><td>Les élèves inventés suivent les hypothèses du diagnostic.</td></tr>
+<tr><td>Images de feuilles et de copies d'essai</td><td><span class="etiq synth">synthétiques</span> Feuilles remplies par programme et abîmées (flou, ombre, perspective, JPEG) ; copies écrites avec des polices manuscrites libres.</td><td>Une vraie écriture d'élève est moins régulière.</td></tr>
+<tr><td>Graphe des notions, idées fausses</td><td>Écrit par l'équipe d'après les programmes du CE2 à la 6e (et de la 2de à la Tle).</td><td>Pas encore validé par un inspecteur ou un enseignant.</td></tr>
+<tr><td>Explications et exercices de rattrapage</td><td>Rédigés par l'équipe, en contexte ivoirien.</td><td>Brouillon, pas encore relu par un enseignant.</td></tr>
+<tr><td>Phrases en dioula</td><td>Brouillon écrit par une IA, affiché avec la mention « pas encore relu ».</td><td>À faire relire et enregistrer par un locuteur.</td></tr>
+<tr><td>Hypothèses économiques</td><td><code>ressources/economie.json</code> : chaque valeur dit si elle est <b>mesurée</b> ou <b>supposée</b>.</td><td>Prix locaux à confirmer.</td></tr>
+</table>
+<p><b>Aucune donnée personnelle réelle de mineur</b> n'a été utilisée. Les élèves sont désignés par un <b>numéro</b>, pas par leur nom ; les résultats d'une vraie classe restent sur le PC du professeur et sont exclus du dépôt Git.</p>
+
+<section class="suite">
+<h2>5. Souveraineté et gouvernance</h2>
+<ul>
+<li><b>Hébergement : local.</b> Tout le calcul se fait sur le PC de l'école ou sur l'appareil de l'élève. Il n'y a ni serveur, ni compte, ni abonnement : la continuité de service ne dépend d'aucun fournisseur.</li>
+<li><b>Portabilité.</b> Formats ouverts (JSON, PDF) lisibles sans Relais ; un dossier de classe se copie sur une clé USB pour changer de PC (migration).</li>
+<li><b>Substitution.</b> Aucun fournisseur d'IA en ligne. Le lecteur universel utilise un modèle à poids ouverts au format GGUF, remplaçable par un autre ; le cœur (lecture des cases, diagnostic, exercices) n'utilise pas de modèle de langue du tout.</li>
+<li><b>Explicabilité et contestation.</b> Chaque conseil porte son « Pourquoi » (questions ratées, certitude) ; le professeur conteste et corrige la cause. <b>Pas encore fait :</b> un bouton « contester » pour l'élève lui-même.</li>
+</ul>
+<table>
+<tr><th style="width:25%">Dépendance</th><th style="width:16%">Licence</th><th style="width:12%">Coût</th><th>Solution de rechange</th></tr>
+<tr><td>Windows + .NET Framework 4 (Dabord)</td><td>propriétaire</td><td>déjà sur les PC</td><td>Application mobile (Android) ; fiche papier</td></tr>
+<tr><td>Python 3, OpenCV, NumPy, Pillow</td><td>libres (PSF, Apache 2.0, BSD)</td><td>0 F</td><td>—</td></tr>
+<tr><td>llama.cpp + Gemma 4 E2B (option)</td><td>MIT, Apache 2.0</td><td>0 F</td><td>Qwen3-VL 2B, GLM-OCR, ou feuille à cases sans IA</td></tr>
+<tr><td>Expo, React Native (mobile)</td><td>MIT</td><td>0 F</td><td>—</td></tr>
+<tr><td>WhatsApp, Bluetooth (envoi)</td><td>propriétaires / standard</td><td>0 F</td><td>Réseau local, clé USB, papier</td></tr>
+</table>
+</section>
+</section>
+
+<!-- ======================= 6. BIAIS ======================= -->
+<section>
+<h2>6. Analyse des biais</h2>
+<table>
+<tr><th style="width:24%">Biais cherché</th><th>Ce qu'on a mesuré</th><th style="width:26%">Correction</th></tr>
+<tr><td><b>Crayon pâle contre stylo foncé</b> (élèves qui n'ont qu'un crayon usé)</td><td><span class="etiq synth">synthétique</span> Au premier passage de la console de crise : <b>17 réponses fausses non signalées sur 500</b> au crayon pâle, 0 au stylo foncé. Un groupe d'élèves était donc sous-évalué sans que personne ne le voie.</td><td>Chaque rond est comparé à l'encre de l'élève. Ensuite : 620/620 justes au crayon pâle, 0 erreur.</td></tr>
+<tr><td><b>Élèves qui ne répondent pas comme le modèle</b></td><td><span class="etiq synth">synthétique</span> Cause juste : 74 % pour les élèves conformes, <b>45 %</b> pour les élèves différents ; fausses alertes 14 % puis 34 %.</td><td>Certitude affichée, « piste à vérifier », dernier mot au professeur. Réglage sur de vraies classes à faire.</td></tr>
+<tr><td><b>Niveau scolaire</b></td><td><span class="etiq synth">synthétique</span> Même diagnostic en 6e (74 %) et en Terminale (17 élèves sur 28, 61 %).</td><td>Moins de questions par notion en Tle : à enrichir.</td></tr>
+<tr><td><b>Équipement</b></td><td>L'élève sans téléphone ni PC recevrait moins d'aide.</td><td>Fiche papier : même cause, même plan, 2 élèves par page. Un seul PC suffit pour 300 élèves.</td></tr>
+<tr><td><b>Langue</b></td><td>L'élève qui comprend mal le français lit mal l'explication.</td><td>Phrase en dioula et voix enregistrée par une personne (relecture à faire).</td></tr>
+<tr><td><b>Jamais de classement</b></td><td>Un classement de la classe humilierait les plus faibles dans une classe de 80.</td><td>Aucun classement n'est montré aux élèves.</td></tr>
+</table>
+<p><b>Pas encore fait :</b> comparer des profils d'élèves équivalents selon le sexe, la zone (rurale ou urbaine) ou la langue parlée à la maison. Cela demande de vraies données, avec les autorisations nécessaires.</p>
+</section>
+
+<!-- ======================= 7. RÉSULTATS ======================= -->
+<section>
+<h2>7. Résultats expérimentaux</h2>
+<div class="encadre"><b>Tous ces résultats viennent de données synthétiques ou de simulations</b> (programmes et graines fixés : chaque essai se relance et redonne les mêmes chiffres). Ils montrent que le système marche dans des conditions contrôlées ; <b>ils ne prouvent pas son efficacité réelle</b>. Le protocole de l'essai sur le terrain est écrit (section 10).</div>
+
+<div class="chiffres">
+<div><b>600/600</b><span>réponses justes, 30 feuilles en vidéo (0,11 s par feuille)</span></div>
+<div><b>74 % / 42 %</b><span>vraie cause retrouvée, avec / sans le graphe</span></div>
+<div><b>0 / 20 000</b><span>question fausse dans le contrôle suivant</span></div>
+<div><b>7 / 7</b><span>scénarios de crise qui tiennent</span></div>
+</div>
+
+<table>
+<tr><th style="width:30%">Essai</th><th>Résultat principal</th></tr>
+<tr><td>1. Images fixes (40 par situation)</td><td>Feuille seule trouvée 93 % du temps ; quand elle est trouvée, 740/740 justes. 1 erreur non signalée sur 3 540 réponses (3 feuilles dans le même cadre). Les échecs viennent du flou.</td></tr>
+<tr><td>2. Feuilles qui défilent (30 par situation)</td><td>30/30 validées dans les 4 situations, y compris un PC 2 fois plus lent ; 0 erreur ; validation la plus lente 0,60 s.</td></tr>
+<tr><td>3. Diagnostic (200 élèves par lacune)</td><td>Cause juste 74 % avec le graphe contre 42 % avec la méthode simple (1,7 fois plus) ; 45 % contre 29 % pour des élèves différents du modèle ; 71 % avec deux lacunes.</td></tr>
+<tr><td>4. Contrôle suivant</td><td>226 fautes sur 2 000 au premier passage (cas de la moitié), corrigées ; ensuite 0 sur 20 000.</td></tr>
+<tr><td>5. Lecteur IA local (28 images)</td><td>Gemma 4 E2B : 142/144 réponses bien lues, 100 % des questions du sujet retrouvées, 40 s par copie.</td></tr>
+<tr><td>6. Devoirs d'entraînement</td><td>38 fautes dans « relier » au premier passage (2/6 et 1/3), corrigées ; ensuite 0 sur 12 000 affirmations, 12 000 flèches, 300 interrogations. Exercice 4 : 500 problèmes, réponses du corrigé toutes justes.</td></tr>
+<tr><td>Application Dabord</td><td>1 245 189 vérifications automatiques, 0 échec (programme de la semaine, import des paquets, profils). Le code QR de l'élève est relu par OpenCV dans un essai à part.</td></tr>
+</table>
+
+<h3>Essai 7 — Hypothèse principale : Relais contre la méthode classique</h3>
+<p><b>H1</b> : à temps de rattrapage égal, cibler chaque élève sur la vraie cause de ses erreurs corrige plus de lacunes que la remédiation classique. <b>H0</b> : ce ciblage ne fait pas mieux que revoir les notions les plus ratées. <span class="etiq synth">simulation</span> 50 classes de 80 élèves virtuels, 2 séances de rattrapage par élève dans chaque méthode.</p>
+<table>
+<tr><th>Réglage</th><th class="num">Classique collective</th><th class="num">Classique individuelle</th><th class="num">Relais</th></tr>
+<tr><td>Référence</td><td class="num">26 %, 15,1/20</td><td class="num">48 %, 15,8/20</td><td class="num"><b>55 %, 16,3/20</b></td></tr>
+<tr><td>Élèves différents du modèle</td><td class="num">23 %, 14,2/20</td><td class="num">37 %, 14,5/20</td><td class="num"><b>41 %, 14,8/20</b></td></tr>
+<tr><td>Rattrapage indirect efficace</td><td class="num">45 %, 16,3/20</td><td class="num">59 %, 16,6/20</td><td class="num"><b>61 %, 16,7/20</b></td></tr>
+<tr><td>Rattrapage moins efficace</td><td class="num">22 %, 15,0/20</td><td class="num">35 %, 15,5/20</td><td class="num"><b>40 %, 15,8/20</b></td></tr>
+</table>
+<p class="petit">Part des lacunes corrigées et note au contrôle suivant (avant rattrapage : 13,9/20). Relais corrige 2,1 fois plus de lacunes que la révision collective dans le réglage de référence. Limite : le modèle de rattrapage est une hypothèse, et les élèves virtuels suivent les hypothèses du diagnostic.</p>
+</section>
+
+<!-- ======================= 8. ÉCONOMIE ======================= -->
+<section>
+<h2>8. Faisabilité économique</h2>
+<p>Calcul : <code>correcteur/economie.py</code>, hypothèses dans <code>ressources/economie.json</code>. Principales hypothèses : 80 élèves par classe, 4 classes par enseignant, 8 contrôles par an, 25 F la page photocopiée, 60 % d'élèves sans téléphone (fiche papier, 2 par page), webcam à 10 000 F sur 3 ans, PC de 30 W, 90 F le kWh, 2 minutes de correction à la main par copie.</p>
+
+<div class="chiffres">
+<div><b>270 F</b><span>par élève et par an (≈ 22,5 F par mois)</span></div>
+<div><b>0 F</b><span>de serveur, d'abonnement et d'IA en ligne</span></div>
+<div><b>83 h</b><span>de correction à la main évitées par enseignant et par an</span></div>
+<div><b>0,2 F</b><span>par élève et par an en mode économique</span></div>
+</div>
+
+<table>
+<tr><th>Élèves</th><th class="num">Enseignants</th><th class="num">Copies par an</th><th class="num">Pages par an</th><th class="num">Coût total par an</th><th class="num">Par élève</th><th class="num">Heures évitées / enseignant</th></tr>
+<tr><td>1 000</td><td class="num">4</td><td class="num">8 000</td><td class="num">10 400</td><td class="num">270 435 F</td><td class="num">270 F</td><td class="num">65 h</td></tr>
+<tr><td>100 000</td><td class="num">313</td><td class="num">800 000</td><td class="num">1 040 000</td><td class="num">27 043 467 F</td><td class="num">270 F</td><td class="num">83 h</td></tr>
+<tr><td>1 000 000</td><td class="num">3 125</td><td class="num">8 000 000</td><td class="num">10 400 000</td><td class="num">270 434 667 F</td><td class="num">270 F</td><td class="num">83 h</td></tr>
+</table>
+<p class="petit">Coût d'un élève par an : papier 260 F, webcam 10,4 F, électricité 0,02 F, logiciel et serveur 0 F. Le coût par élève ne monte pas avec le nombre d'élèves, parce qu'il n'y a pas de serveur central.</p>
+
+<h3>Les autres postes</h3>
+<table>
+<tr><th style="width:22%">Poste</th><th>Estimation</th></tr>
+<tr><td>Développement</td><td>Fait par l'équipe d'étudiants avec des outils d'IA, sans coût en argent pour l'école. Non chiffré en salaire.</td></tr>
+<tr><td>Hébergement</td><td>0 F : aucun serveur. Le calcul se fait sur les PC déjà présents.</td></tr>
+<tr><td>Exploitation de l'IA</td><td>0 F d'appel payant. Électricité du PC : 0,02 F par élève et par an pour la feuille à cases ; 0,2 F avec l'IA locale (40 s par copie).</td></tr>
+<tr><td>Énergie à 1 million d'élèves</td><td>8 millions de copies × 3 s = environ 6 700 heures de PC à 30 W, soit environ <b>200 kWh par an</b> pour tout le pays (hypothèse).</td></tr>
+<tr><td>Connectivité</td><td>Une fois environ 100 Mo pour installer le correcteur ; ensuite 0. L'envoi rapide passe par le réseau local, sans forfait.</td></tr>
+<tr><td>Formation et maintenance</td><td><span class="etiq partiel">hypothèse</span> Une demi-journée par enseignant, faite par un collègue déjà formé ; mises à jour diffusées par clé USB ou réseau local. Non chiffré en argent.</td></tr>
+</table>
+
+<h3>Scénario 7 : 1 million d'élèves, puis budget −80 %</h3>
+<p>Le coût est à 96 % du papier. La stratégie de restructuration supprime donc le papier, pas les fonctions : l'élève répond <b>dans son cahier</b> (lu par l'IA locale), le <b>téléphone du professeur</b> remplace la webcam, et les paquets passent par le <b>réseau local</b> ou le Bluetooth. Il ne reste que l'électricité : <b>0,2 F par élève et par an</b>. Compromis : la lecture des copies écrites est plus lente (40 s par copie) et moins sûre que la feuille à cases ; les réponses douteuses vont au professeur.</p>
+</section>
+
+<!-- ======================= 9. SCÉNARIOS ======================= -->
+<section>
+<h2>9. Les 7 scénarios de référence</h2>
+<p>La console de crise (<code>correcteur/crise.py</code>, page « Crise » de l'administrateur) fait tourner le <b>vrai programme</b> dans chaque situation, devant le jury. <span class="etiq synth">données synthétiques</span></p>
+<table>
+<tr><th style="width:24%">Scénario</th><th>Ce que fait Relais</th><th style="width:15%">Verdict</th></tr>
+<tr><td>1. Isolement : 300 élèves, 10 PC, 2 h d'Internet par jour</td><td>Un seul PC corrige toute l'école ; Internet n'est jamais utilisé (0 tentative de connexion mesurée). 150 pages A4 de fiches pour 300 élèves ; 300 paquets pèsent 1,4 Mo. Envoi par le réseau local, sans forfait.</td><td><span class="etiq fait">tient</span> <span class="etiq partiel">1 élève par compte Windows</span></td></tr>
+<tr><td>2. Classe de 80, niveaux disparates</td><td>80 copies en 57 s, 0 erreur ; diagnostic, 80 paquets, fiches et contrôle suivant en 8 s. Un devoir différent par élève ; la classe voit ses causes communes pour la séance collective.</td><td><span class="etiq fait">tient</span></td></tr>
+<tr><td>3. Élève qui comprend mal le français</td><td>Phrase du blocage en dioula sur la fiche et dans Dabord ; voix enregistrée par une personne. On ne fait pas traduire le sens scientifique par une IA.</td><td><span class="etiq partiel">relecture à faire</span></td></tr>
+<tr><td>4. Fournisseur d'IA indisponible</td><td>Il n'y en a pas : tout tourne sur le PC, 12 copies sur 12 corrigées sans connexion.</td><td><span class="etiq fait">tient</span></td></tr>
+<tr><td>5. Biais ou explication erronée</td><td>Biais du crayon pâle détecté (17/500), expliqué, corrigé (0/620). Explication erronée : le professeur change la cause, modifie le devoir, et la proposition de l'IA reste tracée.</td><td><span class="etiq fait">tient</span></td></tr>
+<tr><td>6. Interruption pendant la synchronisation</td><td>Coupure de courant : les 17 copies déjà validées sont retrouvées. 19 paquets coupés : tous refusés, ancien fichier intact, réimport sans doublon. Plusieurs personnes qui modifient les mêmes données : non traité.</td><td><span class="etiq partiel">tient, avec limite</span></td></tr>
+<tr><td>7. 1 million d'élèves, budget −80 %</td><td>270 F par élève et par an, puis 0,2 F en mode économique (section 8).</td><td><span class="etiq fait">tient</span></td></tr>
+</table>
+</section>
+
+<!-- ======================= 10. LIMITES ======================= -->
+<section>
+<h2>10. Limites, perspectives et outils déclarés</h2>
+<h3>Limites reconnues</h3>
+<ul>
+<li><b>Aucun essai sur le terrain</b> : pas encore de vraies feuilles, de vraie caméra en classe, ni de vrais élèves.</li>
+<li>Le diagnostic est vérifié avec des élèves fabriqués selon ses propres hypothèses ; sa vraie valeur dépendra de vraies classes.</li>
+<li>Les explications, les exercices de rattrapage et le dioula ne sont pas encore relus par un enseignant ou un locuteur.</li>
+<li>Les exercices automatiques ne savent encore traiter que les fractions de 6e ; pour la Terminale, seul le diagnostic marche.</li>
+<li>Dabord gère un élève par compte Windows ; les conflits entre plusieurs personnes ne sont pas traités.</li>
+<li>L'envoi rapide et le scan du code de l'élève n'ont été essayés que sur un seul PC, pas entre deux appareils réels.</li>
+<li>L'application mobile n'a pas encore été essayée sur un vrai téléphone.</li>
+</ul>
+
+<h3>Protocole du prochain essai (terrain)</h3>
+<ol>
+<li>Imprimer 20 feuilles-réponses, les photocopier une fois ; les faire remplir par 10 à 20 personnes, au crayon et au stylo, en notant à part les vraies réponses.</li>
+<li>Caméra à 40-60 cm ; passer les feuilles une par une, puis par deux ; chronométrer ; comparer avec les vraies réponses ; marquer les résultats « réels ».</li>
+<li>Avec l'autorisation de l'établissement et des parents : deux classes de 6e comparables, remédiation classique contre Relais, même temps de rattrapage, même contrôle une semaine après. Un premier signal, pas une preuve statistique.</li>
+</ol>
+
+<h3>Perspectives de déploiement</h3>
+<ul>
+<li>Lecture des copies directement sur le téléphone du professeur (application mobile).</li>
+<li>Plusieurs élèves sur un même PC d'école ; alerte de décrochage envoyée au professeur.</li>
+<li>Bibliothèque de voix en langues locales enregistrées par des enseignants (dioula, baoulé, bété…), validées par un deuxième locuteur.</li>
+<li>Nouvelles matières et niveaux : le graphe des notions et le diagnostic sont déjà indépendants du sujet.</li>
+</ul>
+
+<h3>Outils et composants déclarés</h3>
+<table>
+<tr><th style="width:30%">Élément</th><th>Origine et licence</th></tr>
+<tr><td>Dabord (<code>dabord/</code>)</td><td>Application existante de Regal, écrite avant le hackathon (version 0.7), étendue pendant le hackathon (édition Relais). Code non public.</td></tr>
+<tr><td>IA d'aide au code</td><td>Claude (Anthropic) pour le correcteur, Dabord et la documentation ; DeepSeek dans OpenCode pour l'application mobile. Chaque IA sur sa branche Git ; journal dans <code>docs/SUIVI.md</code>.</td></tr>
+<tr><td>Bibliothèques</td><td>OpenCV, NumPy, Pillow (Apache 2.0, BSD, HPND) ; Expo, React Native (MIT) ; llama.cpp (MIT).</td></tr>
+<tr><td>Modèles de vision</td><td>Gemma 4 E2B (Google), Qwen3-VL 2B (Alibaba) : Apache 2.0 ; GLM-OCR (Zhipu) : MIT. Utilisés tels quels.</td></tr>
+<tr><td>Polices</td><td>Atkinson Hyperlegible (SIL OFL 1.1) ; polices manuscrites Google Fonts (OFL, Apache 2.0) pour les copies d'essai.</td></tr>
+</table>
+<p class="petit">Le travail a commencé le 15/12/2026, avant le lancement officiel du 17/12 ; c'est déclaré dans le journal du projet.</p>
+</section>
+
+</body>
+</html>

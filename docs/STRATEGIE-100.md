@@ -2,7 +2,7 @@
 
 Document commun à toutes les IA du projet et à l'équipe. Règles d'usage : skill `strategie-100` (`.claude/skills/strategie-100/SKILL.md`).
 
-**Score estimé au 17/12/2026 : 68 / 100** (67 avant I23, 65 avant I24, 64 avant I22, 63 avant I19, 62 avant I18, 61 avant I16, 60 avant I15, 59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
+**Score estimé au 17/12/2026 : 70 / 100** (somme des critères ; 68 avant I2, 67 avant I23, 65 avant I24, 64 avant I22, 63 avant I19, 62 avant I18, 61 avant I16, 60 avant I15, 59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
 
 Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hui, ni plus, ni moins.
 
@@ -59,7 +59,7 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
   - un **corpus validé** : nos ressources sont un brouillon, sans source citée ;
   - l'apprentissage à partir de ces corrections.
 
-### C5 — Architecture et qualité du prototype : 8 / 10
+### C5 — Architecture et qualité du prototype : 9 / 10
 - **Le jury attend :** une architecture modulaire documentée (composants, flux, modèles, stockage, évolution), l'accès hors connexion sur du matériel modeste ou partagé, et la **synchronisation avec gestion des conflits**.
 - **On a :**
   - modules séparés (correcteur, Dabord, mobile), réunis sur PC dans **une seule application** : page « Classe » pour le professeur, journée et progrès pour l'élève (I14) ;
@@ -68,7 +68,7 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
   - une règle unique pour les formules de toutes les matières (LaTeX, `correcteur/FORMULES.md`), un contrôleur qui refuse le contenu mal écrit avant de l'envoyer, et un jeu d'essai commun au correcteur et à Dabord (I23) ;
   - Git.
 - **Il manque :**
-  - un **schéma d'architecture** et le **dossier technique**, qui est un livrable obligatoire ;
+  - ~~un schéma d'architecture et le dossier technique~~ : faits (I2, `docs/DOSSIER-TECHNIQUE.pdf`) ;
   - les **conflits quand plusieurs personnes modifient les mêmes données** (scénario 6) ;
   - un PC partagé par plusieurs élèves.
 
@@ -102,7 +102,7 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
   - rien pour le handicap ni pour les faibles lecteurs ;
   - pas de comparaison d'équité entre groupes d'élèves.
 
-### C8 — Rigueur scientifique et faisabilité économique : 4 / 8
+### C8 — Rigueur scientifique et faisabilité économique : 5 / 8
 - **Le jury attend :**
   - une **hypothèse**, des variables, des indicateurs ;
   - une **comparaison avec l'approche classique** ;
@@ -323,6 +323,11 @@ Principe : un élève de 12 ans doit avoir envie d'ouvrir Dabord, pas seulement 
 - Contraintes : E1 : classes de démonstration annoncées comme telles. E4 : aucune bibliothèque téléchargée (QR écrit dans le projet). Pas d'envoi par Internet entre deux réseaux : il faudrait un serveur.
 - Avis : **FAIT.** Le danger signalé dans I22 est fermé : pour un sujet autre que les fractions, les onglets Devoirs et Contrôle suivant disent « pas encore disponible » et Python refuse aussi.
 - Résultat : voir `docs/SUIVI.md` (17/12, « Page Classe claire… »). Tests Dabord 0 échec, QR relu par OpenCV, circuit réseau essayé sur un PC, aller-retour de l'éditeur vers le PDF vérifié. Gain réel : **C4 +2** (5 → 7), score 67. Les demi-points (C5, C6, C9) ne sont pas comptés. **Prochain pas qui rapporte : essayer l'envoi et le scan sur deux vrais appareils pendant une répétition de la démonstration (C9), et faire relire un devoir par un enseignant (C4, C8).**
+
+### I2 — Dossier technique synthétique et schéma d'architecture — FAIT le 17/12
+- Résultat : `docs/DOSSIER-TECHNIQUE.pdf` (12 pages A4, source `docs/dossier/dossier-technique.html`). Il suit la liste du livrable obligatoire (partie 11) : spécifications et état de chaque exigence, schéma d'architecture et composants, modèles d'IA, données (provenance, synthétique signalé), souveraineté et dépendances, analyse des biais, résultats des essais 1 à 7, faisabilité économique (1 000, 100 000, 1 000 000 ; énergie ; budget −80 %), les 7 scénarios, limites, protocole terrain, outils déclarés. Chaque chiffre vient de `docs/RAPPORT-ESSAIS.md`, `economie.py` ou des tests.
+- Gain réel : **C5 +1** (8 → 9 : schéma et dossier du livrable), **C8 +1** (4 → 5 : hypothèse, comparaison, coûts et trois échelles réunis dans le livrable). Score : somme des critères, 70. Non vérifié : relecture par l'équipe ; rendu du PDF regardé à l'écran, pas imprimé.
+- Prochain pas qui rapporte : un essai sur de **vraies feuilles** (C8, E2), puis le mettre dans le dossier en le marquant « réel ».
 
 ### Gain total visé
 Si I1 à I10 sont faits : **environ 88 à 92 / 100.** Les derniers points se gagnent à la démonstration, préparée et répétée (C9), et avec de vrais essais (C8).
