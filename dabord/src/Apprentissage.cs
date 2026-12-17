@@ -94,14 +94,17 @@ namespace Dabord
             if (b.Eleve != "") d.Eleve = b.Eleve;
 
             int ajoutees = 0;
-            foreach (object o in L(p.ContainsKey("taches") ? p["taches"] : null))
+            List<Dictionary<string, object>> recues = L(p.ContainsKey("taches") ? p["taches"] : null).Select(o => D(o)).ToList();
+            // Paquet reçu en retard : tout le programme glisse d'autant de jours, pour garder l'écart entre
+            // les séances (rattrapage, puis révisions à J+2 et J+6). Tout ramener à aujourd'hui les empilait.
+            DateTime premier = recues.Select(t => Temps.Jour(S(t, "pour"))).Where(j => j != DateTime.MaxValue.Date).DefaultIfEmpty(m.Date).Min();
+            int retard = Math.Max(0, (m.Date - premier).Days);
+            foreach (Dictionary<string, object> t in recues)
             {
-                Dictionary<string, object> t = D(o);
                 string cle = b.Evaluation + "/" + S(t, "id");
                 if (d.Taches.Any(x => x.Cle == cle)) continue;
-                string pour = S(t, "pour");
-                // Une date déjà passée (paquet reçu en retard) est ramenée à aujourd'hui.
-                if (Temps.Jour(pour) < m.Date) pour = Temps.Cle(m);
+                DateTime jour = Temps.Jour(S(t, "pour"));
+                string pour = jour == DateTime.MaxValue.Date ? Temps.Cle(m) : Temps.Cle(jour.AddDays(retard));
                 d.Taches.Add(new Tache
                 {
                     Titre = S(t, "titre"), Pour = pour, Minutes = Math.Max(5, I(t, "minutes")), Cle = cle, Origine = S(t, "type"),

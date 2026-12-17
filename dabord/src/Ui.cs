@@ -372,6 +372,44 @@ namespace Dabord
         }
     }
 
+    /// <summary>Demande un code (professeur, administrateur). Les caractères ne s'affichent pas.</summary>
+    class DemandeCode : Window
+    {
+        string code;
+
+        DemandeCode(Window parent, string titre, string texte)
+        {
+            WindowStyle = WindowStyle.None; ResizeMode = ResizeMode.NoResize; AllowsTransparency = true; Background = Brushes.Transparent;
+            ShowInTaskbar = false; Title = titre; FontFamily = Ui.Texte; Width = 460; SizeToContent = SizeToContent.Height;
+            if (parent != null && parent.IsVisible) { Owner = parent; WindowStartupLocation = WindowStartupLocation.CenterOwner; } else WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            Resources.MergedDictionaries.Add(Ui.Styles);
+            PasswordBox champ = new PasswordBox { FontSize = 18, Padding = new Thickness(12, 8, 12, 8), Background = Ui.Creux, Foreground = Ui.Encre, BorderThickness = new Thickness(0), CaretBrush = Ui.Encre };
+            Action valider = () => { code = champ.Password; Close(); };
+            champ.KeyDown += (s, e) => { if (e.Key == System.Windows.Input.Key.Enter) valider(); };
+            WrapPanel boutons = Ui.Suite(Ui.Bouton("Valider", valider, "Fort").Marge(0, 0, 8, 0), Ui.Bouton("Annuler", Close));
+            Border b = Ui.Panneau(Ui.Pile(Ui.Titre(titre, 24), Ui.T(texte, 15, Ui.Gris).Marge(0, 8, 0, 16), champ, boutons.Marge(0, 18, 0, 0)), 28).Marge(20, 20, 20, 20);
+            b.BorderBrush = Ui.Trait; b.BorderThickness = new Thickness(1);
+            b.Effect = new DropShadowEffect { BlurRadius = 30, ShadowDepth = 4, Opacity = 0.45 };
+            Content = b;
+            PreviewKeyDown += (s, e) => { if (e.Key == System.Windows.Input.Key.Escape) Close(); };
+            Loaded += (s, e) => { Ui.Entrer(b); champ.Focus(); };
+        }
+
+        /// <summary>Le code tapé, ou null si on annule.</summary>
+        public static string Demander(Window parent, string titre, string texte)
+        {
+            DemandeCode d = new DemandeCode(parent, titre, texte);
+            d.ShowDialog();
+            return d.code;
+        }
+
+        public static string Empreinte(string code)
+        {
+            using (System.Security.Cryptography.SHA256 h = System.Security.Cryptography.SHA256.Create())
+                return BitConverter.ToString(h.ComputeHash(System.Text.Encoding.UTF8.GetBytes("relais:" + code))).Replace("-", "");
+        }
+    }
+
     /// <summary>Remplace les boîtes de message grises de Windows.</summary>
     class Question : Window
     {

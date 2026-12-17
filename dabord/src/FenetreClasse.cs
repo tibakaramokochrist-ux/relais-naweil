@@ -337,9 +337,17 @@ namespace Dabord
             }
             p.Children.Add(Ui.Panneau(envoi).Marge(0, 16, 0, 0));
 
-            // La console de crise, pour le test surprise du jury.
-            StackPanel crise = Ui.Pile(Sous("Test surprise : la console de crise").Marge(0, 0, 0, 2),
-                Ui.T("Chaque scénario rejoue une panne sur la classe et montre ce que Relais garde.", 13.5, Ui.Gris).Marge(0, 0, 0, 12));
+            return p;
+        }
+
+        /// <summary>La console de crise : réservée à l'administrateur (et au test surprise du jury).</summary>
+        StackPanel PageDeCrise()
+        {
+            StackPanel p = Entete("Console de crise", "Pour l'administrateur : rejouer une panne sur la classe de démonstration et voir ce que Relais garde.");
+            if (Correcteur.Racine == null) { p.Children.Add(Ui.Panneau(Ui.T("Le dossier « correcteur » du projet est introuvable.", 15, Ui.Gris))); return p; }
+            if (pret < 0 && !occupe) Dispatcher.BeginInvoke(new Action(VerifierCorrecteur));
+            StackPanel crise = Ui.Pile(Sous("Les scénarios").Marge(0, 0, 0, 2),
+                Ui.T("Chaque bouton ouvre une fenêtre qui joue la panne, puis dit si Relais tient.", 13.5, Ui.Gris).Marge(0, 0, 0, 12));
             if (pret != 1 || scenarios == null || scenarios.Count == 0)
                 crise.Children.Add(Ui.T(pret == 1 ? "Aucun scénario trouvé." : "Prépare le correcteur pour lancer les scénarios.", 14.5, Ui.Gris));
             else
@@ -352,7 +360,7 @@ namespace Dabord
                 }
                 crise.Children.Add(s);
             }
-            p.Children.Add(Ui.Panneau(crise).Marge(0, 16, 0, 0));
+            p.Children.Add(Ui.Panneau(crise));
             return p;
         }
     }
