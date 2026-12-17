@@ -601,6 +601,12 @@ Demande de l'équipe : que le problème « e^u » ne revienne sur **aucune** cla
 
 **Limite** : hors fractions, les énoncés ne changent pas (réponses mélangées seulement) ; l'exercice 4 n'a pas de réponse calculée, il est corrigé par le professeur.
 
+### 17/12/2026 — Conseils pour l'application mobile, dans les règles de DeepSeek
+
+**Ajouté**, à la demande de l'équipe, dans le dossier de DeepSeek (`MIAGE HACKTLON-deepseek`, `mobile/AGENTS.md`, non enregistré : DeepSeek l'enregistre avec son travail) : une partie « Conseils de Claude », classée par points. 1) Remplacer le diagnostic mobile (méthode simple, 42 % à l'essai 3) par la copie exacte du diagnostic bayésien (74 %), mêmes constantes, avec un jeu d'essai commun. 2) Lire les paquets `relais-paquet/1` et l'envoi rapide du PC (port 8642), pour garder le choix du professeur. 3) Tous les sujets : Terminale, formules LaTeX sur le jeu d'essai commun, idée de `banque.py`. 4) Essai sur un vrai téléphone en mode avion. 5) Parcours de démo en moins d'une minute. 6) Ne plus toucher `docs/STRATEGIE-100.md`, pour éviter les conflits.
+
+**À faire par l'équipe** : fournir à DeepSeek le jeu d'essai du diagnostic (copies et causes attendues), et fusionner bientôt la branche `deepseek` (très en retard sur `main`).
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
