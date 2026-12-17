@@ -33,6 +33,11 @@ from PIL import Image, ImageDraw, ImageFont
 import diagnostic as D
 import feuille as F
 import prochain_controle as P
+import banque as B
+import formules as FO
+
+# Les fabricants de questions du sujet en cours (banque.generateurs) ; par défaut, les fractions.
+GEN: dict = P.GENERATEURS
 
 RACINE = Path(__file__).resolve().parent
 S = 2                  # finesse du dessin : 2 points par unite
@@ -70,14 +75,18 @@ class Document:
             self.nouvelle()
 
     def texte(self, x: float, y: float, t: str, f, gris: int = 0) -> None:
+        if "$" in t:  # une formule (FORMULES.md) : exposants et fractions dessinés
+            FO.dessiner(self.d, x * S, y * S, t, lambda px: ImageFont.truetype(f.path, px), f.size, 10 ** 6, gris)
+            return
         self.d.text((x * S, y * S), t, font=f, fill=gris)
 
     def long(self, t: str, f) -> float:
-        return self.d.textlength(t, font=f) / S
+        return self.d.textlength(FO.lineaire(t) if "$" in t else t, font=f) / S
 
     def couper(self, t: str, f, largeur: float) -> list[str]:
         lignes, ligne = [], ""
-        for mot in t.split():
+        protege = re.sub(r"\$[^$]*\$", lambda m: m.group(0).replace(" ", "\x00"), t)  # une formule ne se coupe pas
+        for mot in [m.replace("\x00", " ") for m in protege.split()]:
             essai = (ligne + " " + mot).strip()
             if self.long(essai, f) > largeur and ligne:
                 lignes.append(ligne)
@@ -160,7 +169,8 @@ def affirmation(q: dict, reponse: str) -> str | None:
     m = re.match(r"(.+)\. Quelle fraction (du|de la) (.+) a été prise \?", t)
     if m:
         return f"{m.group(1)}. La fraction {m.group(2)} {m.group(3)} prise est {reponse}."
-    return None
+    # Forme générale, pour tout sujet : l'énoncé, puis la réponse proposée à juger.
+    return f"{t.rstrip(' :?').rstrip()} → {reponse}"
 
 
 def valeur(t: str):
@@ -193,16 +203,25 @@ def paire(q: dict) -> tuple[str, str] | None:
     m = re.match(r"(\S+) s'écrit aussi :", t)
     if m:
         return f"{m.group(1)} en écriture décimale", b
+    # Forme générale : l'énoncé et sa bonne réponse, s'ils tiennent dans les colonnes.
+    gauche = t.rstrip(" :?").rstrip()
+    if len(FO.lineaire(gauche)) <= 42 and len(FO.lineaire(b)) <= 26:
+        return gauche, b
     return None
 
 
 def tirer(rng: random.Random, notion: str, deja: set) -> dict:
     """Une question nouvelle sur la notion (jamais deux fois le meme enonce dans un devoir)."""
-    for _ in range(30):
-        q = P.GENERATEURS[notion](rng, 0)
-        if q["texte"] + "|".join(sorted(q["options"])) not in deja:
-            break
-    deja.add(q["texte"] + "|".join(sorted(q["options"])))
+    # La notion d'abord ; si toutes ses questions sont déjà prises (banque du sujet), une autre notion du sujet.
+    # Fractions : un même énoncé avec d'autres nombres est une autre question. Banque : l'énoncé suffit.
+    cle = (lambda q: q["texte"] + "|".join(sorted(q["options"]))) if GEN is P.GENERATEURS else (lambda q: q["texte"])
+    for n in [notion] + ([] if GEN is P.GENERATEURS else [x for x in GEN if x != notion]):
+        for _ in range(30):
+            q = GEN[n](rng, 0)
+            if cle(q) not in deja:
+                deja.add(cle(q))
+                return q
+    deja.add(cle(q))
     return q
 
 
@@ -277,6 +296,7 @@ def situation_probleme(rng: random.Random) -> dict:
 
 def composer_devoir(ev: dict, ress: dict, notions: list[str], rng: random.Random) -> dict:
     deja: set = set()
+    notions = [n for n in notions if n in GEN] or list(GEN)
     # Exercice 1 : vrai ou faux (4 points). La moitie environ est fausse, avec une idee fausse connue.
     vf = []
     for n in cycle(notions, 4):
@@ -299,7 +319,10 @@ def composer_devoir(ev: dict, ress: dict, notions: list[str], rng: random.Random
         qcm.append({"texte": q["texte"], "options": [option(q, l) for l in choix], "bonne": "ABC"[choix.index(q["bonne"])],
                     "idees": {"ABC"[i]: ev["erreurs"][q["pieges"][l]] for i, l in enumerate(choix) if l in q["pieges"] and q["pieges"][l] in ev["erreurs"]}})
     # Exercice 3 : relier (4 points), avec une reponse en trop qui est un piege.
-    possibles = [n for n in notions if n in ("N5", "N6", "N7", "N8", "N9", "N10")] or ["N5", "N6", "N8", "N10"]
+    if B.fabricant_dedie(ev):
+        possibles = [n for n in notions if n in ("N5", "N6", "N7", "N8", "N9", "N10")] or ["N5", "N6", "N8", "N10"]
+    else:
+        possibles = notions + [n for n in GEN if n not in notions]
     gauche, droite, pieges = [], [], []
     for n in cycle(possibles, 40):
         if len(gauche) == 4:
@@ -329,7 +352,10 @@ def composer_devoir(ev: dict, ress: dict, notions: list[str], rng: random.Random
         consigne, morceaux[0] = [x.strip() for x in morceaux[0].split(":", 1)]
         consigne += " :"
     situation = {"notion": n, "nom": ev["notions"][n]["nom"], "classe": ev["notions"][n]["classe"], "consigne": consigne,
-                 "items": morceaux, "methode": r.get("explication", ""), "probleme": situation_probleme(rng)}
+                 "items": morceaux, "methode": r.get("explication", ""), "probleme": situation_probleme(rng) if B.fabricant_dedie(ev) else
+                 {"intro": f"Rattrapage : « {ev['notions'][n]['nom']} ».",
+                  "questions": [[m if m[-1:] in "?!:" else m + ".", "Applique la méthode ci-dessous, puis fais vérifier ta réponse par ton professeur."] for m in morceaux]
+                  or [[consigne.replace("?.", "?"), "Applique la méthode ci-dessous, puis fais vérifier ta réponse par ton professeur."]]}}
     return {"vf": vf, "qcm": qcm, "relier": relier, "situation": situation}
 
 
@@ -445,7 +471,8 @@ def dessiner_corrige(doc: Document, dv: dict, eleve: str, titre: str) -> None:
     reste = [r["droite"][k] for k in range(len(r["droite"])) if k not in r["solution"]]
     if reste:
         doc.paragraphe(MARGE + 30, f"La réponse en trop était « {reste[0]} » : c'est le résultat d'une erreur fréquente.", pi, w - 20, gris=60)
-    bloc("Exercice 4 (1,5 point par question)")
+    nq = max(1, len(dv["situation"]["probleme"]["questions"]))
+    bloc(f"Exercice 4 ({str(round(6 / nq, 2)).replace('.', ',').rstrip('0').rstrip(',')} point{'s' if 6 / nq >= 2 else ''} par question)")
     for i, (_, r4) in enumerate(dv["situation"]["probleme"]["questions"]):
         doc.paragraphe(MARGE + 10, f"{i + 1}. {r4}", pb, w)
     s = dv["situation"]
@@ -520,7 +547,7 @@ def rendre_devoir(m: dict) -> tuple["Document", "Document"]:
     dessiner_corrige(corrige, m["dv"], m["eleve"], f"Devoir d'entraînement — {m['titre']}")
     auteur = "relu et modifié par le professeur" if m.get("par") == "professeur" else "fabriqué par Relais"
     pied(doc, f"Devoir d'entraînement {auteur} pour l'élève n° {m['eleve']}, d'après ses erreurs. Le corrigé est à la dernière page.")
-    pied(corrige, "Les bonnes réponses sont calculées." + (" Modifié par le professeur." if m.get("par") == "professeur" else " Le contenu de l'exercice 4 est à faire relire par un enseignant."))
+    pied(corrige, "Les bonnes réponses sont calculées ou reprises du sujet." + (" Modifié par le professeur." if m.get("par") == "professeur" else " Le contenu de l'exercice 4 est à faire relire par un enseignant."))
     return doc, corrige
 
 
@@ -578,7 +605,7 @@ def main() -> None:
     p.add_argument("--rendre", help="dossier entrainement : refaire seulement les PDF depuis les JSON (modifiés par le professeur)")
     p.add_argument("--classe", default="")
     p.add_argument("--etablissement", default="", help="nom de l'etablissement ; laisse vide, une ligne a remplir")
-    p.add_argument("--ressources", default=str(RACINE / "ressources" / "fractions.json"))
+    p.add_argument("--ressources", help="rattrapages du sujet ; par défaut, trouvés d'après le sujet (banque.ressources_pour)")
     p.add_argument("--matiere", default="MATHÉMATIQUES")
     a = p.parse_args()
     if a.rendre:
@@ -588,9 +615,9 @@ def main() -> None:
     if not a.evaluation or not a.resultats:
         p.error("--evaluation et --resultats sont demandés (ou --rendre)")
     ev = json.loads(Path(a.evaluation).read_text(encoding="utf-8"))
-    if not P.sait_fabriquer(ev):
-        p.error(f"les devoirs ne savent pas encore être fabriqués pour « {ev.get('titre', ev.get('id'))} » : seulement pour les fractions.")
-    ress = json.loads(Path(a.ressources).read_text(encoding="utf-8"))
+    global GEN
+    GEN = B.generateurs(ev)
+    ress = json.loads(Path(a.ressources or B.ressources_pour(ev)).read_text(encoding="utf-8"))
     bilan = json.loads(Path(a.resultats).read_text(encoding="utf-8"))
     dossier = Path(a.resultats).parent
     classe = a.classe

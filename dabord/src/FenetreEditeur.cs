@@ -160,7 +160,6 @@ namespace Dabord
         /// <summary>L'onglet « Devoirs et interro » : un devoir par élève et l'interrogation, à relire et modifier.</summary>
         FrameworkElement PanneauDevoirs(BilanClasse b)
         {
-            if (!SaitFabriquer(b)) return PasEncore("Devoirs d'entraînement et interrogation", b);
             string dossier = Path.Combine(b.Dossier, "entrainement");
             string[] fichiers = Directory.Exists(dossier) ? Directory.GetFiles(dossier, "devoir-*.json").OrderBy(f => f, StringComparer.Ordinal).ToArray() : new string[0];
             if (fichiers.Length == 0)
@@ -273,7 +272,6 @@ namespace Dabord
         /// <summary>L'onglet « Contrôle suivant » : l'IA propose les questions, le professeur les relit et les change.</summary>
         FrameworkElement PanneauControle(BilanClasse b)
         {
-            if (!SaitFabriquer(b)) return PasEncore("Le contrôle suivant", b);
             string fichier = Path.Combine(b.Dossier, "controle-suivant.json");
             Button proposer = Ui.Bouton(File.Exists(fichier) ? "Nouvelle proposition de l'IA" : "Laisser l'IA proposer le contrôle suivant", () =>
             {
