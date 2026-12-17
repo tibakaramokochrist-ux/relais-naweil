@@ -96,6 +96,8 @@ namespace Dabord
                 haut.Children.Add(Ui.Titre(b.CauseNom + " (" + b.CauseClasse + ")", 28, Ui.Jaune).Marge(0, 2, 0, 0));
             }
             else haut.Children.Add(Ui.T("Aucune lacune nette. Continue comme ça.", 16, Ui.Blanc));
+            UIElement langue = CarteLangue(b);
+            if (langue != null) haut.Children.Add(langue);
             if (b.AVerifier.Count > 0) haut.Children.Add(Ui.T("Questions " + string.Join(", ", b.AVerifier) + " : réponse peu lisible, à faire vérifier par ton professeur.", 13.5, Ui.Jaune).Marge(0, 6, 0, 0));
             haut.Children.Add(importer.Marge(0, 18, 0, 0));
             p.Children.Add(Ui.Electrique(haut));

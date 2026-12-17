@@ -51,3 +51,14 @@ Si le PC s'éteint pendant la correction, relancer la même commande `scanner.py
 ..\.venv\Scripts\python crise.py --liste
 ..\.venv\Scripts\python crise.py 2 4
 ```
+
+## La langue de l'élève : texte et voix
+
+Le paquet de chaque élève contient aussi son vrai blocage dans sa langue (`--langue dioula` par défaut ; `ressources/langues/<langue>.json`). Dabord l'affiche sur la page Progrès, avec l'étiquette « Brouillon, pas encore relu » tant que le `statut` du fichier contient « BROUILLON » ou « NON RELU ». Après la relecture par un locuteur, remplacer le `statut` par « Relu par … ».
+
+Pour que l'élève **entende** l'explication, une vraie personne l'enregistre (jamais une voix de synthèse) :
+
+1. enregistrer l'explication d'une notion en WAV, au plus 40 secondes (700 Ko), par exemple avec l'enregistreur de Windows ou d'un téléphone, puis convertir en WAV ;
+2. la ranger sous `ressources/langues/voix/<langue>/<notion>.wav`, par exemple `voix/dioula/N5.wav` pour « Fractions égales » ;
+3. écrire qui a enregistré dans `ressources/langues/<langue>.json` : `"voix_par": "M. Koné, professeur de mathématiques"` ;
+4. refaire les paquets : l'élève dont la vraie cause est cette notion reçoit la voix, et Dabord montre un bouton « Écouter l'explication ».

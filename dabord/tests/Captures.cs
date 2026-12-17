@@ -351,6 +351,8 @@ namespace Dabord
                 avant["taches"] = new object[0];
                 Paquet.Importer(mm.D, js.Serialize(avant), DateTime.Now.AddDays(-14));
                 Paquet.Importer(mm.D, json, DateTime.Now);
+                // Pour la photo seulement : un son d'essai, pour faire apparaître le bouton « Écouter ». Ce n'est pas une vraie voix.
+                if (mm.D.Bilans.Last().LangueTitre != "") { mm.D.Bilans.Last().LangueAudio = Convert.ToBase64String(new byte[400]); mm.D.Bilans.Last().LangueVoixPar = "ESSAI (aucune vraie voix enregistrée)"; }
                 foreach (int i in new[] { 1, 2, 4, 5, 6, 7, 8 }) mm.D.Etude[Temps.Cle(DateTime.Now.AddDays(-i))] = 25; // une flamme avec un jour de grâce
                 foreach (int i in new[] { 12, 13, 14, 15, 16, 17, 18, 19, 20 }) mm.D.Etude[Temps.Cle(DateTime.Now.AddDays(-i))] = 25; // un record plus ancien
                 mm.Noter();

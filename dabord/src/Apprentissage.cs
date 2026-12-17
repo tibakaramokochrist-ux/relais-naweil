@@ -37,6 +37,8 @@ namespace Dabord
         public List<string> CauseExplique = new List<string>();
         public List<Conseil> Conseils = new List<Conseil>();
         public string RecuLe = "";
+        // Le message dans la langue de l'élève (idée I21) : texte, statut de relecture, et voix enregistrée par une personne (WAV en base64).
+        public string Langue = "", LangueStatut = "", LangueTitre = "", LanguePlan = "", LangueAudio = "", LangueVoixPar = "";
     }
 
     public static class Paquet
@@ -92,6 +94,11 @@ namespace Dabord
                 b.CauseParProfesseur = c.ContainsKey("par") && Convert.ToString(c["par"]) == "professeur";
                 foreach (object x in L(c.ContainsKey("explique") ? c["explique"] : null)) b.CauseExplique.Add(Convert.ToString(x));
             }
+            Dictionary<string, object> lg = D(p.ContainsKey("langue_eleve") ? p["langue_eleve"] : null);
+            b.Langue = S(lg, "langue"); b.LangueStatut = S(lg, "statut"); b.LangueTitre = S(lg, "titre"); b.LanguePlan = S(lg, "plan"); b.LangueVoixPar = S(lg, "voix_par");
+            string audio = S(lg, "audio");
+            try { if (audio != "" && audio.Length <= 1000000 && Convert.FromBase64String(audio).Length > 44) b.LangueAudio = audio; }
+            catch (FormatException) { }
             Dictionary<string, object> avis = D(p.ContainsKey("avis_professeur") ? p["avis_professeur"] : null);
             b.AvisProfesseur = avis.Count > 0;
             Dictionary<string, object> ia = b.AvisProfesseur ? D(avis.ContainsKey("cause_proposee_par_ia") ? avis["cause_proposee_par_ia"] : null) : c;
