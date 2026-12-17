@@ -581,6 +581,14 @@ Demande de l'équipe : que le problème « e^u » ne revienne sur **aucune** cla
 - L'éditeur du professeur dans Dabord montre et enregistre le LaTeX tel quel ; il ne le contrôle pas encore pendant la saisie.
 - Seules les commandes de la liste sont connues ; les autres sont refusées clairement, pas dessinées.
 
+### 17/12/2026 — Dossier technique synthétique (livrable obligatoire)
+
+**Ajouté** : `docs/DOSSIER-TECHNIQUE.pdf` (12 pages) et sa source `docs/dossier/dossier-technique.html` (le PDF se refait avec Edge : `msedge --headless --print-to-pdf`). Contenu demandé par la partie 11 du cahier des charges : spécifications, architecture (schéma), modèles d'IA, données, souveraineté, analyse des biais, résultats expérimentaux, faisabilité économique, plus les 7 scénarios, les limites et les outils déclarés.
+
+**Vérifié** : chaque chiffre repris du rapport d'essais, du calcul des coûts ou des tests ; « synthétique » ou « simulation » écrit à côté de chaque résultat. Mise en page regardée à l'écran.
+
+**Pas vérifié** : relecture par l'équipe ; impression papier. L'application mobile est décrite comme « en cours », sans chiffres (branche DeepSeek non fusionnée).
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
