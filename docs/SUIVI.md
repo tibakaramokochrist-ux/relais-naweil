@@ -386,6 +386,28 @@ Demande de l'équipe : rendre Dabord très attirant pour les élèves, idée par
 - L'effet réel sur la motivation des élèves : aucun élève ne l'a encore essayé.
 - Le premier contrôle des captures est fabriqué à partir de l'élève 001 de la classe de démonstration (synthétique).
 
+### 17/12/2026 — Dabord attirant pour l'élève, étape 2 : la flamme qui pardonne et l'alerte de décrochage (idée I18)
+
+**Ajouté**
+- `dabord/src/Motivation.cs`, classes `Flamme` et `Decrochage` :
+  - la flamme compte les jours de travail de suite : 10 minutes mesurées, ou une tâche finie ;
+  - un jour manqué par semaine est pardonné (jour de grâce : coupure de courant, PC partagé, imprévu) ; deux jours manqués de suite, ou deux en moins de 7 jours, l'éteignent ;
+  - le record sur les 60 jours gardés par Dabord ;
+  - trois signaux de décrochage (flamme de 3 jours ou plus éteinte, travail de la semaine en baisse de plus de 60 %, au moins 2 rattrapages en retard de 2 jours). Un seul signal ne déclenche rien ; deux déclenchent la carte.
+- `dabord/src/FenetreMotivation.cs` : la carte de la flamme sur « Aujourd'hui » (flamme dessinée, sans image ; 7 ronds pour la semaine, un cœur pour le jour pardonné) et la carte « On reprend doucement ? », qui donne ses raisons et dit qu'elle peut se tromper.
+- Tests : 6 016 vérifications (dont 3 000 semaines tirées au hasard : jamais plus d'une grâce par semaine, flamme jamais plus longue que les jours travaillés).
+- Captures : flamme avec un jour de grâce, et élève qui décroche, en clair et en sombre.
+
+**Modifié**
+- Page Aujourd'hui (`Fenetre.cs`) : 3 lignes pour placer les deux cartes.
+
+**Vérifié**
+- Tests Dabord : 1 245 159 vérifications, 0 échec.
+
+**Pas vérifié**
+- Les seuils (10 minutes, 60 %, 2 jours) sont des choix de départ : aucun vrai élève ne les a essayés.
+- L'alerte n'arrive pas chez le professeur : elle reste sur le PC de l'élève, qui peut la montrer.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).

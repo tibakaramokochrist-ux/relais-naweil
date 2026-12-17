@@ -267,6 +267,9 @@ namespace Dabord
 
             StackPanel p = new StackPanel();
             p.Children.Add(Ui.Colonnes(new double[] { 2, 1 }, Vedette(faire, finies.Count > 0), Avancement(faire.Count, finies.Count).Marge(16, 0, 0, 0)));
+            UIElement decroche = CarteDecrochage(n);
+            if (decroche != null) p.Children.Add(decroche);
+            p.Children.Add(CarteFlamme(n));
             UIElement relais = CarteRelais(n);
             if (relais != null) p.Children.Add(relais);
             p.Children.Add(Journee().Marge(0, 16, 0, 0));

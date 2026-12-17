@@ -351,6 +351,8 @@ namespace Dabord
                 avant["taches"] = new object[0];
                 Paquet.Importer(mm.D, js.Serialize(avant), DateTime.Now.AddDays(-14));
                 Paquet.Importer(mm.D, json, DateTime.Now);
+                foreach (int i in new[] { 1, 2, 4, 5, 6, 7, 8 }) mm.D.Etude[Temps.Cle(DateTime.Now.AddDays(-i))] = 25; // une flamme avec un jour de grâce
+                foreach (int i in new[] { 12, 13, 14, 15, 16, 17, 18, 19, 20 }) mm.D.Etude[Temps.Cle(DateTime.Now.AddDays(-i))] = 25; // un record plus ancien
                 mm.Noter();
                 Fenetre fm = new Fenetre(mm) { WindowStartupLocation = WindowStartupLocation.Manual, Left = -6000, Top = 0, ShowInTaskbar = false, ShowActivated = false, Width = 1220, Height = 900 };
                 fm.Show();
@@ -362,6 +364,13 @@ namespace Dabord
                 Attendre(fm, 1100); Photo(fm, Path.Combine(args[1], "motivation-3-fete-" + theme + ".png"));
                 Window rappel = Application.Current.Windows.Cast<Window>().FirstOrDefault(w => w is Rappel);
                 if (rappel != null) { Attendre(rappel, 600); Photo(rappel, Path.Combine(args[1], "motivation-4-bravo-" + theme + ".png")); }
+                // Un élève qui décroche : 10 jours de travail, puis plus rien depuis une semaine, et le rattrapage en retard.
+                mm.D.Etude.Clear();
+                foreach (int i in Enumerable.Range(7, 10)) mm.D.Etude[Temps.Cle(DateTime.Now.AddDays(-i))] = 30;
+                foreach (Tache x in mm.D.Taches) { x.Finie = false; x.FinieLe = ""; x.Pour = Temps.Cle(DateTime.Now.AddDays(-3)); }
+                if (rappel != null) rappel.Close();
+                mm.Noter(); fm.Aller(1); fm.Aller(0); Attendre(fm, 400);
+                Photo(fm, Path.Combine(args[1], "motivation-5-decrochage-" + theme + ".png"));
                 System.Diagnostics.Process.GetCurrentProcess().Kill();
             }
             if (args[0] == "progres")

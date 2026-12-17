@@ -2,7 +2,7 @@
 
 Document commun à toutes les IA du projet et à l'équipe. Règles d'usage : skill `strategie-100` (`.claude/skills/strategie-100/SKILL.md`).
 
-**Score estimé au 17/12/2026 : 62 / 100** (61 avant I16, 60 avant I15, 59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
+**Score estimé au 17/12/2026 : 63 / 100** (62 avant I18, 61 avant I16, 60 avant I15, 59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
 
 Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hui, ni plus, ni moins.
 
@@ -28,7 +28,7 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
 - **Risque :** les correcteurs de QCM par caméra existent déjà, et le jury peut le savoir.
 - **Il manque :** la lecture de **réponses écrites à la main** sur le téléphone, sans connexion, et un effet « waouh » démontrable en direct.
 
-### C3 — Adaptation pédagogique et modélisation : 12 / 15
+### C3 — Adaptation pédagogique et modélisation : 13 / 15
 - **Le jury attend :**
   - niveau initial, lacunes et prérequis non maîtrisés ;
   - profil mis à jour **dynamiquement** ;
@@ -42,7 +42,7 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
   - plan de rattrapage, révisions espacées et contrôle suivant ciblé (essai 3 : 74 % de causes justes, contre 42 % pour la méthode simple).
 - **Il manque :**
   - un profil qui s'**accumule d'un contrôle à l'autre** (aujourd'hui, chaque contrôle est analysé seul) ;
-  - la détection du **décrochage** ;
+  - que l'alerte de décrochage **arrive chez le professeur** : aujourd'hui elle s'affiche seulement chez l'élève (I18, `dabord/src/Motivation.cs`, classe `Decrochage`) ;
   - une **différenciation pour toute la classe** de 80 : groupes et binômes (scénario 2).
 
 ### C4 — Fiabilité et contextualisation de l'IA : 5 / 10
@@ -267,12 +267,13 @@ Principe : un élève de 12 ans doit avoir envie d'ouvrir Dabord, pas seulement 
 - Avis : **FAIRE MAINTENANT**, avec I18 : presque gratuit, gros effet sur l'élève.
 - Résultat : `dabord/src/Motivation.cs` et `FenetreMotivation.cs` (message de récompense, confettis, carte « tu as avancé » entre deux contrôles), 12 vérifications de plus. Gain réel : **+0,5 non compté**, le score affiché reste 62 (on ne compte que des points entiers que le jury peut voir). Non vérifié : un vrai élève.
 
-#### I18 — La flamme qui pardonne, et l'alerte de décrochage
+#### I18 — La flamme qui pardonne, et l'alerte de décrochage — FAIT le 17/12
 - Critère(s) : C3 (+2), C7 (+1)
 - Pourquoi : le jury demande des « signaux de décrochage » (partie 05). La série de jours de travail garde 1 jour de grâce par semaine (coupure de courant, PC partagé) : on ne punit pas l'élève pour son équipement (C7). Quand elle casse et que le temps de travail s'effondre, l'alerte part, avec sa raison.
 - Coût : ~3 h   Risque : faible   Rapport : 1 pt/h
 - Contraintes : E1 à E4 respectées. Seuils écrits et présentés comme des réglages à valider sur le terrain.
 - Avis : **FAIRE MAINTENANT.** Remplace I9 côté élève.
+- Résultat : la flamme (jours de travail de suite, 1 jour de grâce par semaine, record, les 7 derniers jours) et la carte « On reprend doucement ? » quand 2 des 3 signaux sont là (flamme éteinte après 3 jours ou plus, travail en baisse de plus de 60 %, 2 rattrapages en retard). 6 016 vérifications de plus. Gain réel : **C3 +1** (12 → 13), score 63. C7 : +0,5 non compté. Limites : l'alerte reste sur le PC de l'élève (pas encore chez le professeur), les seuils ne sont pas réglés sur de vrais élèves.
 
 #### I19 — Le chemin des notions
 - Critère(s) : C3 (+1), C9 (+1)

@@ -69,9 +69,130 @@ namespace Dabord
         }
     }
 
-    /// <summary>La flamme : le nombre de jours de travail de suite. Remplie par l'idée I18.</summary>
+    /// <summary>Un jour des 7 derniers, pour les petits ronds de la flamme.</summary>
+    public class JourFlamme
+    {
+        public DateTime Jour;
+        public string Etat = "";    // « travail », « grace », « rien » ou « aujourdhui » (pas encore travaillé)
+    }
+
+    /// <summary>
+    /// La flamme : le nombre de jours de travail de suite (idée I18).
+    /// Elle pardonne : un jour sans travail par semaine est un « jour de grâce » (coupure de courant, PC pris par
+    /// un frère, marché avec les parents). L'élève n'est pas puni pour son équipement ni pour sa vie de famille.
+    /// Elle ne s'éteint qu'après deux jours manqués de suite, ou deux jours manqués en moins de 7 jours.
+    /// </summary>
     public static class Flamme
     {
-        public static int Jours(Donnees d, DateTime m) { return 0; }
+        /// <summary>Un jour compte s'il y a eu au moins 10 minutes de travail mesurées, ou une tâche finie.</summary>
+        public const int MinutesMini = 10;
+
+        public static bool Travaille(Donnees d, DateTime jour)
+        {
+            string k = Temps.Cle(jour);
+            int min;
+            return d.Etude.TryGetValue(k, out min) && min >= MinutesMini || d.Taches.Any(t => t.Finie && t.FinieLe == k);
+        }
+
+        /// <summary>Les jours qui forment la flamme qui se termine à « fin » (compris), et les jours de grâce utilisés.</summary>
+        static int Serie(Donnees d, DateTime fin, List<DateTime> graces)
+        {
+            int n = 0;
+            DateTime derniereGrace = DateTime.MaxValue;
+            for (DateTime j = fin.Date; j > fin.Date.AddDays(-400); j = j.AddDays(-1))
+            {
+                if (Travaille(d, j)) { n++; continue; }
+                // Un jour manqué est pardonné si le jour d'avant est travaillé, et si aucune autre grâce n'a servi dans les 7 jours.
+                bool veille = Travaille(d, j.AddDays(-1));
+                if (n > 0 && veille && (derniereGrace - j).TotalDays >= 7) { derniereGrace = j; if (graces != null) graces.Add(j); continue; }
+                break;
+            }
+            return n;
+        }
+
+        /// <summary>La flamme d'aujourd'hui. Tant que la journée n'est pas finie, ne pas avoir encore travaillé n'éteint rien.</summary>
+        public static int Jours(Donnees d, DateTime m) { return Serie(d, Travaille(d, m) ? m.Date : m.Date.AddDays(-1), null); }
+
+        /// <summary>Le jour de grâce de la semaine a-t-il déjà servi ?</summary>
+        public static bool GraceUtilisee(Donnees d, DateTime m)
+        {
+            List<DateTime> g = new List<DateTime>();
+            Serie(d, Travaille(d, m) ? m.Date : m.Date.AddDays(-1), g);
+            return g.Any(x => (m.Date - x).TotalDays < 7);
+        }
+
+        /// <summary>La plus longue flamme sur les 60 derniers jours (l'historique gardé par Dabord).</summary>
+        public static int Record(Donnees d, DateTime m)
+        {
+            int r = Jours(d, m);
+            for (int i = 1; i <= 60; i++) if (Travaille(d, m.Date.AddDays(-i))) r = Math.Max(r, Serie(d, m.Date.AddDays(-i), null));
+            return r;
+        }
+
+        /// <summary>Les 7 derniers jours, du plus ancien à aujourd'hui.</summary>
+        public static List<JourFlamme> Semaine(Donnees d, DateTime m)
+        {
+            List<DateTime> g = new List<DateTime>();
+            Serie(d, Travaille(d, m) ? m.Date : m.Date.AddDays(-1), g);
+            List<JourFlamme> l = new List<JourFlamme>();
+            for (int i = 6; i >= 0; i--)
+            {
+                DateTime j = m.Date.AddDays(-i);
+                l.Add(new JourFlamme { Jour = j, Etat = Travaille(d, j) ? "travail" : g.Contains(j) ? "grace" : i == 0 ? "aujourdhui" : "rien" });
+            }
+            return l;
+        }
+
+        /// <summary>La phrase sous la flamme.</summary>
+        public static string Phrase(Donnees d, DateTime m)
+        {
+            int n = Jours(d, m);
+            bool fait = Travaille(d, m);
+            if (n == 0) return "Allume ta flamme : " + MinutesMini + " minutes de travail aujourd'hui suffisent.";
+            if (!fait) return MinutesMini + " minutes de travail aujourd'hui, et ta flamme passe à " + (n + 1) + " jours.";
+            if (GraceUtilisee(d, m)) return "Un jour sans travail cette semaine a été pardonné (coupure, PC pris, imprévu). Ta flamme tient.";
+            return "Aujourd'hui compte déjà. Reviens demain pour la garder.";
+        }
+    }
+
+    /// <summary>
+    /// Les signaux de décrochage (exigence 05 du cahier des charges). Trois signaux mesurés sur ce PC ;
+    /// un seul ne veut rien dire, deux ensemble déclenchent l'alerte. Les seuils sont des choix de départ,
+    /// à régler avec de vrais élèves : ils sont écrits ici pour être contestés.
+    /// </summary>
+    public static class Decrochage
+    {
+        public class Alerte
+        {
+            public bool Forte;      // deux signaux ou plus
+            public List<string> Raisons = new List<string>();
+        }
+
+        static int Minutes(Donnees d, DateTime de, int jours)
+        {
+            int total = 0;
+            for (int i = 0; i < jours; i++) { int v; if (d.Etude.TryGetValue(Temps.Cle(de.AddDays(-i)), out v)) total += v; }
+            return total;
+        }
+
+        /// <summary>Null s'il n'y a aucun signal.</summary>
+        public static Alerte Signaux(Donnees d, DateTime m)
+        {
+            Alerte a = new Alerte();
+            DateTime hier = m.Date.AddDays(-1);
+            // 1. La flamme s'est éteinte après au moins 3 jours.
+            int avant = 0;
+            for (int i = 2; i <= 9 && avant == 0; i++) if (Flamme.Travaille(d, m.Date.AddDays(-i))) avant = Flamme.Jours(d, m.Date.AddDays(-i));
+            if (Flamme.Jours(d, m) == 0 && avant >= 3) a.Raisons.Add("Ta flamme de " + avant + " jours s'est éteinte.");
+            // 2. Le temps de travail s'effondre : moins de 40 % de la semaine d'avant, qui comptait au moins 1 heure.
+            int cette = Minutes(d, hier, 7), precedente = Minutes(d, hier.AddDays(-7), 7);
+            if (precedente >= 60 && cette < 0.4 * precedente) a.Raisons.Add("Cette semaine : " + Temps.Duree(cette) + " de travail, contre " + Temps.Duree(precedente) + " la semaine d'avant.");
+            // 3. Le rattrapage n'avance plus : au moins 2 séances en retard de 2 jours ou plus.
+            int retard = d.Taches.Count(t => !t.Finie && (t.Origine == "rattrapage" || t.Origine == "revision") && (m.Date - t.Date).TotalDays >= 2);
+            if (retard >= 2) a.Raisons.Add(retard + " séances de rattrapage attendent depuis plus de 2 jours.");
+            if (a.Raisons.Count == 0) return null;
+            a.Forte = a.Raisons.Count >= 2;
+            return a;
+        }
     }
 }
