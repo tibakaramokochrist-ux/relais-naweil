@@ -87,61 +87,93 @@ namespace Dabord
                 return p;
             }
 
-            // Le grand panneau : la note et la vraie cause.
+            // Le grand panneau : la note, et la vraie cause en une ligne.
             StackPanel haut = Ui.Pile(Ui.T(b.Titre + " — " + Temps.Jour(b.Date).ToString("d MMMM", Temps.Fr), 15, Ui.Blanc),
                 Ui.Titre(b.Note + "/" + b.Sur, 54, Ui.Blanc).Marge(0, 4, 0, 6));
             if (b.Cause != "")
             {
-                haut.Children.Add(Ui.T(b.CauseCertaine ? "Ton vrai blocage :" : "Piste à vérifier :", 15, Ui.Blanc));
-                haut.Children.Add(Ui.Titre(b.CauseNom + " (" + b.CauseClasse + ")", 28, Ui.Jaune).Marge(0, 2, 0, 4));
-                if (b.CauseExplique.Count > 0) haut.Children.Add(Ui.T("C'est sans doute pour ça que tu bloques aussi sur : " + string.Join(", ", b.CauseExplique).ToLowerInvariant() + ".", 14.5, Ui.Blanc));
-                haut.Children.Add(Ui.T(b.CauseParProfesseur ? "Cause choisie par ton professeur, après avoir regardé ta copie."
-                    : "Certitude : " + Math.Round(b.CauseCertitude * 100) + " %. Ton professeur peut corriger ce diagnostic.", 13.5, Ui.Blanc).Marge(0, 6, 0, 0));
+                haut.Children.Add(Ui.T(b.CauseCertaine || b.CauseParProfesseur ? "Ton vrai blocage :" : "Piste à vérifier :", 15, Ui.Blanc));
+                haut.Children.Add(Ui.Titre(b.CauseNom + " (" + b.CauseClasse + ")", 28, Ui.Jaune).Marge(0, 2, 0, 0));
             }
             else haut.Children.Add(Ui.T("Aucune lacune nette. Continue comme ça.", 16, Ui.Blanc));
             if (b.AVerifier.Count > 0) haut.Children.Add(Ui.T("Questions " + string.Join(", ", b.AVerifier) + " : réponse peu lisible, à faire vérifier par ton professeur.", 13.5, Ui.Jaune).Marge(0, 6, 0, 0));
             haut.Children.Add(importer.Marge(0, 18, 0, 0));
             p.Children.Add(Ui.Electrique(haut));
 
-            // Le coach.
-            StackPanel coach = Ui.Pile(Sous("Les conseils du coach"));
-            foreach (Conseil c in Coach.Conseils(m.D, n, Distrait))
-            {
-                StackPanel t = Ui.Pile(Ui.T(c.Texte, 15.5, null, true));
-                if (c.Pourquoi != "") t.Children.Add(Ui.T("Pourquoi : " + c.Pourquoi, 13.5, Ui.Gris).Marge(0, 3, 0, 0));
-                coach.Children.Add(Ui.Colonnes(new double[] { 0, 1 }, Ui.Glyphe(c.Type == "tendance" ? "" : c.Type == "force" || c.Type == "bravo" ? "" : "", 18, Ui.Accent).Marge(0, 2, 14, 0).Haut(), t).Marge(0, 6, 0, 8));
-            }
-            p.Children.Add(Ui.Panneau(coach).Marge(0, 16, 0, 0));
-
-            // Le rattrapage, dans l'ordre, avec l'explication.
+            // Que dois-tu apprendre maintenant ? L'IA propose, le professeur propose, Dabord tranche et l'ajoute au programme.
             List<Tache> plan = m.D.Taches.Where(t => t.Cle.StartsWith(b.Evaluation + "/", StringComparison.Ordinal)).OrderBy(t => t.Date).ToList();
+            p.Children.Add(Sous("Que dois-tu apprendre maintenant ?").Marge(0, 26, 0, 12));
+            List<string> fragiles = b.Notions.Where(x => x.Etat != "acquise" && x.Nom != b.IaNom).OrderBy(x => x.Probabilite).Select(x => x.Nom).Take(2).ToList();
+
+            StackPanel ia = Ui.Pile(Ui.Rang(Ui.Glyphe("", 20, Ui.Accent).Marge(0, 0, 10, 0), Ui.T("L'IA propose", 17, null, true)));
+            ia.Children.Add(Ui.T(b.IaNom == "" ? "Rien d'urgent : tes réponses ne montrent pas de lacune nette." : b.IaNom, 19, null, true).Marge(0, 12, 0, 4));
+            if (b.IaNom != "") ia.Children.Add(Ui.T("Sûre à " + Math.Round(b.IaCertitude * 100) + " %, d'après tes réponses.", 13.5, Ui.Gris));
+            if (fragiles.Count > 0) ia.Children.Add(Ui.T("Ensuite : " + string.Join(", ", fragiles).ToLowerInvariant() + ".", 13.5, Ui.Gris).Marge(0, 8, 0, 0));
+
+            StackPanel prof = Ui.Pile(Ui.Rang(Ui.Glyphe("", 20, Ui.Accent).Marge(0, 0, 10, 0), Ui.T("Ton professeur propose", 17, null, true)));
+            if (b.AvisProfesseur)
+            {
+                prof.Children.Add(Ui.T(b.ProfNom == "" ? "Pas de lacune : il a regardé ta copie." : b.ProfNom, 19, null, true).Marge(0, 12, 0, 4));
+                prof.Children.Add(Ui.T(b.ProfRemarque != "" ? "« " + b.ProfRemarque + " »" : "Il a regardé ta copie et a choisi.", 13.5, Ui.Gris));
+            }
+            else
+            {
+                prof.Children.Add(Ui.T("Pas encore d'avis", 19, Ui.Gris, true).Marge(0, 12, 0, 4));
+                prof.Children.Add(Ui.T("Il peut changer la proposition de l'IA à tout moment. Son choix passera devant.", 13.5, Ui.Gris));
+            }
+
+            // Le plus important : le choix du professeur s'il existe, sinon celui de l'IA. C'est la première séance du plan.
+            Tache prochaine = plan.Where(t => !t.Finie && t.Origine == "rattrapage").OrderBy(t => t.Notion == b.Cause ? 0 : 1).ThenBy(t => t.Date).FirstOrDefault()
+                ?? plan.FirstOrDefault(t => !t.Finie);
+            StackPanel choix = Ui.Pile(Ui.Rang(Ui.Glyphe("", 20, Ui.Nuit).Marge(0, 0, 10, 0), Ui.T("Le plus important maintenant", 17, Ui.Nuit, true)));
+            if (prochaine == null) choix.Children.Add(Ui.T(plan.Count > 0 ? "Tout ton rattrapage est fait. Bravo !" : "Rien à rattraper.", 19, Ui.Nuit, true).Marge(0, 12, 0, 0));
+            else
+            {
+                choix.Children.Add(Ui.T(Majuscule(prochaine.Titre.Replace("Rattrapage : ", "").Replace("Revoir : ", "")), 19, Ui.Nuit, true).Marge(0, 12, 0, 4));
+                choix.Children.Add(Ui.T((b.AvisProfesseur ? "Le choix de ton professeur passe en premier." : "Personne ne l'a contredite : on suit l'IA.") + " Ajouté à ton programme : "
+                    + Temps.Quand(prochaine.Date < n.Date ? n.Date : prochaine.Date, n).ToLowerInvariant() + ", " + Temps.Duree(prochaine.Minutes) + ".", 13.5, Ui.Nuit));
+                Tache ici = prochaine;
+                Button go = Ui.Bouton("Commencer", () => m.Preparer(ici));
+                go.HorizontalAlignment = HorizontalAlignment.Left;
+                choix.Children.Add(go.Marge(0, 14, 0, 0));
+            }
+            Border carteChoix = Ui.Panneau(choix, 22, Ui.Accent);
+            p.Children.Add(Ui.Colonnes(new double[] { 1, 1, 1 }, Ui.Panneau(ia, 22), Ui.Panneau(prof, 22).Marge(14, 0, 0, 0), carteChoix.Marge(14, 0, 0, 0)));
+
+            // Ce que tu maîtrises : trois groupes de pastilles, sans phrases.
+            StackPanel carte = Ui.Pile(Sous("Ce que tu maîtrises"));
+            string[] etats = { "acquise", "incertaine", "non acquise" };
+            string[] titres = { "Acquis", "Presque", "À travailler" };
+            for (int i = 0; i < 3; i++)
+            {
+                List<EtatNotion> l = b.Notions.Where(x => i == 1 ? x.Etat != "acquise" && x.Etat != "non acquise" : x.Etat == etats[i]).ToList();
+                if (l.Count == 0) continue;
+                WrapPanel pastilles = Ui.Suite();
+                foreach (EtatNotion x in l)
+                    pastilles.Children.Add(new Border { Background = CouleurEtat(etats[i]), CornerRadius = new CornerRadius(14), Padding = new Thickness(12, 5, 12, 6), Margin = new Thickness(0, 0, 8, 8), Child = Ui.T(x.Nom, 13.5, Ui.Nuit, true) });
+                TextBlock t = Ui.T(titres[i] + " (" + l.Count + ")", 15, null, true); t.Width = 150;
+                carte.Children.Add(Ui.Colonnes(new double[] { 0, 1 }, t.Marge(0, 4, 0, 0).Haut(), pastilles).Marge(0, 2, 0, 6));
+            }
+            p.Children.Add(Ui.Panneau(carte).Marge(0, 16, 0, 0));
+
+            // Le plan : une ligne par séance. L'explication n'est montrée que pour la prochaine.
             if (plan.Count > 0)
             {
-                StackPanel r = Ui.Pile(Sous("Ton plan de rattrapage"), Ui.T("Ces séances sont dans ton programme. Le jour venu, les réseaux et les jeux restent bloqués tant qu'elles ne sont pas faites.", 14, Ui.Gris).Marge(0, -8, 0, 10));
+                StackPanel r = Ui.Pile(Sous("Ton plan de la semaine"));
                 foreach (Tache t in plan)
                 {
                     r.Children.Add(LigneTache(t));
-                    if (!t.Finie && t.Origine == "rattrapage")
+                    if (t == prochaine && t.Explication != "")
                         r.Children.Add(Ui.Pile(Ui.T(t.Explication, 14), Ui.T("Exercice : " + t.Exercice, 14, Ui.Gris).Marge(0, 4, 0, 0)).Marge(36, -4, 0, 10));
                 }
                 p.Children.Add(Ui.Panneau(r).Marge(0, 16, 0, 0));
             }
 
-            // La carte des notions.
-            StackPanel carte = Ui.Pile(Sous("Ce que tu maîtrises"));
-            foreach (EtatNotion x in b.Notions)
-            {
-                Grid ligne = Ui.Colonnes(new double[] { 0, 1, 0 },
-                    Ui.T(x.Nom + " (" + x.Classe + ")", 14.5).Marge(0, 0, 14, 0),
-                    Barre(x.Probabilite, CouleurEtat(x.Etat)),
-                    Ui.T(x.Etat, 13.5, CouleurEtat(x.Etat), true).Marge(14, 0, 0, 0));
-                ((FrameworkElement)ligne.Children[0]).Width = 330;
-                ((FrameworkElement)ligne.Children[2]).Width = 100;
-                ligne.Children[1].SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
-                carte.Children.Add(ligne.Marge(0, 5, 0, 5));
-            }
-            carte.Children.Add(Ui.T("La barre montre la probabilité que la notion soit acquise, d'après tes réponses.", 13, Ui.Gris).Marge(0, 8, 0, 0));
-            p.Children.Add(Ui.Panneau(carte).Marge(0, 16, 0, 0));
+            // Le coach : deux conseils au plus, les plus utiles.
+            StackPanel coach = Ui.Pile(Sous("Le conseil du coach"));
+            foreach (Conseil c in Coach.Conseils(m.D, n, Distrait).Where(c => c.Type != "cause").Take(2))
+                coach.Children.Add(Ui.Colonnes(new double[] { 0, 1 }, Ui.Glyphe("", 18, Ui.Accent).Marge(0, 2, 14, 0).Haut(), Ui.T(c.Texte, 15.5)).Marge(0, 4, 0, 8));
+            if (coach.Children.Count > 1) p.Children.Add(Ui.Panneau(coach).Marge(0, 16, 0, 0));
 
             // L'historique des notes, en graphique puis en liste.
             if (m.D.Bilans.Count > 1)
