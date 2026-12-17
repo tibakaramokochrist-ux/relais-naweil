@@ -28,6 +28,10 @@ namespace Dabord
         public string Cause = "", CauseNom = "", CauseClasse = "";
         public double CauseCertitude;
         public bool CauseCertaine, CauseParProfesseur;
+        // La proposition de l'IA (gardée même si le professeur l'a changée) et celle du professeur.
+        public string IaNom = "", ProfNom = "", ProfRemarque = "";
+        public double IaCertitude;
+        public bool AvisProfesseur;
         public List<string> CauseExplique = new List<string>();
         public List<Conseil> Conseils = new List<Conseil>();
         public string RecuLe = "";
@@ -84,6 +88,11 @@ namespace Dabord
                 b.CauseParProfesseur = c.ContainsKey("par") && Convert.ToString(c["par"]) == "professeur";
                 foreach (object x in L(c.ContainsKey("explique") ? c["explique"] : null)) b.CauseExplique.Add(Convert.ToString(x));
             }
+            Dictionary<string, object> avis = D(p.ContainsKey("avis_professeur") ? p["avis_professeur"] : null);
+            b.AvisProfesseur = avis.Count > 0;
+            Dictionary<string, object> ia = b.AvisProfesseur ? D(avis.ContainsKey("cause_proposee_par_ia") ? avis["cause_proposee_par_ia"] : null) : c;
+            b.IaNom = S(ia, "nom"); b.IaCertitude = F(ia, "certitude");
+            if (b.AvisProfesseur) { b.ProfNom = b.CauseNom; b.ProfRemarque = S(avis, "remarque"); }
             foreach (object o in L(p.ContainsKey("conseils") ? p["conseils"] : null))
             {
                 Dictionary<string, object> k = D(o);
