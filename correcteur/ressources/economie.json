@@ -1,0 +1,19 @@
+{
+  "_": "Hypothèses du calcul des coûts (economie.py). Chaque valeur dit si elle est mesurée ou supposée. Modifier une valeur ici, puis relancer : python economie.py",
+  "eleves_par_classe": {"valeur": 80, "source": "hypothèse : classes de collège chargées en Afrique de l'Ouest, comme dans le cahier des charges"},
+  "classes_par_enseignant": {"valeur": 4, "source": "hypothèse"},
+  "controles_par_an": {"valeur": 8, "source": "hypothèse : un contrôle par mois d'école"},
+  "prix_page_photocopie_fcfa": {"valeur": 25, "source": "hypothèse à vérifier auprès d'une photocopieuse d'Abidjan"},
+  "part_eleves_sans_telephone": {"valeur": 0.6, "source": "hypothèse : ces élèves reçoivent leur résultat sur fiche papier"},
+  "fiches_par_page": {"valeur": 2, "source": "mesuré : imprimer_fiches() met 2 élèves par page A4"},
+  "pages_feuille_reponse": {"valeur": 1, "source": "mesuré : la feuille-réponse tient sur une page A4"},
+  "prix_webcam_fcfa": {"valeur": 10000, "source": "hypothèse à vérifier : webcam USB d'entrée de gamme ; 0 si on utilise le téléphone du professeur"},
+  "annees_amortissement_webcam": {"valeur": 3, "source": "hypothèse"},
+  "secondes_par_copie_qcm": {"valeur": 3, "source": "mesuré : essai 2 et console de crise, moins de 3 s par feuille validée"},
+  "secondes_par_copie_ecrite": {"valeur": 40, "source": "mesuré : essai 5, Gemma 4 E2B sur la puce graphique (copies synthétiques)"},
+  "puissance_pc_watts": {"valeur": 30, "source": "hypothèse : PC portable en calcul"},
+  "prix_kwh_fcfa": {"valeur": 90, "source": "hypothèse à vérifier : tarif domestique en Côte d'Ivoire"},
+  "minutes_correction_manuelle_par_copie": {"valeur": 2, "source": "hypothèse à vérifier auprès d'enseignants"},
+  "cout_logiciel_fcfa": {"valeur": 0, "source": "mesuré : logiciels libres et gratuits, aucun abonnement, aucun serveur (console de crise, scénario 7)"},
+  "cout_serveur_fcfa": {"valeur": 0, "source": "mesuré : tout tourne sur l'appareil, aucun appel réseau (console de crise, scénario 1)"}
+}

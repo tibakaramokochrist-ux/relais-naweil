@@ -21,6 +21,7 @@ from scanner import ecrire_sur
 
 FORMAT = "relais-paquet/1"
 RACINE = Path(__file__).resolve().parent
+AVIS = "avis-professeur.json"  # les décisions du professeur, à côté de resultats.json
 
 
 def conseils(ev: dict, res: dict, diag: dict, ress: dict) -> list[dict]:
@@ -28,7 +29,10 @@ def conseils(ev: dict, res: dict, diag: dict, ress: dict) -> list[dict]:
     l = []
     note, sur = res["note"], res["sur"]
     c = diag["cause"]
-    if c:
+    if c and c.get("par") == "professeur":
+        l.append({"type": "cause", "texte": f"Ton professeur a repéré que ton vrai blocage vient de « {c['nom']} » ({c['classe']}). Commence par là.",
+                  "pourquoi": "Ton professeur a regardé ta copie et a choisi cette cause." + (f" {c['remarque']}" if c.get("remarque") else "")})
+    elif c:
         if c["certaine"]:
             texte = (f"Ton vrai blocage vient de « {c['nom']} » ({c['classe']}). "
                      "Commence par là. Le reste ira beaucoup plus vite après.")
@@ -75,10 +79,58 @@ def taches(diag: dict, ress: dict, aujourdhui: dt.date, max_rattrapages: int = 3
     return l
 
 
-def fabriquer(ev: dict, res: dict, classe: str, aujourdhui: dt.date, ress: dict) -> dict:
+def appliquer_avis(ev: dict, diag: dict, avis: dict | None) -> dict | None:
+    """Le professeur a le dernier mot : il remplace la cause trouvée, ou l'annule.
+
+    avis = {"cause": "N3"} (autre cause), {"cause": None} (aucune lacune), plus "remarque" facultative.
+    Renvoie la trace de la décision (avec la cause proposée par l'IA), ou None sans avis.
+    """
+    if not avis or "cause" not in avis:
+        return None
+    trace = {"cause_proposee_par_ia": diag["cause"], "cause_choisie": avis["cause"],
+             "remarque": avis.get("remarque", ""), "date": avis.get("date", "")}
+    n = avis["cause"]
+    if n is None:
+        diag["cause"] = None
+    else:
+        info = ev["notions"][n]
+        diag["cause"] = {"notion": n, "nom": info["nom"], "classe": info["classe"], "certitude": 1.0, "certaine": True,
+                         "par": "professeur", "remarque": avis.get("remarque", ""), "explique": [],
+                         "fois_plus_probable_que_sans_lacune": None}
+        if n not in diag["a_travailler"]:
+            diag["a_travailler"] = [n] + diag["a_travailler"]
+    return trace
+
+
+def charger_langue(code: str) -> dict | None:
+    """Les phrases dans une langue de l'élève (ressources/langues/<code>.json), ou None."""
+    if not code:
+        return None
+    f = RACINE / "ressources" / "langues" / f"{code}.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+
+
+def en_langue(langue: dict | None, cause: dict | None) -> dict | None:
+    """Le message principal, aussi dans la langue de l'élève. Les mots de maths restent en français."""
+    if not langue:
+        return None
+    ph = langue["phrases"]
+    if cause is None:
+        titre = ph["aucune"]
+    else:
+        nom = langue.get("notions", {}).get(cause["notion"]) or cause["nom"]
+        titre = (ph["blocage"] if cause.get("certaine") else ph["piste"]) + f" {nom}. " + ph["commencer"]
+    return {"langue": langue["langue"], "statut": langue.get("statut", ""), "titre": titre, "plan": ph["plan"]}
+
+
+def fabriquer(ev: dict, res: dict, classe: str, aujourdhui: dt.date, ress: dict, avis: dict | None = None,
+              langue: dict | None = None) -> dict:
     reponses = [d["reponse"] for d in res["details"]]
     diag = D.diagnostiquer(ev, reponses)
+    decision = appliquer_avis(ev, diag, avis)
     return {
+        "avis_professeur": decision,
+        "langue_eleve": en_langue(langue, diag["cause"]),
         "format": FORMAT, "eleve": res["numero"], "classe": classe,
         "evaluation": {"id": ev["id"], "titre": ev["titre"], "date": aujourdhui.isoformat()},
         "note": res["note"], "sur": res["sur"], "a_verifier": res["a_verifier"],
@@ -94,12 +146,24 @@ def fabriquer(ev: dict, res: dict, classe: str, aujourdhui: dt.date, ress: dict)
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 
 
+def police_langues(taille: int):
+    """Une police qui a les lettres des langues africaines (ɛ, ɔ, ɲ, ŋ) : Ebrima est livrée avec Windows."""
+    from PIL import ImageFont
+    for nom in ("ebrima.ttf", "segoeui.ttf", "arial.ttf", "DejaVuSans.ttf"):
+        try:
+            return ImageFont.truetype(nom, taille)
+        except OSError:
+            continue
+    return None
+
+
 def imprimer_fiches(paquets: list[dict], chemin: Path) -> None:
     """Le meme plan sur papier, 2 eleves par page A4 a decouper : pour ceux qui n'ont pas de PC."""
     from PIL import Image, ImageDraw
     import feuille as F
     s = 2
     gros, moyen, petit = F._police(26 * s), F._police(17 * s), F._police(14 * s)
+    locale = police_langues(14 * s) or petit
 
     def couper(texte: str, police, largeur: int, d) -> list[str]:
         lignes, ligne = [], ""
@@ -129,6 +193,12 @@ def imprimer_fiches(paquets: list[dict], chemin: Path) -> None:
                 titre = ("Ton vrai blocage : " if c.get("certaine") else "Piste à vérifier : ") + f"{c['nom']} ({c['classe']})"
                 d.text((60 * s, y * s), titre, font=moyen, fill=0)
                 y += 30
+            loc = p.get("langue_eleve")
+            if loc:
+                for l in couper(f"{loc['langue']} : {loc['titre']}", locale, 860, d):
+                    d.text((60 * s, y * s), l, font=locale, fill=40)
+                    y += 22
+                y += 4
             for cons in p["conseils"][:3]:
                 for j, l in enumerate(couper(cons["texte"], petit, 860, d)):
                     d.text(((60 if j == 0 else 78) * s, y * s), ("• " if j == 0 else "") + l, font=petit, fill=0)
@@ -136,6 +206,8 @@ def imprimer_fiches(paquets: list[dict], chemin: Path) -> None:
                 y += 4
             y += 8
             d.text((60 * s, y * s), "Ton plan (coche quand c'est fait) :", font=moyen, fill=0)
+            if loc:
+                d.text((480 * s, (y + 3) * s), loc["plan"], font=locale, fill=40)
             y += 30
             for t in sorted(p["taches"], key=lambda x: x["pour"]):
                 if y > y0 + 640:
@@ -160,15 +232,19 @@ def main() -> None:
     p.add_argument("--classe", default="")
     p.add_argument("--ressources", default=str(RACINE / "ressources" / "fractions.json"))
     p.add_argument("--date", default=None, help="aaaa-mm-jj, aujourd'hui par defaut")
+    p.add_argument("--langue", default="dioula", help="langue de l'élève (ressources/langues/<langue>.json), « aucune » pour le français seul")
     a = p.parse_args()
+    langue = charger_langue("" if a.langue == "aucune" else a.langue)
     ev = json.loads(Path(a.evaluation).read_text(encoding="utf-8"))
     ress = json.loads(Path(a.ressources).read_text(encoding="utf-8"))
     bilan = json.loads(Path(a.resultats).read_text(encoding="utf-8"))
     jour = dt.date.fromisoformat(a.date) if a.date else dt.date.today()
     dossier = Path(a.resultats).parent / "paquets"
     dossier.mkdir(exist_ok=True)
+    fichier_avis = Path(a.resultats).parent / AVIS
+    avis = json.loads(fichier_avis.read_text(encoding="utf-8")) if fichier_avis.exists() else {}
     for res in bilan["eleves"]:
-        paq = fabriquer(ev, res, a.classe, jour, ress)
+        paq = fabriquer(ev, res, a.classe, jour, ress, avis.get(str(res["numero"])), langue)
         ecrire_sur(dossier / f"{res['numero']}.relais.json", json.dumps(paq, ensure_ascii=False, separators=(",", ":")))
     imprimer_fiches([json.loads(f.read_text(encoding="utf-8")) for f in sorted(dossier.glob("*.relais.json"))], dossier.parent / "fiches-papier.pdf")
     print(f"{len(bilan['eleves'])} paquets -> {dossier} (+ fiches-papier.pdf pour les eleves sans PC)")

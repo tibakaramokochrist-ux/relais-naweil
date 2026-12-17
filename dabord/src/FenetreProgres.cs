@@ -95,7 +95,8 @@ namespace Dabord
                 haut.Children.Add(Ui.T(b.CauseCertaine ? "Ton vrai blocage :" : "Piste à vérifier :", 15, Ui.Blanc));
                 haut.Children.Add(Ui.Titre(b.CauseNom + " (" + b.CauseClasse + ")", 28, Ui.Jaune).Marge(0, 2, 0, 4));
                 if (b.CauseExplique.Count > 0) haut.Children.Add(Ui.T("C'est sans doute pour ça que tu bloques aussi sur : " + string.Join(", ", b.CauseExplique).ToLowerInvariant() + ".", 14.5, Ui.Blanc));
-                haut.Children.Add(Ui.T("Certitude : " + Math.Round(b.CauseCertitude * 100) + " %. Ton professeur peut corriger ce diagnostic.", 13.5, Ui.Blanc).Marge(0, 6, 0, 0));
+                haut.Children.Add(Ui.T(b.CauseParProfesseur ? "Cause choisie par ton professeur, après avoir regardé ta copie."
+                    : "Certitude : " + Math.Round(b.CauseCertitude * 100) + " %. Ton professeur peut corriger ce diagnostic.", 13.5, Ui.Blanc).Marge(0, 6, 0, 0));
             }
             else haut.Children.Add(Ui.T("Aucune lacune nette. Continue comme ça.", 16, Ui.Blanc));
             if (b.AVerifier.Count > 0) haut.Children.Add(Ui.T("Questions " + string.Join(", ", b.AVerifier) + " : réponse peu lisible, à faire vérifier par ton professeur.", 13.5, Ui.Jaune).Marge(0, 6, 0, 0));
