@@ -115,7 +115,7 @@ def decouper_repere(r: str) -> tuple[str, str]:
     return "", m.group(1) if m else ""
 
 
-ETIQUETTE_EX = re.compile(r"^\W*(?:ex(?:ercice|o|er)?|question|quest|q)\s*\.?\s*(?:n\s*[°o]\s*)?(\d{1,2})\b\s*[-.):/]*\s*(?:([a-h])\s*[).:\-]\s*)?", re.I)
+ETIQUETTE_EX = re.compile(r"^\W*(?:ex(?:ercice|o|er)?|ep(?=\s*\d)|question|quest|q)\s*\.?\s*(?:n\s*[°o]\s*)?(\d{1,2})\b\s*[-.):/]*\s*(?:([a-h])\s*[).:\-]\s*)?", re.I)
 ETIQUETTE_N = re.compile(r"^\W*(\d{1,2})\s*(?:([a-h])\s*[).:\-]|[).:\-]\s*(?:([a-h])\s*[).:\-])?|°\s*\)?)(?!\d)\s*", re.I)
 ETIQUETTE_L = re.compile(r"^\W*([a-h])\s*[).:\-]\s*", re.I)
 
@@ -228,6 +228,9 @@ def numero_lu(texte: str) -> str | None:
     tete = " ".join(simple(texte).splitlines()[:8])
     tete = re.split(r"\b(?:ex(?:ercice|o)?)\b\s*\.?\s*(?:n\s*[°o]\s*)?\d", tete, flags=re.I)[0]
     m = re.search(r"(?:\bn\s*[°ºo]\s*|\bnum[ée]ro\s*)(?:d'[ée]l[èe]ve\s*)?[:.]?\s*(\d{1,3})\b", tete, re.I)
+    if not m:  # « N. 032 », « N 004 », ou un nombre à trois chiffres seul sur la première ligne : le petit rond de n° est souvent mal lu
+        ligne = next((l for l in simple(texte).splitlines() if l.strip()), "")
+        m = re.search(r"^\W*n\s*[.,'*]?\s*(\d{1,3})\b", ligne, re.I) or re.search(r"(?<![\d/,])(\d{3})(?![\d/,])", ligne)
     return f"{int(m.group(1)):03d}" if m else None
 
 
@@ -323,6 +326,8 @@ def analyser(ev: dict, texte: str) -> list[dict]:
         norme, juste, certain = juger(q, rep)
         if rep is not None and not certain:
             doute = doute or "écriture différente du corrigé"
+        if juste and not doute and cle(rep) not in [cle(x) for x in q["bonne"].split("|")] and re.search(r"(?<![\d/,])" + re.escape(cle(rep)) + r"(?![\d/,])", cle(q.get("texte", ""))):
+            doute = "l'élève a peut-être recopié l'énoncé"  # « Écris 3/4 sous forme décimale » : 3/4 est égal à 0,75, mais ne répond pas
         if rep is not None and not juste and not doute and norme not in q["pieges"]:
             # Faux, mais pas une erreur connue : peut-être l'IA qui a mal lu. L'élève ne perd pas de point sans que le professeur l'ait vu.
             doute = "réponse fausse : vérifiez que l'IA a bien lu"
@@ -397,7 +402,7 @@ def trier(photos) -> list[Path]:
                   key=lambda f: [(0, int(x), "") if x.isdigit() else (1, 0, x) for x in re.split(r"(\d+)", f.name.lower())])
 
 
-def couper_vide(photo: Path) -> None:
+def couper_vide(photo: Path, lettre: int = 18) -> None:
     """Garde seulement la zone écrite : le temps de lecture dépend de la taille de l'image.
     Dans le doute (peu d'écriture trouvée), la photo reste entière."""
     import cv2
@@ -420,10 +425,10 @@ def couper_vide(photo: Path) -> None:
     x0, y0 = max(0, min(s[0] for s in lettres) - m), max(0, min(s[1] for s in lettres) - m)
     x1, y1 = min(w, max(s[0] + s[2] for s in lettres) + m), min(h, max(s[1] + s[3] for s in lettres) + m)
     img = img[y0:y1, x0:x1]
-    # L'écriture garde une taille lisible (environ 18 points de haut), sans donner à l'IA une image plus grande que nécessaire.
-    k = min(1.0, COTE / max(img.shape[:2]), max(18 / float(np.median([s[3] for s in lettres])), 900 / max(img.shape[:2])))
-    if k < 0.98:
-        img = cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+    # L'écriture garde une taille lisible (18 points de haut ; plus pour une image de webcam, moins nette), sans donner à l'IA une image plus grande que nécessaire.
+    k = min(1.0 if lettre <= 18 else 1.6, COTE / max(img.shape[:2]), max(lettre / float(np.median([s[3] for s in lettres])), 50 * lettre / max(img.shape[:2])))
+    if abs(k - 1) > 0.02:
+        img = cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
     cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 90])[1].tofile(str(photo))
 
 
@@ -458,7 +463,7 @@ def lire(ev: dict, photos: list[Path], dossier: Path, pages: int = 1, moteur=Non
             for i, f in enumerate(a_lire, 1):
                 print(f"Copie {i} sur {len(a_lire)} : je lis {f.name}…", flush=True)
                 redresser_photo(f, temp)
-                couper_vide(temp)
+                couper_vide(temp, 27 if f.name.startswith("page-") else 18)  # page-… : prise par camera_copies.py
                 consigne = moteur.consigne_transcrire if getattr(moteur, "nom", "") == "glm-ocr" else CONSIGNE
                 texte, s, _ = moteur.lire(temp, consigne, 1200)
                 x = {"photo": empreinte[f], "texte": texte, "secondes": round(s, 1)}

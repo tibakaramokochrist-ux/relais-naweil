@@ -33,7 +33,7 @@ Un élève qui rate l'addition de fractions n'a souvent pas compris une notion p
 ## Ce que fait Relais
 
 ```text
- Copie normale          Photo des copies             Diagnostic                Élève
+ Copie normale          Caméra et IA                 Diagnostic                Élève
 ┌──────────────┐      ┌────────────────────┐      ┌─────────────────┐      ┌──────────────────┐
 │ l'élève      │ ───▶ │ une IA sur le PC   │ ───▶ │ remonte jusqu'à │ ───▶ │ rattrapage reçu, │
 │ écrit comme  │      │ lit son écriture,  │      │ la vraie cause  │      │ programme de la  │
@@ -45,7 +45,7 @@ Un élève qui rate l'addition de fractions n'a souvent pas compris une notion p
                                              sur les lacunes de la classe
 ```
 
-1. **Lire** : le professeur garde son devoir. Il photographie les copies **écrites à la main**, une IA les lit sur son PC (environ 38 s par copie, sans Internet), et il valide avec la photo à côté. Pour un QCM, une feuille à cocher se corrige aussi en direct devant une webcam.
+1. **Lire** : le professeur garde son devoir. Il montre les copies **écrites à la main** à la webcam : chaque page est prise toute seule. Une IA les lit sur son PC (environ 38 s par copie, sans Internet), et il valide avec la photo à côté. Pour un QCM, une feuille à cocher se corrige aussi en direct devant une webcam.
 2. **Comprendre** : un graphe des notions (CE2 → 6e pour les fractions, 2de → Terminale pour l'exponentielle) remonte de l'erreur visible jusqu'à la notion qui manque, avec un **degré de certitude**. Les erreurs de raisonnement sont nommées, par exemple « inverse le numérateur et le dénominateur ».
 3. **Rendre** : chaque élève reçoit son rattrapage par le réseau local (sans Internet), code QR, Bluetooth ou clé USB, ou sur une fiche papier découpable s'il n'a pas d'appareil. Le professeur peut changer la cause trouvée par l'IA.
 4. **Relancer** : le programme de la semaine s'adapte à ses lacunes. Des devoirs corrigés, une interrogation et le contrôle suivant sont fabriqués sur les notions fragiles, et le professeur peut tout modifier.
@@ -69,6 +69,7 @@ Tout tourne **sur l'appareil**. Aucun service payant, aucune IA en ligne.
 | Essai | Résultat |
 |---|---|
 | **Copies écrites à la main** (9 copies, 6 écritures imitées, fractions posées) | **54/54** réponses bien lues, aucune erreur cachée, 26 à 54 s par copie |
+| **Copies montrées à la caméra** (vidéo fabriquée, 9 copies) | 9/9 pages prises seules ; **53/54** réponses bien lues en 1080p, 47/54 en 720p ; toutes les mauvaises lectures signalées |
 | Feuille à cocher, images (1 feuille par image) | 740/740 réponses justes, 148 ms par image |
 | Vidéo, 30 feuilles | 30/30 validées, 600/600 réponses, 0,11 s en moyenne par feuille |
 | Biais crayon pâle / stylo foncé | 620/620 et 660/660, **0 erreur non signalée** |
@@ -114,8 +115,8 @@ Pour lire des copies et fabriquer des exercices, il faut [Python 3.10 ou plus r�
 **Corriger des copies écrites à la main :**
 
 1. **Votre devoir** : « Nouveau devoir », puis pour chaque question son numéro (1, 2a…), la bonne réponse, la notion et les points. « Remplir les questions depuis la photo du sujet » évite de recopier les énoncés. « Forme exacte demandée » refuse 6/9 quand le corrigé dit 2/3.
-2. **Les photos** : une page par photo, bien à plat, dans l'ordre. L'élève écrit son numéro en haut de la copie (N° 12). Copier les photos sur le PC.
-3. **Lire** : choisir toutes les photos. Le PC travaille seul ; on peut arrêter et reprendre, une photo déjà lue n'est pas relue.
+2. **Les pages** : choisir le nombre de pages par copie. L'élève écrit son numéro en haut (N° 12).
+3. **Montrer les copies à la caméra** : tenir chaque copie face à la webcam, bien éclairée. Contour orange : je regarde. Cadre vert et bip : page prise, montrer la suivante. Espace : prendre tout de suite. Retour arrière : retirer la dernière. Échap : terminer, l'IA lit. Une webcam 1080p lit mieux qu'une 720p ; sinon, « Choisir des photos » prend celles d'un téléphone. Le PC travaille seul ; on peut arrêter et reprendre, une photo déjà lue n'est pas relue.
 4. **Vérifier** : la photo est à gauche, la lecture à droite. Corriger un texte mal lu, ou choisir « Juste » ou « Faux », puis « Valider cette copie ».
 5. **Préparer les rattrapages de la classe** : les notes, les vraies causes et les rattrapages sont prêts.
 
