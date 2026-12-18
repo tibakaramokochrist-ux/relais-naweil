@@ -92,6 +92,12 @@ namespace Dabord
             }
             p.Children.Add(Ui.Panneau(rapide, 22));
 
+            // Le code QR de chaque élève, pour les téléphones.
+            p.Children.Add(Ui.Panneau(Ui.Pile(Ui.T("Codes QR pour les téléphones", 17, null, true),
+                Ui.T(b.Manuscrit ? "L'élève scanne son code : son fichier arrive par le Wi-Fi de la classe, sans Internet."
+                                 : "L'élève ouvre Dabord-Relais sur son téléphone, Progrès, « Scanner le code ». Il n'y a besoin d'aucun réseau : tout son résultat est dans le code.", 14, Ui.Gris).Marge(0, 2, 0, 12),
+                Ui.Bouton("Montrer les codes QR", () => MontrerCodes(b, b.Eleves.Count > 0 ? b.Eleves[0].Numero : ""), "Fort").Gauche()), 22).Marge(0, 16, 0, 0));
+
             // 2. Les accusés de réception, élève par élève.
             UniformGrid grille = new UniformGrid { Columns = 6 };
             foreach (EleveClasse x in b.Eleves)
@@ -124,6 +130,34 @@ namespace Dabord
                 Ui.T("Bluetooth ouvre l'assistant de Windows : choisissez le téléphone de l'élève, puis son fichier (Élève 004 : 004.relais.json). WhatsApp : glissez le fichier dans la discussion. Sans téléphone ni ordinateur : la fiche papier.", 14, Ui.Gris).Marge(0, 2, 0, 12),
                 autres), 22).Marge(0, 16, 0, 0));
             return p;
+        }
+
+        /// <summary>
+        /// Professeur : le code QR d'un élève, en grand, avec Précédent et Suivant.
+        /// Feuille à cocher : tout le résultat est dans le code, sans réseau. Copie écrite à la main : le code donne l'adresse du paquet sur ce PC.
+        /// </summary>
+        void MontrerCodes(BilanClasse b, string numero)
+        {
+            int i = Math.Max(0, b.Eleves.FindIndex(x => x.Numero == numero));
+            if (b.Eleves.Count == 0) return;
+            if (b.Eleves.Any(x => x.CodeTelephone == "") && !(serveur != null && serveur.Actif && serveur.Dossier == b.Dossier)) DemarrerEnvoi(b);
+            string adresse = (ServeurClasse.Adresses().FirstOrDefault() ?? "127.0.0.1") + ":" + ServeurClasse.Port;
+            Window w = new Window { Title = "Codes QR", Width = 560, SizeToContent = SizeToContent.Height, ResizeMode = ResizeMode.NoResize, Background = Ui.Fond, FontFamily = Ui.Texte, Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner };
+            w.Resources.MergedDictionaries.Add(Ui.Styles);
+            Action dessiner = null;
+            dessiner = () =>
+            {
+                EleveClasse x = b.Eleves[i];
+                bool direct = x.CodeTelephone != "";
+                Image image = new Image { Source = Qr.Image(direct ? x.CodeTelephone : "http://" + adresse + "/paquet/" + x.Numero), Width = 400, Height = 400, Margin = new Thickness(0, 16, 0, 16) };
+                RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.NearestNeighbor);
+                w.Content = Ui.Pile(Ui.Titre("Élève " + x.Numero, 28),
+                    Ui.T(direct ? "Sur le téléphone : Dabord-Relais, Progrès, « Scanner le code ». Sans réseau." : "Le téléphone doit être sur le même Wi-Fi que ce PC. Internet n'est pas nécessaire.", 15, Ui.Gris).Marge(0, 6, 0, 0),
+                    image, Ui.Suite(Ui.Bouton("Précédent", () => { i = (i + b.Eleves.Count - 1) % b.Eleves.Count; dessiner(); }).Marge(0, 0, 10, 0), Ui.Bouton("Suivant", () => { i = (i + 1) % b.Eleves.Count; dessiner(); }, "Fort"),
+                        Ui.T((i + 1) + " / " + b.Eleves.Count, 15, Ui.Gris).Marge(16, 10, 0, 0))).Marge(28, 24, 28, 28);
+            };
+            dessiner();
+            w.ShowDialog();
         }
 
         /// <summary>Côté élève : prendre son paquet chez le professeur, sur le même réseau.</summary>
