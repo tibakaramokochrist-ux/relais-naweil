@@ -43,7 +43,7 @@ namespace Dabord
                 devoirEcrit = devoirs.FirstOrDefault(f => classeChoisie != null && Path.GetFileNameWithoutExtension(f) == Path.GetFileName(classeChoisie)) ?? devoirs.FirstOrDefault();
 
             StackPanel s = Ui.Pile(Sous("Corriger des copies écrites à la main").Marge(0, 0, 0, 4),
-                Ui.T("Gardez votre devoir comme il est. L'IA lit les photos des copies sur ce PC, sans Internet, et vous vérifiez.", 14.5, Ui.Gris).Marge(0, 0, 0, 18));
+                Ui.T("Gardez votre devoir comme il est. Montrez les copies à la caméra : l'IA les lit sur ce PC, sans Internet, et vous vérifiez.", 14.5, Ui.Gris).Marge(0, 0, 0, 18));
 
             WrapPanel choix = Ui.Suite();
             foreach (string f in devoirs)
@@ -67,14 +67,17 @@ namespace Dabord
             foreach (int n in new[] { 1, 2, 3, 4 })
             {
                 int ici = n;
-                pages.Children.Add(Ui.Puce(n + (n == 1 ? " photo par copie" : " photos"), "pagescopie", pagesParCopie == n, () => pagesParCopie = ici).Marge(0, 0, 8, 0));
+                pages.Children.Add(Ui.Puce(n + (n == 1 ? " page par copie" : " pages"), "pagescopie", pagesParCopie == n, () => pagesParCopie = ici).Marge(0, 0, 8, 0));
             }
-            s.Children.Add(Etape(2, "Photographiez les copies", "Avec un téléphone, bien à plat, une page par photo, dans l'ordre. L'élève écrit son numéro en haut (N° 12). Copiez les photos sur ce PC par câble ou Bluetooth.", pages));
+            s.Children.Add(Etape(2, "Combien de pages par copie ?", "Les copies normales des élèves, sans feuille spéciale. L'élève écrit son numéro en haut (N° 12).", pages));
 
-            Button lire = pret == 0 ? Ui.Bouton("Préparer le correcteur", PreparerCorrecteur, "Fort") : Ui.Bouton("Choisir les photos et lire les copies", LirePhotos, "Fort");
-            lire.IsEnabled = !occupe && pret >= 0 && (pret == 0 || (devoirEcrit != null && Correcteur.IaPresente));
-            s.Children.Add(Etape(3, "Laissez l'IA lire, puis vérifiez", Correcteur.IaPresente ? "Comptez une à deux minutes par photo sur un PC simple. Vous pouvez arrêter et reprendre : ce qui est lu est gardé."
-                : "L'IA de lecture n'est pas installée sur ce PC (voir le guide, partie « Copies écrites à la main »).", lire));
+            Button lire = pret == 0 ? Ui.Bouton("Préparer le correcteur", PreparerCorrecteur, "Fort") : Ui.Bouton("Montrer les copies à la caméra", CopiesCamera, "Fort");
+            bool possible = !occupe && pret >= 0 && (pret == 0 || (devoirEcrit != null && Correcteur.IaPresente));
+            lire.IsEnabled = possible;
+            WrapPanel facons = Ui.Suite(lire.Marge(0, 0, 10, 0));
+            if (pret != 0) { Button fichiers = Ui.Bouton("Choisir des photos", LirePhotos); fichiers.IsEnabled = possible; facons.Children.Add(fichiers); }
+            s.Children.Add(Etape(3, "Montrez les copies, puis vérifiez", Correcteur.IaPresente ? "Chaque page est prise toute seule quand elle ne bouge plus. Échap pour finir : l'IA lit alors les copies, environ une minute par page. Vous pouvez arrêter et reprendre : ce qui est lu est gardé."
+                : "L'IA de lecture n'est pas installée sur ce PC (voir le guide, partie « Copies écrites à la main »).", facons));
             StackPanel tout = Ui.Pile(Ui.Panneau(s));
             if (devoirEcrit != null && File.Exists(Path.Combine(DossierDuDevoir(devoirEcrit), "copies.json")))
                 tout.Children.Add(VerifierCopies(devoirEcrit).Marge(0, 16, 0, 0));
@@ -85,13 +88,42 @@ namespace Dabord
         {
             Microsoft.Win32.OpenFileDialog o = new Microsoft.Win32.OpenFileDialog { Title = "Les photos des copies (choisissez-les toutes)", Filter = "Photos|*.jpg;*.jpeg;*.png;*.webp;*.bmp", Multiselect = true };
             if (o.ShowDialog(this) != true || o.FileNames.Length == 0) return;
+            LireCopies(o.FileNames, null);
+        }
+
+        /// <summary>
+        /// Le professeur montre ses copies à la webcam : chaque page est prise toute seule, puis l'IA lit tout.
+        /// Les pages sont gardées : on peut s'arrêter et ajouter des copies plus tard.
+        /// </summary>
+        void CopiesCamera()
+        {
+            string prises = Path.Combine(DossierDuDevoir(devoirEcrit), "pages-camera");
+            int deja = Directory.Exists(prises) ? Directory.GetFiles(prises, "page-*.jpg").Length : 0;
+            if (deja > 0)
+            {
+                int r = Question.Poser(this, "Copies déjà montrées", deja + (deja > 1 ? " pages ont déjà été prises" : " page a déjà été prise") + " pour ce devoir. Ajouter d'autres copies, ou recommencer ? Les anciennes photos restent dans le dossier.", "Ajouter", "Recommencer", "Annuler");
+                if (r != 0 && r != 1) return;
+                if (r == 1) Directory.Move(prises, prises + "-" + DateTime.Now.ToString("yyyyMMdd-HHmmss"));
+            }
+            LireCopies(null, prises);
+        }
+
+        /// <summary>L'IA lit les photos choisies, ou celles que la caméra vient de prendre dans le dossier « prises ».</summary>
+        void LireCopies(string[] photos, string prises)
+        {
             string devoir = devoirEcrit, dossier = DossierDuDevoir(devoir), liste = Path.Combine(Path.GetTempPath(), "relais-photos-" + Guid.NewGuid().ToString("N") + ".txt");
             int pages = pagesParCopie;
-            File.WriteAllLines(liste, o.FileNames, new UTF8Encoding(false));
-            Travailler("Je prépare la lecture…", e =>
+            Travailler(prises == null ? "Je prépare la lecture…" : "La caméra s'ouvre. Montrez les copies une par une. Échap pour finir.", e =>
             {
                 try
                 {
+                    if (prises != null)
+                    {
+                        Correcteur.Script("camera_copies.py --sortie " + Guillemets(prises) + " --pages " + pages, -1);
+                        photos = Directory.Exists(prises) ? Directory.GetFiles(prises, "page-*.jpg").OrderBy(f => f, StringComparer.Ordinal).ToArray() : new string[0];
+                        if (photos.Length == 0) return "!Aucune page prise. Tenez la copie face à la caméra, bien éclairée et sans bouger. La touche Espace la prend tout de suite.";
+                    }
+                    File.WriteAllLines(liste, photos, new UTF8Encoding(false));
                     string dernier = "";
                     int code = Correcteur.Lancer(Correcteur.Python, "copies.py lire --evaluation " + Guillemets(devoir) + " --photos " + Guillemets(liste) + " --pages " + pages, l => { dernier = l; e(l); }, -1);
                     return code == 0 ? dernier + " Comparez avec la photo, puis validez chaque copie." : "!" + (dernier == "" ? "La lecture s'est arrêtée." : dernier);

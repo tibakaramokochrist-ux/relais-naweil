@@ -112,7 +112,7 @@ tableau(s, ["", "Problème", "Notre réponse", "Critère du jury"], [
 // ==================== 2. Notre réponse
 section = S2; pres.addSection({ title: S2 });
 s = nouvelle("Notre solution", "Une seule chaîne, de la feuille au rattrapage", "La solution tient en quatre verbes. Lire : une IA locale lit les photos des copies. Comprendre : le diagnostic cherche la vraie cause. Rendre : chaque élève reçoit son paquet. Relancer : le contrôle suivant est composé sur les lacunes de la classe, et la boucle recommence. Sous chaque étape, le fichier du code qui la fait.");
-[["Lire", "L'IA lit les photos des copies écrites à la main. Le professeur valide.", "copies.py\nlecteur_ia.py", "note et réponses"],
+[["Lire", "La caméra prend les copies écrites à la main, l'IA les lit, le professeur valide.", "camera_copies.py\ncopies.py", "note et réponses"],
  ["Comprendre", "Le diagnostic cherche la notion qui explique les erreurs.", "diagnostic.py", "vraie cause et certitude"],
  ["Rendre", "Chaque élève reçoit son plan : réseau local, QR, Bluetooth, clé USB ou papier.", "paquet.py\nEnvoi.cs", "séances dans sa semaine"],
  ["Relancer", "Devoirs corrigés et contrôle suivant sont faits sur les lacunes.", "devoirs.py\nprochain_controle.py", "nouveau sujet"]].forEach(([t, d, c, r], i) => {
@@ -148,13 +148,13 @@ T(s, [{ text: "Nos essais ont trouvé nos défauts. ", options: { bold: true, co
 
 // ==================== 3. Critères
 section = S3; pres.addSection({ title: S3 });
-s = nouvelle("Pertinence et ancrage africain · 10 points", "Le professeur garde son devoir, l'IA lit les copies", "Problème 1, le temps. Le professeur ne change rien à son devoir : pas de QCM. Il donne ses questions et ses bonnes réponses une fois, puis les photos des copies. Une IA gratuite lit l'écriture sur le PC, sans Internet. Elle recopie seulement : c'est notre programme qui compare au corrigé, et le professeur valide chaque copie avec la photo à côté. Comptez environ une minute par copie : le PC travaille pendant que le professeur fait autre chose. À dire nous-mêmes : essai sur 9 copies fabriquées avec des polices manuscrites, pas encore sur de vraies copies d'élèves. Les réponses longues (rédaction, démonstration) restent au professeur. La feuille à cocher existe toujours pour qui veut un QCM : 80 copies sur 80 en vidéo simulée.");
+s = nouvelle("Pertinence et ancrage africain · 10 points", "Le professeur garde son devoir, l'IA lit les copies", "Problème 1, le temps. Le professeur ne change rien à son devoir : pas de QCM. Il donne ses questions et ses bonnes réponses une fois, puis montre les copies à la caméra : chaque page est prise toute seule quand elle ne bouge plus. Une IA gratuite lit l'écriture sur le PC, sans Internet. Elle recopie seulement : c'est notre programme qui compare au corrigé, et le professeur valide chaque copie avec la photo à côté. Comptez environ une minute par copie : le PC travaille pendant que le professeur fait autre chose. À dire nous-mêmes : essai sur 9 copies fabriquées avec des polices manuscrites, pas encore sur de vraies copies d'élèves. Avec une caméra simulée : 53 réponses sur 54 en 1080p, 47 sur 54 en 720p, et chaque mauvaise lecture est signalée. Les réponses longues (rédaction, démonstration) restent au professeur. La feuille à cocher existe toujours pour qui veut un QCM : 80 copies sur 80 en vidéo simulée.");
 gauche(s, [1, "Corriger 80 copies prend des heures, et aucun professeur ne veut tout passer en QCM."],
-  ["L'IA recopie ce que l'élève a écrit, sur le PC", "Le programme retrouve la réponse finale et la compare au corrigé", "Un doute, ou une réponse fausse inconnue : le professeur tranche"],
-  "lecteur_ia.py  Moteur.lire()\ncopies.py      passages(), juger()", "54 / 54", "réponses bien lues sur 9 copies fabriquées, aucune erreur cachée ; environ 38 s par copie");
+  ["La caméra prend chaque copie, l'IA recopie ce qui est écrit", "Le programme retrouve la réponse finale et la compare au corrigé", "Un doute, ou une réponse fausse inconnue : le professeur tranche"],
+  "lecteur_ia.py  Moteur.lire()\ncopies.py      passages(), juger()", "53 / 54", "réponses bien lues, caméra 1080p simulée (47 en 720p) ; aucune erreur cachée ; 47 s par copie");
 image(s, "copies.png", 6.95, 1.9, 5.75, 3.53, "La copie d'un élève à gauche, ce que l'IA a lu à droite");
 T(s, "La photo à gauche, la lecture de l'IA à droite : le professeur valide.", { x: 6.95, y: 5.8, w: 5.75, h: 0.35, fontSize: 14, color: GRIS });
-T(s, "Un téléphone pour les photos, un PC de l'école, aucun papier spécial.", { x: 6.95, y: 6.25, w: 5.75, h: 0.4, fontSize: 15, bold: true, color: INDIGO });
+T(s, "Une webcam, un PC de l'école, aucun papier spécial.", { x: 6.95, y: 6.25, w: 5.75, h: 0.4, fontSize: 15, bold: true, color: INDIGO });
 
 s = nouvelle("Innovation scientifique et technologique · 15 points", "Remonter de l'erreur à la notion qui manque", "Problème 2, la cause invisible. C'est notre innovation. Les correcteurs de QCM existent déjà ; ils donnent une note. Nous, nous cherchons pourquoi. Les notions sont reliées par un graphe. Si les fractions égales manquent, alors simplifier, les décimaux et l'addition deviennent fragiles. Le programme essaie chaque explication possible, et garde celle qui colle le mieux aux réponses. Sous 50 % de certitude, il écrit « piste à vérifier ».");
 gauche(s, [2, "La copie montre l'erreur, jamais la lacune qui l'a causée."],
@@ -265,7 +265,7 @@ T(s, "economie.py\nessais/essai_comparaison.py", { x: 9.0, y: 5.7, w: 3.6, h: 0.
 
 s = nouvelle("Démonstration et défense des choix techniques · 10 points", "Sept minutes de démonstration, sans Internet", "Couper le Wi-Fi avant de commencer, et le montrer au jury. Suivre les six étapes dans l'ordre. Lecture des copies : lire toutes les copies AVANT la soutenance ; une copie déjà lue n'est pas relue. En direct, en ajouter une seule (environ 38 secondes) et parler pendant ce temps. Fermer les autres logiciels avant : l'IA a besoin de mémoire. Si la lecture échoue, passer directement à l'étape 2 avec la classe de démonstration, déjà corrigée. Garder la console de crise pour les 4 minutes de test surprise, et n'en lancer qu'un ou deux scénarios : certains prennent du temps.");
 tableau(s, ["Temps", "Ce qu'on montre", "Problème"], [
-  ["1 min 30", "Wi-Fi coupé : une copie manuscrite lue, puis validée", "1 et 5"],
+  ["1 min 30", "Wi-Fi coupé : des copies manuscrites à la caméra, puis validées", "1 et 5"],
   ["1 min", "Page Classe : moyenne, vraies causes, idées fausses", "2"],
   ["45 s", "Le professeur change la cause d'un élève", "6"],
   ["1 min 30", "Côté élève : sa cause, son chemin, sa semaine, le blocage", "3 et 4"],
@@ -293,7 +293,7 @@ tableau(s, ["Scénario officiel", "Notre réponse", "État"], [
 
 s = nouvelle("Bilan", "Retour sur nos sept problèmes", "On revient à l'introduction. Pour chaque problème : l'algorithme, le fichier, et ce que nous avons mesuré. Si le jury demande où se trouve une fonction, c'est cette diapositive qu'il faut afficher.");
 tableau(s, ["", "Problème", "Algorithme", "Code", "Preuve (données fabriquées)"], [
-  ["1", "Le temps", "IA qui lit, code qui compare", "copies.py, lecteur_ia.py", "54 réponses sur 54"],
+  ["1", "Le temps", "IA qui lit, code qui compare", "copies.py, lecteur_ia.py", "53 réponses sur 54"],
   ["2", "La cause invisible", "Bayésien sur un graphe", "diagnostic.py", "74 % contre 42 %"],
   ["3", "Le même rattrapage", "Révisions espacées, placement", "paquet.py, Coeur.cs", "55 % contre 26 % (simulation)"],
   ["4", "L'élève seul", "Blocage, 2 signaux sur 3", "Moteur.cs, Motivation.cs", "Tests automatiques, 0 échec"],
@@ -304,7 +304,7 @@ tableau(s, ["", "Problème", "Algorithme", "Code", "Preuve (données fabriquées
 
 s = nouvelle("Limites et perspectives", "Ce qui reste à prouver et à construire", "Nous préférons dire nos limites nous-mêmes. La plus importante : aucune vraie copie n'a encore été lue, et aucun vrai élève n'a utilisé l'outil. La suite est dans l'ordre : de vraies copies, une relecture par des professeurs, puis deux classes comparées.");
 T(s, "Nos limites aujourd'hui", { x: 0.6, y: 1.85, w: 5.6, h: 0.4, fontSize: 20, bold: true, color: TERRE, fontFace: "+mj-lt" });
-const lim = ["Tous nos chiffres viennent de données fabriquées", "Le modèle suppose une seule lacune d'origine par élève", "Copies manuscrites : réponses courtes seulement, environ 38 s par copie ; pas encore de vraie copie lue", "Dioula et sujet de Terminale non relus", "Envoi local non chiffré, un élève par compte Windows", "Version Android jamais essayée sur un vrai téléphone"];
+const lim = ["Tous nos chiffres viennent de données fabriquées", "Le modèle suppose une seule lacune d'origine par élève", "Copies manuscrites : réponses courtes seulement, moins d'une minute par copie ; pas encore de vraie copie lue", "Dioula et sujet de Terminale non relus", "Envoi local non chiffré, un élève par compte Windows", "Version Android jamais essayée sur un vrai téléphone"];
 T(s, lim.map((t, i) => ({ text: t, options: { bullet: true, paraSpaceAfter: 9, breakLine: i < lim.length - 1 } })), { x: 0.6, y: 2.4, w: 5.6, h: 4.1 });
 T(s, "La suite, dans l'ordre", { x: 6.95, y: 1.85, w: 5.75, h: 0.4, fontSize: 20, bold: true, color: INDIGO, fontFace: "+mj-lt" });
 [["Lire de vraies copies", "Photos de copies d'élèves, avec l'accord de l'école"], ["Faire relire", "Un professeur de mathématiques et un locuteur du dioula"], ["Comparer deux classes", "Même contrôle, deux séances, une méthode par classe"], ["Ouvrir à d'autres écoles", "Envoi protégé, plusieurs élèves par PC, téléphone, autres matières"]].forEach(([t, d], i) => { const y = 2.4 + i * 1.05;

@@ -77,6 +77,7 @@ docs/                  <i>dossier technique, présentation, essais, journal</i><
 <tr><td><code>economie.py</code></td><td>Calcule le coût par élève pour 1 000, 100 000 et 1 million d'élèves.</td><td><code>par_eleve()</code> <code>simulation()</code></td></tr>
 <tr><td><code>demo_classe.py</code></td><td>Fabrique une classe d'élèves inventés pour montrer l'application.</td><td><code>fabriquer()</code></td></tr>
 <tr><td><code>copies.py</code></td><td><b>Les copies écrites à la main</b>, pour n'importe quel devoir : lance la lecture, range chaque ligne sous sa question, trouve la réponse finale, la compare au corrigé et signale les doutes au professeur.</td><td><code>lire()</code> <code>passages()</code> <code>finale()</code> <code>juger()</code></td></tr>
+<tr><td><code>camera_copies.py</code></td><td>Prend les copies écrites à la main à la webcam, toute seule : écriture visible, assez grosse, immobile.</td><td><code>Preneur.traiter()</code> <code>ecriture()</code></td></tr>
 <tr><td><code>lecteur_ia.py</code></td><td>Fait tourner l'IA de vision (GLM-OCR, gratuite) sur le PC, sans Internet. Elle recopie, elle ne note pas.</td><td><code>Moteur.lire()</code></td></tr></table>
 <h3>Ajouter un sujet sans toucher au code</h3>
 <p>Un sujet est un fichier dans <code>evaluations/</code>. Le diagnostic ne connaît aucune matière à l'avance : il lit les notions, leurs prérequis et les pièges dans ce fichier.</p>

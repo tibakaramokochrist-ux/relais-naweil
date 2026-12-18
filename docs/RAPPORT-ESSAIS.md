@@ -260,6 +260,20 @@ Mêmes graines aléatoires pour tous les essais : on peut les refaire et obtenir
 - **Aucune vraie copie.** Une police manuscrite est plus régulière qu'une vraie écriture : le résultat réel sera moins bon. C'est pour cela que le professeur valide chaque copie.
 - Réponses courtes seulement. Les rédactions et les démonstrations sont jugées par le professeur.
 
+## Essai 9 — Les copies écrites à la main, montrées à la caméra
+
+**Données : synthétiques.** Vidéo fabriquée avec les 9 copies de l'essai 8 : la copie arrive, est tenue en tremblant un peu, repart. Une copie est montrée deux fois, deux copies se suivent sans pause. Programme : `correcteur/essais/essai_camera_copies.py`.
+
+| Caméra | Pages prises seules | Numéros lus | Réponses bien lues | Mal lues sans signal | Temps par copie |
+|---|---|---|---|---|---|
+| 1080p | 9/9 | 9/9 | 53/54 | 0 | 47 s |
+| 720p | 9/9 | 9/9 | 47/54 | 0 | 39 s |
+
+- Au premier passage en 720p, 3 numéros sur 9 n'étaient pas reconnus (« N. 032 », « N 004 ») : corrigé.
+- **Défaut trouvé et corrigé** : un élève qui recopie l'énoncé (« écris 3/4 sous forme décimale » : 3/4) avait juste, car 3/4 = 0,75. C'est maintenant signalé.
+- Ni page blanche, ni image sombre, ni bruit ne déclenche de prise.
+- **Limite** : jamais essayé avec une vraie webcam, une vraie main et une vraie copie. Les règles ont été ajustées sur ces mêmes copies.
+
 ## Console de crise — les pannes du cahier des charges
 
 **Données : synthétiques.** Programme : `correcteur/crise.py`, que l'on peut lancer devant le jury. Résultats : `correcteur/essais/resultats_crise.json`.

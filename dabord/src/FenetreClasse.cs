@@ -92,7 +92,7 @@ namespace Dabord
                 Correcteur.Script("scanner.py --evaluation \"" + sujet + "\" --camera 0 --sortie resultats", -1);
                 BilanClasse b = BilanClasse.Lire(dossier, Correcteur.Evaluations);
                 if (b == null || b.Eleves.Count == 0)
-                    return "!Aucune copie lue. Vérifie que la caméra est branchée et que les 4 carrés noirs des coins de la feuille sont visibles.";
+                    return "!Aucune feuille à cocher lue. Pour des copies écrites à la main, utilise « Montrer les copies à la caméra », plus haut. Pour une feuille à cocher, les 4 carrés noirs des coins doivent être visibles.";
                 e(b.Eleves.Count + " copies corrigées. Je prépare les paquets des élèves…");
                 Correcteur.Script("paquet.py --evaluation \"" + sujet + "\" --resultats \"" + Path.Combine(dossier, "resultats.json") + "\"");
                 return b.Eleves.Count + " copies corrigées, et un paquet prêt pour chaque élève.";

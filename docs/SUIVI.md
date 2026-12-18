@@ -679,6 +679,18 @@ Demande de l'équipe : que le problème « e^u » ne revienne sur **aucune** cla
 
 **Pas vérifié** : la lecture avec un vrai téléphone. La réception par Wi-Fi n'existe pas encore dans l'application mobile.
 
+### 18/12/2026 — Les copies écrites à la main, à la caméra
+
+**Pourquoi** : la promesse du projet est la correction à la caméra, et elle ne marchait qu'avec les feuilles à cocher (fiche courte : C2 et C9, coût faible, risque moyen à cause de la webcam ; avis : faire maintenant).
+
+**Ajouté** : `correcteur/camera_copies.py` (prise automatique des pages), bouton « Montrer les copies à la caméra » dans l'onglet Corriger, essai 9.
+
+**Modifié** : `copies.py` (image de webcam moins réduite, numéros d'élève mal lus mieux reconnus, énoncé recopié signalé), `FenetreCopies.cs`, message de la feuille à cocher, présentation, guide, PDF.
+
+**Vérifié** : essai 9 sur vidéo fabriquée (53/54 en 1080p, 47/54 en 720p, 0 erreur non signalée), essais 8 rejoués sans IA, chaîne complète, tests de Dabord.
+
+**Pas vérifié** : une vraie webcam et de vraies copies.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
