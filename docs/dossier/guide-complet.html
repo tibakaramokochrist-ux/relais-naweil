@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Relais : le guide complet</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+:root { --bleu:#2E3A8C; --orange:#EC7A4E; --jaune:#FFE14D; --vert:#1D7347; --nuit:#0D1326; --gris:#5B5E6E; --clair:#F3F4FA; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: #1b1f33; font-size: 10.6pt; line-height: 1.45; margin: 0; }
+h1 { font-size: 22pt; color: var(--bleu); margin: 0 0 4pt; }
+h2 { font-size: 15.5pt; color: var(--bleu); border-bottom: 3px solid var(--jaune); padding-bottom: 3pt; margin: 18pt 0 8pt; break-after: avoid; }
+h3 { font-size: 11.8pt; color: var(--nuit); margin: 12pt 0 3pt; break-after: avoid; }
+p { margin: 4pt 0; }
+ul, ol { margin: 3pt 0 6pt 16pt; padding: 0; } li { margin: 2pt 0; }
+.page { break-before: page; }
+.couv { height: 255mm; background: var(--nuit); color: #fff; padding: 30mm 20mm; border-radius: 6mm; position: relative; }
+.couv h1 { color: #fff; font-size: 40pt; } .couv .sous { font-size: 17pt; color: var(--jaune); margin-top: 6pt; }
+.couv .bas { position: absolute; bottom: 18mm; left: 20mm; right: 20mm; font-size: 11pt; color: #C9CFEA; }
+.badge { display: inline-block; background: var(--jaune); color: var(--nuit); font-weight: 700; padding: 3pt 10pt; border-radius: 12pt; margin: 18pt 6pt 0 0; font-size: 10.5pt; }
+.carte { background: var(--clair); border-left: 5px solid var(--bleu); border-radius: 4pt; padding: 7pt 10pt; margin: 7pt 0; break-inside: avoid; }
+.carte.o { border-color: var(--orange); } .carte.v { border-color: var(--vert); } .carte.j { border-color: #d6b800; background: #FFFBE0; }
+.grille { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; } .grille .carte { margin: 0; }
+.fort { display: flex; gap: 9pt; margin: 8pt 0; break-inside: avoid; }
+.fort .n { flex: 0 0 26pt; height: 26pt; border-radius: 50%; background: var(--bleu); color: #fff; font-weight: 700; text-align: center; line-height: 26pt; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0; font-size: 9.6pt; }
+tr { break-inside: avoid; }
+th { background: var(--bleu); color: #fff; text-align: left; padding: 4pt 6pt; } td { border-bottom: 1px solid #d7daea; padding: 4pt 6pt; vertical-align: top; }
+tr:nth-child(even) td { background: #fafbff; }
+.ok { color: var(--vert); font-weight: 700; } .non { color: #b3411a; font-weight: 700; } .moy { color: #9a7b00; font-weight: 700; }
+.note { font-size: 9pt; color: var(--gris); }
+code { background: #eef0fa; padding: 0 3pt; border-radius: 2pt; font-size: 9.3pt; }
+svg text { font-family: "Segoe UI", Arial, sans-serif; }
+</style></head><body>
+
+<div class="couv">
+  <div style="font-size:15pt;color:#C9CFEA">NAWEIL Hackathon · IA et systèmes éducatifs africains</div>
+  <h1 style="margin-top:40mm">Relais</h1>
+  <div class="sous">Chaque erreur a une cause. Relais la retrouve.</div>
+  <p style="font-size:14pt;margin-top:14pt;color:#E7EAFB">Le guide complet : les points forts, toutes les fonctionnalités, et l'alliance entre le programme Windows et l'application Android.</p>
+  <span class="badge">100 % hors connexion</span><span class="badge">Coût : 0 F CFA</span><span class="badge">PC + Android</span>
+  <div class="bas">Équipe Relais-Dabord · étudiants MIAGE, UFHB (Abidjan)<br>Document du 18/12/2026, pour la soutenance du 19/12/2026<br>Les chiffres d'essai viennent de données <b>synthétiques</b> : aucun n'est un essai de terrain.</div>
+</div>
+
+<div class="page"></div>
+<h1>Relais en une page</h1>
+<p><b>Le problème.</b> En Afrique de l'Ouest, un professeur de collège a souvent 80 élèves par classe et plusieurs classes. Corriger prend des soirées entières. Quand les notes arrivent, on sait <b>qui</b> a raté, mais pas <b>pourquoi</b>. Un élève qui rate l'addition de fractions n'a souvent pas compris une notion plus ancienne, comme les fractions égales. Sans ce diagnostic, le rattrapage tombe à côté.</p>
+<p><b>Notre réponse.</b> Relais lit les copies de la classe, retrouve la <b>vraie cause</b> de chaque erreur en remontant un graphe de notions, puis remet à chaque élève un rattrapage placé dans sa semaine. Tout tourne sur le matériel de l'école, <b>sans Internet</b>, sans abonnement, sans IA en ligne.</p>
+
+<svg viewBox="0 0 700 120" width="100%" style="margin:8pt 0">
+  <defs><marker id="f" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#2E3A8C"/></marker></defs>
+  <g font-size="12" fill="#0D1326">
+   <rect x="2" y="20" width="150" height="80" rx="8" fill="#F3F4FA" stroke="#2E3A8C"/><text x="77" y="48" text-anchor="middle" font-weight="700">1. Lire</text><text x="77" y="68" text-anchor="middle">copies à la caméra,</text><text x="77" y="84" text-anchor="middle">IA locale</text>
+   <rect x="184" y="20" width="150" height="80" rx="8" fill="#F3F4FA" stroke="#2E3A8C"/><text x="259" y="48" text-anchor="middle" font-weight="700">2. Comprendre</text><text x="259" y="68" text-anchor="middle">vraie cause,</text><text x="259" y="84" text-anchor="middle">degré de certitude</text>
+   <rect x="366" y="20" width="150" height="80" rx="8" fill="#F3F4FA" stroke="#2E3A8C"/><text x="441" y="48" text-anchor="middle" font-weight="700">3. Rendre</text><text x="441" y="68" text-anchor="middle">paquet de l'élève,</text><text x="441" y="84" text-anchor="middle">Wi-Fi, QR, papier</text>
+   <rect x="548" y="20" width="150" height="80" rx="8" fill="#FFFBE0" stroke="#EC7A4E"/><text x="623" y="48" text-anchor="middle" font-weight="700">4. Relancer</text><text x="623" y="68" text-anchor="middle">programme, devoirs,</text><text x="623" y="84" text-anchor="middle">contrôle suivant</text>
+  </g>
+  <g stroke="#2E3A8C" stroke-width="2" marker-end="url(#f)"><line x1="154" y1="60" x2="180" y2="60"/><line x1="336" y1="60" x2="362" y2="60"/><line x1="518" y1="60" x2="544" y2="60"/></g>
+</svg>
+
+<div class="grille">
+ <div class="carte"><b>Les trois parties</b><ul><li><b>Correcteur</b> (Python, PC du professeur) : lit et diagnostique.</li><li><b>Dabord, édition Relais</b> (Windows) : une seule application pour le professeur et l'élève.</li><li><b>Application Android</b> (l'APK) : le même parcours dans la poche de l'élève.</li></ul></div>
+ <div class="carte o"><b>Ce qui nous distingue</b><ul><li>Elle cherche la <b>cause</b>, pas seulement la note.</li><li>Quand elle n'est pas sûre, <b>elle le dit</b>.</li><li>Le professeur a toujours le dernier mot.</li><li>Une fiche papier pour l'élève sans téléphone.</li></ul></div>
+</div>
+
+<h2>Les points forts, un par un</h2>
+<div class="fort"><div class="n">1</div><div><b>Hors connexion, vraiment.</b> La lecture des copies, le diagnostic, l'envoi aux élèves, l'application Android : rien n'a besoin d'Internet. Internet n'est demandé qu'une seule fois, pour installer Python sur le PC du professeur. Une IA en ligne ne peut être qu'une option, jamais une obligation.</div></div>
+<div class="fort"><div class="n">2</div><div><b>Un diagnostic de cause, pas une note.</b> Un graphe de notions (CE2 → 6e pour les fractions, 2de → Terminale pour la dérivation et l'exponentielle) remonte de l'erreur visible jusqu'à la notion qui manque. Dans nos essais, la cause est retrouvée dans 0,74 des cas avec le graphe, contre 0,42 sans lui.</div></div>
+<div class="fort"><div class="n">3</div><div><b>Une IA honnête.</b> Une réponse mal lue ou peu sûre est <b>signalée</b> au professeur au lieu d'être devinée. Dans nos essais de biais (crayon pâle, stylo foncé), 1 280 réponses sur 1 280 sont justes ou signalées : <b>0 erreur cachée</b>.</div></div>
+<div class="fort"><div class="n">4</div><div><b>Le professeur décide.</b> Le diagnostic est une piste à confirmer. Le professeur peut changer la cause trouvée, corriger une lecture, modifier un devoir, une interrogation ou le contrôle suivant.</div></div>
+<div class="fort"><div class="n">5</div><div><b>Budget zéro.</b> Uniquement des outils libres (Python, OpenCV, llama.cpp, Expo). Rien à payer pour l'école, pas d'abonnement.</div></div>
+<div class="fort"><div class="n">6</div><div><b>Inclusion.</b> Fiche papier découpable, police très lisible, contrastes vérifiés (4,5 minimum, sur toutes les palettes), information jamais portée par la couleur seule, explications dans la langue de l'élève (dioula, wolof, swahili, lingala, en brouillon à faire relire).</div></div>
+<div class="fort"><div class="n">7</div><div><b>Solide en cas de panne.</b> Une console de crise rejoue les 7 pannes du cahier des charges (Internet coupé, coupure de courant, fichiers abîmés, 80 copies d'un coup…). Les 7 tiennent.</div></div>
+<div class="fort"><div class="n">8</div><div><b>Fiable.</b> Le générateur du contrôle suivant a produit 20 000 questions sans une faute. Le programme du PC passe 1 245 242 vérifications, l'application Android 55 essais, sans échec.</div></div>
+<div class="fort"><div class="n">9</div><div><b>Le même modèle marche à tous les niveaux.</b> La démonstration fonctionne en 6e (fractions) et en Terminale (dérivation, exponentielle). Ajouter un sujet, c'est écrire deux fichiers.</div></div>
+<div class="fort"><div class="n">10</div><div><b>Une alliance PC + téléphone.</b> Le professeur garde la puissance du PC (caméra, IA de lecture). L'élève emporte son parcours dans son téléphone. Les deux échangent par le Wi-Fi de la classe, sans forfait.</div></div>
+<div class="fort"><div class="n">11</div><div><b>Honnêteté du projet.</b> Chaque essai dit s'il porte sur des données synthétiques ou réelles. Un texte de langue africaine écrit par une IA porte toujours l'étiquette « Brouillon, pas encore relu ».</div></div>
+
+<div class="page"></div>
+<h1>Le parcours complet, de la copie au rattrapage</h1>
+<h3>1. Lire les copies</h3>
+<ul>
+ <li><b>Copies écrites à la main</b> : le professeur garde son devoir habituel et montre chaque copie à la webcam. Chaque page est prise toute seule (contour orange : je regarde ; cadre vert et bip : page prise). Une IA de lecture installée sur le PC lit l'écriture, environ 38 secondes par copie, sans Internet.</li>
+ <li><b>Photos</b> : on peut aussi choisir les photos prises avec un téléphone, ou recevoir des photos envoyées directement par le téléphone de l'élève (nouveau).</li>
+ <li><b>QCM sur feuille à cocher</b> : la feuille se corrige en direct devant la webcam (repères ArUco). 740 réponses justes sur 740 dans nos essais, 148 ms par image.</li>
+ <li><b>Vérification</b> : la photo à gauche, la lecture à droite. Le professeur corrige un texte mal lu ou choisit « Juste » ou « Faux », puis valide la copie. Une rédaction ou une démonstration reste jugée par le professeur.</li>
+ <li><b>Reprise après une panne</b> : si le PC s'éteint, les copies déjà validées sont reprises ; une photo déjà lue n'est pas relue.</li>
+</ul>
+<h3>2. Comprendre</h3>
+<ul>
+ <li>Le graphe des notions remonte de l'erreur visible à la <b>vraie cause</b>, avec un degré de certitude.</li>
+ <li>Les <b>idées fausses</b> sont nommées (par exemple « additionne les dénominateurs », « inverse le numérateur et le dénominateur ») et comptées dans la classe.</li>
+ <li>La page Classe résume : moyenne, répartition des notes, notions à reprendre, notions fragiles, notions acquises, une carte par élève.</li>
+</ul>
+<h3>3. Rendre à chaque élève</h3>
+<p>Chaque élève reçoit un petit fichier, son <b>paquet</b> : sa note, sa vraie cause, ses conseils, et un rattrapage déjà placé dans sa semaine (séance de rattrapage puis révisions espacées à J+2 et J+6).</p>
+<table><tr><th>Moyen</th><th>Quand l'utiliser</th></tr>
+<tr><td>Envoi rapide par Wi-Fi, avec accusé de réception</td><td>Wi-Fi de l'école ou partage de connexion du téléphone du professeur (sans forfait)</td></tr>
+<tr><td>Code QR de l'élève</td><td>L'élève affiche son code, la webcam du professeur le lit ; ou le professeur montre le code, l'élève le scanne avec l'APK</td></tr>
+<tr><td>Bluetooth, clé USB, WhatsApp</td><td>Selon ce que la classe possède (WhatsApp seulement avec Internet)</td></tr>
+<tr><td>Fiche papier à découper</td><td>Élève sans appareil</td></tr>
+<tr><td>Texte partagé, collé dans l'application</td><td>Élève absent : le résultat se partage en texte</td></tr></table>
+<h3>4. Relancer</h3>
+<ul>
+ <li>Le <b>programme de la semaine</b> s'adapte aux lacunes : cours, séances de travail et passions de l'élève placés automatiquement, repas et trajets inclus.</li>
+ <li>Des <b>devoirs d'entraînement corrigés</b> (un par élève, avec son corrigé), une <b>mini-interrogation</b> et le <b>contrôle suivant</b> sont fabriqués sur les notions fragiles de la classe. Tout se relit et se modifie.</li>
+ <li>Comparé à la révision classique de toute la classe, Relais corrige <b>55 %</b> des lacunes contre 26 % (simulation de 50 classes de 80 élèves, donnée synthétique).</li>
+</ul>
+
+<h2>Ce que fait le professeur : la page Classe</h2>
+<table><tr><th>Onglet</th><th>Ce qu'on y fait</th></tr>
+<tr><td>En bref</td><td>Moyenne, répartition des notes, les trois gestes à faire ensuite</td></tr>
+<tr><td>Notions</td><td>Ce que la classe doit reprendre, ce qui est fragile, ce qui est acquis</td></tr>
+<tr><td>Idées fausses</td><td>Les erreurs de raisonnement les plus fréquentes et combien d'élèves les font</td></tr>
+<tr><td>Élèves</td><td>Une carte par élève : note, vraie cause. « Changer la cause » remplace ou annule l'avis de l'IA</td></tr>
+<tr><td>Corriger</td><td>Décrire le devoir, montrer les copies à la caméra, choisir des photos, vérifier la lecture ; en dessous, le QCM sur feuille à cocher</td></tr>
+<tr><td>Devoirs et interro</td><td>Un devoir par élève avec corrigé et une interrogation, modifiables</td></tr>
+<tr><td>Contrôle suivant</td><td>Un sujet fabriqué sur les lacunes de la classe, modifiable</td></tr>
+<tr><td>Envoyer</td><td>Donner à chaque élève son paquet, voir qui l'a reçu, qui l'a ouvert, qui a renvoyé son retour ou une photo de copie</td></tr></table>
+<div class="carte">Trois profils protègent l'application : <b>élève</b>, <b>professeur</b> et <b>administrateur</b> (les deux derniers par un code choisi à la première ouverture). Le profil administrateur ouvre la <b>console de crise</b>.</div>
+
+<div class="page"></div>
+<h1>Ce que fait l'élève : Dabord, édition Relais</h1>
+<p>L'élève reçoit son paquet dans la page <b>Progrès</b> (ou glisse son fichier sur la fenêtre). Il y voit sa note, la vraie cause de ses erreurs, et son rattrapage déjà placé dans sa semaine. Sur le PC, les réseaux et les jeux restent bloqués tant que le travail du jour n'est pas fait.</p>
+<div class="grille">
+ <div class="carte"><b>Aujourd'hui</b><br>La liste de ce qu'il faut finir, la durée de chaque tâche, une séance de concentration chronométrée, la récompense du jour (« Encore 2 tâches pour finir ta journée »).</div>
+ <div class="carte"><b>Programme</b><br>Les 7 prochains jours : cours, séances de travail, passions, repas, trajets. Le rattrapage tombe le jour prévu, car l'espacement fait retenir.</div>
+ <div class="carte"><b>Progrès</b><br>La note, la cause trouvée par l'IA, l'avis du professeur, « Le plus important maintenant », ce qui est acquis, presque acquis, à travailler.</div>
+ <div class="carte"><b>Cours et coach</b><br>L'élève saisit ses cours et ses passions ; un coach l'aide à organiser sa semaine.</div>
+</div>
+<h3>Le système de progression</h3>
+<p>Pensé pour donner envie de revenir, sans punir. Les seuils sont des choix de départ, à valider avec de vrais élèves.</p>
+<table><tr><th>Fonction</th><th>Ce qu'elle fait</th></tr>
+<tr><td>Flamme qui pardonne</td><td>Jours de travail de suite (10 minutes ou une tâche finie). Un jour manqué est pardonné, une fois par période de 7 jours. Record et 7 derniers jours en rond.</td></tr>
+<tr><td>Fête</td><td>Message et confettis quand une tâche est finie, avec la flamme du jour. Coupés si le téléphone demande moins d'animations.</td></tr>
+<tr><td>Tu as avancé</td><td>Compare les deux derniers contrôles : une notion qui progresse est montrée (un recul aussi, par honnêteté).</td></tr>
+<tr><td>Chemin des notions</td><td>Le graphe de l'élève, de classe en classe (« de la 2de à la Tle »), avec « Tu es ici » sur la prochaine marche.</td></tr>
+<tr><td>Relayeur</td><td>L'élève qui maîtrise une notion l'explique à un camarade et le note : badges après 1, 3, 6 et 10 aides. Pas de classement entre élèves.</td></tr>
+<tr><td>Alerte de décrochage</td><td>« On reprend doucement ? » s'affiche seulement si deux signaux s'accumulent. Rien n'est envoyé au professeur : l'élève choisit de montrer la carte.</td></tr></table>
+<h3>Langues, formules, apparence</h3>
+<ul>
+ <li><b>Langue de l'élève</b> : le blocage est aussi écrit dans sa langue, avec les lettres du français pour être lu à voix haute (dioula : « I ka guèlèya djondjon… »). Dioula, wolof, swahili, lingala sont proposés. <b>Tous sont des brouillons écrits par une IA, pas encore relus par un locuteur</b> : l'étiquette « Brouillon, pas encore relu » reste affichée. Une voix enregistrée par une vraie personne est prévue, pas encore faite.</li>
+ <li><b>Formules</b> : les exposants, fractions et racines s'affichent comme sur un cahier (e<sup>3x</sup>, une vraie fraction empilée). Un texte mal écrit reste tel quel, jamais de plantage.</li>
+ <li><b>Apparence</b> : 8 palettes de couleurs, un mélange personnel de trois couleurs, mode clair ou sombre, contrastes toujours lisibles.</li>
+</ul>
+
+<div class="page"></div>
+<h1>L'application Android (l'APK)</h1>
+<p>L'APK est la petite sœur de Dabord : le même parcours élève, dans le téléphone, <b>sans Internet</b>. Elle est faite avec Expo et React Native. Les calculs importants (correction, diagnostic, programme, flamme…) sont <b>réécrits dans l'application</b> et comparés au PC par des essais : à partir du même résultat, le téléphone fabrique le même paquet que le PC.</p>
+<div class="grille">
+<div class="carte v"><b>Ce que l'APK fait déjà</b><ul>
+<li>Recevoir son résultat : <b>scan du code QR</b>, <b>Wi-Fi</b> (adresse du PC + numéro) ou paquet collé.</li>
+<li>Voir sa note, sa vraie cause, ses progrès, son programme, son rattrapage.</li>
+<li><b>Envoyer au professeur</b> : son retour de travail, la photo d'une copie, ou son résultat en texte.</li>
+<li>Toute la progression (flamme, fête, chemin, relayeur, décrochage).</li>
+<li>Langues en lettres du français, formules dessinées.</li>
+<li>Thèmes du PC, mélange personnel, effet « verre liquide ».</li>
+<li>Profil professeur : classe, saisie des réponses, codes par élève, partage en texte ; console de crise.</li></ul></div>
+<div class="carte o"><b>Ce qu'elle ne fait pas encore</b><ul>
+<li>Lire des copies manuscrites dans le téléphone : l'IA de lecture reste sur le PC. Le téléphone envoie la photo au PC par le Wi-Fi.</li>
+<li>La voix enregistrée dans la langue de l'élève (aucune voix n'existe encore).</li>
+<li>Le coach complet et le planificateur d'emploi du temps du PC (écran présent, à refaire).</li>
+<li>Pas de blocage des réseaux sociaux : un téléphone ne le permet pas.</li>
+<li>iPhone : prévu avec la même base de code, pas fabriqué.</li></ul></div>
+</div>
+<h3>Installer et mettre à jour</h3>
+<ul>
+ <li><b>Installer</b> : copier <code>Dabord-Relais-v2.apk</code> dans le téléphone et l'ouvrir (autoriser l'installation d'applications hors Play Store). Il fonctionne sur les téléphones Android modernes (arm64) et ne demande que la caméra.</li>
+ <li><b>Mise à jour par câble USB</b> : sans refaire l'APK, le PC envoie le nouveau code au téléphone branché (débogage USB allumé). L'application l'applique au deuxième lancement. Elle ne change que le code et les images. <i>(Pas encore essayée sur un vrai téléphone.)</i></li>
+ <li><b>Confidentialité</b> : la caméra sert à lire les codes (et à photographier une copie sur demande). Rien ne part sur Internet.</li>
+</ul>
+
+<h1 style="margin-top:16pt">La liaison entre Relais (PC) et l'APK</h1>
+<svg viewBox="0 0 700 250" width="100%" style="margin:6pt 0">
+ <defs><marker id="g" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#EC7A4E"/></marker></defs>
+ <rect x="6" y="10" width="300" height="230" rx="10" fill="#F3F4FA" stroke="#2E3A8C" stroke-width="2"/>
+ <text x="156" y="34" text-anchor="middle" font-weight="700" font-size="14" fill="#2E3A8C">PC du professeur</text>
+ <text x="156" y="58" text-anchor="middle" font-size="12">Dabord, édition Relais</text>
+ <text x="156" y="76" text-anchor="middle" font-size="12">+ correcteur (Python, IA de lecture)</text>
+ <rect x="30" y="96" width="252" height="58" rx="6" fill="#fff" stroke="#2E3A8C"/><text x="156" y="118" text-anchor="middle" font-size="12" font-weight="700">Serveur de la classe, port 8642</text><text x="156" y="138" text-anchor="middle" font-size="11">paquets · accusés · retours · copies</text>
+ <text x="156" y="184" text-anchor="middle" font-size="11">dossiers : paquets/ retours/ copies/</text>
+ <text x="156" y="204" text-anchor="middle" font-size="11">envois.json (qui a reçu, ouvert, renvoyé)</text>
+ <rect x="394" y="10" width="300" height="230" rx="10" fill="#FFFBE0" stroke="#EC7A4E" stroke-width="2"/>
+ <text x="544" y="34" text-anchor="middle" font-weight="700" font-size="14" fill="#B3411A">Téléphone de l'élève</text>
+ <text x="544" y="58" text-anchor="middle" font-size="12">Application Dabord-Relais (APK)</text>
+ <text x="544" y="76" text-anchor="middle" font-size="12">mêmes calculs, réécrits et comparés au PC</text>
+ <rect x="418" y="96" width="252" height="58" rx="6" fill="#fff" stroke="#EC7A4E"/><text x="544" y="118" text-anchor="middle" font-size="12" font-weight="700">Réception et envoi</text><text x="544" y="138" text-anchor="middle" font-size="11">QR · Wi-Fi · texte collé · partage</text>
+ <text x="544" y="184" text-anchor="middle" font-size="11">stockage local, tout reste dans le téléphone</text>
+ <g stroke="#EC7A4E" stroke-width="2.5" marker-end="url(#g)"><line x1="308" y1="112" x2="390" y2="112"/><line x1="390" y1="140" x2="308" y2="140"/></g>
+ <text x="350" y="104" text-anchor="middle" font-size="10" fill="#B3411A">paquet</text><text x="350" y="158" text-anchor="middle" font-size="10" fill="#B3411A">retour, photo</text>
+</svg>
+<table><tr><th>Direction</th><th>Quoi</th><th>Comment (Wi-Fi de la classe, port 8642)</th></tr>
+<tr><td>PC → téléphone</td><td>Le paquet de l'élève</td><td><code>GET /paquet/NUMERO</code>, via le code QR <code>http://ADRESSE:8642/paquet/NUMERO</code> ou l'écran « Recevoir par Wi-Fi »</td></tr>
+<tr><td>Téléphone → PC</td><td>« Paquet ouvert » (accusé)</td><td><code>POST /ouvert/NUMERO</code> ; le professeur voit « ouvert » sur la carte de l'élève</td></tr>
+<tr><td>Téléphone → PC</td><td>Le retour de travail de l'élève</td><td><code>POST /retour/NUMERO</code> : minutes, flamme, tâches finies. Pas de nom ni de photo.</td></tr>
+<tr><td>Téléphone → PC</td><td>La photo d'une copie</td><td><code>POST /copie/NUMERO</code> : rangée dans <code>copies/</code> du PC, pour la lecture par l'IA</td></tr>
+<tr><td>Sans Wi-Fi</td><td>Résultat complet</td><td>Le code QR contient tout le résultat ; le téléphone refait le diagnostic lui-même. Ou texte partagé et collé.</td></tr></table>
+<div class="carte j"><b>Sécurité.</b> Le téléphone n'accepte que des adresses du réseau local (10.x, 172.16-31.x, 192.168.x) : jamais une adresse d'Internet. L'envoi rapide n'est pas chiffré : à utiliser sur le réseau de l'école ou sur le partage de connexion du professeur. Au premier lancement de l'envoi, Windows demande d'autoriser l'application sur le réseau privé : il faut accepter.</div>
+<div class="carte"><b>État de l'essai.</b> Les échanges ont été essayés en local entre le vrai serveur du PC et le vrai code du téléphone : paquet reçu, accusé, retour, photo de 4 Mo reçue octet pour octet, nom dangereux refusé, envoi vide refusé. <b>Pas encore essayé sur un vrai téléphone, sur un vrai Wi-Fi.</b></div>
+
+<div class="page"></div>
+<h1>PC et APK, fonction par fonction</h1>
+<table><tr><th>Fonction</th><th>Dabord (PC)</th><th>APK (Android)</th></tr>
+<tr><td>Lire des copies écrites à la main (IA locale, caméra)</td><td class="ok">Oui</td><td class="moy">Envoie la photo au PC</td></tr>
+<tr><td>Corriger une feuille à cocher (QCM) à la caméra</td><td class="ok">Oui</td><td class="moy">Saisie par question</td></tr>
+<tr><td>Diagnostic de la vraie cause</td><td class="ok">Oui</td><td class="ok">Oui (même résultat que le PC)</td></tr>
+<tr><td>Recevoir son paquet</td><td class="ok">Wi-Fi, QR, fichier, Bluetooth, clé</td><td class="ok">QR, Wi-Fi, texte collé</td></tr>
+<tr><td>Envoyer au professeur (retour, photo)</td><td class="ok">Réception</td><td class="ok">Envoi</td></tr>
+<tr><td>Programme de la semaine, concentration</td><td class="ok">Oui</td><td class="moy">Programme oui ; planificateur à refaire</td></tr>
+<tr><td>Flamme, fête, tu as avancé, chemin, relayeur, décrochage</td><td class="ok">Oui</td><td class="ok">Oui</td></tr>
+<tr><td>Langue de l'élève, formules dessinées</td><td class="ok">Oui</td><td class="ok">Oui</td></tr>
+<tr><td>Thèmes et mélange de couleurs</td><td class="ok">Oui</td><td class="ok">Oui, + verre liquide</td></tr>
+<tr><td>Devoirs, interro, contrôle suivant</td><td class="ok">Oui</td><td class="moy">Devoir partagé en texte</td></tr>
+<tr><td>Console de crise (7 pannes)</td><td class="ok">Oui</td><td class="ok">Oui</td></tr>
+<tr><td>Coach</td><td class="ok">Oui</td><td class="non">À reprendre</td></tr>
+<tr><td>Blocage des réseaux et des jeux</td><td class="ok">Oui</td><td class="non">Impossible sur téléphone</td></tr>
+<tr><td>Voix enregistrée par un locuteur</td><td class="non">Prévu, aucune voix</td><td class="non">Prévu, aucune voix</td></tr></table>
+
+<h2>Tout ce que Relais peut faire</h2>
+<div class="grille">
+<div class="carte"><b>Pour le professeur</b><ul><li>Corriger une classe de 80 copies en quelques minutes de présence à la caméra.</li><li>Savoir pourquoi chaque élève se trompe.</li><li>Voir les idées fausses de la classe.</li><li>Distribuer les rattrapages sans Internet.</li><li>Fabriquer devoirs, interro et contrôle suivant sur les lacunes réelles.</li><li>Suivre qui a reçu, ouvert, renvoyé.</li></ul></div>
+<div class="carte"><b>Pour l'élève</b><ul><li>Comprendre sa vraie lacune, dans sa langue.</li><li>Avoir un programme de la semaine tout fait.</li><li>Rester motivé (flamme, fête, badges).</li><li>Travailler sans réseau, sur PC ou téléphone.</li><li>Aider un camarade et le valoriser.</li></ul></div>
+<div class="carte"><b>Pour l'école</b><ul><li>Coût zéro, matériel existant.</li><li>Fonctionne en cas de coupure (console de crise).</li><li>Fiches papier pour les élèves sans appareil.</li><li>Ajout d'un sujet : deux fichiers.</li></ul></div>
+<div class="carte"><b>Pour la suite</b><ul><li>Autres matières et niveaux (même modèle).</li><li>Autres langues relues par des locuteurs.</li><li>Voix enregistrées.</li><li>Lecture des copies dans le téléphone.</li></ul></div>
+</div>
+
+<h2>Les résultats des essais (données synthétiques)</h2>
+<table><tr><th>Essai</th><th>Résultat</th></tr>
+<tr><td>Copies manuscrites (9 copies, 6 écritures imitées)</td><td>54/54 réponses bien lues, 26 à 54 s par copie</td></tr>
+<tr><td>Copies montrées à la caméra (vidéo, 9 copies)</td><td>9/9 pages prises seules ; 53/54 réponses bien lues en 1080p ; toutes les mauvaises lectures signalées</td></tr>
+<tr><td>Feuille à cocher, 1 feuille par image</td><td>740/740 réponses justes, 148 ms par image</td></tr>
+<tr><td>Vidéo de 30 feuilles</td><td>30/30 validées, 600/600 réponses</td></tr>
+<tr><td>Biais crayon pâle / stylo foncé</td><td>620/620 et 660/660, 0 erreur non signalée</td></tr>
+<tr><td>Diagnostic (cause retrouvée)</td><td>0,74 avec le graphe, 0,42 sans</td></tr>
+<tr><td>Générateur du contrôle suivant</td><td>0 faute sur 20 000 questions</td></tr>
+<tr><td>Relais contre la révision classique</td><td>55 % des lacunes corrigées contre 26 %</td></tr>
+<tr><td>Console de crise</td><td>7/7 scénarios tiennent</td></tr>
+<tr><td>Terminale (classe de 40 élèves inventés)</td><td>Vraie lacune retrouvée pour 17 élèves sur 28 (61 %)</td></tr></table>
+
+<h2>Limites, honnêtement</h2>
+<ul>
+ <li><b>Aucun essai de terrain.</b> Tous les chiffres viennent de données fabriquées. Un essai avec de vraies feuilles est prévu.</li>
+ <li><b>Textes en langues africaines</b> : brouillons écrits par une IA, jamais relus par un locuteur. Ils portent l'étiquette « Brouillon, pas encore relu ».</li>
+ <li><b>Contenu de Terminale</b> : brouillon à faire relire par un professeur.</li>
+ <li><b>Seuils de la progression</b> (décrochage, grâce de la flamme) : choix de départ, non validés avec de vrais élèves.</li>
+ <li><b>APK</b> : essayée en simulation et dans un navigateur, pas encore sur un vrai téléphone ; la lecture de copies manuscrites reste sur le PC.</li>
+ <li><b>L'IA ne remplace pas le professeur.</b> Elle propose, signale ses doutes, et le professeur décide.</li>
+</ul>
+
+<h2>Démarrer en cinq minutes</h2>
+<ol>
+ <li>Copier le dossier du projet sur le PC (clé USB). Double-cliquer sur <code>Dabord-Relais.exe</code>, choisir son profil.</li>
+ <li>Professeur : page Classe, « Préparer le correcteur » (Internet une seule fois), copier le dossier <code>relais-ia</code> pour la lecture des copies.</li>
+ <li>Corriger : décrire le devoir, montrer les copies à la caméra, vérifier, valider.</li>
+ <li>Envoyer : « Démarrer l'envoi rapide », donner l'adresse affichée aux élèves (ou leur montrer le code QR).</li>
+ <li>Élève : installer l'APK, « Scanner le code » ou « Recevoir par Wi-Fi », puis suivre son programme.</li>
+</ol>
+<table><tr><th>Si ça ne marche pas</th><th>Solution</th></tr>
+<tr><td>L'envoi rapide ne passe pas</td><td>Même réseau pour les deux appareils ; autoriser l'application dans le pare-feu de Windows</td></tr>
+<tr><td>Le téléphone dit « Le PC ne répond pas »</td><td>Vérifier le Wi-Fi, l'adresse (comme 192.168.1.20) et que l'envoi rapide est démarré sur le PC</td></tr>
+<tr><td>Lecture des copies très lente</td><td>Fermer les autres logiciels : l'IA a besoin de mémoire</td></tr>
+<tr><td>Contour rouge autour d'une feuille</td><td>Numéro d'élève illisible : bien noircir un rond par colonne, feuille à plat, bonne lumière</td></tr>
+<tr><td>Le PC s'est éteint pendant la correction</td><td>Relancer : les copies déjà validées sont reprises</td></tr></table>
+<p class="note">Documents liés : DOSSIER-TECHNIQUE.pdf, CODE-SOURCE-EXPLIQUE.pdf, ALGORITHMES.pdf, RAPPORT-ESSAIS.md, STRATEGIE-100.md, SUIVI.md. Dépôt privé : le code de Dabord appartient à Regal et ne doit pas être publié.</p>
+</body></html>
