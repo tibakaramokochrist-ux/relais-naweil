@@ -1,4 +1,39 @@
 {
+  "Coupure de courant pendant la correction": {
+    "tient": true,
+    "mesures": {
+      "copies_validees_avant_coupure": 17,
+      "copies_reprises_au_redemarrage": 17,
+      "copies_finales": 30,
+      "reponses_fausses_non_signalees": 0
+    },
+    "explication": "17 copies etaient validees avant la coupure ; les 17 ont ete retrouvees dans le journal. La ligne a moitie ecrite au moment de la coupure est ignoree. Le professeur remontre seulement la feuille qui etait devant la camera.",
+    "duree_s": 239.2
+  },
+  "Synchronisation interrompue": {
+    "tient": true,
+    "mesures": {
+      "paquets_coupes_essayes": 19,
+      "paquets_coupes_refuses": 19,
+      "ancien_fichier_intact_apres_coupure": true,
+      "tests_dabord": "1332724 vérifications, 0 échec(s)"
+    },
+    "explication": "Un paquet coupe n'est jamais lu a moitie : il est refuse, et on le renvoie. Renvoyer deux fois le meme paquet ne cree pas de doublon dans Dabord (cle evaluation/tache).",
+    "duree_s": 4.4
+  },
+  "1 million d'utilisateurs, budget -80 %": {
+    "tient": true,
+    "mesures": {
+      "appels_payants_par_copie": 0,
+      "serveur": "aucun",
+      "calcul_par_image_s_sur_ce_pc": 0.381,
+      "cout_par_eleve_par_an_fcfa": 270.4,
+      "cout_1_million_eleves_fcfa": 270434667,
+      "cout_par_eleve_budget_reduit_fcfa": 0.2
+    },
+    "explication": "Il n'y a ni serveur, ni abonnement, ni appel à une IA payante : chaque école calcule sur son propre PC. Pour 1 million d'élèves, le coût est de 270 F par élève et par an (270 434 667 F en tout), presque tout en photocopies. Si le budget baisse de 80 %, on passe au mode économique : l'élève répond dans son cahier (aucune photocopie), le téléphone du professeur remplace la webcam et les paquets passent par le réseau ou le Bluetooth. Il ne reste que l'électricité du PC : 0,2 F par élève et par an. Hypothèses dans ressources/economie.json (chaque valeur dit si elle est mesurée ou supposée).",
+    "duree_s": 3.8
+  },
   "Internet coupe et IA du fournisseur en panne": {
     "tient": true,
     "mesures": {
@@ -24,28 +59,6 @@
     },
     "explication": "Toute la chaine a tourne avec le reseau coupe : aucune connexion tentee. Il n'y a pas de fournisseur d'IA : lecture (vision par ordinateur), diagnostic et controle suivant sont calcules sur le PC du professeur.",
     "duree_s": 48.1
-  },
-  "Coupure de courant pendant la correction": {
-    "tient": true,
-    "mesures": {
-      "copies_validees_avant_coupure": 17,
-      "copies_reprises_au_redemarrage": 17,
-      "copies_finales": 30,
-      "reponses_fausses_non_signalees": 0
-    },
-    "explication": "17 copies etaient validees avant la coupure ; les 17 ont ete retrouvees dans le journal. La ligne a moitie ecrite au moment de la coupure est ignoree. Le professeur remontre seulement la feuille qui etait devant la camera.",
-    "duree_s": 239.2
-  },
-  "Synchronisation interrompue": {
-    "tient": true,
-    "mesures": {
-      "paquets_coupes_essayes": 19,
-      "paquets_coupes_refuses": 19,
-      "ancien_fichier_intact_apres_coupure": true,
-      "tests_dabord": "1332724 vérifications, 0 échec(s)"
-    },
-    "explication": "Un paquet coupe n'est jamais lu a moitie : il est refuse, et on le renvoie. Renvoyer deux fois le meme paquet ne cree pas de doublon dans Dabord (cle evaluation/tache).",
-    "duree_s": 4.4
   },
   "Biais : crayon pale contre stylo fonce": {
     "tient": true,
@@ -106,15 +119,5 @@
     },
     "explication": "La correction n'a besoin que du PC du professeur. Les eleves sans PC recoivent le meme plan sur une fiche papier ; ceux qui passent sur un des 10 PC importent leur paquet dans Dabord. LIMITE : Dabord garde un eleve par compte Windows ; 30 eleves par PC demandent des comptes separes (non fait).",
     "duree_s": 0.0
-  },
-  "1 million d'utilisateurs, budget -80 %": {
-    "tient": true,
-    "mesures": {
-      "appels_payants_par_copie": 0,
-      "serveur": "aucun",
-      "calcul_par_image_s_sur_ce_pc": 0.441
-    },
-    "explication": "Il n'y a ni serveur, ni abonnement, ni appel a une IA payante : chaque ecole calcule sur son propre PC. Un million d'eleves ne coute donc rien de plus cote serveur, et une baisse de 80 % du budget ne coupe rien. LIMITE : la distribution du logiciel et du papier (photocopies) a un cout, non chiffre ici.",
-    "duree_s": 4.4
   }
 }
