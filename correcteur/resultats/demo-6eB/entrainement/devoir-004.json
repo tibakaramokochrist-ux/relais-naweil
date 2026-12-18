@@ -1,0 +1,143 @@
+{
+ "eleve": "004",
+ "titre": "Fractions - 6e",
+ "classe": "6e B",
+ "annee": "2026 - 2027",
+ "etablissement": "",
+ "matiere": "MATHÉMATIQUES",
+ "intro": "Ce devoir est fait pour toi, d'après tes réponses au contrôle « Fractions - 6e ». Il insiste sur : partager en parts égales, lire une fraction, fraction d'une quantité.",
+ "notions": [
+  "Partager en parts égales",
+  "Lire une fraction",
+  "Fraction d'une quantité"
+ ],
+ "par": "ia",
+ "dv": {
+  "vf": [
+   {
+    "texte": "Un terrain est coupé en 8 parts égales. Ibrahim en prend 1. La fraction du terrain prise est 1/8.",
+    "vrai": true,
+    "juste": "1/8",
+    "idee": ""
+   },
+   {
+    "texte": "Dans la fraction 8/11, le dénominateur est 8.",
+    "vrai": false,
+    "juste": "11",
+    "idee": "Inverse le numérateur et le dénominateur"
+   },
+   {
+    "texte": "4/5 de 15 oranges, cela fait 75 oranges.",
+    "vrai": false,
+    "juste": "12",
+    "idee": "Multiplie par le dénominateur au lieu de diviser"
+   },
+   {
+    "texte": "Parmi 2/6 ; 3/6 ; 4/6 ; 5/6, la plus grande est 5/6.",
+    "vrai": true,
+    "juste": "5/6",
+    "idee": ""
+   }
+  ],
+  "qcm": [
+   {
+    "texte": "Une pizza est coupée en 7 parts égales. Fatou en prend 5. Quelle fraction de la pizza a été prise ?",
+    "options": [
+     "5/2",
+     "7/5",
+     "5/7"
+    ],
+    "bonne": "C",
+    "idees": {
+     "A": "Ne vérifie pas que les parts sont égales",
+     "B": "Inverse le numérateur et le dénominateur"
+    }
+   },
+   {
+    "texte": "Dans la fraction 7/10, quel est le dénominateur ?",
+    "options": [
+     "3",
+     "10",
+     "7"
+    ],
+    "bonne": "B",
+    "idees": {
+     "C": "Inverse le numérateur et le dénominateur"
+    }
+   },
+   {
+    "texte": "Combien font 3/4 de 24 oranges ?",
+    "options": [
+     "6",
+     "18",
+     "96"
+    ],
+    "bonne": "B",
+    "idees": {
+     "A": "Confond la part prise et la part qui reste",
+     "C": "Multiplie par le dénominateur au lieu de diviser"
+    }
+   },
+   {
+    "texte": "Quelle est la plus grande fraction ?",
+    "options": [
+     "1/6",
+     "5/6",
+     "2/6"
+    ],
+    "bonne": "B",
+    "idees": {}
+   }
+  ],
+  "relier": {
+   "gauche": [
+    "3/5 de 25 oranges",
+    "1/7 + 5/7",
+    "Le nombre qui manque : 1/2 = …/6",
+    "1/5 en écriture décimale"
+   ],
+   "droite": [
+    "6/7",
+    "125",
+    "3",
+    "0,2",
+    "15"
+   ],
+   "solution": [
+    4,
+    0,
+    2,
+    3
+   ]
+  },
+  "situation": {
+   "notion": "N1",
+   "nom": "Partager en parts égales",
+   "classe": "CE2",
+   "consigne": "Dessine 3 rectangles. Coupe le premier en 2 parts égales, le deuxième en 3, le troisième en 4. Colorie 1 part de chacun et écris la fraction en dessous.",
+   "items": [],
+   "methode": "Une fraction n'a de sens que si les parts sont toutes égales. 1/4, c'est 1 part quand on a coupé en 4 parts ÉGALES.",
+   "probleme": {
+    "intro": "Une coopérative de Bouaké a récolté 40 sacs de riz. Elle livre les 3/8 des sacs à l'école et le quart au marché.",
+    "questions": [
+     [
+      "Combien de sacs ont été livrés à l'école ?",
+      "3/8 de 40 = 40 ÷ 8 × 3 = 15 sacs."
+     ],
+     [
+      "Quelle fraction du total représentent ces deux parts ensemble ? Donne le résultat simplifié.",
+      "3/8 + 1/4 = 3/8 + 2/8 = 5/8."
+     ],
+     [
+      "Écris cette fraction en nombre décimal.",
+      "5/8 = 0,625."
+     ],
+     [
+      "Combien de sacs reste-t-il ? Est-ce plus ou moins de la moitié ? Justifie.",
+      "Il reste 3/8 du total, soit 15 sacs. C'est moins de la moitié, car 3/8 < 1/2 = 4/8."
+     ]
+    ]
+   }
+  }
+ }
+}

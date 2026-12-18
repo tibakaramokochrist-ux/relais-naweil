@@ -1,0 +1,140 @@
+{
+ "titre": "Fractions - 6e",
+ "classe": "6e B",
+ "etablissement": "",
+ "matiere": "MATHÉMATIQUES",
+ "noms": "fractions égales, fraction et nombre décimal, comparer avec le même numérateur",
+ "par": "ia",
+ "sujets": {
+  "A": [
+   {
+    "texte": "Quelle est la plus grande fraction ?",
+    "options": [
+     "1/5",
+     "1/7",
+     "1/3"
+    ],
+    "bonne": "C",
+    "idees": {
+     "A": "Croit que plus le dénominateur est grand, plus la fraction est grande",
+     "B": "Croit que plus le dénominateur est grand, plus la fraction est grande"
+    }
+   },
+   {
+    "texte": "Complète : 1/2 = ?/4",
+    "options": [
+     "2",
+     "4",
+     "3"
+    ],
+    "bonne": "A",
+    "idees": {
+     "C": "Cherche une fraction égale en ajoutant au lieu de multiplier"
+    }
+   },
+   {
+    "texte": "Complète : 1/6 = ?/18",
+    "options": [
+     "3",
+     "1",
+     "13"
+    ],
+    "bonne": "A",
+    "idees": {
+     "C": "Cherche une fraction égale en ajoutant au lieu de multiplier"
+    }
+   },
+   {
+    "texte": "1/2 s'écrit aussi :",
+    "options": [
+     "1,2",
+     "0,5",
+     "2,1"
+    ],
+    "bonne": "B",
+    "idees": {
+     "A": "Écrit la fraction comme un décimal en collant les chiffres (3/4 = 3,4)",
+     "C": "Inverse le numérateur et le dénominateur"
+    }
+   },
+   {
+    "texte": "1/4 s'écrit aussi :",
+    "options": [
+     "0,25",
+     "4,1",
+     "1,4"
+    ],
+    "bonne": "A",
+    "idees": {
+     "B": "Inverse le numérateur et le dénominateur",
+     "C": "Écrit la fraction comme un décimal en collant les chiffres (3/4 = 3,4)"
+    }
+   }
+  ],
+  "B": [
+   {
+    "texte": "Quelle est la plus grande fraction ?",
+    "options": [
+     "1/4",
+     "1/6",
+     "1/5"
+    ],
+    "bonne": "A",
+    "idees": {
+     "B": "Croit que plus le dénominateur est grand, plus la fraction est grande",
+     "C": "Croit que plus le dénominateur est grand, plus la fraction est grande"
+    }
+   },
+   {
+    "texte": "Complète : 1/3 = ?/6",
+    "options": [
+     "5",
+     "2",
+     "4"
+    ],
+    "bonne": "B",
+    "idees": {
+     "C": "Cherche une fraction égale en ajoutant au lieu de multiplier"
+    }
+   },
+   {
+    "texte": "Complète : 1/6 = ?/24",
+    "options": [
+     "4",
+     "19",
+     "1"
+    ],
+    "bonne": "A",
+    "idees": {
+     "B": "Cherche une fraction égale en ajoutant au lieu de multiplier"
+    }
+   },
+   {
+    "texte": "3/10 s'écrit aussi :",
+    "options": [
+     "3,10",
+     "0,3",
+     "10,3"
+    ],
+    "bonne": "B",
+    "idees": {
+     "A": "Écrit la fraction comme un décimal en collant les chiffres (3/4 = 3,4)",
+     "C": "Inverse le numérateur et le dénominateur"
+    }
+   },
+   {
+    "texte": "1/2 s'écrit aussi :",
+    "options": [
+     "0,5",
+     "1,2",
+     "2,1"
+    ],
+    "bonne": "A",
+    "idees": {
+     "B": "Écrit la fraction comme un décimal en collant les chiffres (3/4 = 3,4)",
+     "C": "Inverse le numérateur et le dénominateur"
+    }
+   }
+  ]
+ }
+}

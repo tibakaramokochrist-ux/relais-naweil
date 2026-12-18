@@ -1,0 +1,145 @@
+{
+ "eleve": "006",
+ "titre": "Fractions - 6e",
+ "classe": "6e B",
+ "annee": "2026 - 2027",
+ "etablissement": "",
+ "matiere": "MATHÉMATIQUES",
+ "intro": "Ce devoir est fait pour toi, d'après tes réponses au contrôle « Fractions - 6e ». Il insiste sur : comparer avec le même numérateur, fractions égales, fraction et nombre décimal.",
+ "notions": [
+  "Comparer avec le même numérateur",
+  "Fractions égales",
+  "Fraction et nombre décimal"
+ ],
+ "par": "ia",
+ "dv": {
+  "vf": [
+   {
+    "texte": "Parmi 1/2 ; 1/4 ; 1/5 ; 1/9, la plus grande est 1/2.",
+    "vrai": true,
+    "juste": "1/2",
+    "idee": ""
+   },
+   {
+    "texte": "1/6 = 19/24",
+    "vrai": false,
+    "juste": "4",
+    "idee": "Cherche une fraction égale en ajoutant au lieu de multiplier"
+   },
+   {
+    "texte": "La fraction 3/4 s'écrit aussi 3,4.",
+    "vrai": false,
+    "juste": "0,75",
+    "idee": "Écrit la fraction comme un décimal en collant les chiffres (3/4 = 3,4)"
+   },
+   {
+    "texte": "La forme simplifiée de 4/20 est 1/5.",
+    "vrai": true,
+    "juste": "1/5",
+    "idee": ""
+   }
+  ],
+  "qcm": [
+   {
+    "texte": "Quelle est la plus petite fraction ?",
+    "options": [
+     "1/10",
+     "1/3",
+     "1/4"
+    ],
+    "bonne": "A",
+    "idees": {
+     "B": "Croit que plus le dénominateur est grand, plus la fraction est grande",
+     "C": "Croit que plus le dénominateur est grand, plus la fraction est grande"
+    }
+   },
+   {
+    "texte": "Complète : 3/4 = ?/8",
+    "options": [
+     "7",
+     "6",
+     "3"
+    ],
+    "bonne": "B",
+    "idees": {
+     "A": "Cherche une fraction égale en ajoutant au lieu de multiplier"
+    }
+   },
+   {
+    "texte": "1/5 s'écrit aussi :",
+    "options": [
+     "5,1",
+     "0,2",
+     "1,5"
+    ],
+    "bonne": "B",
+    "idees": {
+     "A": "Inverse le numérateur et le dénominateur",
+     "C": "Écrit la fraction comme un décimal en collant les chiffres (3/4 = 3,4)"
+    }
+   },
+   {
+    "texte": "Quelle est la forme simplifiée de 6/8 ?",
+    "options": [
+     "3/8",
+     "4/3",
+     "3/4"
+    ],
+    "bonne": "C",
+    "idees": {
+     "B": "Inverse le numérateur et le dénominateur"
+    }
+   }
+  ],
+  "relier": {
+   "gauche": [
+    "Le nombre qui manque : 3/4 = …/12",
+    "2/5 en écriture décimale",
+    "La forme simplifiée de 2/12",
+    "1/3 + 2/6"
+   ],
+   "droite": [
+    "11",
+    "0,4",
+    "2/3",
+    "9",
+    "1/6"
+   ],
+   "solution": [
+    3,
+    1,
+    4,
+    2
+   ]
+  },
+  "situation": {
+   "notion": "N4",
+   "nom": "Comparer avec le même numérateur",
+   "classe": "CM2",
+   "consigne": "Dessine 4 bandes de même longueur. Colorie 1/2, 1/3, 1/4 et 1/8. Range ces fractions de la plus grande à la plus petite.",
+   "items": [],
+   "methode": "Plus on coupe en beaucoup de parts, plus chaque part est petite. 1/8 de pizza est plus petit que 1/2 pizza.",
+   "probleme": {
+    "intro": "Au marché, Maman Adjoua a 40 mangues. Elle en vend les 3/8 le matin et le quart l'après-midi.",
+    "questions": [
+     [
+      "Combien de mangues a-t-elle vendues le matin ?",
+      "3/8 de 40 = 40 ÷ 8 × 3 = 15 mangues."
+     ],
+     [
+      "Quelle fraction du total représentent ces deux parts ensemble ? Donne le résultat simplifié.",
+      "3/8 + 1/4 = 3/8 + 2/8 = 5/8."
+     ],
+     [
+      "Écris cette fraction en nombre décimal.",
+      "5/8 = 0,625."
+     ],
+     [
+      "Combien de mangues reste-t-il ? Est-ce plus ou moins de la moitié ? Justifie.",
+      "Il reste 3/8 du total, soit 15 mangues. C'est moins de la moitié, car 3/8 < 1/2 = 4/8."
+     ]
+    ]
+   }
+  }
+ }
+}

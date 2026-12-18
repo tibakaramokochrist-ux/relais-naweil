@@ -1,0 +1,142 @@
+{
+ "eleve": "012",
+ "titre": "Fractions - 6e",
+ "classe": "6e B",
+ "annee": "2026 - 2027",
+ "etablissement": "",
+ "matiere": "MATHÉMATIQUES",
+ "intro": "Ce devoir est fait pour toi, d'après tes réponses au contrôle « Fractions - 6e ». Il insiste sur : lire une fraction, comparer avec le même dénominateur, comparer avec le même numérateur.",
+ "notions": [
+  "Lire une fraction",
+  "Comparer avec le même dénominateur",
+  "Comparer avec le même numérateur"
+ ],
+ "par": "ia",
+ "dv": {
+  "vf": [
+   {
+    "texte": "Dans la fraction 1/11, le dénominateur est 1.",
+    "vrai": false,
+    "juste": "11",
+    "idee": "Inverse le numérateur et le dénominateur"
+   },
+   {
+    "texte": "Parmi 1/8 ; 4/8 ; 5/8 ; 7/8, la plus grande est 7/8.",
+    "vrai": true,
+    "juste": "7/8",
+    "idee": ""
+   },
+   {
+    "texte": "Parmi 1/10 ; 1/2 ; 1/6 ; 1/7, la plus petite est 1/10.",
+    "vrai": true,
+    "juste": "1/10",
+    "idee": ""
+   },
+   {
+    "texte": "3/11 + 3/11 = 6/11",
+    "vrai": true,
+    "juste": "6/11",
+    "idee": ""
+   }
+  ],
+  "qcm": [
+   {
+    "texte": "Dans la fraction 6/10, quel est le dénominateur ?",
+    "options": [
+     "6",
+     "4",
+     "10"
+    ],
+    "bonne": "C",
+    "idees": {
+     "A": "Inverse le numérateur et le dénominateur"
+    }
+   },
+   {
+    "texte": "Quelle est la plus grande fraction ?",
+    "options": [
+     "5/10",
+     "8/10",
+     "4/10"
+    ],
+    "bonne": "B",
+    "idees": {}
+   },
+   {
+    "texte": "Quelle est la plus petite fraction ?",
+    "options": [
+     "1/3",
+     "1/7",
+     "1/4"
+    ],
+    "bonne": "B",
+    "idees": {
+     "A": "Croit que plus le dénominateur est grand, plus la fraction est grande",
+     "C": "Croit que plus le dénominateur est grand, plus la fraction est grande"
+    }
+   },
+   {
+    "texte": "2/11 + 5/11 = ?",
+    "options": [
+     "10/11",
+     "7/22",
+     "7/11"
+    ],
+    "bonne": "C",
+    "idees": {
+     "B": "Additionne (ou soustrait) les numérateurs ET les dénominateurs"
+    }
+   }
+  ],
+  "relier": {
+   "gauche": [
+    "3/9 + 3/9",
+    "Le nombre qui manque : 5/6 = …/18",
+    "2/5 en écriture décimale",
+    "La forme simplifiée de 15/18"
+   ],
+   "droite": [
+    "6/18",
+    "6/9",
+    "0,4",
+    "5/6",
+    "15"
+   ],
+   "solution": [
+    1,
+    4,
+    2,
+    3
+   ]
+  },
+  "situation": {
+   "notion": "N2",
+   "nom": "Lire une fraction",
+   "classe": "CM1",
+   "consigne": "Pour 2/3, 5/8 et 1/6 : écris le numérateur, le dénominateur, et fais un dessin.",
+   "items": [],
+   "methode": "Dans 3/5, le nombre du bas (5) dit en combien de parts on coupe : c'est le dénominateur. Le nombre du haut (3) dit combien de parts on prend : c'est le numérateur.",
+   "probleme": {
+    "intro": "Dans une classe de 40 élèves, les 1/8 viennent à l'école à pied et le quart en gbaka.",
+    "questions": [
+     [
+      "Combien d'élèves viennent à pied ?",
+      "1/8 de 40 = 40 ÷ 8 × 1 = 5 élèves."
+     ],
+     [
+      "Quelle fraction du total représentent ces deux parts ensemble ? Donne le résultat simplifié.",
+      "1/8 + 1/4 = 1/8 + 2/8 = 3/8."
+     ],
+     [
+      "Écris cette fraction en nombre décimal.",
+      "3/8 = 0,375."
+     ],
+     [
+      "Combien de élèves reste-t-il ? Est-ce plus ou moins de la moitié ? Justifie.",
+      "Il reste 5/8 du total, soit 25 élèves. C'est plus de la moitié, car 5/8 > 1/2 = 4/8."
+     ]
+    ]
+   }
+  }
+ }
+}

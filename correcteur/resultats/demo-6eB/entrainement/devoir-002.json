@@ -1,0 +1,147 @@
+{
+ "eleve": "002",
+ "titre": "Fractions - 6e",
+ "classe": "6e B",
+ "annee": "2026 - 2027",
+ "etablissement": "",
+ "matiere": "MATHÉMATIQUES",
+ "intro": "Ce devoir est fait pour toi, d'après tes réponses au contrôle « Fractions - 6e ». Il insiste sur : comparer avec le même dénominateur, fractions égales, fraction et nombre décimal.",
+ "notions": [
+  "Comparer avec le même dénominateur",
+  "Fractions égales",
+  "Fraction et nombre décimal"
+ ],
+ "par": "ia",
+ "dv": {
+  "vf": [
+   {
+    "texte": "Parmi 10/12 ; 11/12 ; 6/12 ; 9/12, la plus grande est 11/12.",
+    "vrai": true,
+    "juste": "11/12",
+    "idee": ""
+   },
+   {
+    "texte": "3/4 = 6/8",
+    "vrai": true,
+    "juste": "6",
+    "idee": ""
+   },
+   {
+    "texte": "La fraction 7/10 s'écrit aussi 0,7.",
+    "vrai": true,
+    "juste": "0,7",
+    "idee": ""
+   },
+   {
+    "texte": "La forme simplifiée de 6/9 est 2/3.",
+    "vrai": true,
+    "juste": "2/3",
+    "idee": ""
+   }
+  ],
+  "qcm": [
+   {
+    "texte": "Quelle est la plus grande fraction ?",
+    "options": [
+     "6/7",
+     "4/7",
+     "5/7"
+    ],
+    "bonne": "A",
+    "idees": {}
+   },
+   {
+    "texte": "Complète : 2/3 = ?/9",
+    "options": [
+     "8",
+     "6",
+     "7"
+    ],
+    "bonne": "B",
+    "idees": {
+     "A": "Cherche une fraction égale en ajoutant au lieu de multiplier"
+    }
+   },
+   {
+    "texte": "1/4 s'écrit aussi :",
+    "options": [
+     "1,4",
+     "4,1",
+     "0,25"
+    ],
+    "bonne": "C",
+    "idees": {
+     "A": "Écrit la fraction comme un décimal en collant les chiffres (3/4 = 3,4)",
+     "B": "Inverse le numérateur et le dénominateur"
+    }
+   },
+   {
+    "texte": "Quelle est la forme simplifiée de 20/24 ?",
+    "options": [
+     "5/6",
+     "6/5",
+     "20/6"
+    ],
+    "bonne": "A",
+    "idees": {
+     "B": "Inverse le numérateur et le dénominateur"
+    }
+   }
+  ],
+  "relier": {
+   "gauche": [
+    "Le nombre qui manque : 2/5 = …/10",
+    "1/2 en écriture décimale",
+    "La forme simplifiée de 20/28",
+    "1/2 + 1/4"
+   ],
+   "droite": [
+    "5/7",
+    "4",
+    "7",
+    "0,5",
+    "3/4"
+   ],
+   "solution": [
+    1,
+    3,
+    0,
+    4
+   ]
+  },
+  "situation": {
+   "notion": "N3",
+   "nom": "Comparer avec le même dénominateur",
+   "classe": "CM1",
+   "consigne": "Range du plus petit au plus grand :",
+   "items": [
+    "4/9",
+    "1/9",
+    "7/9",
+    "2/9"
+   ],
+   "methode": "Si les parts ont la même taille (même dénominateur), celle qui en prend le plus est la plus grande : 5/7 > 3/7.",
+   "probleme": {
+    "intro": "Une coopérative de Bouaké a récolté 32 sacs de riz. Elle livre les 3/8 des sacs à l'école et le quart au marché.",
+    "questions": [
+     [
+      "Combien de sacs ont été livrés à l'école ?",
+      "3/8 de 32 = 32 ÷ 8 × 3 = 12 sacs."
+     ],
+     [
+      "Quelle fraction du total représentent ces deux parts ensemble ? Donne le résultat simplifié.",
+      "3/8 + 1/4 = 3/8 + 2/8 = 5/8."
+     ],
+     [
+      "Écris cette fraction en nombre décimal.",
+      "5/8 = 0,625."
+     ],
+     [
+      "Combien de sacs reste-t-il ? Est-ce plus ou moins de la moitié ? Justifie.",
+      "Il reste 3/8 du total, soit 12 sacs. C'est moins de la moitié, car 3/8 < 1/2 = 4/8."
+     ]
+    ]
+   }
+  }
+ }
+}

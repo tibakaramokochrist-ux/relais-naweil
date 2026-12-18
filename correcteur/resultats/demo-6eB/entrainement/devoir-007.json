@@ -1,0 +1,148 @@
+{
+ "eleve": "007",
+ "titre": "Fractions - 6e",
+ "classe": "6e B",
+ "annee": "2026 - 2027",
+ "etablissement": "",
+ "matiere": "MATHÉMATIQUES",
+ "intro": "Ce devoir est fait pour toi, d'après tes réponses au contrôle « Fractions - 6e ». Il insiste sur : additionner avec le même dénominateur, additionner avec des dénominateurs différents, fraction et nombre décimal.",
+ "notions": [
+  "Additionner avec le même dénominateur",
+  "Additionner avec des dénominateurs différents",
+  "Fraction et nombre décimal"
+ ],
+ "par": "ia",
+ "dv": {
+  "vf": [
+   {
+    "texte": "1/9 + 3/9 = 4/9",
+    "vrai": true,
+    "juste": "4/9",
+    "idee": ""
+   },
+   {
+    "texte": "1/2 + 1/6 = 2/8",
+    "vrai": false,
+    "juste": "2/3",
+    "idee": "Additionne (ou soustrait) les numérateurs ET les dénominateurs"
+   },
+   {
+    "texte": "La fraction 1/4 s'écrit aussi 1,4.",
+    "vrai": false,
+    "juste": "0,25",
+    "idee": "Écrit la fraction comme un décimal en collant les chiffres (3/4 = 3,4)"
+   },
+   {
+    "texte": "3/8 + 2/8 = 5/8",
+    "vrai": true,
+    "juste": "5/8",
+    "idee": ""
+   }
+  ],
+  "qcm": [
+   {
+    "texte": "3/7 + 3/7 = ?",
+    "options": [
+     "6/7",
+     "6/49",
+     "6/14"
+    ],
+    "bonne": "A",
+    "idees": {
+     "C": "Additionne (ou soustrait) les numérateurs ET les dénominateurs"
+    }
+   },
+   {
+    "texte": "1/4 + 5/12 = ?",
+    "options": [
+     "6/16",
+     "2/3",
+     "5/48"
+    ],
+    "bonne": "B",
+    "idees": {
+     "A": "Additionne (ou soustrait) les numérateurs ET les dénominateurs"
+    }
+   },
+   {
+    "texte": "3/4 s'écrit aussi :",
+    "options": [
+     "3,4",
+     "0,75",
+     "4,3"
+    ],
+    "bonne": "B",
+    "idees": {
+     "A": "Écrit la fraction comme un décimal en collant les chiffres (3/4 = 3,4)",
+     "C": "Inverse le numérateur et le dénominateur"
+    }
+   },
+   {
+    "texte": "3/7 + 1/7 = ?",
+    "options": [
+     "4/14",
+     "4/7",
+     "4/49"
+    ],
+    "bonne": "B",
+    "idees": {
+     "A": "Additionne (ou soustrait) les numérateurs ET les dénominateurs"
+    }
+   }
+  ],
+  "relier": {
+   "gauche": [
+    "2/7 + 2/7",
+    "1/5 + 7/15",
+    "1/2 en écriture décimale",
+    "1/5 + 6/10"
+   ],
+   "droite": [
+    "2/3",
+    "0,5",
+    "4/5",
+    "4/7",
+    "4/14"
+   ],
+   "solution": [
+    3,
+    0,
+    1,
+    2
+   ]
+  },
+  "situation": {
+   "notion": "N8",
+   "nom": "Additionner avec le même dénominateur",
+   "classe": "CM2",
+   "consigne": "Calcule :",
+   "items": [
+    "1/5 + 3/5",
+    "2/9 + 4/9",
+    "5/8 - 2/8"
+   ],
+   "methode": "Quand les parts ont la même taille, on additionne seulement le nombre de parts : 2/7 + 3/7 = 5/7. Le dénominateur ne change pas.",
+   "probleme": {
+    "intro": "Au marché, Maman Adjoua a 32 mangues. Elle en vend les 3/8 le matin et le quart l'après-midi.",
+    "questions": [
+     [
+      "Combien de mangues a-t-elle vendues le matin ?",
+      "3/8 de 32 = 32 ÷ 8 × 3 = 12 mangues."
+     ],
+     [
+      "Quelle fraction du total représentent ces deux parts ensemble ? Donne le résultat simplifié.",
+      "3/8 + 1/4 = 3/8 + 2/8 = 5/8."
+     ],
+     [
+      "Écris cette fraction en nombre décimal.",
+      "5/8 = 0,625."
+     ],
+     [
+      "Combien de mangues reste-t-il ? Est-ce plus ou moins de la moitié ? Justifie.",
+      "Il reste 3/8 du total, soit 12 mangues. C'est moins de la moitié, car 3/8 < 1/2 = 4/8."
+     ]
+    ]
+   }
+  }
+ }
+}
