@@ -43,8 +43,10 @@ def _dependants(notions: dict, k: str) -> set[str]:
 
 def _log_vraisemblance(evaluation: dict, reponses: list, fragiles: set[str]) -> float:
     total = 0.0
+    # Un devoir écrit n'a pas de choix A, B, C, D : deviner juste y est plus rare (le sujet donne alors sa valeur).
+    si_fragile = evaluation.get("juste_si_fragile", JUSTE_SI_FRAGILE)
     for q, rep in zip(evaluation["questions"], reponses):
-        p_juste = JUSTE_SI_FRAGILE if q["notion"] in fragiles else JUSTE_SI_SOLIDE
+        p_juste = si_fragile if q["notion"] in fragiles else JUSTE_SI_SOLIDE
         if rep == q["bonne"]:
             total += math.log(p_juste)
         else:
@@ -89,10 +91,10 @@ def diagnostiquer(evaluation: dict, reponses: list, a_priori: dict | None = None
     erreurs: dict[str, list[int]] = {}
     for q, rep in zip(evaluation["questions"], reponses):
         if rep is not None and rep != q["bonne"] and q["pieges"].get(rep):
-            erreurs.setdefault(q["pieges"][rep], []).append(q["n"])
+            erreurs.setdefault(q["pieges"][rep], []).append(q.get("repere", q["n"]))
 
     # Anti-coup de chance : reussi alors que la notion est tres probablement fragile.
-    chance = [{"question": q["n"], "notion": notions[q["notion"]]["nom"]}
+    chance = [{"question": q.get("repere", q["n"]), "notion": notions[q["notion"]]["nom"]}
               for q, rep in zip(evaluation["questions"], reponses)
               if rep == q["bonne"] and maitrise[q["notion"]]["etat"] == "non acquise"]
 

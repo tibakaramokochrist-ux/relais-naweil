@@ -24,7 +24,7 @@ LETTRES = "ABCD"
 
 
 def fabricant_dedie(ev: dict) -> bool:
-    return str(ev.get("id", "")).startswith("fractions-")
+    return str(ev.get("base") or ev.get("id", "")).startswith("fractions-")
 
 
 def variante(q: dict, rng: random.Random, n: int) -> dict:
@@ -51,6 +51,15 @@ def depuis_banque(ev: dict) -> dict:
 
 
 def generateurs(ev: dict) -> dict:
+    """Voir _generateurs. Un devoir du professeur (copies.py) prend les questions du sujet dont il suit les notions."""
+    if ev.get("type") == "manuscrit":
+        if not ev.get("base"):
+            raise SystemExit("Pas encore de questions toutes prêtes pour cette matière : les notes, les causes et les conseils marchent, pas la fabrication d'exercices.")
+        ev = json.loads((RACINE / "evaluations" / f"{ev['base']}.json").read_text(encoding="utf-8"))
+    return _generateurs(ev)
+
+
+def _generateurs(ev: dict) -> dict:
     """Les fabricants de questions de ce sujet : le fabricant dédié s'il existe, sinon la banque du sujet."""
     if fabricant_dedie(ev):
         import prochain_controle as P

@@ -241,6 +241,25 @@ Mêmes graines aléatoires pour tous les essais : on peut les refaire et obtenir
 
 ---
 
+## Essai 8 — La correction des copies écrites à la main
+
+**Données : synthétiques.** 9 copies fabriquées avec 6 polices manuscrites, pas de vraies copies d'élèves.
+
+### Comment on l'a fait
+- `correcteur/essais/fabriquer_copies.py` : copies plus proches de la réalité que l'essai 5. Fractions posées à la verticale, calculs sur plusieurs lignes, numéro d'élève en haut, questions dans le désordre ou sautées, photo penchée avec une ombre.
+- `correcteur/essais/essai_copies.py --ia` : le vrai programme (`copies.py`) lit les photos, puis on compare avec ce qui est écrit.
+- Partie sans IA : on rejoue les 444 réponses lues à l'essai 5 par trois IA, et 12 écritures difficiles.
+
+### Résultats
+- **54 réponses bien lues sur 54**, aucune erreur cachée, 12 signalées au professeur. Numéro d'élève lu sur 9 copies sur 9.
+- Temps : 38 s par copie en médiane (de 26 à 54 s), sur le processeur (Intel i5-1155G7, 8 Go).
+- **Gemma 4 E2B, choisi à l'essai 5, est écarté pour lire les copies** : il lisait mal les fractions posées (« 8/8 » au lieu de 7/8). GLM-OCR les lit, et demande deux fois moins de mémoire.
+- Couper le papier vide autour de l'écriture a réduit le temps : 85 s par copie avant, 38 s après.
+
+### Limite
+- **Aucune vraie copie.** Une police manuscrite est plus régulière qu'une vraie écriture : le résultat réel sera moins bon. C'est pour cela que le professeur valide chaque copie.
+- Réponses courtes seulement. Les rédactions et les démonstrations sont jugées par le professeur.
+
 ## Console de crise — les pannes du cahier des charges
 
 **Données : synthétiques.** Programme : `correcteur/crise.py`, que l'on peut lancer devant le jury. Résultats : `correcteur/essais/resultats_crise.json`.

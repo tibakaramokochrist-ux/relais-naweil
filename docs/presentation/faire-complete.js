@@ -100,7 +100,7 @@ s = nouvelle("Les problèmes précis, 4 à 7", "Autour de la classe, quatre prob
 s = nouvelle("Notre question", "Sept problèmes, une réponse pour chacun", "Voici notre question : comment trouver la vraie cause des erreurs de chaque élève, et lui donner le bon rattrapage, avec le matériel de l'école et sans Internet ? Ce tableau est le plan de la suite. Chaque problème a sa réponse, et chaque réponse correspond à un critère du jury.");
 T(s, "Comment trouver la vraie cause des erreurs de chaque élève et lui donner le bon rattrapage, avec le matériel de l'école et sans Internet ?", { x: 0.6, y: 1.6, w: 12.1, h: 0.7, fontSize: 18, italic: true, valign: "middle" });
 tableau(s, ["", "Problème", "Notre réponse", "Critère du jury"], [
-  ["1", "Le temps", "Les copies passent devant la caméra, la note sort toute seule", "Ancrage africain"],
+  ["1", "Le temps", "L'IA lit les copies écrites à la main, le professeur valide", "Ancrage africain"],
   ["2", "La cause invisible", "Un diagnostic qui remonte le graphe des notions", "Innovation"],
   ["3", "Le même rattrapage", "Un plan par élève, placé dans sa semaine", "Adaptation pédagogique"],
   ["4", "L'élève seul", "Distractions bloquées, flamme, alerte de décrochage", "Adaptation pédagogique"],
@@ -111,8 +111,8 @@ tableau(s, ["", "Problème", "Notre réponse", "Critère du jury"], [
 
 // ==================== 2. Notre réponse
 section = S2; pres.addSection({ title: S2 });
-s = nouvelle("Notre solution", "Une seule chaîne, de la feuille au rattrapage", "La solution tient en quatre verbes. Lire : la webcam lit les feuilles. Comprendre : le diagnostic cherche la vraie cause. Rendre : chaque élève reçoit son paquet. Relancer : le contrôle suivant est composé sur les lacunes de la classe, et la boucle recommence. Sous chaque étape, le fichier du code qui la fait.");
-[["Lire", "La webcam lit et note les feuilles, une ou plusieurs à la fois.", "lecture.py\nscanner.py", "note et réponses"],
+s = nouvelle("Notre solution", "Une seule chaîne, de la feuille au rattrapage", "La solution tient en quatre verbes. Lire : une IA locale lit les photos des copies. Comprendre : le diagnostic cherche la vraie cause. Rendre : chaque élève reçoit son paquet. Relancer : le contrôle suivant est composé sur les lacunes de la classe, et la boucle recommence. Sous chaque étape, le fichier du code qui la fait.");
+[["Lire", "L'IA lit les photos des copies écrites à la main. Le professeur valide.", "copies.py\nlecteur_ia.py", "note et réponses"],
  ["Comprendre", "Le diagnostic cherche la notion qui explique les erreurs.", "diagnostic.py", "vraie cause et certitude"],
  ["Rendre", "Chaque élève reçoit son plan : réseau local, QR, Bluetooth, clé USB ou papier.", "paquet.py\nEnvoi.cs", "séances dans sa semaine"],
  ["Relancer", "Devoirs corrigés et contrôle suivant sont faits sur les lacunes.", "devoirs.py\nprochain_controle.py", "nouveau sujet"]].forEach(([t, d, c, r], i) => {
@@ -127,7 +127,7 @@ s = nouvelle("Notre solution", "Une seule chaîne, de la feuille au rattrapage",
 s.addShape(R.LINE, { x: 1.97, y: 5.6, w: 0, h: 0.5, line: { color: GRIS, width: 1.75, beginArrowType: "triangle" }, objectName: "Retour 1" });
 s.addShape(R.LINE, { x: 1.97, y: 6.1, w: 9.3, h: 0, line: { color: GRIS, width: 1.75 }, objectName: "Retour 2" });
 s.addShape(R.LINE, { x: 11.27, y: 5.6, w: 0, h: 0.5, line: { color: GRIS, width: 1.75 }, objectName: "Retour 3" });
-T(s, "Le contrôle suivant repasse devant la caméra : le profil de l'élève se met à jour", { x: 2.6, y: 6.22, w: 8.1, h: 0.35, fontSize: 15, align: "center", color: GRIS });
+T(s, "Le devoir suivant est lu à son tour : le profil de l'élève se met à jour", { x: 2.6, y: 6.22, w: 8.1, h: 0.35, fontSize: 15, align: "center", color: GRIS });
 
 s = nouvelle("Comment nous avons avancé", "Dabord existait, Relais a été construit autour", "Nous le déclarons clairement : Dabord existait avant le hackathon. C'est une application de Regal pour organiser son travail et bloquer les distractions. Tout le reste a été ajouté : la lecture des copies, le diagnostic, les paquets, la page Classe, les devoirs, l'envoi, la console de crise, la version Android. Nous avons utilisé deux IA pour écrire le code, Claude et DeepSeek, et c'est noté dans le journal. En route, nos propres essais ont trouvé des défauts, que nous avons corrigés.");
 boite(s, 0.6, 1.85, 3.0, 4.75, ROSE, "Avant");
@@ -138,7 +138,7 @@ T(s, "Outils déclarés : Claude et DeepSeek pour écrire le code", { x: 0.85, y
 [["15 déc.", "Le cœur de Relais", "Lecture des copies à la caméra, diagnostic, paquets élèves, contrôle suivant, console de crise"],
  ["16 déc.", "Une seule application", "Page Classe dans Dabord, devoirs avec corrigé, essai de trois IA de vision sur le PC"],
  ["17 déc.", "Le professeur et l'élève", "Avis du professeur, éditeur, envoi rapide, dioula, flamme, décrochage, sujet de Terminale"],
- ["18 déc.", "Finir et vérifier", "Version Android fabriquée, guide et documents, dernière correction en Terminale"]].forEach(([d, t, x], i) => {
+ ["18 déc.", "Finir et vérifier", "Copies écrites à la main lues par l'IA, version Android fabriquée, documents"]].forEach(([d, t, x], i) => {
   const y = 1.85 + i * 0.93;
   s.addText(d, { shape: R.ROUNDED_RECTANGLE, rectRadius: 0.08, x: 4.0, y: y + 0.06, w: 1.15, h: 0.45, fill: { color: INDIGO }, color: BLANC, bold: true, fontSize: 15, align: "center", valign: "middle", margin: 0, objectName: "Date " + d });
   T(s, [{ text: t, options: { bold: true, breakLine: true, fontSize: 16 } }, { text: x, options: { fontSize: 14 } }], { x: 5.4, y, w: 7.3, h: 0.85 });
@@ -148,13 +148,13 @@ T(s, [{ text: "Nos essais ont trouvé nos défauts. ", options: { bold: true, co
 
 // ==================== 3. Critères
 section = S3; pres.addSection({ title: S3 });
-s = nouvelle("Pertinence et ancrage africain · 10 points", "80 copies corrigées sans y passer la soirée", "Problème 1, le temps. La feuille se photocopie, la même pour tous. L'élève noircit son numéro et ses réponses. Les quatre carrés noirs aux coins servent à retrouver la feuille et à la redresser. On lit plusieurs images, et dès que deux lectures sont identiques, la copie est validée. L'ancrage africain, c'est aussi le papier : photocopie, fiche à découper, devoirs présentés comme ceux de nos lycées, avec Bouaké, le gbaka et Maman Adjoua. Attention : le chiffre vient d'une vidéo fabriquée. L'essai avec de vraies feuilles reste à faire.");
-gauche(s, [1, "Corriger 80 copies prend des heures, avec le matériel que l'école a déjà."],
-  ["Trouver les 4 repères des coins et redresser la feuille", "Comparer chaque rond à l'encre de l'élève", "Valider dès que 2 lectures sont identiques, sinon voter après 3 secondes"],
-  "lecture.py  lire_image()\nscanner.py  Scanner.traiter()", "80 / 80", "copies lues, 1 600 réponses justes, en 57 s de vidéo simulée (feuilles montrées par 3)");
-image(s, "cadre3.jpg", 6.95, 1.9, 5.75, 3.23, "Trois feuilles-réponses lues dans la même image");
-T(s, "Trois feuilles lues dans la même image (image fabriquée).", { x: 6.95, y: 5.3, w: 5.75, h: 0.35, fontSize: 14, color: GRIS });
-T(s, "Pensé pour nos écoles : une feuille à photocopier, une webcam, des devoirs au format de nos lycées, des exemples d'ici (Bouaké, gbaka, mangues).", { x: 6.95, y: 5.8, w: 5.75, h: 0.85, fontSize: 15 });
+s = nouvelle("Pertinence et ancrage africain · 10 points", "Le professeur garde son devoir, l'IA lit les copies", "Problème 1, le temps. Le professeur ne change rien à son devoir : pas de QCM. Il donne ses questions et ses bonnes réponses une fois, puis les photos des copies. Une IA gratuite lit l'écriture sur le PC, sans Internet. Elle recopie seulement : c'est notre programme qui compare au corrigé, et le professeur valide chaque copie avec la photo à côté. Comptez environ une minute par copie : le PC travaille pendant que le professeur fait autre chose. À dire nous-mêmes : essai sur 9 copies fabriquées avec des polices manuscrites, pas encore sur de vraies copies d'élèves. Les réponses longues (rédaction, démonstration) restent au professeur. La feuille à cocher existe toujours pour qui veut un QCM : 80 copies sur 80 en vidéo simulée.");
+gauche(s, [1, "Corriger 80 copies prend des heures, et aucun professeur ne veut tout passer en QCM."],
+  ["L'IA recopie ce que l'élève a écrit, sur le PC", "Le programme retrouve la réponse finale et la compare au corrigé", "Un doute, ou une réponse fausse inconnue : le professeur tranche"],
+  "lecteur_ia.py  Moteur.lire()\ncopies.py      passages(), juger()", "54 / 54", "réponses bien lues sur 9 copies fabriquées, aucune erreur cachée ; environ 38 s par copie");
+image(s, "copies.png", 6.95, 1.9, 5.75, 3.53, "La copie d'un élève à gauche, ce que l'IA a lu à droite");
+T(s, "La photo à gauche, la lecture de l'IA à droite : le professeur valide.", { x: 6.95, y: 5.8, w: 5.75, h: 0.35, fontSize: 14, color: GRIS });
+T(s, "Un téléphone pour les photos, un PC de l'école, aucun papier spécial.", { x: 6.95, y: 6.25, w: 5.75, h: 0.4, fontSize: 15, bold: true, color: INDIGO });
 
 s = nouvelle("Innovation scientifique et technologique · 15 points", "Remonter de l'erreur à la notion qui manque", "Problème 2, la cause invisible. C'est notre innovation. Les correcteurs de QCM existent déjà ; ils donnent une note. Nous, nous cherchons pourquoi. Les notions sont reliées par un graphe. Si les fractions égales manquent, alors simplifier, les décimaux et l'addition deviennent fragiles. Le programme essaie chaque explication possible, et garde celle qui colle le mieux aux réponses. Sous 50 % de certitude, il écrit « piste à vérifier ».");
 gauche(s, [2, "La copie montre l'erreur, jamais la lacune qui l'a causée."],
@@ -214,13 +214,13 @@ T(s, "Complète : 2/3 = ?/12", { x: 7.2, y: 2.02, w: 5.2, h: 0.5, fontSize: 24, 
   s.addText(r, { shape: R.ROUNDED_RECTANGLE, rectRadius: 0.06, x: 7.2, y, w: 0.75, h: 0.48, fill: { color: c }, color: BLANC, bold: true, fontSize: 17, align: "center", valign: "middle", margin: 0, objectName: "Réponse " + r });
   T(s, t, { x: 8.15, y, w: 4.4, h: 0.48, fontSize: 15, valign: "middle" }); });
 T(s, "Autres sujets : les questions viennent de la banque du sujet, à faire relire par un professeur.", { x: 6.95, y: 5.5, w: 5.75, h: 0.6, fontSize: 15 });
-T(s, "Copie peu lisible : la question est signalée, jamais devinée.", { x: 6.95, y: 6.25, w: 5.75, h: 0.35, fontSize: 15, bold: true, color: INDIGO });
+T(s, "Copie peu lisible : la réponse est signalée, jamais devinée.", { x: 6.95, y: 6.25, w: 5.75, h: 0.35, fontSize: 15, bold: true, color: INDIGO });
 
 s = nouvelle("Architecture logicielle et qualité du prototype · 10 points", "Trois programmes qui s'échangent des fichiers", "L'architecture est simple. À gauche, le PC du professeur, avec deux programmes : l'application Dabord-Relais en C#, et le correcteur en Python. Ils s'échangent des fichiers ouverts, en JSON. Le PC de l'élève utilise la même application, avec un autre profil. Pour l'élève sans appareil, la fiche papier. La version Android est fabriquée, elle fait le même diagnostic sur 240 copies d'essai, mais elle n'a pas encore été essayée sur un vrai téléphone. La démonstration se fait sur PC.");
 boite(s, 0.6, 1.85, 7.6, 3.55, PALE, "PC du professeur"); T(s, "PC du professeur", { x: 0.85, y: 1.97, w: 4, h: 0.35, bold: true });
 const bloc = (x, y, w, h, c, t, d) => s.addText([{ text: t, options: { bold: true, fontSize: 17, breakLine: true } }, { text: d, options: { fontSize: 14 } }], { shape: R.ROUNDED_RECTANGLE, rectRadius: 0.08, x, y, w, h, fill: { color: c }, color: c === BLANC || c === LAVANDE ? ENCRE : BLANC, align: "center", valign: "middle", margin: 4, objectName: t });
-bloc(0.85, 2.45, 3.1, 1.05, INDIGO, "Dabord-Relais", "C#, 7 700 lignes : écrans, envoi");
-bloc(4.85, 2.45, 3.1, 1.05, TERRE, "Correcteur", "Python, 3 100 lignes : calculs");
+bloc(0.85, 2.45, 3.1, 1.05, INDIGO, "Dabord-Relais", "C#, 8 100 lignes : écrans, envoi");
+bloc(4.85, 2.45, 3.1, 1.05, TERRE, "Correcteur", "Python, 3 700 lignes : calculs");
 bloc(0.85, 4.2, 7.1, 0.95, BLANC, "Fichiers JSON et PDF", "résultats, paquets, devoirs, contrôle suivant");
 fleche(s, 3.99, 2.97, 4.81, 2.97); fleche(s, 2.4, 3.52, 2.4, 4.17); fleche(s, 6.4, 3.52, 6.4, 4.17);
 [["PC de l'élève", "la même application"], ["Papier", "fiche à découper"], ["Téléphone Android", "TypeScript, à essayer en vrai"]].forEach(([t, d], i) => { const y = 1.85 + i * 1.23; bloc(9.6, y, 3.1, 1.08, LAVANDE, t, d); s.addShape(R.LINE, { x: 8.9, y: y + 0.54, w: 0.66, h: 0, line: { color: GRIS, width: 1.75, endArrowType: "triangle" }, objectName: "Vers " + t }); });
@@ -243,7 +243,7 @@ rond(s, 5, 0.6, 1.7, 0.5); T(s, "10 ordinateurs pour 300 élèves, et 2 heures d
 s = nouvelle("Inclusion et équité algorithmique · 10 points", "Un crayon pâle ne fait plus perdre de points", "Problème 7, les élèves pénalisés. Nous avons testé notre propre outil : les mêmes feuilles, au stylo foncé et au crayon pâle. Au premier essai, le crayon pâle donnait 17 réponses fausses sur 500, sans aucun signal. C'était un vrai biais. Nous avons changé l'algorithme : on mesure l'encre de l'élève sur son numéro, et on compare chaque rond à cette encre. Résultat, 0 erreur. Pour la langue, le message est en dioula, mais c'est un brouillon qu'un locuteur doit relire. Nous le disons à l'écran.");
 gauche(s, [7, "L'outil peut être injuste sans que personne ne s'en aperçoive."],
   ["Mesurer l'encre de l'élève sur son numéro", "Diviser la noirceur de chaque rond par cette encre", "Deux ronds possibles : demander au professeur"],
-  "lecture.py  _noirceur(), _choisir()\ncrise.py    s4_biais()", "17 → 0", "réponses fausses non signalées au crayon pâle : le biais est trouvé, puis corrigé");
+  "lecture.py  _noirceur(), _choisir()\ncrise.py    s4_biais()", "17 → 0", "réponses fausses non signalées au crayon pâle (feuille à cocher) : biais trouvé, puis corrigé");
 s.addChart(pres.charts.BAR, [{ name: "Crayon pâle", labels: ["Avant la correction", "Après la correction"], values: [3.4, 0] }, { name: "Stylo foncé", labels: ["Avant la correction", "Après la correction"], values: [0, 0] }],
   Object.assign({}, texteGraphe, { x: 6.85, y: 1.75, w: 5.9, h: 3.1, barDir: "col", chartColors: [TERRE, INDIGO], showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: '0.0" %"', showLegend: true, legendPos: "b", showTitle: true, title: "Réponses fausses non signalées (images fabriquées)", valAxisMinVal: 0, valAxisMaxVal: 4, barGapWidthPct: 60, altText: "Erreurs non signalées avant et après la correction" }));
 [["Sans appareil", "Une fiche papier avec le même plan, deux élèves par page"], ["En dioula", "Le message principal est traduit : brouillon à faire relire"], ["Entraide", "Un badge pour qui explique une notion, pas pour la note"]].forEach(([t, d], i) => { const y = 5.0 + i * 0.57;
@@ -259,13 +259,13 @@ T(s, "50 classes virtuelles de 80 élèves. Ce n'est pas un résultat réel.", {
 boite(s, 8.75, 1.85, 3.95, 4.7, PALE, "Coût");
 T(s, "Le coût, estimé", { x: 9.0, y: 2.05, w: 3.5, h: 0.4, fontSize: 18, bold: true, color: INDIGO });
 T(s, "270 F CFA", { x: 9.0, y: 2.5, w: 3.5, h: 0.7, fontSize: 34, bold: true, color: TERRE, fontFace: "+mj-lt", valign: "middle" });
-T(s, "par élève et par an, soit 23 F par mois. Surtout des photocopies ; PC et formation non comptés.", { x: 9.0, y: 3.2, w: 3.5, h: 1.1, fontSize: 15 });
+T(s, "par élève et par an, soit 23 F par mois. Surtout les feuilles-réponses et fiches photocopiées ; PC et formation non comptés.", { x: 9.0, y: 3.2, w: 3.5, h: 1.1, fontSize: 15 });
 T(s, "Le même coût par élève à 1 000, 100 000 ou 1 million d'élèves : aucun serveur.", { x: 9.0, y: 4.35, w: 3.5, h: 0.85, fontSize: 15 });
 T(s, "economie.py\nessais/essai_comparaison.py", { x: 9.0, y: 5.7, w: 3.6, h: 0.55, fontSize: 12, bold: true, fontFace: "Courier New", color: INDIGO });
 
-s = nouvelle("Démonstration et défense des choix techniques · 10 points", "Sept minutes de démonstration, sans Internet", "Couper le Wi-Fi avant de commencer, et le montrer au jury. Suivre les six étapes dans l'ordre. Si la caméra ne marche pas, passer directement à l'étape 2 avec la classe de démonstration, déjà corrigée. Garder la console de crise pour les 4 minutes de test surprise, et n'en lancer qu'un ou deux scénarios : certains prennent du temps.");
+s = nouvelle("Démonstration et défense des choix techniques · 10 points", "Sept minutes de démonstration, sans Internet", "Couper le Wi-Fi avant de commencer, et le montrer au jury. Suivre les six étapes dans l'ordre. Lecture des copies : lire toutes les copies AVANT la soutenance ; une copie déjà lue n'est pas relue. En direct, en ajouter une seule (environ 38 secondes) et parler pendant ce temps. Fermer les autres logiciels avant : l'IA a besoin de mémoire. Si la lecture échoue, passer directement à l'étape 2 avec la classe de démonstration, déjà corrigée. Garder la console de crise pour les 4 minutes de test surprise, et n'en lancer qu'un ou deux scénarios : certains prennent du temps.");
 tableau(s, ["Temps", "Ce qu'on montre", "Problème"], [
-  ["1 min 30", "Wi-Fi coupé, deux ou trois feuilles devant la webcam", "1 et 5"],
+  ["1 min 30", "Wi-Fi coupé : une copie manuscrite lue, puis validée", "1 et 5"],
   ["1 min", "Page Classe : moyenne, vraies causes, idées fausses", "2"],
   ["45 s", "Le professeur change la cause d'un élève", "6"],
   ["1 min 30", "Côté élève : sa cause, son chemin, sa semaine, le blocage", "3 et 4"],
@@ -276,7 +276,7 @@ image(s, "crise.png", 8.25, 1.96, 4.45, 1.62, "La console de crise et ses sept p
 T(s, "La console rejoue sept pannes devant le jury.", { x: 8.25, y: 3.75, w: 4.45, h: 0.35, fontSize: 14, color: GRIS });
 T(s, "7 / 7", { x: 8.25, y: 4.35, w: 1.7, h: 0.8, fontSize: 40, bold: true, color: TERRE, fontFace: "+mj-lt", valign: "middle" });
 T(s, "pannes de la console tiennent, sur des données fabriquées", { x: 10.0, y: 4.35, w: 2.7, h: 0.8, fontSize: 14, valign: "middle" });
-T(s, "Plan B : si la webcam lâche, la classe de démonstration est déjà corrigée.", { x: 0.6, y: 6.25, w: 7.2, h: 0.35, fontSize: 15, bold: true, color: INDIGO });
+T(s, "Plan B : si la lecture échoue, des copies et une classe sont déjà corrigées.", { x: 0.6, y: 6.25, w: 7.2, h: 0.35, fontSize: 15, bold: true, color: INDIGO });
 
 // ==================== 4. Bilan
 section = S4; pres.addSection({ title: S4 });
@@ -293,7 +293,7 @@ tableau(s, ["Scénario officiel", "Notre réponse", "État"], [
 
 s = nouvelle("Bilan", "Retour sur nos sept problèmes", "On revient à l'introduction. Pour chaque problème : l'algorithme, le fichier, et ce que nous avons mesuré. Si le jury demande où se trouve une fonction, c'est cette diapositive qu'il faut afficher.");
 tableau(s, ["", "Problème", "Algorithme", "Code", "Preuve (données fabriquées)"], [
-  ["1", "Le temps", "Repères, redressement, vote", "lecture.py, scanner.py", "80 copies sur 80"],
+  ["1", "Le temps", "IA qui lit, code qui compare", "copies.py, lecteur_ia.py", "54 réponses sur 54"],
   ["2", "La cause invisible", "Bayésien sur un graphe", "diagnostic.py", "74 % contre 42 %"],
   ["3", "Le même rattrapage", "Révisions espacées, placement", "paquet.py, Coeur.cs", "55 % contre 26 % (simulation)"],
   ["4", "L'élève seul", "Blocage, 2 signaux sur 3", "Moteur.cs, Motivation.cs", "Tests automatiques, 0 échec"],
@@ -302,12 +302,12 @@ tableau(s, ["", "Problème", "Algorithme", "Code", "Preuve (données fabriquées
   ["7", "Des élèves pénalisés", "Encre de l'élève", "lecture.py, crise.py", "17 erreurs, puis 0"]],
   { x: 0.6, y: 1.85, w: 12.1, colW: [0.5, 2.7, 3.1, 2.9, 2.9], rowH: 0.56, fontSize: 14 });
 
-s = nouvelle("Limites et perspectives", "Ce qui reste à prouver et à construire", "Nous préférons dire nos limites nous-mêmes. La plus importante : aucune vraie copie n'a encore été lue, et aucun vrai élève n'a utilisé l'outil. La suite est dans l'ordre : de vraies feuilles, une relecture par des professeurs, puis deux classes comparées.");
+s = nouvelle("Limites et perspectives", "Ce qui reste à prouver et à construire", "Nous préférons dire nos limites nous-mêmes. La plus importante : aucune vraie copie n'a encore été lue, et aucun vrai élève n'a utilisé l'outil. La suite est dans l'ordre : de vraies copies, une relecture par des professeurs, puis deux classes comparées.");
 T(s, "Nos limites aujourd'hui", { x: 0.6, y: 1.85, w: 5.6, h: 0.4, fontSize: 20, bold: true, color: TERRE, fontFace: "+mj-lt" });
-const lim = ["Tous nos chiffres viennent de données fabriquées", "Le modèle suppose une seule lacune d'origine par élève", "Lecture de réponses A à D seulement ; l'écriture manuscrite est un essai séparé, 40 s par copie", "Dioula et sujet de Terminale non relus", "Envoi local non chiffré, un élève par compte Windows", "Version Android jamais essayée sur un vrai téléphone"];
+const lim = ["Tous nos chiffres viennent de données fabriquées", "Le modèle suppose une seule lacune d'origine par élève", "Copies manuscrites : réponses courtes seulement, environ 38 s par copie ; pas encore de vraie copie lue", "Dioula et sujet de Terminale non relus", "Envoi local non chiffré, un élève par compte Windows", "Version Android jamais essayée sur un vrai téléphone"];
 T(s, lim.map((t, i) => ({ text: t, options: { bullet: true, paraSpaceAfter: 9, breakLine: i < lim.length - 1 } })), { x: 0.6, y: 2.4, w: 5.6, h: 4.1 });
 T(s, "La suite, dans l'ordre", { x: 6.95, y: 1.85, w: 5.75, h: 0.4, fontSize: 20, bold: true, color: INDIGO, fontFace: "+mj-lt" });
-[["Lire de vraies copies", "Feuilles imprimées, vraie webcam, accord de l'école"], ["Faire relire", "Un professeur de mathématiques et un locuteur du dioula"], ["Comparer deux classes", "Même contrôle, deux séances, une méthode par classe"], ["Ouvrir à d'autres écoles", "Envoi protégé, plusieurs élèves par PC, téléphone, autres matières"]].forEach(([t, d], i) => { const y = 2.4 + i * 1.05;
+[["Lire de vraies copies", "Photos de copies d'élèves, avec l'accord de l'école"], ["Faire relire", "Un professeur de mathématiques et un locuteur du dioula"], ["Comparer deux classes", "Même contrôle, deux séances, une méthode par classe"], ["Ouvrir à d'autres écoles", "Envoi protégé, plusieurs élèves par PC, téléphone, autres matières"]].forEach(([t, d], i) => { const y = 2.4 + i * 1.05;
   s.addText(String(i + 1), { shape: R.OVAL, x: 6.95, y: y + 0.05, w: 0.55, h: 0.55, fill: { color: INDIGO }, color: BLANC, bold: true, fontSize: 16, align: "center", valign: "middle", margin: 0, objectName: "Étape " + (i + 1) });
   T(s, [{ text: t, options: { bold: true, fontSize: 17, breakLine: true } }, { text: d, options: { fontSize: 15 } }], { x: 7.75, y, w: 4.95, h: 0.9 }); });
 

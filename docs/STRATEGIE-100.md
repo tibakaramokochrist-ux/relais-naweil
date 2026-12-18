@@ -2,7 +2,7 @@
 
 Document commun à toutes les IA du projet et à l'équipe. Règles d'usage : skill `strategie-100` (`.claude/skills/strategie-100/SKILL.md`).
 
-**Score estimé au 17/12/2026 : 70 / 100** (somme des critères ; 68 avant I2, 67 avant I23, 65 avant I24, 64 avant I22, 63 avant I19, 62 avant I18, 61 avant I16, 60 avant I15, 59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
+**Score estimé au 18/12/2026 : 72 / 100** (somme des critères ; 70 avant les copies écrites à la main, 68 avant I2, 67 avant I23, 65 avant I24, 64 avant I22, 63 avant I19, 62 avant I18, 61 avant I16, 60 avant I15, 59 avant I14, 58 avant I1). E3 design est rempli ; E4 budget côté outils reste une question pour les organisateurs.
 
 Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hui, ni plus, ni moins.
 
@@ -18,7 +18,7 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
   - un récit d'utilisateur réel, par exemple un vrai enseignant interrogé ;
   - la langue africaine (voir C7).
 
-### C2 — Innovation scientifique et technologique : 9 / 15
+### C2 — Innovation scientifique et technologique : 11 / 15
 - **Le jury attend :** de la valeur pédagogique apportée par l'IA. Une plateforme de cours, une gestion scolaire ou un chatbot branché sur une API ne suffisent pas.
 - **On a :**
   - correction de plusieurs feuilles par vidéo, en 3 s ;
@@ -26,7 +26,8 @@ Estimation honnête, faite par Claude : ce que le jury peut vérifier aujourd'hu
   - contrôle suivant composé tout seul ;
   - coach qui relie le temps de travail aux notes.
 - **Risque :** les correcteurs de QCM par caméra existent déjà, et le jury peut le savoir.
-- **Il manque :** la lecture de **réponses écrites à la main** sur le téléphone, sans connexion, et un effet « waouh » démontrable en direct.
+- **Fait le 18/12 (+2) :** le professeur garde son devoir, une IA locale lit les copies écrites à la main sur le PC, sans connexion. Preuve : essai 8, 54/54 sur 9 copies **fabriquées** (`docs/RAPPORT-ESSAIS.md`).
+- **Il manque :** un essai sur de **vraies copies** (prochain meilleur coup), la même lecture sur le téléphone, et un effet « waouh » démontrable en direct.
 
 ### C3 — Adaptation pédagogique et modélisation : 14 / 15
 - **Le jury attend :**

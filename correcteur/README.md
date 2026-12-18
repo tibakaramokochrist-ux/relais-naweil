@@ -1,4 +1,15 @@
-# Correcteur de feuilles par caméra
+# Correcteur
+
+## Copies écrites à la main (`copies.py`)
+```powershell
+cd correcteur
+..\.venv\Scripts\python copies.py creer --devoir devoir.json          # ou depuis l'application : « Nouveau devoir »
+..\.venv\Scripts\python copies.py lire --evaluation evaluations\demo-devoir-6e.json --photos essais\copies-demo
+..\.venv\Scripts\python essais\essai_copies.py --ia essais\copies-demo  # refaire l'essai 8
+```
+L'IA (`lecteur_ia.py`) recopie ; `copies.py` retrouve la réponse finale et la compare au corrigé ; le professeur valide dans l'application. Le résultat a le même format que la feuille à cocher, donc tout ce qui suit est identique.
+
+# Feuilles à cocher, par caméra
 
 L'enseignant pose une caméra, fait défiler les feuilles devant, et chaque copie est corrigée en moins de 3 secondes.
 

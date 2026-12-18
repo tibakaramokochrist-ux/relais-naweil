@@ -1,0 +1,162 @@
+{
+ "id": "demo-devoir-6e",
+ "type": "manuscrit",
+ "titre": "Devoir sur les fractions",
+ "niveau": "6e",
+ "classe": "6e B",
+ "base": "fractions-6e-01",
+ "juste_si_fragile": 0.1,
+ "notions": {
+  "N1": {
+   "nom": "Partager en parts égales",
+   "classe": "CE2",
+   "prerequis": []
+  },
+  "N2": {
+   "nom": "Lire une fraction",
+   "classe": "CM1",
+   "prerequis": [
+    "N1"
+   ]
+  },
+  "N3": {
+   "nom": "Comparer avec le même dénominateur",
+   "classe": "CM1",
+   "prerequis": [
+    "N2"
+   ]
+  },
+  "N4": {
+   "nom": "Comparer avec le même numérateur",
+   "classe": "CM2",
+   "prerequis": [
+    "N2"
+   ]
+  },
+  "N5": {
+   "nom": "Fractions égales",
+   "classe": "CM2",
+   "prerequis": [
+    "N3",
+    "N4"
+   ]
+  },
+  "N6": {
+   "nom": "Simplifier une fraction",
+   "classe": "6e",
+   "prerequis": [
+    "N5"
+   ]
+  },
+  "N7": {
+   "nom": "Fraction d'une quantité",
+   "classe": "CM2",
+   "prerequis": [
+    "N1"
+   ]
+  },
+  "N8": {
+   "nom": "Additionner avec le même dénominateur",
+   "classe": "CM2",
+   "prerequis": [
+    "N2"
+   ]
+  },
+  "N9": {
+   "nom": "Additionner avec des dénominateurs différents",
+   "classe": "6e",
+   "prerequis": [
+    "N8",
+    "N5"
+   ]
+  },
+  "N10": {
+   "nom": "Fraction et nombre décimal",
+   "classe": "6e",
+   "prerequis": [
+    "N5"
+   ]
+  }
+ },
+ "erreurs": {
+  "M1": "Croit que plus le dénominateur est grand, plus la fraction est grande",
+  "M2": "Additionne (ou soustrait) les numérateurs ET les dénominateurs",
+  "M3": "Ne vérifie pas que les parts sont égales",
+  "M4": "Inverse le numérateur et le dénominateur",
+  "M5": "Cherche une fraction égale en ajoutant au lieu de multiplier",
+  "M6": "Écrit la fraction comme un décimal en collant les chiffres (3/4 = 3,4)",
+  "M7": "Confond la part prise et la part qui reste",
+  "M8": "Multiplie par le dénominateur au lieu de diviser"
+ },
+ "questions": [
+  {
+   "n": 1,
+   "repere": "1a",
+   "notion": "N9",
+   "texte": "Calcule : 3/4 + 1/8",
+   "bonne": "7/8",
+   "points": 3,
+   "exacte": false,
+   "pieges": {
+    "4/12": "M2"
+   }
+  },
+  {
+   "n": 2,
+   "repere": "1b",
+   "notion": "N9",
+   "texte": "Calcule : 2/3 - 1/6",
+   "bonne": "1/2",
+   "points": 3,
+   "exacte": false,
+   "pieges": {
+    "1/3": "M2"
+   }
+  },
+  {
+   "n": 3,
+   "repere": "2",
+   "notion": "N6",
+   "texte": "Simplifie la fraction 12/18.",
+   "bonne": "2/3",
+   "points": 3,
+   "exacte": true,
+   "pieges": {}
+  },
+  {
+   "n": 4,
+   "repere": "3",
+   "notion": "N5",
+   "texte": "Range dans l'ordre croissant : 2/5 ; 1/2 ; 3/10.",
+   "bonne": "3/10 ; 2/5 ; 1/2",
+   "points": 4,
+   "exacte": false,
+   "pieges": {
+    "1/2 ; 2/5 ; 3/10": "M1"
+   }
+  },
+  {
+   "n": 5,
+   "repere": "4",
+   "notion": "N7",
+   "texte": "Awa a 24 mangues. Elle en donne les 3/8 à son frère. Combien de mangues donne-t-elle ?",
+   "bonne": "9",
+   "points": 4,
+   "exacte": false,
+   "pieges": {}
+  },
+  {
+   "n": 6,
+   "repere": "5",
+   "notion": "N10",
+   "texte": "Écris 3/4 sous forme décimale.",
+   "bonne": "0,75",
+   "points": 3,
+   "exacte": false,
+   "pieges": {
+    "3,4": "M6"
+   }
+  }
+ ],
+ "ressources": "fractions.json"
+}

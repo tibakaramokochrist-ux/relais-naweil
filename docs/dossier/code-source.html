@@ -10,7 +10,7 @@
 </div>
 
 <h2 class="page">1. Le projet en une page</h2>
-<p>Relais-Dabord lit les copies d'une classe à la caméra, cherche la <b>vraie cause</b> des erreurs de chaque élève, et lui donne un rattrapage placé dans sa semaine. Tout se calcule sur l'ordinateur du professeur, sans Internet et sans serveur.</p>
+<p>Relais-Dabord lit les copies d'une classe, écrites à la main ou sur feuille à cocher, cherche la <b>vraie cause</b> des erreurs de chaque élève, et lui donne un rattrapage placé dans sa semaine. Tout se calcule sur l'ordinateur du professeur, sans Internet et sans serveur.</p>
 <svg width="178mm" viewBox="0 0 712 290">
 <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1B1E2B"/></marker></defs>
 <rect x="2" y="14" width="440" height="270" rx="12" fill="#F7F1E8" stroke="#E4DBCD"/><text x="18" y="38" font-size="13" font-weight="bold">PC du professeur</text>
@@ -76,7 +76,8 @@ docs/                  <i>dossier technique, présentation, essais, journal</i><
 <tr><td><code>crise.py</code></td><td>Rejoue les 7 pannes du cahier des charges et dit si l'application tient.</td><td><code>s1_hors_ligne()</code> à <code>s7_budget()</code></td></tr>
 <tr><td><code>economie.py</code></td><td>Calcule le coût par élève pour 1 000, 100 000 et 1 million d'élèves.</td><td><code>par_eleve()</code> <code>simulation()</code></td></tr>
 <tr><td><code>demo_classe.py</code></td><td>Fabrique une classe d'élèves inventés pour montrer l'application.</td><td><code>fabriquer()</code></td></tr>
-<tr><td><code>lecteur_ia.py</code></td><td><b>Essai, pas branché à l'application.</b> Une petite IA de vision lit une copie manuscrite, sur le PC, sans Internet.</td><td><code>Moteur.lire()</code></td></tr></table>
+<tr><td><code>copies.py</code></td><td><b>Les copies écrites à la main</b>, pour n'importe quel devoir : lance la lecture, range chaque ligne sous sa question, trouve la réponse finale, la compare au corrigé et signale les doutes au professeur.</td><td><code>lire()</code> <code>passages()</code> <code>finale()</code> <code>juger()</code></td></tr>
+<tr><td><code>lecteur_ia.py</code></td><td>Fait tourner l'IA de vision (GLM-OCR, gratuite) sur le PC, sans Internet. Elle recopie, elle ne note pas.</td><td><code>Moteur.lire()</code></td></tr></table>
 <h3>Ajouter un sujet sans toucher au code</h3>
 <p>Un sujet est un fichier dans <code>evaluations/</code>. Le diagnostic ne connaît aucune matière à l'avance : il lit les notions, leurs prérequis et les pièges dans ce fichier.</p>
 <pre>{ "id": "fractions-6e-01", "titre": "…", "niveau": "6e",
@@ -119,6 +120,7 @@ docs/                  <i>dossier technique, présentation, essais, journal</i><
 <h2>5. Comment l'application parle au correcteur</h2>
 <p>L'application (C#) ne contient pas le code de lecture. Quand le professeur clique, elle lance un programme Python et lit ce qu'il affiche. La classe <code>Correcteur</code>, dans <code>Classe.cs</code>, s'en occupe.</p>
 <table><tr><th style="width:36%">Le professeur demande…</th><th>L'application lance…</th></tr>
+<tr><td>Choisir les photos et lire les copies</td><td><code>copies.py lire</code>, puis <code>copies.py noter</code> à chaque copie validée</td></tr>
 <tr><td>Corriger avec la caméra</td><td><code>scanner.py --evaluation … --camera 0</code>, puis <code>paquet.py</code></td></tr>
 <tr><td>Préparer les paquets</td><td><code>paquet.py --evaluation … --resultats …</code></td></tr>
 <tr><td>Changer la cause d'un élève</td><td><code>avis.py --dossier … --eleve 007 --cause N3</code></td></tr>
@@ -207,7 +209,7 @@ cd correcteur
 
 <h2>11. Limites connues</h2>
 <ul><li>La lecture n'a pas encore été essayée sur de vraies copies d'élèves : les essais utilisent des images fabriquées.</li>
-<li>Le correcteur automatique lit des réponses à choix (A à D). La lecture de l'écriture manuscrite est un essai séparé, trop lent pour un direct (40 secondes par copie au mieux).</li>
+<li>Les copies manuscrites : réponses courtes seulement (nombre, fraction, liste, mot, expression), environ 38 secondes par copie. Une rédaction ou une démonstration est jugée par le professeur.</li>
 <li>Hors fractions, les questions viennent de la banque du sujet : l'énoncé ne change pas, seuls changent l'ordre des réponses et la forme de l'exercice.</li>
 <li>Dabord garde un seul élève par compte Windows.</li>
 <li>Le dioula et le sujet de Terminale sont des brouillons à faire relire.</li></ul>

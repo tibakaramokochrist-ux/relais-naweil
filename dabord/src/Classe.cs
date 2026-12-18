@@ -40,6 +40,8 @@ namespace Dabord
         /// <summary>Les idées fausses repérées dans les réponses, et combien d'élèves les ont.</summary>
         public List<Compte> Erreurs = new List<Compte>();
         public double SecondesParCopie;
+        /// <summary>Copies écrites à la main (copies.py), et non feuilles à cocher.</summary>
+        public bool Manuscrit;
         /// <summary>Le nombre d'élèves par tranche de note, ramenée sur 20 : 0-4, 5-8, 9-12, 13-16, 17-20.</summary>
         public int[] Tranches = new int[5];
 
@@ -181,6 +183,8 @@ namespace Dabord
 
             List<double> durees = D(V(r, "durees_validation_s")).Values.Select(v => Convert.ToDouble(v, CultureInfo.InvariantCulture)).ToList();
             b.SecondesParCopie = durees.Count == 0 ? 0 : durees.Average();
+            b.Manuscrit = S(sujet, "type") == "manuscrit";
+            if (b.Classe == "") b.Classe = S(sujet, "classe");
             if (b.Classe == "") b.Classe = b.Id;
             return b;
         }
@@ -221,7 +225,38 @@ namespace Dabord
         public static List<string> Sujets()
         {
             if (Racine == null || !Directory.Exists(Evaluations)) return new List<string>();
-            return Directory.GetFiles(Evaluations, "*.json").Where(f => !f.EndsWith(".pourquoi.json", StringComparison.OrdinalIgnoreCase)).OrderBy(f => f, StringComparer.Ordinal).ToList();
+            return Directory.GetFiles(Evaluations, "*.json").Where(f => !f.EndsWith(".pourquoi.json", StringComparison.OrdinalIgnoreCase) && !Manuscrit(f)).OrderBy(f => f, StringComparer.Ordinal).ToList();
+        }
+
+        /// <summary>Vrai si ce sujet est un devoir du professeur, écrit à la main par les élèves (copies.py), et non une feuille à cocher.</summary>
+        public static bool Manuscrit(string fichier)
+        {
+            try { return File.ReadAllText(fichier, Encoding.UTF8).IndexOf("\"type\": \"manuscrit\"", StringComparison.Ordinal) >= 0; }
+            catch (IOException) { return false; }
+            catch (UnauthorizedAccessException) { return false; }
+        }
+
+        /// <summary>Les devoirs du professeur, le plus récent d'abord.</summary>
+        public static List<string> Devoirs()
+        {
+            if (Racine == null || !Directory.Exists(Evaluations)) return new List<string>();
+            return Directory.GetFiles(Evaluations, "*.json").Where(f => Manuscrit(f)).OrderByDescending(f => File.GetLastWriteTime(f)).ToList();
+        }
+
+        /// <summary>Les sujets qui portent une carte des notions (les suites fabriquées par l'IA répètent la même carte).</summary>
+        public static List<string> Cartes()
+        {
+            return Sujets().Where(f => File.ReadAllText(f, Encoding.UTF8).IndexOf("\"genere_depuis\"", StringComparison.Ordinal) < 0).ToList();
+        }
+
+        /// <summary>Vrai si l'IA de lecture (llama.cpp et son modèle) est sur ce PC. Même dossier que lecteur_ia.py.</summary>
+        public static bool IaPresente
+        {
+            get
+            {
+                string d = Path.Combine(Environment.GetEnvironmentVariable("RELAIS_IA") ?? @"C:\Data\relais-ia", "modeles");
+                return Directory.Exists(d) && Directory.GetFiles(d, "*.gguf").Length >= 2;
+            }
         }
 
         /// <summary>Lance un programme sans fenêtre et renvoie son code de sortie (-1 s'il n'a pas pu tourner ou a dépassé le délai).</summary>
