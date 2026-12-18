@@ -1,0 +1,13 @@
+{
+  "langue": "Wolof",
+  "statut": "BROUILLON écrit par une IA, avec les lettres du français (é, è, dj) pour que l'élève le lise à voix haute. NON RELU, confiance moyenne. À faire corriger par un locuteur natif avant la soutenance, puis mettre « relu par … » ici.",
+  "_": "Les mots de mathématiques restent en français, comme en classe. Pour ajouter une langue : copier ce fichier sous un autre nom et traduire les phrases, avec les lettres du français seulement (é, è, dj, tch, gn…), sans caractère spécial.",
+  "phrases": {
+    "blocage": "Sa djafé-djafé bou mag mooy :",
+    "piste": "Mén na doon sa djafé-djafé mooy :",
+    "aucune": "Amoul djafé-djafé. Djéré-djèf, kontinuwal !",
+    "commencer": "Tambalil fii. Guinaaw loolou, yénéen yi dina yomb.",
+    "plan": "Sa program liguèy (def ko, bindal ko) :"
+  },
+  "notions": {}
+}

@@ -1,0 +1,13 @@
+{
+  "langue": "Swahili",
+  "statut": "BROUILLON écrit par une IA, avec les lettres du français et du swahili (alphabet latin simple). NON RELU. À faire corriger par un locuteur natif avant la soutenance, puis mettre « relu par … » ici.",
+  "_": "Les mots de mathématiques restent en français, comme en classe. Pour ajouter une langue : copier ce fichier sous un autre nom et traduire les phrases, avec les lettres du français seulement (é, è, dj, tch, gn…), sans caractère spécial.",
+  "phrases": {
+    "blocage": "Tatizo lako kuu ni :",
+    "piste": "Huenda tatizo lako ni :",
+    "aucune": "Hakuna tatizo. Hongera, endelea hivyo !",
+    "commencer": "Anza hapa. Baada ya hapo, mengine yatakuwa rahisi.",
+    "plan": "Mpango wako wa kazi (fanya, kisha weka alama) :"
+  },
+  "notions": {}
+}

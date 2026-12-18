@@ -1,13 +1,13 @@
 {
   "langue": "Dioula",
-  "statut": "BROUILLON écrit par une IA, NON RELU. À faire corriger par un locuteur natif avant la soutenance, puis mettre « relu par … » ici.",
-  "_": "Pour ajouter une langue (baoulé, bété, sénoufo…) : copier ce fichier sous un autre nom et traduire les phrases. Les mots de mathématiques restent en français, comme en classe.",
+  "statut": "BROUILLON écrit par une IA, avec les lettres du français (é, è, dj, tch, gn) pour que l'élève le lise à voix haute. NON RELU. À faire corriger par un locuteur natif avant la soutenance, puis mettre « relu par … » ici.",
+  "_": "Les mots de mathématiques restent en français, comme en classe. Pour ajouter une langue : copier ce fichier sous un autre nom et traduire les phrases, avec les lettres du français seulement (é, è, dj, tch, gn…), sans caractère spécial.",
   "phrases": {
-    "blocage": "I ka gɛlɛya jɔnjɔn :",
-    "piste": "A bɛ se ka kɛ ko i ka gɛlɛya ye nin ye :",
-    "aucune": "Gɛlɛya si ma ye. I ni ce, i ka taa a fɛ ten !",
-    "commencer": "A daminɛ nin de la. O kɔ fɛ, tɔw na nɔgɔya.",
-    "plan": "I ka baara labɛn (a kɛ, i ka a taamasiyɛn) :"
+    "blocage": "I ka guèlèya djondjon :",
+    "piste": "A bè sé ka kè ko i ka guèlèya yé nin yé :",
+    "aucune": "Guèlèya si ma yé. I ni tché, i ka ta a fè tèn !",
+    "commencer": "A daminè nin de la. O ko fè, tow na nogoya.",
+    "plan": "I ka baara labèn (a kè, i ka a taamasiyèn) :"
   },
   "notions": {}
 }

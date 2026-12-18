@@ -1,0 +1,13 @@
+{
+  "langue": "Lingala",
+  "statut": "BROUILLON écrit par une IA, avec les lettres du français (é, è). NON RELU, confiance moyenne. À faire corriger par un locuteur natif avant la soutenance, puis mettre « relu par … » ici.",
+  "_": "Les mots de mathématiques restent en français, comme en classe. Pour ajouter une langue : copier ce fichier sous un autre nom et traduire les phrases, avec les lettres du français seulement (é, è, dj, tch, gn…), sans caractère spécial.",
+  "phrases": {
+    "blocage": "Mpasi na yo ya ntina mingi ezali :",
+    "piste": "Ekoki kozala mpasi na yo ezali :",
+    "aucune": "Mpasi moko té. Malamu mingi, kokoba bongo !",
+    "commencer": "Banda awa. Sima na yango, bisusu ekozala pété-pété.",
+    "plan": "Mwango na yo ya mosala (sala yango, tia elembo) :"
+  },
+  "notions": {}
+}
