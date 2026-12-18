@@ -1,100 +1,86 @@
-// Espace élève : programme du jour (repris de Dabord) et résultats reçus.
-import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+// « Aujourd'hui » : ajouter une chose à finir, ce qu'il faut faire aujourd'hui d'abord, puis ensuite.
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { Text, View } from 'react-native';
 
-import { diagnostiquer } from '../../coeur/diagnostic.ts';
-import { corriger } from '../../coeur/evaluation.ts';
-import type { Paquet } from '../../coeur/paquet.ts';
-import { cleJour, type Tache } from '../../coeur/programme.ts';
-import { VueDiagnostic } from '../../composants/VueDiagnostic.tsx';
-import { EVALUATIONS } from '../../donnees/index.ts';
-import { enregistrerTaches, paquetsRecus, taches as lireTaches } from '../../stockage.ts';
-import { Bouton, Carte, POLICE, Sous, Titre, useTheme } from '../../ui.tsx';
+import { aFaire, cle, ensuite, JOURS_COURTS, majuscule, nouvelleTache, numero, plusJours } from '../../coeur/dabord.ts';
+import { flamme, recompense } from '../../coeur/eleve.ts';
+import { useEtat } from '../../etat.tsx';
+import { LigneTache } from '../../composants/LigneTache.tsx';
+import { Bouton, Carte, Champ, Ecran, EnTete, Icone, JAUNE, Puce, Puces, Sous, Texte, Titre, useTheme } from '../../ui.tsx';
 
-export default function EspaceEleve() {
-  const { c, s } = useTheme();
-  const [recus, setRecus] = useState<Paquet[]>([]);
-  const [taches, setTaches] = useState<Tache[]>([]);
+const DUREES = [15, 30, 45, 60, 120, 180];
+const duree = (m: number) => (m < 60 ? `${m} min` : `${m / 60} h`);
 
-  useFocusEffect(
-    useCallback(() => {
-      paquetsRecus().then(setRecus);
-      lireTaches().then(setTaches);
-    }, []),
-  );
+export default function Aujourdhui() {
+  const { etat, maj } = useEtat();
+  const { c } = useTheme();
+  const m = new Date();
+  const [titre, setTitre] = useState('');
+  const [jour, setJour] = useState(0);
+  const [minutes, setMinutes] = useState(30);
+  const taches = etat.eleve.taches;
+  const maintenant = aFaire(taches, m);
+  const apres = ensuite(taches, m);
+  const jours = flamme(taches, m);
 
-  const basculer = async (id: string) => {
-    const t = taches.map((x) => (x.id === id ? { ...x, finie: !x.finie, faites: x.finie ? 0 : x.minutes } : x));
-    setTaches(t);
-    await enregistrerTaches(t);
+  const ajouter = () => {
+    if (!titre.trim()) return;
+    const pour = jour === 7 ? cle(plusJours(m, 10)) : cle(plusJours(m, jour));
+    maj((e) => ({ ...e, eleve: { ...e.eleve, taches: [...e.eleve.taches, nouvelleTache({ titre: titre.trim(), pour, minutes })] } }));
+    setTitre('');
   };
 
-  const aujourdhui = cleJour(new Date());
-  const duJour = taches.filter((t) => t.pour <= aujourdhui && !t.finie);
-  const plusTard = taches.filter((t) => t.pour > aujourdhui);
-
   return (
-    <ScrollView style={s.ecran} contentContainerStyle={s.contenu}>
-      <Bouton titre="Scanner le QR de mon enseignant" onPress={() => router.push('/eleve/scanner')} />
-
+    <Ecran>
+      <EnTete
+        titre="Aujourd'hui"
+        sous={recompense(taches, m)}
+        droite={
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: c.creux, borderRadius: 18, paddingHorizontal: 12, paddingVertical: 6 }}>
+            <Text style={{ fontSize: 18 }}>🔥</Text>
+            <Texte gras>{jours}</Texte>
+          </View>
+        }
+      />
       <Carte>
-        <Titre>Aujourd’hui</Titre>
-        {duJour.length === 0 ? (
-          <Sous>{taches.length ? 'Rien à faire aujourd’hui.' : 'Scanne ton résultat pour recevoir ton programme.'}</Sous>
-        ) : (
-          duJour.map((t) => <LigneTache key={t.id} t={t} onPress={() => basculer(t.id)} />)
-        )}
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          <View style={{ flex: 1 }}>
+            <Champ valeur={titre} changer={setTitre} indice="Ajoute une chose à finir" />
+          </View>
+          <Bouton titre="Ajouter" onPress={ajouter} />
+        </View>
+        <Sous>Pour</Sous>
+        <Puces>
+          {['Aujourd’hui', 'Demain', ...[2, 3, 4, 5, 6].map((k) => majuscule(JOURS_COURTS[numero(plusJours(m, k))])), 'Plus tard'].map((x, k) => (
+            <Puce key={x} titre={x} choisie={jour === k} onPress={() => setJour(k)} />
+          ))}
+        </Puces>
+        <Sous>Durée</Sous>
+        <Puces>
+          {DUREES.map((d) => (
+            <Puce key={d} titre={duree(d)} choisie={minutes === d} onPress={() => setMinutes(d)} />
+          ))}
+        </Puces>
       </Carte>
 
-      {plusTard.length > 0 && (
-        <Carte>
-          <Titre>Les jours suivants</Titre>
-          {plusTard.map((t) => (
-            <LigneTache key={t.id} t={t} onPress={() => basculer(t.id)} />
-          ))}
-        </Carte>
-      )}
+      <Carte>
+        <Titre>À faire aujourd'hui</Titre>
+        {maintenant.length === 0 ? <Sous>Rien d'urgent. Tu peux avancer sur la suite, ou te reposer.</Sous> : maintenant.map((t) => <LigneTache key={t.id} t={t} />)}
+        {apres.length ? <Titre style={{ marginTop: 8 }}>Ensuite</Titre> : null}
+        {apres.slice(0, 12).map((t) => <LigneTache key={t.id} t={t} />)}
+      </Carte>
 
-      {recus.map((p) => {
-        const ev = EVALUATIONS[p.evaluation];
-        if (!ev) return null;
-        const copie = corriger(ev, p.numero, p.reponses, p.douteuses);
-        return (
-          <View key={p.evaluation} style={{ gap: 12 }}>
-            <Carte>
-              <Titre>
-                {ev.titre} : {copie.note}/{copie.sur}
-              </Titre>
-            </Carte>
-            <VueDiagnostic ev={ev} diag={diagnostiquer(ev, copie)} />
+      {taches.length === 0 ? (
+        <Carte style={{ borderWidth: 2, borderColor: JAUNE }}>
+          <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+            <Icone nom="qr" couleur={JAUNE} />
+            <Titre>Tu as eu un contrôle ?</Titre>
           </View>
-        );
-      })}
-    </ScrollView>
-  );
-}
-
-function LigneTache({ t, onPress }: { t: Tache; onPress: () => void }) {
-  const { c, s } = useTheme();
-  return (
-    <Pressable onPress={onPress} accessibilityRole="checkbox" accessibilityState={{ checked: t.finie }} style={{ flexDirection: 'row', gap: 10, alignItems: 'center', paddingVertical: 6 }}>
-      <View
-        style={{
-          width: 24,
-          height: 24,
-          borderRadius: 6,
-          borderWidth: 2,
-          borderColor: c.accent,
-          backgroundColor: t.finie ? c.accent : 'transparent',
-        }}
-      />
-      <View style={{ flex: 1 }}>
-        <Text style={[s.texte, t.finie && { textDecorationLine: 'line-through', color: c.doux }]}>{t.titre}</Text>
-        <Sous>
-          {t.pour} · {t.minutes} min
-        </Sous>
-      </View>
-    </Pressable>
+          <Sous>Scanne le code que ton professeur te montre : ton rattrapage se place tout seul dans ta semaine.</Sous>
+          <Bouton titre="Recevoir mes résultats" onPress={() => router.push('/eleve/scanner')} />
+        </Carte>
+      ) : null}
+    </Ecran>
   );
 }

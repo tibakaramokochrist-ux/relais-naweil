@@ -1,62 +1,54 @@
-// L'élève scanne le QR montré par l'enseignant. Tout le résultat est dans le QR :
-// aucun réseau, aucun Bluetooth. Le diagnostic et le programme sont recalculés ici.
+// L'élève scanne le code montré par son professeur. Tout le résultat est dans le code :
+// aucun réseau. Le diagnostic, le choix du professeur et le programme sont refaits ici.
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Text, View } from 'react-native';
+import { Alert, View } from 'react-native';
 
-import { diagnostiquer } from '../../coeur/diagnostic.ts';
-import { corriger } from '../../coeur/evaluation.ts';
-import { decoder } from '../../coeur/paquet.ts';
-import { programmeDepuis } from '../../coeur/programme.ts';
-import { EVALUATIONS } from '../../donnees/index.ts';
-import { recevoir } from '../../stockage.ts';
-import { Bouton, Carte, POLICE, Sous, Titre, useTheme } from '../../ui.tsx';
+import { recevoir } from '../../coeur/eleve.ts';
+import { useEtat } from '../../etat.tsx';
+import { Bouton, Carte, Ecran, Sous, Texte, Titre, useTheme } from '../../ui.tsx';
 
 export default function Scanner() {
-  const { c, s } = useTheme();
+  const { s } = useTheme();
+  const { etat, maj } = useEtat();
   const [permission, demander] = useCameraPermissions();
-  const [message, setMessage] = useState('Vise le QR code affiché par ton enseignant.');
+  const [message, setMessage] = useState('Vise le code affiché par ton professeur.');
   const occupe = useRef(false);
 
   if (!permission) return <View style={s.ecran} />;
-  if (!permission.granted) {
+  if (!permission.granted)
     return (
-      <View style={[s.ecran, s.contenu]}>
+      <Ecran>
         <Carte>
           <Titre>Caméra</Titre>
-          <Sous>La caméra sert seulement à lire le QR code. Aucune image n’est gardée.</Sous>
+          <Sous>La caméra sert seulement à lire le code. Aucune image n'est gardée.</Sous>
           <Bouton titre="Autoriser la caméra" onPress={demander} />
+          <Bouton titre="Retour" discret onPress={() => router.back()} />
         </Carte>
-      </View>
+      </Ecran>
     );
-  }
 
-  const lu = async (texte: string) => {
+  const lu = (texte: string) => {
     if (occupe.current) return;
     occupe.current = true;
-    const p = decoder(texte);
-    const ev = p && EVALUATIONS[p.evaluation];
-    if (!p || !ev) {
-      setMessage(p ? 'Cette évaluation est inconnue : mets l’application à jour.' : 'Ce QR code n’est pas un résultat Relais.');
+    const r = recevoir(etat.eleve, texte, new Date());
+    if (!r) {
+      setMessage('Ce code n’est pas un résultat Relais, ou le sujet est inconnu de cette application.');
       setTimeout(() => (occupe.current = false), 1500);
       return;
     }
-    const diag = diagnostiquer(ev, corriger(ev, p.numero, p.reponses, p.douteuses));
-    await recevoir(p, programmeDepuis(diag, new Date(), `${p.evaluation}-`));
-    router.back();
+    maj((e) => ({ ...e, eleve: { ...e.eleve, ...r.donnees } }));
+    Alert.alert('Résultat reçu', `${r.bilan.note}/${r.bilan.sur}. ${r.ajoutees} séance(s) ajoutée(s) à ton programme.`);
+    router.replace('/eleve/progres');
   };
 
   return (
     <View style={s.ecran}>
-      <CameraView
-        style={{ flex: 1 }}
-        facing="back"
-        barcodeScannerSettings={{ barcodeTypes: ['qr'] }}
-        onBarcodeScanned={({ data }) => lu(data)}
-      />
-      <View style={{ padding: 16 }}>
-        <Text style={[s.texte, { textAlign: 'center' }]}>{message}</Text>
+      <CameraView style={{ flex: 1 }} facing="back" barcodeScannerSettings={{ barcodeTypes: ['qr'] }} onBarcodeScanned={({ data }) => lu(data)} />
+      <View style={{ padding: 16, gap: 10 }}>
+        <Texte style={{ textAlign: 'center' }}>{message}</Texte>
+        <Bouton titre="Retour" discret onPress={() => router.back()} />
       </View>
     </View>
   );

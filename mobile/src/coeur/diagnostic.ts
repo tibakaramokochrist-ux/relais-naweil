@@ -1,98 +1,190 @@
-// Diagnostic d'un élève : quelles notions sont acquises, et quelle est la cause
-// la plus probable d'un échec (on remonte le graphe des prérequis).
+// Diagnostic d'un élève : ce qu'il maîtrise, et la vraie cause de ses erreurs.
 //
-// Première version, volontairement simple et explicable :
-// - maîtrise d'une notion = part de questions justes sur cette notion ;
-// - une notion ratée dont un prérequis est aussi raté : la cause est le prérequis
-//   le plus en amont qui est raté ;
-// - la certitude dépend du nombre de questions qui appuient la conclusion.
-// Ce n'est pas un modèle statistique : à présenter comme une piste, pas une vérité.
+// Copie fidèle de correcteur/diagnostic.py (branche main) : le téléphone et le PC
+// donnent la même cause, la même certitude et le même état de chaque notion.
+// Vérifié sur le jeu d'essai commun correcteur/essais/diagnostic-corpus.json
+// (tests/diagnostic-corpus.test.ts).
+//
+// Méthode : comparaison d'hypothèses (raisonnement bayésien sur le graphe des notions).
+// - H0 « aucune » : pas de lacune ;
+// - Hk : la lacune d'origine est la notion k (k et tout ce qui en dépend sont fragiles).
+// Notion solide : réponse juste 90 % du temps ; fragile : 25 % (il devine parmi 4 choix).
+// Limite connue : une seule lacune d'origine est supposée.
 
-import type { Copie, Evaluation } from './evaluation.ts';
+import type { Evaluation, Option } from './evaluation.ts';
 
-export type Etat = 'acquise' | 'fragile' | 'non acquise' | 'non evaluee';
+export const JUSTE_SI_SOLIDE = 0.9;
+export const JUSTE_SI_FRAGILE = 0.25;
+export const P_SANS_LACUNE = 0.3;
+export const VIDE_POIDS = 0.6;
+export const SEUIL_CAUSE = 0.5;
+export const SEUIL_ACQUISE = 0.7;
+export const SEUIL_NON_ACQUISE = 0.3;
 
-export interface EtatNotion {
+export type Etat = 'acquise' | 'incertaine' | 'non acquise';
+
+export interface Maitrise {
   id: string;
   nom: string;
   classe: string;
-  justes: number;
-  total: number;
+  /** Arrondie à 2 chiffres, comme le PC. */
+  probabilite: number;
   etat: Etat;
+  questions: { n: number; juste: boolean }[];
 }
 
 export interface Cause {
-  /** Notion ratée telle qu'elle apparaît dans la copie. */
-  symptome: string;
-  /** Notion en amont, la plus ancienne, qui explique l'échec. */
-  cause: string;
-  chemin: string[];
-  certitude: 'faible' | 'moyenne' | 'forte';
+  notion: string;
+  nom: string;
+  classe: string;
+  certitude: number;
+  /** Faux sous SEUIL_CAUSE : « piste à vérifier ». */
+  certaine: boolean;
+  explique: string[];
+  fois_plus_probable_que_sans_lacune: number;
 }
 
 export interface Diagnostic {
-  notions: EtatNotion[];
-  causes: Cause[];
-  /** Erreurs de raisonnement repérées, de la plus fréquente à la moins fréquente. */
-  erreurs: { id: string; texte: string; fois: number }[];
+  maitrise: Maitrise[];
+  cause: Cause | null;
+  /** Probabilité de chaque hypothèse, non arrondie (« aucune » puis chaque notion). */
+  posterieurs: Record<string, number>;
+  hypotheses: { hypothese: string; probabilite: number }[];
+  /** Idée fausse -> numéros des questions où l'élève a choisi ce piège. */
+  erreurs: Record<string, number[]>;
+  peut_etre_par_chance: { question: number; notion: string }[];
+  a_travailler: string[];
 }
 
-function etatDe(justes: number, total: number): Etat {
-  if (total === 0) return 'non evaluee';
-  const r = justes / total;
-  if (r >= 0.75) return 'acquise';
-  if (r >= 0.5) return 'fragile';
-  return 'non acquise';
+/** round(x, 2) de Python : arrondi au plus proche, égalité exacte vers le chiffre pair. */
+export function arrondi2(x: number): number {
+  const y = x * 100;
+  const bas = Math.floor(y);
+  if (y - bas === 0.5) return (bas % 2 === 0 ? bas : bas + 1) / 100;
+  return Number(x.toFixed(2));
 }
 
-export function diagnostiquer(ev: Evaluation, copie: Copie): Diagnostic {
-  const compte: Record<string, { justes: number; total: number }> = {};
-  for (const id of Object.keys(ev.notions)) compte[id] = { justes: 0, total: 0 };
-  for (const d of copie.details) {
-    const c = compte[d.notion];
-    if (!c) continue;
-    c.total++;
-    if (d.juste) c.justes++;
-  }
+function arrondi1(x: number): number {
+  const y = x * 10;
+  const bas = Math.floor(y);
+  if (y - bas === 0.5) return (bas % 2 === 0 ? bas : bas + 1) / 10;
+  return Number(x.toFixed(1));
+}
 
-  const notions: EtatNotion[] = Object.entries(ev.notions).map(([id, n]) => ({
-    id,
-    nom: n.nom,
-    classe: n.classe,
-    ...compte[id],
-    etat: etatDe(compte[id].justes, compte[id].total),
-  }));
-  const parId = Object.fromEntries(notions.map((n) => [n.id, n]));
-  const ratee = (id: string) => parId[id]?.etat === 'non acquise';
-
-  // Pour chaque notion ratée : chemin vers le prérequis raté le plus en amont.
-  const remonter = (id: string, vus: Set<string>): string[] => {
-    let meilleur: string[] = [id];
-    for (const p of ev.notions[id]?.prerequis ?? []) {
-      if (vus.has(p) || !ratee(p)) continue;
-      const suite = remonter(p, new Set(vus).add(p));
-      if (suite.length + 1 > meilleur.length) meilleur = [id, ...suite];
+/** k et toutes les notions qui en dépendent, directement ou non. */
+function dependants(ev: Evaluation, k: string): Set<string> {
+  const res = new Set([k]);
+  let change = true;
+  while (change) {
+    change = false;
+    for (const [n, info] of Object.entries(ev.notions)) {
+      if (!res.has(n) && info.prerequis.some((p) => res.has(p))) {
+        res.add(n);
+        change = true;
+      }
     }
-    return meilleur;
-  };
-
-  const causes: Cause[] = [];
-  for (const n of notions) {
-    if (n.etat !== 'non acquise') continue;
-    const chemin = remonter(n.id, new Set([n.id]));
-    const cause = chemin[chemin.length - 1];
-    // Une cause racine ne se cite qu'une fois, depuis le symptôme le plus en aval.
-    if (causes.some((c) => c.chemin.includes(n.id))) continue;
-    const appuis = chemin.reduce((s, id) => s + (parId[id]?.total ?? 0), 0);
-    const certitude = chemin.length === 1 ? 'faible' : appuis >= 5 ? 'forte' : 'moyenne';
-    causes.push({ symptome: n.id, cause, chemin, certitude });
   }
-  // Garder seulement les chaînes maximales (un symptôme en amont d'un autre est déjà couvert).
-  const finales = causes.filter((c) => !causes.some((o) => o !== c && o.chemin.length > c.chemin.length && o.chemin.includes(c.symptome)));
+  return res;
+}
 
-  const erreurs = Object.entries(copie.erreurs)
-    .map(([id, fois]) => ({ id, texte: ev.erreurs[id] ?? id, fois }))
-    .sort((a, b) => b.fois - a.fois);
+function logVraisemblance(ev: Evaluation, reponses: (Option | null)[], fragiles: Set<string>): number {
+  let total = 0;
+  ev.questions.forEach((q, i) => {
+    if (i >= reponses.length) return; // zip() de Python : s'arrête à la plus courte
+    const rep = reponses[i];
+    const pJuste = fragiles.has(q.notion) ? JUSTE_SI_FRAGILE : JUSTE_SI_SOLIDE;
+    if (rep === q.bonne) total += Math.log(pJuste);
+    else total += (rep === null ? VIDE_POIDS : 1) * Math.log(1 - pJuste);
+  });
+  return total;
+}
 
-  return { notions, causes: finales, erreurs };
+/**
+ * reponses : la lettre choisie pour chaque question (null = vide).
+ * aPriori : probabilités de départ de chaque hypothèse (historique), facultatif.
+ */
+export function diagnostiquer(ev: Evaluation, reponses: (Option | null)[], aPriori?: Record<string, number>): Diagnostic {
+  const ids = Object.keys(ev.notions);
+  const hypotheses = new Map<string, Set<string>>([['aucune', new Set()]]);
+  for (const k of ids) hypotheses.set(k, dependants(ev, k));
+  const nb = ids.length;
+
+  const logPost = new Map<string, number>();
+  for (const [h, fragiles] of hypotheses) {
+    const prior = aPriori?.[h] ?? (h === 'aucune' ? P_SANS_LACUNE : (1 - P_SANS_LACUNE) / nb);
+    logPost.set(h, Math.log(prior) + logVraisemblance(ev, reponses, fragiles));
+  }
+  const m = Math.max(...logPost.values());
+  const poids = new Map([...logPost].map(([h, v]) => [h, Math.exp(v - m)]));
+  let s = 0;
+  for (const w of poids.values()) s += w;
+  const post: Record<string, number> = {};
+  for (const [h, w] of poids) post[h] = w / s;
+
+  const reponsesSur = ev.questions.slice(0, reponses.length).map((q, i) => ({ q, r: reponses[i] }));
+
+  const maitrise: Maitrise[] = ids.map((n) => {
+    let pAcquise = 0;
+    for (const [h, w] of Object.entries(post)) if (!hypotheses.get(h)!.has(n)) pAcquise += w;
+    const etat: Etat = pAcquise >= SEUIL_ACQUISE ? 'acquise' : pAcquise <= SEUIL_NON_ACQUISE ? 'non acquise' : 'incertaine';
+    const info = ev.notions[n];
+    return {
+      id: n,
+      nom: info.nom,
+      classe: info.classe,
+      probabilite: arrondi2(pAcquise),
+      etat,
+      questions: reponsesSur.filter(({ q }) => q.notion === n).map(({ q, r }) => ({ n: q.n, juste: r === q.bonne })),
+    };
+  });
+  const parId = Object.fromEntries(maitrise.map((x) => [x.id, x]));
+
+  // max() de Python : la première hypothèse en cas d'égalité.
+  let meilleure = 'aucune';
+  for (const h of Object.keys(post)) if (post[h] > post[meilleure]) meilleure = h;
+
+  let cause: Cause | null = null;
+  if (meilleure !== 'aucune') {
+    const fragiles = hypotheses.get(meilleure)!;
+    const info = ev.notions[meilleure];
+    cause = {
+      notion: meilleure,
+      nom: info.nom,
+      classe: info.classe,
+      certitude: arrondi2(post[meilleure]),
+      certaine: post[meilleure] >= SEUIL_CAUSE,
+      explique: [...fragiles].filter((x) => x !== meilleure).sort().map((x) => ev.notions[x].nom),
+      fois_plus_probable_que_sans_lacune: arrondi1(post[meilleure] / Math.max(post.aucune, 1e-12)),
+    };
+  }
+
+  const erreurs: Record<string, number[]> = {};
+  for (const { q, r } of reponsesSur) {
+    const piege = r !== null && r !== q.bonne ? q.pieges[r] : undefined;
+    if (piege) (erreurs[piege] ??= []).push(q.n);
+  }
+
+  const chance = reponsesSur
+    .filter(({ q, r }) => r === q.bonne && parId[q.notion].etat === 'non acquise')
+    .map(({ q }) => ({ question: q.n, notion: ev.notions[q.notion].nom }));
+
+  const profondeur = (n: string): number => {
+    const pre = ev.notions[n].prerequis;
+    return pre.length === 0 ? 0 : 1 + Math.max(...pre.map(profondeur));
+  };
+  const comparer = (a: string, b: string) => profondeur(a) - profondeur(b) || (a < b ? -1 : a > b ? 1 : 0);
+  const aTravailler = ids.filter((n) => parId[n].etat !== 'acquise').sort(comparer);
+
+  const hyp = Object.entries(post)
+    .map(([h, p], i) => ({ h, p, i }))
+    .sort((a, b) => b.p - a.p || a.i - b.i)
+    .slice(0, 3)
+    .map(({ h, p }) => ({ hypothese: h === 'aucune' ? h : ev.notions[h].nom, probabilite: arrondi2(p) }));
+
+  return { maitrise, cause, posterieurs: post, hypotheses: hyp, erreurs, peut_etre_par_chance: chance, a_travailler: aTravailler };
+}
+
+/** Lit les réponses au format du corpus et des paquets : une lettre par question, « - » = vide. */
+export function lireReponses(texte: string): (Option | null)[] {
+  return [...texte].map((c) => (c === 'A' || c === 'B' || c === 'C' || c === 'D' ? c : null));
 }

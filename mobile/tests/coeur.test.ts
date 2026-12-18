@@ -4,9 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import { corriger, type Evaluation, type Option } from '../src/coeur/evaluation.ts';
-import { diagnostiquer } from '../src/coeur/diagnostic.ts';
 import { decoder, encoder } from '../src/coeur/paquet.ts';
-import { programmeDepuis } from '../src/coeur/programme.ts';
 
 const ev: Evaluation = JSON.parse(
   readFileSync(new URL('../src/donnees/fractions-6e-01.json', import.meta.url), 'utf8'),
@@ -29,18 +27,6 @@ test('une mauvaise réponse piégée révèle son erreur de raisonnement', () =>
   assert.equal(c.details[6].a_verifier, true);
 });
 
-test('le diagnostic remonte de l’addition aux fractions égales', () => {
-  // Rate N5 (Q6, Q7) et N9 (Q13, Q14, Q20), le reste est juste.
-  const reps: (Option | null)[] = [...bonnes];
-  for (const n of [6, 7, 13, 14, 20]) reps[n - 1] = 'D';
-  const d = diagnostiquer(ev, corriger(ev, '003', reps));
-  assert.equal(d.notions.find((n) => n.id === 'N9')?.etat, 'non acquise');
-  assert.equal(d.causes.length, 1);
-  assert.deepEqual(d.causes[0].chemin, ['N9', 'N5']);
-  assert.equal(d.causes[0].cause, 'N5');
-  assert.equal(d.causes[0].certitude, 'forte');
-});
-
 test('le paquet QR fait l’aller-retour et refuse un texte étranger', () => {
   const reps: (Option | null)[] = [...bonnes];
   reps[2] = null;
@@ -50,14 +36,4 @@ test('le paquet QR fait l’aller-retour et refuse un texte étranger', () => {
   assert.deepEqual(decoder(texte), p);
   assert.equal(decoder('https://exemple.com'), null);
   assert.equal(decoder('RELAIS1|x|42|AB|'), null);
-});
-
-test('le programme commence par la cause et la revoit à J+3', () => {
-  const reps: (Option | null)[] = [...bonnes];
-  for (const n of [6, 7, 13, 14, 20]) reps[n - 1] = 'D';
-  const d = diagnostiquer(ev, corriger(ev, '003', reps));
-  const t = programmeDepuis(d, new Date(2026, 11, 18), 'x');
-  assert.equal(t[0].notion, 'N5');
-  assert.equal(t[0].pour, '2026-12-18');
-  assert.ok(t.some((x) => x.pour === '2026-12-21' && x.notion === 'N5'));
 });

@@ -329,3 +329,63 @@ pas de point de plus tant que l'APK n'a pas été essayée sur un vrai télépho
 essayée en mode avion : C6 +0,5 et C9 +0,5 estimés.
 
 
+
+### 17/12/2026 (soir) — Dabord-Relais en entier sur téléphone (écrit par Claude, à la demande de l'équipe)
+
+L'équipe a arrêté DeepSeek et demandé à Claude de transformer **tout l'exe Dabord-Relais** en
+application mobile, en partant du travail de DeepSeek (gardé : diagnostic bayésien recopié,
+lecture des paquets du PC, cœur de Dabord, sujet de Terminale et rattrapages, tests).
+
+**Ajouté**
+
+- Les trois profils de l'exe, avec code pour le professeur et l'administrateur (`src/app/index.tsx`).
+- Élève (barre du bas comme la barre de Dabord) : « Aujourd'hui » (ajouter une chose à finir,
+  à faire d'abord, ensuite, flamme), « Progrès » (note, l'IA propose / ton professeur propose /
+  le plus important maintenant, maîtrise, conseils avec leur « pourquoi », plan de la semaine,
+  recevoir par code QR ou en collant le paquet), « Programme » (7 jours, même calcul que
+  Dabord), « Cours » (emploi du temps et passions), « Réglages », séance de concentration
+  (`src/app/concentration.tsx`).
+- Professeur, page « Ma classe » comme l'exe : en-tête bleu (moyenne, copies corrigées, ce qui
+  bloque vraiment), onglets RÉSULTATS (En bref, Notions, Idées fausses, Élèves triés) et
+  ACTIONS (Corriger par saisie, Devoirs et interro, Contrôle suivant, Envoyer). Copie d'un élève :
+  changer ou annuler la cause, la proposition de l'IA reste notée. Éditeur : chaque question
+  proposée par l'IA se modifie, « Revenir à l'IA ». Envoi : code QR de chaque élève en grand
+  (Suivant / Précédent), ou partage en texte (WhatsApp, Bluetooth).
+- Administrateur : console de crise (les 7 scénarios, mesures du PC, données synthétiques).
+- `src/coeur/classe.ts` : bilan de classe, et devoirs / interrogation / contrôle suivant faits
+  avec la banque du sujet (comme `correcteur/banque.py`) ; `src/coeur/formules.ts` (LaTeX en
+  caractères simples) ; `src/coeur/eleve.ts` (flamme, réception d'un résultat) ; `src/etat.tsx`
+  (tout reste sur le téléphone) ; classes de démo et résultats de crise dans `src/donnees/`.
+- Le code QR peut porter le **choix du professeur** (6ᵉ champ facultatif, `N5` ou `aucune`) :
+  chez l'élève, il passe devant la cause de l'IA, et son rattrapage suit ce choix.
+- Tests : `tests/formules.test.ts` (19/19 comme le PC), `tests/classe.test.ts`.
+
+**Modifié** : `ui.tsx` (couleurs de Dabord : bleu nuit, #3560FF, jaune #FFEE32 ; sombre par
+défaut), `paquet.ts` (choix du professeur), `paquetPc.ts` (`fabriquer` accepte le choix du
+professeur), `app.json` (nom « Dabord-Relais »), `eslint.config.js` (apostrophes françaises
+permises dans les textes).
+
+**Retiré** : anciens écrans `enseignant/*`, `VueDiagnostic.tsx`, `coeur/programme.ts`
+(remplacés). Ce qui ne marche que sur Windows n'est pas repris : blocage des sites et des
+jeux, temps d'écran.
+
+**Vérifié**
+
+- `npx tsc --noEmit` : 0 erreur ; `npx expo lint` : 0 erreur ; `npm test` : **14/14**, dont les
+  240 copies du diagnostic identiques au PC, les 12 paquets identiques au PC, les formules
+  19/19, et 268 questions fabriquées (6e et Terminale) qui gardent toutes la bonne réponse.
+- Défaut trouvé par les tests et corrigé : en 6e, deux questions ont le même énoncé « Quelle est
+  la plus grande fraction ? » ; en vrai ou faux elles montrent maintenant leurs choix, et elles
+  ne vont plus dans « relier ».
+- Parcours regardés dans la version web (taille téléphone) : choix du profil, code du
+  professeur, page Classe 6e B (13,3/20, 12 copies) et Tle D (14,1/20, 40 copies, mêmes
+  chiffres que l'exe), devoir de Terminale avec formules, réception d'un code par l'élève
+  (14/20, rattrapage placé), Aujourd'hui, Programme. Aucune erreur dans la console.
+
+**APK (18/12/2026)** : `Dabord-Relais.apk`, 58 Mo, fabriqué sur le PC sans compte ni serveur (à la racine du dossier principal, pas mis dans Git). Processeurs arm64 et arm 32 bits. Signé avec la clé d'essai d'Android : si l'ancien APK fabriqué par EAS est installé, il faut d'abord le désinstaller. Android liste encore la permission Internet (ajoutée par les bibliothèques), mais le code de l'application ne fait aucun appel réseau.
+
+**Refaire l'APK** : copier `mobile/` dans un dossier court (`C:\rd\m`, sinon les chemins dépassent 260 caractères), `npx expo prebuild --platform android`, mettre `sdk.dir` et `cmake.dir` (CMake 3.31.6) dans `android/local.properties`, puis `gradlew assembleRelease` avec le JDK 21.
+
+**Pas vérifié** : l'ouverture de l'APK sur un vrai téléphone, le scan du code QR avec la caméra, le mode avion.
+
+**Pas repris de l'exe** : recevoir par le Wi-Fi de la classe (ports 8642 et 8643), lecture des feuilles à la caméra (saisie à la main), impression PDF, modification du vrai ou faux et du « relier » (seules les questions à choix se modifient).

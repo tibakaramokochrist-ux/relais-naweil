@@ -1,0 +1,2105 @@
+{
+  "evaluation": "fractions-6e-01",
+  "nb_copies": 12,
+  "durees_validation_s": {
+    "001": 0.2,
+    "002": 0.2,
+    "003": 0.2,
+    "004": 0.2,
+    "005": 0.2,
+    "006": 0.2,
+    "007": 0.6,
+    "008": 0.2,
+    "009": 0.2,
+    "010": 0.2,
+    "011": 0.6,
+    "012": 0.2
+  },
+  "eleves": [
+    {
+      "numero": "001",
+      "note": 14,
+      "sur": 20,
+      "a_verifier": [],
+      "erreurs": {
+        "M1": 1,
+        "M2": 2,
+        "M6": 1,
+        "M4": 1
+      },
+      "details": [
+        {
+          "n": 1,
+          "notion": "N1",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 2,
+          "notion": "N2",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 3,
+          "notion": "N3",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 4,
+          "notion": "N4",
+          "reponse": "D",
+          "juste": false,
+          "erreur": "M1",
+          "a_verifier": false
+        },
+        {
+          "n": 5,
+          "notion": "N4",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 6,
+          "notion": "N5",
+          "reponse": "D",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 7,
+          "notion": "N5",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 8,
+          "notion": "N6",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 9,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 10,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 11,
+          "notion": "N8",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 12,
+          "notion": "N8",
+          "reponse": "C",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 13,
+          "notion": "N9",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 14,
+          "notion": "N9",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M2",
+          "a_verifier": false
+        },
+        {
+          "n": 15,
+          "notion": "N10",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M6",
+          "a_verifier": false
+        },
+        {
+          "n": 16,
+          "notion": "N10",
+          "reponse": "D",
+          "juste": false,
+          "erreur": "M4",
+          "a_verifier": false
+        },
+        {
+          "n": 17,
+          "notion": "N1",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 18,
+          "notion": "N3",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 19,
+          "notion": "N4",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 20,
+          "notion": "N9",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M2",
+          "a_verifier": false
+        }
+      ]
+    },
+    {
+      "numero": "002",
+      "note": 13,
+      "sur": 20,
+      "a_verifier": [],
+      "erreurs": {
+        "M5": 1,
+        "M2": 1,
+        "M4": 1,
+        "M6": 1
+      },
+      "details": [
+        {
+          "n": 1,
+          "notion": "N1",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 2,
+          "notion": "N2",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 3,
+          "notion": "N3",
+          "reponse": "D",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 4,
+          "notion": "N4",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 5,
+          "notion": "N4",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 6,
+          "notion": "N5",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M5",
+          "a_verifier": false
+        },
+        {
+          "n": 7,
+          "notion": "N5",
+          "reponse": "C",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 8,
+          "notion": "N6",
+          "reponse": "B",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 9,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 10,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 11,
+          "notion": "N8",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 12,
+          "notion": "N8",
+          "reponse": "C",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 13,
+          "notion": "N9",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 14,
+          "notion": "N9",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M2",
+          "a_verifier": false
+        },
+        {
+          "n": 15,
+          "notion": "N10",
+          "reponse": "C",
+          "juste": false,
+          "erreur": "M4",
+          "a_verifier": false
+        },
+        {
+          "n": 16,
+          "notion": "N10",
+          "reponse": "B",
+          "juste": false,
+          "erreur": "M6",
+          "a_verifier": false
+        },
+        {
+          "n": 17,
+          "notion": "N1",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 18,
+          "notion": "N3",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 19,
+          "notion": "N4",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 20,
+          "notion": "N9",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        }
+      ]
+    },
+    {
+      "numero": "003",
+      "note": 16,
+      "sur": 20,
+      "a_verifier": [],
+      "erreurs": {
+        "M5": 1,
+        "M6": 1,
+        "M4": 1,
+        "M2": 1
+      },
+      "details": [
+        {
+          "n": 1,
+          "notion": "N1",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 2,
+          "notion": "N2",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 3,
+          "notion": "N3",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 4,
+          "notion": "N4",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 5,
+          "notion": "N4",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 6,
+          "notion": "N5",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M5",
+          "a_verifier": false
+        },
+        {
+          "n": 7,
+          "notion": "N5",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 8,
+          "notion": "N6",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 9,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 10,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 11,
+          "notion": "N8",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 12,
+          "notion": "N8",
+          "reponse": "C",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 13,
+          "notion": "N9",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 14,
+          "notion": "N9",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 15,
+          "notion": "N10",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M6",
+          "a_verifier": false
+        },
+        {
+          "n": 16,
+          "notion": "N10",
+          "reponse": "D",
+          "juste": false,
+          "erreur": "M4",
+          "a_verifier": false
+        },
+        {
+          "n": 17,
+          "notion": "N1",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 18,
+          "notion": "N3",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 19,
+          "notion": "N4",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 20,
+          "notion": "N9",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M2",
+          "a_verifier": false
+        }
+      ]
+    },
+    {
+      "numero": "004",
+      "note": 8,
+      "sur": 20,
+      "a_verifier": [],
+      "erreurs": {
+        "M4": 2,
+        "M1": 1,
+        "M5": 2,
+        "M8": 1,
+        "M2": 1,
+        "M6": 1,
+        "M3": 1
+      },
+      "details": [
+        {
+          "n": 1,
+          "notion": "N1",
+          "reponse": "B",
+          "juste": false,
+          "erreur": "M4",
+          "a_verifier": false
+        },
+        {
+          "n": 2,
+          "notion": "N2",
+          "reponse": "D",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 3,
+          "notion": "N3",
+          "reponse": "C",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 4,
+          "notion": "N4",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 5,
+          "notion": "N4",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M1",
+          "a_verifier": false
+        },
+        {
+          "n": 6,
+          "notion": "N5",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M5",
+          "a_verifier": false
+        },
+        {
+          "n": 7,
+          "notion": "N5",
+          "reponse": "B",
+          "juste": false,
+          "erreur": "M5",
+          "a_verifier": false
+        },
+        {
+          "n": 8,
+          "notion": "N6",
+          "reponse": "D",
+          "juste": false,
+          "erreur": "M4",
+          "a_verifier": false
+        },
+        {
+          "n": 9,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 10,
+          "notion": "N7",
+          "reponse": "C",
+          "juste": false,
+          "erreur": "M8",
+          "a_verifier": false
+        },
+        {
+          "n": 11,
+          "notion": "N8",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 12,
+          "notion": "N8",
+          "reponse": "C",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 13,
+          "notion": "N9",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 14,
+          "notion": "N9",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M2",
+          "a_verifier": false
+        },
+        {
+          "n": 15,
+          "notion": "N10",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 16,
+          "notion": "N10",
+          "reponse": "B",
+          "juste": false,
+          "erreur": "M6",
+          "a_verifier": false
+        },
+        {
+          "n": 17,
+          "notion": "N1",
+          "reponse": "D",
+          "juste": false,
+          "erreur": "M3",
+          "a_verifier": false
+        },
+        {
+          "n": 18,
+          "notion": "N3",
+          "reponse": "C",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 19,
+          "notion": "N4",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 20,
+          "notion": "N9",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        }
+      ]
+    },
+    {
+      "numero": "005",
+      "note": 12,
+      "sur": 20,
+      "a_verifier": [],
+      "erreurs": {
+        "M1": 2,
+        "M5": 2,
+        "M4": 1,
+        "M2": 1,
+        "M6": 1
+      },
+      "details": [
+        {
+          "n": 1,
+          "notion": "N1",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 2,
+          "notion": "N2",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 3,
+          "notion": "N3",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 4,
+          "notion": "N4",
+          "reponse": "D",
+          "juste": false,
+          "erreur": "M1",
+          "a_verifier": false
+        },
+        {
+          "n": 5,
+          "notion": "N4",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 6,
+          "notion": "N5",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M5",
+          "a_verifier": false
+        },
+        {
+          "n": 7,
+          "notion": "N5",
+          "reponse": "B",
+          "juste": false,
+          "erreur": "M5",
+          "a_verifier": false
+        },
+        {
+          "n": 8,
+          "notion": "N6",
+          "reponse": "D",
+          "juste": false,
+          "erreur": "M4",
+          "a_verifier": false
+        },
+        {
+          "n": 9,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 10,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 11,
+          "notion": "N8",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 12,
+          "notion": "N8",
+          "reponse": "C",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 13,
+          "notion": "N9",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 14,
+          "notion": "N9",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M2",
+          "a_verifier": false
+        },
+        {
+          "n": 15,
+          "notion": "N10",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M6",
+          "a_verifier": false
+        },
+        {
+          "n": 16,
+          "notion": "N10",
+          "reponse": "C",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 17,
+          "notion": "N1",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 18,
+          "notion": "N3",
+          "reponse": "B",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 19,
+          "notion": "N4",
+          "reponse": "B",
+          "juste": false,
+          "erreur": "M1",
+          "a_verifier": false
+        },
+        {
+          "n": 20,
+          "notion": "N9",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        }
+      ]
+    },
+    {
+      "numero": "006",
+      "note": 10,
+      "sur": 20,
+      "a_verifier": [],
+      "erreurs": {
+        "M1": 3,
+        "M5": 2,
+        "M4": 1,
+        "M6": 1
+      },
+      "details": [
+        {
+          "n": 1,
+          "notion": "N1",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 2,
+          "notion": "N2",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 3,
+          "notion": "N3",
+          "reponse": "D",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 4,
+          "notion": "N4",
+          "reponse": "B",
+          "juste": false,
+          "erreur": "M1",
+          "a_verifier": false
+        },
+        {
+          "n": 5,
+          "notion": "N4",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M1",
+          "a_verifier": false
+        },
+        {
+          "n": 6,
+          "notion": "N5",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M5",
+          "a_verifier": false
+        },
+        {
+          "n": 7,
+          "notion": "N5",
+          "reponse": "B",
+          "juste": false,
+          "erreur": "M5",
+          "a_verifier": false
+        },
+        {
+          "n": 8,
+          "notion": "N6",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 9,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 10,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 11,
+          "notion": "N8",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 12,
+          "notion": "N8",
+          "reponse": "C",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 13,
+          "notion": "N9",
+          "reponse": "D",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 14,
+          "notion": "N9",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 15,
+          "notion": "N10",
+          "reponse": "C",
+          "juste": false,
+          "erreur": "M4",
+          "a_verifier": false
+        },
+        {
+          "n": 16,
+          "notion": "N10",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M6",
+          "a_verifier": false
+        },
+        {
+          "n": 17,
+          "notion": "N1",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 18,
+          "notion": "N3",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 19,
+          "notion": "N4",
+          "reponse": "B",
+          "juste": false,
+          "erreur": "M1",
+          "a_verifier": false
+        },
+        {
+          "n": 20,
+          "notion": "N9",
+          "reponse": "D",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": false
+        }
+      ]
+    },
+    {
+      "numero": "007",
+      "note": 13,
+      "sur": 20,
+      "a_verifier": [],
+      "erreurs": {
+        "M7": 1,
+        "M8": 1,
+        "M2": 4,
+        "M3": 1
+      },
+      "details": [
+        {
+          "n": 1,
+          "notion": "N1",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 2,
+          "notion": "N2",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 3,
+          "notion": "N3",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 4,
+          "notion": "N4",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 5,
+          "notion": "N4",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 6,
+          "notion": "N5",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 7,
+          "notion": "N5",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 8,
+          "notion": "N6",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 9,
+          "notion": "N7",
+          "reponse": "D",
+          "juste": false,
+          "erreur": "M7",
+          "a_verifier": false
+        },
+        {
+          "n": 10,
+          "notion": "N7",
+          "reponse": "C",
+          "juste": false,
+          "erreur": "M8",
+          "a_verifier": false
+        },
+        {
+          "n": 11,
+          "notion": "N8",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M2",
+          "a_verifier": false
+        },
+        {
+          "n": 12,
+          "notion": "N8",
+          "reponse": "C",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 13,
+          "notion": "N9",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M2",
+          "a_verifier": false
+        },
+        {
+          "n": 14,
+          "notion": "N9",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M2",
+          "a_verifier": false
+        },
+        {
+          "n": 15,
+          "notion": "N10",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 16,
+          "notion": "N10",
+          "reponse": "C",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 17,
+          "notion": "N1",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M3",
+          "a_verifier": false
+        },
+        {
+          "n": 18,
+          "notion": "N3",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 19,
+          "notion": "N4",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 20,
+          "notion": "N9",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M2",
+          "a_verifier": false
+        }
+      ]
+    },
+    {
+      "numero": "008",
+      "note": 18,
+      "sur": 20,
+      "a_verifier": [],
+      "erreurs": {
+        "M6": 1
+      },
+      "details": [
+        {
+          "n": 1,
+          "notion": "N1",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 2,
+          "notion": "N2",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 3,
+          "notion": "N3",
+          "reponse": "C",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 4,
+          "notion": "N4",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 5,
+          "notion": "N4",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 6,
+          "notion": "N5",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 7,
+          "notion": "N5",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 8,
+          "notion": "N6",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 9,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 10,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 11,
+          "notion": "N8",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 12,
+          "notion": "N8",
+          "reponse": "C",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 13,
+          "notion": "N9",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 14,
+          "notion": "N9",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 15,
+          "notion": "N10",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 16,
+          "notion": "N10",
+          "reponse": "B",
+          "juste": false,
+          "erreur": "M6",
+          "a_verifier": false
+        },
+        {
+          "n": 17,
+          "notion": "N1",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 18,
+          "notion": "N3",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 19,
+          "notion": "N4",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 20,
+          "notion": "N9",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        }
+      ]
+    },
+    {
+      "numero": "009",
+      "note": 18,
+      "sur": 20,
+      "a_verifier": [],
+      "erreurs": {
+        "M5": 1
+      },
+      "details": [
+        {
+          "n": 1,
+          "notion": "N1",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 2,
+          "notion": "N2",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 3,
+          "notion": "N3",
+          "reponse": "D",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 4,
+          "notion": "N4",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 5,
+          "notion": "N4",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 6,
+          "notion": "N5",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M5",
+          "a_verifier": false
+        },
+        {
+          "n": 7,
+          "notion": "N5",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 8,
+          "notion": "N6",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 9,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 10,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 11,
+          "notion": "N8",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 12,
+          "notion": "N8",
+          "reponse": "C",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 13,
+          "notion": "N9",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 14,
+          "notion": "N9",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 15,
+          "notion": "N10",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 16,
+          "notion": "N10",
+          "reponse": "C",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 17,
+          "notion": "N1",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 18,
+          "notion": "N3",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 19,
+          "notion": "N4",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 20,
+          "notion": "N9",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        }
+      ]
+    },
+    {
+      "numero": "010",
+      "note": 16,
+      "sur": 20,
+      "a_verifier": [],
+      "erreurs": {
+        "M7": 1,
+        "M3": 1,
+        "M1": 1
+      },
+      "details": [
+        {
+          "n": 1,
+          "notion": "N1",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 2,
+          "notion": "N2",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 3,
+          "notion": "N3",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 4,
+          "notion": "N4",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 5,
+          "notion": "N4",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 6,
+          "notion": "N5",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 7,
+          "notion": "N5",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 8,
+          "notion": "N6",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 9,
+          "notion": "N7",
+          "reponse": "D",
+          "juste": false,
+          "erreur": "M7",
+          "a_verifier": false
+        },
+        {
+          "n": 10,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 11,
+          "notion": "N8",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 12,
+          "notion": "N8",
+          "reponse": "C",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 13,
+          "notion": "N9",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 14,
+          "notion": "N9",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 15,
+          "notion": "N10",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 16,
+          "notion": "N10",
+          "reponse": "C",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 17,
+          "notion": "N1",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M3",
+          "a_verifier": false
+        },
+        {
+          "n": 18,
+          "notion": "N3",
+          "reponse": "D",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 19,
+          "notion": "N4",
+          "reponse": "B",
+          "juste": false,
+          "erreur": "M1",
+          "a_verifier": false
+        },
+        {
+          "n": 20,
+          "notion": "N9",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        }
+      ]
+    },
+    {
+      "numero": "011",
+      "note": 13,
+      "sur": 20,
+      "a_verifier": [],
+      "erreurs": {
+        "M4": 2,
+        "M2": 3,
+        "M1": 1
+      },
+      "details": [
+        {
+          "n": 1,
+          "notion": "N1",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 2,
+          "notion": "N2",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 3,
+          "notion": "N3",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 4,
+          "notion": "N4",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 5,
+          "notion": "N4",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 6,
+          "notion": "N5",
+          "reponse": "C",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 7,
+          "notion": "N5",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 8,
+          "notion": "N6",
+          "reponse": "D",
+          "juste": false,
+          "erreur": "M4",
+          "a_verifier": false
+        },
+        {
+          "n": 9,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 10,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 11,
+          "notion": "N8",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 12,
+          "notion": "N8",
+          "reponse": "C",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 13,
+          "notion": "N9",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M2",
+          "a_verifier": false
+        },
+        {
+          "n": 14,
+          "notion": "N9",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M2",
+          "a_verifier": false
+        },
+        {
+          "n": 15,
+          "notion": "N10",
+          "reponse": "C",
+          "juste": false,
+          "erreur": "M4",
+          "a_verifier": false
+        },
+        {
+          "n": 16,
+          "notion": "N10",
+          "reponse": "C",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 17,
+          "notion": "N1",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 18,
+          "notion": "N3",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 19,
+          "notion": "N4",
+          "reponse": "B",
+          "juste": false,
+          "erreur": "M1",
+          "a_verifier": false
+        },
+        {
+          "n": 20,
+          "notion": "N9",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M2",
+          "a_verifier": false
+        }
+      ]
+    },
+    {
+      "numero": "012",
+      "note": 8,
+      "sur": 20,
+      "a_verifier": [],
+      "erreurs": {
+        "M1": 3,
+        "M5": 1,
+        "M4": 2,
+        "M2": 2,
+        "M6": 1
+      },
+      "details": [
+        {
+          "n": 1,
+          "notion": "N1",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 2,
+          "notion": "N2",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 3,
+          "notion": "N3",
+          "reponse": "C",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 4,
+          "notion": "N4",
+          "reponse": "B",
+          "juste": false,
+          "erreur": "M1",
+          "a_verifier": false
+        },
+        {
+          "n": 5,
+          "notion": "N4",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M1",
+          "a_verifier": false
+        },
+        {
+          "n": 6,
+          "notion": "N5",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M5",
+          "a_verifier": false
+        },
+        {
+          "n": 7,
+          "notion": "N5",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 8,
+          "notion": "N6",
+          "reponse": "D",
+          "juste": false,
+          "erreur": "M4",
+          "a_verifier": false
+        },
+        {
+          "n": 9,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 10,
+          "notion": "N7",
+          "reponse": "A",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 11,
+          "notion": "N8",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 12,
+          "notion": "N8",
+          "reponse": "C",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 13,
+          "notion": "N9",
+          "reponse": "D",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 14,
+          "notion": "N9",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M2",
+          "a_verifier": false
+        },
+        {
+          "n": 15,
+          "notion": "N10",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M6",
+          "a_verifier": false
+        },
+        {
+          "n": 16,
+          "notion": "N10",
+          "reponse": "D",
+          "juste": false,
+          "erreur": "M4",
+          "a_verifier": false
+        },
+        {
+          "n": 17,
+          "notion": "N1",
+          "reponse": "B",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 18,
+          "notion": "N3",
+          "reponse": "C",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 19,
+          "notion": "N4",
+          "reponse": "B",
+          "juste": false,
+          "erreur": "M1",
+          "a_verifier": false
+        },
+        {
+          "n": 20,
+          "notion": "N9",
+          "reponse": "A",
+          "juste": false,
+          "erreur": "M2",
+          "a_verifier": false
+        }
+      ]
+    }
+  ]
+}

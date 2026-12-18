@@ -1,0 +1,100 @@
+{
+  "_avertissement": "Corpus de départ rédigé avec une IA pour le prototype. À faire relire et valider par un professeur de mathématiques de Terminale avant tout usage réel.",
+  "statut": "brouillon - non validé par un enseignant",
+  "notions": {
+    "N1": {
+      "titre": "Rattrapage : développer et factoriser",
+      "minutes": 25,
+      "explication": "$(a+b)^{2}$ n'est PAS $a^{2}+b^{2}$ : il manque le double produit. $(a+b)^{2} = a^{2} + 2ab + b^{2}$. Pour factoriser, cherche le facteur commun : $x^{2} - 4x = x(x-4)$.",
+      "exercice": "Développe $(x+5)^{2}$, $(2x-1)^{2}$ et $(x-3)(x+3)$. Puis factorise $3x^{2} + 6x$ et $x^{2} - 9$. Vérifie chaque réponse en remplaçant x par 1."
+    },
+    "N2": {
+      "titre": "Rattrapage : le signe d'une expression",
+      "minutes": 25,
+      "explication": "Pour le signe d'un produit, fais un tableau de signes : une ligne par facteur, puis la règle des signes. $ax + b$ change de signe en $x = -\\frac{b}{a}$ ; il a le signe de a à droite de cette valeur.",
+      "exercice": "Fais le tableau de signes de $(x-1)(x+2)$, puis de $(3-x)(2x+4)$. Pour chacun, écris l'ensemble des x où l'expression est positive."
+    },
+    "N3": {
+      "titre": "Rattrapage : nombre dérivé et tangente",
+      "minutes": 25,
+      "explication": "$f'(a)$ est la pente de la tangente au point d'abscisse a. La tangente passe par le point $(a ; f(a))$ : $y = f'(a)(x-a) + f(a)$.",
+      "exercice": "$f(x) = x^{2}$. Calcule $f(1)$, $f'(1)$, puis écris la tangente en 1. Recommence en $a = -2$. Trace la courbe et les deux tangentes pour vérifier."
+    },
+    "N4": {
+      "titre": "Rattrapage : dérivées usuelles et opérations",
+      "minutes": 30,
+      "explication": "$(x^{n})' = n x^{n-1}$. La dérivée d'une somme est la somme des dérivées. Mais pour un produit : $(uv)' = u'v + uv'$, jamais $u' \\times v'$.",
+      "exercice": "Dérive : $x^{4} - 2x^{2} + 7$ ; $x(3x-2)$ de deux façons (en développant, puis avec $(uv)'$) ; $(x+1)(x^{2}-1)$. Les deux façons doivent donner le même résultat."
+    },
+    "N5": {
+      "titre": "Rattrapage : variations et signe de la dérivée",
+      "minutes": 30,
+      "explication": "C'est le signe de f' qui donne les variations de f : f' positive, f croissante ; f' négative, f décroissante. Le signe de f, lui, ne dit rien des variations.",
+      "exercice": "$f(x) = x^{2} - 4x$. Calcule $f'(x)$, fais son tableau de signes, puis le tableau de variations de f. Où f atteint-elle son minimum ?"
+    },
+    "N6": {
+      "titre": "Rattrapage : propriétés de l'exponentielle",
+      "minutes": 25,
+      "explication": "$e^{a+b} = e^{a} \\times e^{b}$ (on multiplie, on n'additionne pas). $e^{x}$ est toujours strictement positif, pour tout réel x : la courbe reste au-dessus de l'axe.",
+      "exercice": "Simplifie $e^{x+1} \\times e^{1-x}$, puis $\\frac{e^{2x}}{e^{x}}$. Explique pourquoi $e^{x} = -3$ n'a pas de solution."
+    },
+    "N7": {
+      "titre": "Rattrapage : dériver $e^{u}$",
+      "minutes": 25,
+      "explication": "$(e^{u})' = u' \\times e^{u}$. On garde $e^{u}$ et on multiplie par la dérivée de ce qu'il y a en exposant. Exemple : $(e^{5x})' = 5e^{5x}$.",
+      "exercice": "Dérive $e^{-x}$, $e^{4x+1}$, $e^{x^{2}}$ et $e^{1-x^{2}}$. Pour chacune, écris d'abord u, puis u', puis le résultat."
+    },
+    "N8": {
+      "titre": "Rattrapage : limites de l'exponentielle",
+      "minutes": 25,
+      "explication": "En $+\\infty$, $e^{x}$ tend vers $+\\infty$ et l'emporte sur toute puissance de x : $\\frac{e^{x}}{x^{2}}$ tend vers $+\\infty$. En $-\\infty$, $e^{x}$ tend vers 0 (sans jamais l'atteindre).",
+      "exercice": "Donne les limites en $+\\infty$ de $\\frac{e^{x}}{x}$, de $x e^{-x}$ et de $e^{x} - x$. Donne la limite en $-\\infty$ de $e^{x} + 2$. Justifie chaque fois avec la règle."
+    },
+    "N9": {
+      "titre": "Rattrapage : étude d'une fonction avec exponentielle",
+      "minutes": 35,
+      "explication": "Pour étudier f : dérive (souvent avec $(uv)'$ et $(e^{u})'$), factorise $f'$ par $e^{x}$, puis étudie le signe de l'autre facteur, car $e^{x}$ est toujours positif.",
+      "exercice": "$f(x) = x e^{x}$. Calcule $f'(x)$, factorise par $e^{x}$, fais le tableau de signes de $f'$, puis le tableau de variations. Donne le minimum de f."
+    },
+    "N10": {
+      "titre": "Rattrapage : équations et inéquations avec exponentielle",
+      "minutes": 25,
+      "explication": "$e^{a} = e^{b}$ équivaut à $a = b$, et $e^{a} < e^{b}$ équivaut à $a < b$ : l'exponentielle est croissante, le sens de l'inégalité ne change pas.",
+      "exercice": "Résous $e^{2x} = e^{6}$, $e^{x-1} = 1$, $e^{x} < e^{3}$ et $e^{3x} \\geq e^{x+4}$."
+    }
+  },
+  "erreurs": {
+    "M1": {
+      "conseil": "Attention : $(a+b)^{2} = a^{2} + 2ab + b^{2}$. N'oublie jamais le double produit 2ab.",
+      "notion": "N1"
+    },
+    "M2": {
+      "conseil": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)' = u'v + uv'$.",
+      "notion": "N4"
+    },
+    "M3": {
+      "conseil": "$e^{a+b} = e^{a} \\times e^{b}$ : l'exponentielle transforme une somme en produit.",
+      "notion": "N6"
+    },
+    "M4": {
+      "conseil": "$(e^{u})' = u' \\times e^{u}$ : n'oublie pas de multiplier par la dérivée de l'exposant.",
+      "notion": "N7"
+    },
+    "M5": {
+      "conseil": "Les variations de f se lisent sur le signe de f', pas sur le signe de f.",
+      "notion": "N5"
+    },
+    "M6": {
+      "conseil": "$e^{x}$ est toujours strictement positif : jamais négatif, jamais nul.",
+      "notion": "N6"
+    },
+    "M7": {
+      "conseil": "En $+\\infty$, $e^{x}$ l'emporte sur toute puissance de x (croissances comparées).",
+      "notion": "N8"
+    },
+    "M8": {
+      "conseil": "L'exponentielle est croissante : $e^{a} < e^{b}$ équivaut à $a < b$, même sens.",
+      "notion": "N10"
+    }
+  }
+}

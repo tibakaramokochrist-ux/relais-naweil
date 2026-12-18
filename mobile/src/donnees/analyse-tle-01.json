@@ -1,0 +1,378 @@
+{
+  "id": "analyse-tle-01",
+  "titre": "Dérivation et exponentielle - Terminale",
+  "niveau": "Tle",
+  "_statut": "BROUILLON écrit avec une IA pour la démonstration. À faire relire par un professeur de mathématiques de Terminale.",
+  "notions": {
+    "N1": {
+      "nom": "Développer et factoriser",
+      "classe": "2de",
+      "prerequis": []
+    },
+    "N2": {
+      "nom": "Signe d'une expression",
+      "classe": "2de",
+      "prerequis": [
+        "N1"
+      ]
+    },
+    "N3": {
+      "nom": "Nombre dérivé et tangente",
+      "classe": "1re",
+      "prerequis": [
+        "N1"
+      ]
+    },
+    "N4": {
+      "nom": "Dérivées usuelles et opérations",
+      "classe": "1re",
+      "prerequis": [
+        "N3"
+      ]
+    },
+    "N5": {
+      "nom": "Variations et signe de la dérivée",
+      "classe": "1re",
+      "prerequis": [
+        "N2",
+        "N4"
+      ]
+    },
+    "N6": {
+      "nom": "Propriétés de l'exponentielle",
+      "classe": "1re",
+      "prerequis": [
+        "N1"
+      ]
+    },
+    "N7": {
+      "nom": "Dériver $e^{u}$",
+      "classe": "Tle",
+      "prerequis": [
+        "N4",
+        "N6"
+      ]
+    },
+    "N8": {
+      "nom": "Limites de l'exponentielle",
+      "classe": "Tle",
+      "prerequis": [
+        "N6"
+      ]
+    },
+    "N9": {
+      "nom": "Étude d'une fonction avec exponentielle",
+      "classe": "Tle",
+      "prerequis": [
+        "N5",
+        "N7",
+        "N8"
+      ]
+    },
+    "N10": {
+      "nom": "Équations et inéquations avec exponentielle",
+      "classe": "Tle",
+      "prerequis": [
+        "N2",
+        "N6"
+      ]
+    }
+  },
+  "erreurs": {
+    "M1": "Écrit (a + b)² = a² + b²",
+    "M2": "Dérive un produit en multipliant les dérivées",
+    "M3": "Écrit $e^{a+b} = e^{a} + e^{b}$",
+    "M4": "Dérive $e^{u}$ en oubliant de multiplier par u'",
+    "M5": "Confond le signe de f et le signe de f' (les variations)",
+    "M6": "Croit que l'exponentielle peut être négative ou nulle",
+    "M7": "Croit qu'une puissance de x l'emporte sur $e^{x}$ en $+\\infty$",
+    "M8": "Change le sens de l'inégalité en passant à l'exponentielle"
+  },
+  "questions": [
+    {
+      "n": 1,
+      "notion": "N1",
+      "texte": "Développer (x + 3)².",
+      "options": [
+        "x² + 3x + 9",
+        "2x + 6",
+        "x² + 9",
+        "x² + 6x + 9"
+      ],
+      "bonne": "D",
+      "pieges": {
+        "C": "M1"
+      }
+    },
+    {
+      "n": 2,
+      "notion": "N1",
+      "texte": "Factoriser x² − 4x.",
+      "options": [
+        "x(x − 4)",
+        "(x − 4)²",
+        "x(x + 4)",
+        "(x − 2)²"
+      ],
+      "bonne": "A",
+      "pieges": {}
+    },
+    {
+      "n": 3,
+      "notion": "N2",
+      "texte": "Pour quels réels x a-t-on (x − 1)(x + 2) > 0 ?",
+      "options": [
+        "x < −2 ou x > 1",
+        "−2 < x < 1",
+        "x > 1 seulement",
+        "x > −2 seulement"
+      ],
+      "bonne": "A",
+      "pieges": {}
+    },
+    {
+      "n": 4,
+      "notion": "N2",
+      "texte": "Pour quels réels x a-t-on −2x + 6 > 0 ?",
+      "options": [
+        "x > −3",
+        "pour tout réel x",
+        "x < 3",
+        "x > 3"
+      ],
+      "bonne": "C",
+      "pieges": {}
+    },
+    {
+      "n": 5,
+      "notion": "N3",
+      "texte": "f(x) = x². Combien vaut le nombre dérivé f'(3) ?",
+      "options": [
+        "3",
+        "2",
+        "9",
+        "6"
+      ],
+      "bonne": "D",
+      "pieges": {}
+    },
+    {
+      "n": 6,
+      "notion": "N3",
+      "texte": "Équation de la tangente à la courbe de f au point d'abscisse a :",
+      "options": [
+        "y = f'(a)x + f(a)",
+        "y = f(a)(x − a) + f'(a)",
+        "y = f'(a)(x − a) + f(a)",
+        "y = f(a)x + f'(a)"
+      ],
+      "bonne": "C",
+      "pieges": {}
+    },
+    {
+      "n": 7,
+      "notion": "N4",
+      "texte": "Dérivée de f(x) = x³ − 5x + 2 :",
+      "options": [
+        "f'(x) = 3x³ − 5",
+        "f'(x) = 3x² − 5x",
+        "f'(x) = 3x² − 5",
+        "f'(x) = x² − 5"
+      ],
+      "bonne": "C",
+      "pieges": {}
+    },
+    {
+      "n": 8,
+      "notion": "N4",
+      "texte": "Dérivée de f(x) = x(2x + 1) :",
+      "options": [
+        "f'(x) = 4x + 1",
+        "f'(x) = 4x",
+        "f'(x) = 2",
+        "f'(x) = 2x + 1"
+      ],
+      "bonne": "A",
+      "pieges": {
+        "C": "M2"
+      }
+    },
+    {
+      "n": 9,
+      "notion": "N5",
+      "texte": "f'(x) = 2x − 4. Sur quel intervalle f est-elle croissante ?",
+      "options": [
+        "]−∞ ; 2]",
+        "[2 ; +∞[",
+        "sur tous les réels",
+        "[−4 ; +∞["
+      ],
+      "bonne": "B",
+      "pieges": {
+        "A": "M5"
+      }
+    },
+    {
+      "n": 10,
+      "notion": "N5",
+      "texte": "f'(x) < 0 pour tout x de ]0 ; 3[. Que peut-on dire de f sur ]0 ; 3[ ?",
+      "options": [
+        "f s'annule",
+        "f est négative",
+        "f est décroissante",
+        "f est croissante"
+      ],
+      "bonne": "C",
+      "pieges": {
+        "B": "M5"
+      }
+    },
+    {
+      "n": 11,
+      "notion": "N6",
+      "texte": "Pour tout réel x, $e^{x+2}$ est égal à :",
+      "options": [
+        "$e^{2x}$",
+        "$e^{x} \\times e^{2}$",
+        "$e^{x} + e^{2}$",
+        "$2e^{x}$"
+      ],
+      "bonne": "B",
+      "pieges": {
+        "C": "M3"
+      }
+    },
+    {
+      "n": 12,
+      "notion": "N6",
+      "texte": "Pour tout réel x, le nombre $e^{x}$ est :",
+      "options": [
+        "supérieur à 1",
+        "positif ou nul",
+        "strictement positif",
+        "du signe de x"
+      ],
+      "bonne": "C",
+      "pieges": {
+        "B": "M6",
+        "D": "M6"
+      }
+    },
+    {
+      "n": 13,
+      "notion": "N7",
+      "texte": "Dérivée de $f(x) = e^{3x}$ :",
+      "options": [
+        "$f'(x) = 3e^{3x}$",
+        "$f'(x) = e^{3}$",
+        "$f'(x) = e^{3x}$",
+        "$f'(x) = 3x e^{3x-1}$"
+      ],
+      "bonne": "A",
+      "pieges": {
+        "C": "M4"
+      }
+    },
+    {
+      "n": 14,
+      "notion": "N7",
+      "texte": "Dérivée de $f(x) = e^{x^{2}}$ :",
+      "options": [
+        "$f'(x) = 2e^{x^{2}}$",
+        "$f'(x) = x^{2} e^{x^{2}-1}$",
+        "$f'(x) = e^{x^{2}}$",
+        "$f'(x) = 2x e^{x^{2}}$"
+      ],
+      "bonne": "D",
+      "pieges": {
+        "C": "M4"
+      }
+    },
+    {
+      "n": 15,
+      "notion": "N8",
+      "texte": "Limite de $\\frac{e^{x}}{x^{2}}$ quand x tend vers $+\\infty$ :",
+      "options": [
+        "−∞",
+        "1",
+        "0",
+        "+∞"
+      ],
+      "bonne": "D",
+      "pieges": {
+        "C": "M7"
+      }
+    },
+    {
+      "n": 16,
+      "notion": "N8",
+      "texte": "Limite de $e^{x}$ quand x tend vers $-\\infty$ :",
+      "options": [
+        "0",
+        "−∞",
+        "+∞",
+        "1"
+      ],
+      "bonne": "A",
+      "pieges": {
+        "B": "M6"
+      }
+    },
+    {
+      "n": 17,
+      "notion": "N9",
+      "texte": "$f(x) = x e^{x}$. Sa dérivée est :",
+      "options": [
+        "$f'(x) = (x+1)e^{x}$",
+        "$f'(x) = e^{x}$",
+        "$f'(x) = x e^{x}$",
+        "$f'(x) = (x-1)e^{x}$"
+      ],
+      "bonne": "A",
+      "pieges": {
+        "B": "M2"
+      }
+    },
+    {
+      "n": 18,
+      "notion": "N9",
+      "texte": "$f(x) = x e^{x}$. Pour quelle valeur de x f atteint-elle son minimum ?",
+      "options": [
+        "x = 0",
+        "f n'a pas de minimum",
+        "x = 1",
+        "x = −1"
+      ],
+      "bonne": "D",
+      "pieges": {}
+    },
+    {
+      "n": 19,
+      "notion": "N10",
+      "texte": "Résoudre $e^{2x} = e^{6}$ :",
+      "options": [
+        "x = 12",
+        "x = 4",
+        "x = 3",
+        "x = 6"
+      ],
+      "bonne": "C",
+      "pieges": {}
+    },
+    {
+      "n": 20,
+      "notion": "N10",
+      "texte": "L'inéquation $e^{x} < e^{3}$ équivaut à :",
+      "options": [
+        "$x < e^{3}$",
+        "x < 3",
+        "x > 3",
+        "elle est vraie pour tout réel x"
+      ],
+      "bonne": "B",
+      "pieges": {
+        "C": "M8"
+      }
+    }
+  ]
+}
