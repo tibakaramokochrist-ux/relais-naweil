@@ -15,6 +15,8 @@ namespace Dabord
     public class EleveClasse
     {
         public string Numero = "", Cause = "", CauseClasse = "", Paquet = "";
+        /// <summary>Le résultat entier, en texte court pour un code QR (feuilles à cocher seulement) : le téléphone refait le diagnostic, sans réseau.</summary>
+        public string CodeTelephone = "";
         public int Note, Sur = 20, AVerifier;
         public bool CauseCertaine, CauseParProfesseur, AvisProfesseur;
         public long Octets;
@@ -120,6 +122,11 @@ namespace Dabord
                     x.Paquet = fichiers[x.Numero];
                     x.Octets = new FileInfo(x.Paquet).Length;
                 }
+                // Le même format que l'application mobile (mobile/src/coeur/paquet.ts).
+                string lettres = string.Concat(L(V(e, "details")).Select(q => S(D(q), "reponse")).Select(t => t == "" ? "-" : t));
+                if (S(sujet, "type") != "manuscrit" && lettres.Length > 0 && lettres.All(ch => "ABCD-".IndexOf(ch) >= 0) && lettres.Length == L(V(e, "details")).Count())
+                    x.CodeTelephone = "RELAIS1|" + S(r, "evaluation") + "|" + x.Numero + "|" + lettres + "|" + string.Join(",", L(V(e, "a_verifier")).Select(q => Convert.ToString(q, CultureInfo.InvariantCulture)))
+                        + (x.CauseParProfesseur ? "|" + S(D(V(paquets[x.Numero], "cause")), "notion") : x.AvisProfesseur && x.Cause == "" ? "|aucune" : "");
                 b.Eleves.Add(x);
                 b.Tranches[Tranche(Sur20(x))]++;
                 foreach (string code in D(V(e, "erreurs")).Keys)

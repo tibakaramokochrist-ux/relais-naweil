@@ -669,6 +669,16 @@ Demande de l'équipe : que le problème « e^u » ne revienne sur **aucune** cla
 
 **Pas vérifié** : de vraies copies d'élèves ; un clic réel dans la fenêtre de choix des photos (écrans photographiés, programme lancé en ligne de commande) ; un autre PC.
 
+### 18/12/2026 — Codes QR sur le PC du professeur
+
+**Pourquoi** : essai de l'équipe sur un vrai téléphone ; le PC savait lire le code d'un élève, mais n'en montrait aucun.
+
+**Ajouté** : onglet Envoyer, « Montrer les codes QR » (un code par élève, Précédent et Suivant). Feuille à cocher : tout le résultat est dans le code, sans réseau. Copie écrite à la main : le code donne l'adresse du paquet sur le Wi-Fi de la classe. `docs/CONSIGNE-MOBILE.md` : travail demandé à DeepSeek (réception Wi-Fi, emploi du temps, thèmes, simplicité).
+
+**Vérifié** : les 52 codes des classes de démonstration relus par le code de l'application mobile, notes et causes identiques ; code relu à l'écran par OpenCV ; paquet pris par le serveur identique au fichier, accusé de réception noté ; tests de Dabord.
+
+**Pas vérifié** : la lecture avec un vrai téléphone. La réception par Wi-Fi n'existe pas encore dans l'application mobile.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).

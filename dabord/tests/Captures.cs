@@ -479,6 +479,42 @@ namespace Dabord
                 fp.Aller(0); Photo(fp, Path.Combine(args[1], "progres-4-aujourdhui-" + theme + ".png"));
                 System.Diagnostics.Process.GetCurrentProcess().Kill();
             }
+            if (args[0] == "codes")
+            {
+                foreach (string d in Directory.GetDirectories(Correcteur.Resultats))
+                {
+                    BilanClasse bc = BilanClasse.Lire(d, Correcteur.Evaluations);
+                    if (bc == null) continue;
+                    foreach (EleveClasse x in bc.Eleves)
+                        File.AppendAllText(Path.Combine(args[1], "codes.txt"), Path.GetFileName(d) + " " + x.Note + " " + (x.CodeTelephone == "" ? "-" : x.CodeTelephone) + " " + (x.CodeTelephone == "" ? "" : Qr.Coder(x.CodeTelephone) == null ? "TROP LONG" : "ok") + "\n");
+                }
+                System.Diagnostics.Process.GetCurrentProcess().Kill();
+            }
+            if (args[0] == "envoyer")
+            {
+                // envoyer <dossier> <clair|sombre> <classe> <numéro> : l'onglet Envoyer, puis le code QR d'un élève.
+                Ui.Choisir(args[2]);
+                new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+                Fenetre.ProfilEssai = "professeur";
+                Stock sq = new Stock(Path.Combine(args[1], "donnees-" + Guid.NewGuid().ToString("N")));
+                sq.D.Reglages.Theme = args[2];
+                Fenetre fq = new Fenetre(new Moteur(sq)) { WindowStartupLocation = WindowStartupLocation.Manual, Left = -6000, Top = 0, ShowInTaskbar = false, ShowActivated = false, Width = 1220, Height = 1000 };
+                BindingFlags pq = BindingFlags.NonPublic | BindingFlags.Instance;
+                typeof(Fenetre).GetField("classeChoisie", pq).SetValue(fq, Path.Combine(Correcteur.Resultats, args[3]));
+                typeof(Fenetre).GetField("onglet", pq).SetValue(fq, 7);
+                fq.Show(); fq.Aller(5); Attendre(fq, 3000);
+                Trouver<System.Windows.Controls.ScrollViewer>(fq, v => v.ScrollableHeight > 0).ScrollToVerticalOffset(330); Attendre(fq, 400);
+                Photo(fq, Path.Combine(args[1], "envoyer-" + args[3] + ".png"));
+                System.Windows.Threading.DispatcherTimer tq = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+                int tours = 0;
+                tq.Tick += (s, e) =>
+                {
+                    if (++tours == 1) foreach (Window wq in fq.OwnedWindows) Photo(wq, Path.Combine(args[1], "qr-" + args[3] + ".png"));
+                    if (tours >= 10) System.Diagnostics.Process.GetCurrentProcess().Kill(); // le temps d'essayer le serveur
+                };
+                tq.Start();
+                typeof(Fenetre).GetMethod("MontrerCodes", pq).Invoke(fq, new object[] { BilanClasse.Lire(Path.Combine(Correcteur.Resultats, args[3]), Correcteur.Evaluations), args[4] });
+            }
             if (args[0] == "copies")
             {
                 // copies <dossier des photos> [clair|sombre] <classe> : vérifier les copies écrites à la main, et décrire son devoir.
