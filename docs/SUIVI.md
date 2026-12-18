@@ -701,6 +701,18 @@ Demande de l'équipe : que le problème « e^u » ne revienne sur **aucune** cla
 
 **À savoir** : le scénario 2 de la console de crise (coupure de courant) a pris de 2 à 4 minutes sur ce PC ; ne pas le lancer en direct.
 
+### 18/12/2026 — Guide pour reprendre les ajouts I17 à I23 dans l'application mobile
+
+Demande de l'équipe : expliquer dans `AGENTS.md` comment mettre dans l'application mobile tout ce que la session « Dabord attirant, Terminale, formules » a ajouté à l'exe.
+
+**Ajouté** : `AGENTS.md`, partie 6 : liste des 14 ajouts avec leur source, leur place et leur état sur le téléphone, règles de calcul, textes, pièges et essais à reprendre. Aucun code de l'application n'a changé, le score non plus.
+
+**Écarts trouvés sur le téléphone (branche `deepseek`), pas encore corrigés** : une seule grâce pour toute la flamme au lieu d'une par 7 jours (13 au lieu de 19 sur un cas) ; jamais de dioula après un code QR ; 8 textes mal écrits sur 10 transformés en silence par `lineaire` ; quelques textes montrent encore le LaTeX brut.
+
+**Vérifié** : code du téléphone lu et exécuté sur ces cas, calcul de la flamme donné dans le guide essayé (7 cas sur 7), essais du mobile 14 sur 14, sujets, rattrapages et classe de Terminale identiques au PC.
+
+**Pas vérifié** : un vrai téléphone, la lecture de la voix avec Expo.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
