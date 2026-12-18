@@ -769,6 +769,20 @@ Demande de l'équipe : expliquer dans `AGENTS.md` comment mettre dans l'applicat
 
 **Pas vérifié** : un vrai téléphone sur un vrai Wi-Fi ; le pare-feu de Windows (au premier envoi, il demande d'autoriser Dabord sur le réseau privé : accepter) ; la caméra de la photo de copie ; le bon fonctionnement des copies déposées dans le lecteur de copies du correcteur (les fichiers sont dans `copies/`, à lire à la main). **L'APK avec tout cela n'est pas fabriqué** : la compilation plante par manque de mémoire (7,8 Go).
 
+### 18/12/2026 — Mise à jour de l'application par câble USB, et fabrication de l'APK
+
+**Pourquoi** : ne pas refaire l'APK (plus de 40 minutes et beaucoup de mémoire) à chaque modification ; demande de l'équipe : brancher le téléphone au PC et mettre à jour directement.
+
+**Ajouté** (branche `claude-mobile`, 7292d8a) : `expo-updates` dans l'application, réglé sur `http://localhost:8650/manifest` (`app.json` : `runtimeVersion` « 1 », vérification au lancement, HTTP simple déjà autorisé) ; `mobile/outils/mise-a-jour-usb.mjs` (fabrique le code avec `expo export`, le sert sur le port 8650, `adb reverse`, ouvre l'application deux fois : télécharger puis appliquer) ; `mobile/outils/manifeste.mjs` (manifeste du protocole expo-updates) ; `tests/mise-a-jour.test.ts`.
+
+**Limites** : ne change que le code et les images ; un composant natif ajouté oblige à refaire l'APK et à augmenter `runtimeVersion`. La mise à jour n'est pas signée (elle ne passe que par le câble, sur le PC de l'équipe).
+
+**Fabrication de l'APK** : plusieurs échecs, aucun dû au code. Compilateur x86 planté faute de mémoire (42 min perdues) ; lanceur Gradle introuvable en PowerShell (à lancer depuis Bash) ; machine à court de mémoire à cause d'un processus `msedgewebview2` de 14 Go (pas le nôtre, libéré ensuite) ; leftover Expo et Kotlin que j'ai arrêtés. Réglages qui marchent : arm64 seulement (`-PreactNativeArchitectures=arm64-v8a`), 2 travaux en parallèle, Java à 2 Go, depuis `C:\rd\m`. Compilation relancée à 22 h environ, résultat pas encore connu à l'écriture de ces lignes.
+
+**Vérifié** : types propres, lint sans erreur, 55 essais sur 55 (mobile) ; manifeste de mise à jour testé.
+
+**Pas vérifié** : l'APK fini et installé ; le téléchargement et l'application réels d'une mise à jour sur un téléphone ; `adb reverse` avec le vrai téléphone (le débogage USB doit être allumé).
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).

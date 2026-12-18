@@ -21,6 +21,10 @@ Pour reprendre (DeepSeek) : travailler dans ce dossier, branche `claude-mobile`.
 
 - Progression (AGENTS.md partie 6), branche claude-mobile : base `coeur/motivation.ts` (flamme qui pardonne une fois par 7 jours, record, 7 ronds, récompense, fête, décrochage, « tu as avancé », chemin des notions, relayeur), minutes de travail comptées (`etude`), une seule fonction pour finir une tâche (`useTerminer`) avec confettis, cartes Flamme, Décrochage, Dernier contrôle, Tu as avancé, Chemin, Relayeur. 44 essais, écrans vus dans le navigateur (6e B n° 001).
 
+- Transfert téléphone ↔ PC : réception (Wi-Fi) et envoi du retour et des photos de copies (`/retour`, `/copie` sur le port 8642), partage du résultat et du programme en texte. Essayé en boucle locale contre le vrai serveur du PC, pas sur un téléphone.
+- Mise à jour par câble USB : `mobile/outils/mise-a-jour-usb.mjs` (voir SUIVI, 18/12). Pas essayée sur un téléphone.
+- Langues avec les lettres du français : dioula (réécrit), wolof, swahili, lingala, toutes en brouillon.
+
 ## Prochain pas
 1. Essai sur un vrai Android (flou du verre, Wi-Fi vers le PC, APK refait avec `expo-build-properties`).
 2. Emploi du temps plus simple (consigne point 2) et interface plus intuitive (point 4 : un seul gros bouton par écran, premier lancement en trois étapes).
@@ -40,5 +44,8 @@ Fonctions du .exe à reproduire : voir le tableau ci-dessous.
 | Coach | À reprendre |
 | Thèmes et verre liquide | Fait (branche claude-mobile) |
 
-## Pour refaire l'APK
+## Pour refaire l'APK (réglages qui marchent, 18/12)
+Depuis Bash : copier `mobile/` dans `C:\rd\m`, `npx expo prebuild --platform android --clean`, `local.properties`, puis `./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g` avec le JDK 21 et `CMAKE_BUILD_PARALLEL_LEVEL=2`. Fermer les programmes lourds avant (7,8 Go de mémoire seulement). Ne pas lancer `gradlew.bat` en PowerShell.
+
+Ancienne méthode, pour mémoire :
 Voir `docs/SUIVI.md` (« Refaire l'APK ») : copier `mobile/` dans `C:\rd\m`, `npx expo prebuild --platform android`, `sdk.dir` et `cmake.dir` dans `android/local.properties`, `gradlew assembleRelease` avec le JDK 21.
