@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Relais-Dabord : le code source expliqué</title><link rel="stylesheet" href="style-code.css"></head><body>
+<div class="couv">
+<div class="logo"><img src="../../design/sorties/logo-tuile.png" alt="" style="width:22mm"><span>relais<span style="color:#EC7A4E">.</span></span></div>
+<div><h1>Le code source expliqué</h1><div class="sous">Qui fait quoi, dans quel fichier, et comment les parties se parlent</div>
+<div class="phrase">Une seule chaîne : lire, comprendre, rendre, relancer.</div>
+<p style="margin-top:5mm;font-size:11.5pt">Ce document permet à quelqu'un qui n'a jamais vu le projet de s'y retrouver. Le détail des calculs (diagnostic, lecture des feuilles, programme de la semaine) est dans un second document : <b>ALGORITHMES.pdf</b>.</p></div>
+<div><div class="sommaire"><div>1. Le projet en une page</div><div>2. Le voyage d'une copie dans le code</div><div>3. Le correcteur (Python)</div><div>4. Dabord-Relais (C#)</div><div>5. Comment l'application parle au correcteur</div><div>6. L'application mobile (TypeScript)</div><div>7. Les fichiers échangés</div><div>8. Sécurité et données des élèves</div><div>9. Les tests</div><div>10. Fabriquer et modifier</div><div>11. Limites connues</div></div>
+<p style="margin-top:5mm"><b>NAWEIL Hackathon</b>, décembre 2026. Équipe Relais-Dabord, étudiants MIAGE, Université Félix Houphouët-Boigny (Abidjan).<br><span class="petit">Version du 18/12/2026. Document confidentiel : le code de Dabord appartient à Regal et ne doit pas être publié.</span></p></div>
+</div>
+
+<h2 class="page">1. Le projet en une page</h2>
+<p>Relais-Dabord lit les copies d'une classe à la caméra, cherche la <b>vraie cause</b> des erreurs de chaque élève, et lui donne un rattrapage placé dans sa semaine. Tout se calcule sur l'ordinateur du professeur, sans Internet et sans serveur.</p>
+<svg width="178mm" viewBox="0 0 712 290">
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1B1E2B"/></marker></defs>
+<rect x="2" y="14" width="440" height="270" rx="12" fill="#F7F1E8" stroke="#E4DBCD"/><text x="18" y="38" font-size="13" font-weight="bold">PC du professeur</text>
+<rect x="18" y="54" width="180" height="92" rx="8" fill="#2E3A8C"/><text x="108" y="82" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="bold">Dabord-Relais.exe</text><text x="108" y="102" text-anchor="middle" fill="#fff" font-size="11">C#, dossier dabord/</text><text x="108" y="120" text-anchor="middle" fill="#fff" font-size="11">les écrans, l'envoi</text>
+<rect x="246" y="54" width="180" height="92" rx="8" fill="#A23F21"/><text x="336" y="82" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="bold">Le correcteur</text><text x="336" y="102" text-anchor="middle" fill="#fff" font-size="11">Python, dossier correcteur/</text><text x="336" y="120" text-anchor="middle" fill="#fff" font-size="11">lecture et calculs</text>
+<line x1="198" y1="88" x2="244" y2="88" stroke="#1B1E2B" stroke-width="1.6" marker-end="url(#f)"/><line x1="246" y1="114" x2="200" y2="114" stroke="#1B1E2B" stroke-width="1.6" marker-end="url(#f)"/><text x="222" y="80" text-anchor="middle" font-size="10">lance</text><text x="222" y="130" text-anchor="middle" font-size="10">répond</text>
+<rect x="18" y="198" width="408" height="70" rx="8" fill="#fff" stroke="#2E3A8C" stroke-width="1.5"/><text x="222" y="224" text-anchor="middle" font-size="12.5" font-weight="bold">Fichiers sur le disque (JSON et PDF)</text><text x="222" y="246" text-anchor="middle" font-size="11">resultats.json · paquets/001.relais.json · devoirs · contrôle suivant</text>
+<line x1="108" y1="148" x2="108" y2="196" stroke="#1B1E2B" stroke-width="1.6" marker-end="url(#f)" marker-start="url(#f)"/><line x1="336" y1="148" x2="336" y2="196" stroke="#1B1E2B" stroke-width="1.6" marker-end="url(#f)" marker-start="url(#f)"/>
+<rect x="520" y="14" width="190" height="84" rx="10" fill="#E4E7F7"/><text x="615" y="42" text-anchor="middle" font-size="13" font-weight="bold">PC de l'élève</text><text x="615" y="62" text-anchor="middle" font-size="11">la même application,</text><text x="615" y="78" text-anchor="middle" font-size="11">profil élève</text>
+<rect x="520" y="108" width="190" height="84" rx="10" fill="#E4E7F7"/><text x="615" y="136" text-anchor="middle" font-size="13" font-weight="bold">Téléphone Android</text><text x="615" y="156" text-anchor="middle" font-size="11">dossier mobile/</text><text x="615" y="172" text-anchor="middle" font-size="11">(Expo, TypeScript)</text>
+<rect x="520" y="202" width="190" height="82" rx="10" fill="#E4E7F7"/><text x="615" y="230" text-anchor="middle" font-size="13" font-weight="bold">Papier</text><text x="615" y="250" text-anchor="middle" font-size="11">fiche à découper, pour</text><text x="615" y="266" text-anchor="middle" font-size="11">l'élève sans appareil</text>
+<path d="M426 222 H474 V56 H518" fill="none" stroke="#1B1E2B" stroke-width="1.6" marker-end="url(#f)"/><path d="M474 150 H518" fill="none" stroke="#1B1E2B" stroke-width="1.6" marker-end="url(#f)"/><path d="M426 244 H518" fill="none" stroke="#1B1E2B" stroke-width="1.6" marker-end="url(#f)"/>
+</svg>
+<table><tr><th>Partie</th><th>Langage</th><th>Bibliothèques</th><th class="n">Taille</th><th>Pourquoi ce choix</th></tr>
+<tr><td><b>Correcteur</b></td><td>Python 3.10+</td><td>OpenCV, NumPy, Pillow</td><td class="n">15 fichiers, 3 100 lignes</td><td>OpenCV est libre et fait le gros du travail sur les images</td></tr>
+<tr><td><b>Dabord-Relais</b></td><td>C# 5, WPF</td><td>aucune</td><td class="n">24 fichiers, 7 700 lignes</td><td>se fabrique avec ce que Windows contient déjà ; l'exe pèse moins de 1 Mo</td></tr>
+<tr><td><b>Mobile</b></td><td>TypeScript</td><td>Expo 58, React Native</td><td class="n">3 000 lignes</td><td>un seul code pour Android et iPhone</td></tr></table>
+<p class="petit">Lignes comptées le 18/12/2026, sans les programmes d'essai (1 400 lignes de Python et 950 lignes de C#).</p>
+<h3>Les dossiers</h3>
+<pre>Dabord-Relais.exe      <i>l'application, à ouvrir d'un double-clic</i>
+correcteur/            <i>lecture des copies, diagnostic, fabrication des exercices</i>
+   evaluations/        <i>les sujets : questions, bonnes réponses, notions, pièges</i>
+   ressources/         <i>les rattrapages, les phrases en dioula, les hypothèses de coût</i>
+   resultats/          <i>une classe par dossier (jamais dans Git, sauf la classe de démo)</i>
+   essais/             <i>les programmes d'essai et leurs résultats</i>
+dabord/src/            <i>le code de l'application Windows</i>
+dabord/tests/          <i>ses tests</i>
+mobile/                <i>l'application pour téléphone</i>
+design/                <i>logo, polices libres, couleurs</i>
+docs/                  <i>dossier technique, présentation, essais, journal</i></pre>
+
+<h2 class="page">2. Le voyage d'une copie dans le code</h2>
+<p>Suivre une seule copie suffit pour comprendre tout le projet. Chaque étape lit le résultat de la précédente.</p>
+<table><tr><th style="width:6%">N°</th><th style="width:37%">Ce qui se passe</th><th style="width:30%">Code</th><th>Ce qui en sort</th></tr>
+<tr><td>1</td><td>Le professeur imprime la feuille-réponse. Quatre repères carrés aux coins.</td><td><code>feuille.py</code><br><code>fabriquer()</code></td><td>un PDF A4, le même pour tous</td></tr>
+<tr><td>2</td><td>La caméra voit une ou plusieurs feuilles. Chacune est retrouvée et redressée.</td><td><code>lecture.py</code><br><code>lire_image()</code></td><td>numéro de l'élève, réponses, doutes</td></tr>
+<tr><td>3</td><td>La feuille est validée après deux lectures identiques, ou au bout de 3 secondes.</td><td><code>scanner.py</code><br><code>Scanner.traiter()</code></td><td>une ligne dans <code>journal.jsonl</code></td></tr>
+<tr><td>4</td><td>La note est calculée. Une mauvaise réponse prévue comme piège est reliée à son idée fausse.</td><td><code>scanner.py</code><br><code>corriger()</code></td><td><code>resultats.json</code></td></tr>
+<tr><td>5</td><td>La vraie cause est cherchée dans le graphe des notions.</td><td><code>diagnostic.py</code><br><code>diagnostiquer()</code></td><td>cause, certitude, état des notions</td></tr>
+<tr><td>6</td><td>Le professeur peut remplacer ou annuler cette cause.</td><td><code>avis.py</code></td><td><code>avis-professeur.json</code></td></tr>
+<tr><td>7</td><td>Le paquet de l'élève est fabriqué : note, cause, conseils, séances.</td><td><code>paquet.py</code><br><code>fabriquer()</code></td><td><code>001.relais.json</code> et les fiches papier</td></tr>
+<tr><td>8</td><td>Le paquet part : réseau local, code QR, Bluetooth, clé USB ou papier.</td><td><code>Envoi.cs</code><br><code>FenetreEnvoi.cs</code></td><td><code>envois.json</code> (accusés de réception)</td></tr>
+<tr><td>9</td><td>L'élève reçoit. Les séances deviennent des tâches.</td><td><code>Apprentissage.cs</code><br><code>Paquet.Importer()</code></td><td>des tâches dans Dabord</td></tr>
+<tr><td>10</td><td>Les tâches sont placées dans la semaine, autour des cours.</td><td><code>Coeur.cs</code><br><code>Programme.Faire()</code></td><td>le programme des 7 jours</td></tr>
+<tr><td>11</td><td>Tant que le travail du jour n'est pas fait, les distractions sont bloquées.</td><td><code>Moteur.cs</code><br><code>Barrage.cs</code></td><td>l'écran de blocage</td></tr>
+<tr><td>12</td><td>Le contrôle suivant est composé sur les lacunes de la classe.</td><td><code>prochain_controle.py</code><br><code>composer()</code></td><td>un nouveau sujet : on recommence à l'étape 2</td></tr></table>
+<div class="note"><b>L'idée à retenir.</b> Les grandes étapes s'échangent des <b>fichiers</b>. Si une partie s'arrête (coupure de courant, réseau coupé), les autres gardent tout ce qui est déjà écrit.</div>
+
+<h2>3. Le correcteur (Python)</h2>
+<p>Presque chaque fichier est un petit programme qu'on peut aussi lancer seul, en ligne de commande. C'est ce que fait l'application Windows quand le professeur clique.</p>
+<table class="long"><tr><th style="width:27%">Fichier</th><th>Rôle</th><th style="width:30%">Fonctions à connaître</th></tr>
+<tr><td><code>feuille.py</code></td><td>Le plan de la feuille-réponse (où est chaque rond) et son impression. La lecture utilise <b>le même plan</b> : elles ne peuvent pas se contredire.</td><td><code>centre_reponse()</code> <code>fabriquer()</code></td></tr>
+<tr><td><code>lecture.py</code></td><td>Retrouve les feuilles dans une image, les redresse, mesure chaque rond.</td><td><code>lire_image()</code> <code>_grouper()</code> <code>_choisir()</code></td></tr>
+<tr><td><code>scanner.py</code></td><td>Suit les feuilles dans la vidéo, valide, note, enregistre tout de suite.</td><td><code>Scanner</code> <code>corriger()</code> <code>ecrire_sur()</code></td></tr>
+<tr><td><code>diagnostic.py</code></td><td>Le cœur de l'IA : compare les explications possibles et garde la plus probable.</td><td><code>diagnostiquer()</code></td></tr>
+<tr><td><code>paquet.py</code></td><td>Conseils, séances de rattrapage, révisions espacées, message en dioula, fiches papier.</td><td><code>fabriquer()</code> <code>taches()</code> <code>conseils()</code></td></tr>
+<tr><td><code>avis.py</code></td><td>Le professeur change ou annule la cause. Les deux avis sont gardés.</td><td><code>refaire_paquet()</code></td></tr>
+<tr><td><code>banque.py</code></td><td>Choisit d'où viennent les questions selon le sujet, et quel fichier de rattrapages utiliser.</td><td><code>generateurs()</code> <code>ressources_pour()</code></td></tr>
+<tr><td><code>prochain_controle.py</code></td><td>Fabrique des questions de fractions (la réponse est calculée) et compose le contrôle suivant.</td><td><code>composer()</code>, <code>q_N1()</code> à <code>q_N10()</code></td></tr>
+<tr><td><code>devoirs.py</code></td><td>Un devoir par élève avec son corrigé, et l'interrogation de la classe, en PDF.</td><td><code>cibles()</code> <code>composer_devoir()</code></td></tr>
+<tr><td><code>formules.py</code></td><td>Lit et dessine les formules écrites en LaTeX. Refuse un contenu mal écrit avant qu'il parte chez les élèves.</td><td><code>lire()</code> <code>exiger()</code></td></tr>
+<tr><td><code>code_eleve.py</code></td><td>Lit le code QR d'un élève avec la webcam.</td><td><code>lire()</code></td></tr>
+<tr><td><code>crise.py</code></td><td>Rejoue les 7 pannes du cahier des charges et dit si l'application tient.</td><td><code>s1_hors_ligne()</code> à <code>s7_budget()</code></td></tr>
+<tr><td><code>economie.py</code></td><td>Calcule le coût par élève pour 1 000, 100 000 et 1 million d'élèves.</td><td><code>par_eleve()</code> <code>simulation()</code></td></tr>
+<tr><td><code>demo_classe.py</code></td><td>Fabrique une classe d'élèves inventés pour montrer l'application.</td><td><code>fabriquer()</code></td></tr>
+<tr><td><code>lecteur_ia.py</code></td><td><b>Essai, pas branché à l'application.</b> Une petite IA de vision lit une copie manuscrite, sur le PC, sans Internet.</td><td><code>Moteur.lire()</code></td></tr></table>
+<h3>Ajouter un sujet sans toucher au code</h3>
+<p>Un sujet est un fichier dans <code>evaluations/</code>. Le diagnostic ne connaît aucune matière à l'avance : il lit les notions, leurs prérequis et les pièges dans ce fichier.</p>
+<pre>{ "id": "fractions-6e-01", "titre": "…", "niveau": "6e",
+  "notions":  { "N5": { "nom": "Fractions égales", "classe": "CM2", "prerequis": ["N3", "N4"] }, … },
+  "erreurs":  { "M2": "Additionne les numérateurs ET les dénominateurs", … },
+  "questions": [ { "n": 1, "notion": "N5", "texte": "…", "options": ["…","…","…","…"],
+                   "bonne": "B", "pieges": { "C": "M5" } }, … ] }</pre>
+<p>Deux sujets existent : les <b>fractions</b> (6e, notions du CE2 à la 6e) et l'<b>analyse avec exponentielle</b> (Terminale, notions de la 2de à la Terminale). Le second est un brouillon qu'un professeur doit relire.</p>
+
+<h2 class="page">4. Dabord-Relais (C#)</h2>
+<p>Une seule application, trois profils : élève, professeur, administrateur. Le code est séparé en deux : ce qui <b>calcule</b> (sans écran, donc facile à tester) et ce qui <b>affiche</b>.</p>
+<div class="note"><b>Ce qui existait avant le hackathon.</b> Dabord est une application de Regal : tâches, emploi du temps, blocage, concentration. Le hackathon a ajouté la partie Relais : paquets, diagnostic affiché, page Classe, éditeur, envoi, motivation, console de crise. Le journal <code>docs/SUIVI.md</code> donne le détail.</div>
+<h3>Ce qui calcule</h3>
+<table><tr><th style="width:29%">Fichier</th><th>Rôle</th></tr>
+<tr><td><code>Coeur.cs</code></td><td>Les tâches, les règles de blocage, les réglages, et le calcul du programme de la semaine.</td></tr>
+<tr><td><code>Apprentissage.cs</code></td><td>Lit un paquet, crée les tâches de rattrapage sans doublon, et donne les conseils du coach.</td></tr>
+<tr><td><code>Motivation.cs</code></td><td>Progrès entre deux contrôles, chemin des notions, flamme, badges d'entraide, signaux de décrochage.</td></tr>
+<tr><td><code>Classe.cs</code></td><td>Le bilan d'une classe (moyenne, causes, notions, idées fausses), et le lancement du correcteur Python.</td></tr>
+<tr><td><code>Formules.cs</code></td><td>La même lecture des formules que <code>formules.py</code>. Les deux passent le même jeu d'essai.</td></tr>
+<tr><td><code>Lecteur.cs</code> <code>Tableau.cs</code> <code>Ocr.cs</code></td><td>Retrouvent les cours dans un emploi du temps (Excel, Word, PDF ou photo).</td></tr>
+<tr><td><code>Qr.cs</code></td><td>Dessine un code QR selon la norme ISO 18004, sans bibliothèque.</td></tr></table>
+<h3>Ce qui relie et qui surveille</h3>
+<table><tr><th style="width:29%">Fichier</th><th>Rôle</th></tr>
+<tr><td><code>App.cs</code></td><td>Le démarrage. L'édition Relais a son propre dossier de données et ne touche pas au Dabord déjà installé.</td></tr>
+<tr><td><code>Moteur.cs</code></td><td>Le chef d'orchestre : chaque seconde, il regarde l'écran, le minuteur, les rappels, et décide de bloquer ou non.</td></tr>
+<tr><td><code>Guetteur.cs</code></td><td>Dit quelle application ou quel site est devant l'élève. Seul le <b>nom du site</b> est gardé, jamais l'adresse complète.</td></tr>
+<tr><td><code>Barrage.cs</code> <code>Concentration.cs</code></td><td>L'écran de blocage, les rappels, et le mode concentration.</td></tr>
+<tr><td><code>Stock.cs</code></td><td>Enregistre tout dans un seul fichier, avec une copie de secours.</td></tr>
+<tr><td><code>Envoi.cs</code></td><td>Le petit serveur local qui donne les paquets aux élèves et note les accusés de réception.</td></tr>
+<tr><td><code>MiseAJour.cs</code> <code>Cle.cs</code></td><td>Mises à jour signées de Dabord. <b>Coupées</b> dans cette édition.</td></tr></table>
+<h3>Ce qui affiche</h3>
+<table><tr><th style="width:29%">Fichier</th><th>Rôle</th></tr>
+<tr><td><code>Fenetre.cs</code></td><td>La fenêtre principale : choix du profil, Aujourd'hui, Programme, Cours, Écran, Réglages.</td></tr>
+<tr><td><code>FenetreProgres.cs</code> <code>FenetreMotivation.cs</code></td><td>Côté élève : note, vraie cause, rattrapage, chemin des notions, flamme, badges.</td></tr>
+<tr><td><code>FenetreClasse.cs</code></td><td>La page Classe du professeur (8 onglets) et la page Crise.</td></tr>
+<tr><td><code>FenetreEditeur.cs</code></td><td>Relire et modifier les devoirs, l'interrogation et le contrôle suivant.</td></tr>
+<tr><td><code>FenetreEnvoi.cs</code></td><td>L'onglet Envoyer, et le code QR côté élève.</td></tr>
+<tr><td><code>Ui.cs</code> <code>Palette.cs</code></td><td>Boutons, textes, couleurs. La palette corrige une couleur devenue difficile à lire.</td></tr></table>
+
+<h2>5. Comment l'application parle au correcteur</h2>
+<p>L'application (C#) ne contient pas le code de lecture. Quand le professeur clique, elle lance un programme Python et lit ce qu'il affiche. La classe <code>Correcteur</code>, dans <code>Classe.cs</code>, s'en occupe.</p>
+<table><tr><th style="width:36%">Le professeur demande…</th><th>L'application lance…</th></tr>
+<tr><td>Corriger avec la caméra</td><td><code>scanner.py --evaluation … --camera 0</code>, puis <code>paquet.py</code></td></tr>
+<tr><td>Préparer les paquets</td><td><code>paquet.py --evaluation … --resultats …</code></td></tr>
+<tr><td>Changer la cause d'un élève</td><td><code>avis.py --dossier … --eleve 007 --cause N3</code></td></tr>
+<tr><td>Les devoirs, ou une modification</td><td><code>devoirs.py</code>, puis <code>devoirs.py --rendre</code></td></tr>
+<tr><td>Le contrôle suivant, ou une modification</td><td><code>prochain_controle.py</code>, puis <code>prochain_controle.py --rendre</code></td></tr>
+<tr><td>Scanner le code d'un élève</td><td><code>code_eleve.py --camera 0</code>, qui répond <code>CODE:RELAIS|007|192.168.1.12:8643</code></td></tr>
+<tr><td>Une panne de la console de crise</td><td><code>crise.py 2</code>, dans une fenêtre visible</td></tr></table>
+<ul><li>Le correcteur est cherché à partir de l'endroit où se trouve l'exe : il faut donc garder <code>correcteur/</code> à côté.</li>
+<li>« Préparer le correcteur » crée un Python propre au projet (<code>.venv</code>). C'est la <b>seule</b> étape qui demande Internet.</li>
+<li>Le travail long se fait à côté de la fenêtre (<code>Travailler()</code>) : l'application ne se fige pas.</li></ul>
+<h3>L'envoi sur le réseau local</h3>
+<table><tr><th style="width:29%">Adresse</th><th>Effet</th></tr>
+<tr><td><code>GET /</code></td><td>une page web avec un bouton par élève, pour prendre le fichier depuis un navigateur</td></tr>
+<tr><td><code>GET /paquet/007</code></td><td>donne le paquet, et note « reçu » avec l'heure</td></tr>
+<tr><td><code>POST /ouvert/007</code></td><td>note « ouvert » : l'élève l'a rangé dans son Dabord</td></tr></table>
+<p>Le PC du professeur écoute sur le port <b>8642</b>. Avec le code QR, c'est l'inverse : le PC de l'élève attend sur le port <b>8643</b> et le professeur lui envoie le paquet. Un numéro d'élève ne peut contenir que des lettres, des chiffres et des tirets : on ne peut donc pas demander un autre fichier du PC.</p>
+
+<h2>6. L'application mobile (TypeScript)</h2>
+<p>Elle reprend l'application Windows sur téléphone Android : élève, professeur, console de crise. Le code complet est sur la branche Git <code>deepseek</code>, dossier <code>mobile/</code>.</p>
+<table><tr><th style="width:32%">Dossier ou fichier</th><th>Rôle</th></tr>
+<tr><td><code>src/coeur/diagnostic.ts</code></td><td>Le même diagnostic que <code>diagnostic.py</code>. Vérifié sur 240 copies : mêmes causes, mêmes probabilités.</td></tr>
+<tr><td><code>src/coeur/dabord.ts</code></td><td>Les tâches et le programme de la semaine, repris de <code>Coeur.cs</code>.</td></tr>
+<tr><td><code>src/coeur/classe.ts</code> <code>paquet.ts</code> <code>paquetPc.ts</code></td><td>Le bilan de la classe, les questions, le paquet (dans un code QR, ou identique à celui du PC).</td></tr>
+<tr><td><code>src/app/</code></td><td>Les écrans : un fichier par écran (<code>eleve/</code>, <code>classe/</code>, <code>crise.tsx</code>…).</td></tr>
+<tr><td><code>src/etat.tsx</code> <code>src/stockage.ts</code></td><td>Garde les données dans le téléphone. Aucun appel réseau dans le code.</td></tr></table>
+<p><b>Pas repris sur téléphone :</b> le blocage des applications, l'envoi par Wi-Fi, la lecture des feuilles par la caméra (les réponses se saisissent à la main), les PDF. La console de crise y montre les résultats du PC. <b>Le fichier Android est fabriqué, mais il n'a pas encore été essayé sur un vrai téléphone.</b></p>
+
+<h2>7. Les fichiers échangés</h2>
+<table><tr><th style="width:33%">Fichier</th><th style="width:22%">Écrit par</th><th>Contenu</th></tr>
+<tr><td><code>journal.jsonl</code></td><td><code>scanner.py</code></td><td>une ligne par copie validée, écrite tout de suite : c'est ce qui sauve le travail en cas de coupure</td></tr>
+<tr><td><code>resultats.json</code></td><td><code>scanner.py</code></td><td>la note et chaque réponse de chaque élève</td></tr>
+<tr><td><code>copies/001.jpg</code></td><td><code>scanner.py</code></td><td>l'image la plus nette de la copie, gardée comme preuve</td></tr>
+<tr><td><code>paquets/001.relais.json</code></td><td><code>paquet.py</code></td><td>tout ce que l'élève reçoit, environ 6 Ko</td></tr>
+<tr><td><code>avis-professeur.json</code></td><td><code>avis.py</code></td><td>les causes changées par le professeur ; celle de l'IA reste dans le paquet</td></tr>
+<tr><td><code>entrainement/devoir-001.json</code></td><td><code>devoirs.py</code>, l'éditeur</td><td>la description d'un devoir ; le PDF est refait à partir d'elle</td></tr>
+<tr><td><code>controle-suivant.pourquoi.json</code></td><td><code>prochain_controle.py</code></td><td>pourquoi chaque notion a tant de questions</td></tr>
+<tr><td><code>envois.json</code></td><td><code>Envoi.cs</code></td><td>qui a reçu, qui a ouvert, à quelle heure</td></tr></table>
+<h3>Le paquet d'un élève (extrait simplifié)</h3>
+<pre>{ "format": "relais-paquet/1", "eleve": "001", "classe": "6e B", "note": 14, "sur": 20,
+  "cause":    { "notion": "N5", "nom": "Fractions égales", "classe": "CM2",
+                "certitude": 0.55, "certaine": true },
+  "notions":  [ { "id": "N5", "etat": "non acquise", "probabilite": 0.08 }, … ],
+  "conseils": [ { "type": "cause", "texte": "Ton vrai blocage vient de…", "pourquoi": "…" }, … ],
+  "taches":   [ { "id": "N5-rattrapage", "type": "rattrapage", "pour": "…", "minutes": … }, … ],
+  "langue_eleve":    { "langue": "Dioula", "statut": "BROUILLON…", "titre": "…" },
+  "avis_professeur": null }</pre>
+<p>Le champ <code>format</code> sert de garde-fou : Dabord refuse tout fichier qui ne l'a pas, ou qui est coupé en deux.</p>
+
+<h2>8. Sécurité et données des élèves</h2>
+<ul><li><b>Pas de nom.</b> Un élève est un numéro à trois chiffres. Le correcteur ne lit et n'enregistre aucun nom en texte. La photo de la copie, elle, peut montrer le nom écrit en haut : elle reste sur le PC du professeur.</li>
+<li><b>Rien ne part sur Internet.</b> Pas de serveur, pas de compte, pas d'IA en ligne. La console de crise coupe le réseau et compte les tentatives de connexion : 0.</li>
+<li><b>Un code protège la classe.</b> Seule son empreinte (SHA-256) est gardée, pas le code lui-même.</li>
+<li><b>Jamais d'élèves réels dans Git.</b> Le dossier <code>resultats/</code> est exclu, sauf la classe de démonstration, inventée.</li>
+<li><b>Écriture sûre.</b> Un fichier important est d'abord écrit à côté, puis remplacé d'un coup : une coupure ne laisse pas de fichier à moitié écrit.</li></ul>
+<div class="note"><b>Limite connue.</b> L'envoi sur le réseau local n'est pas chiffré et ne demande pas de mot de passe : une personne sur le même Wi-Fi pourrait prendre le paquet d'un autre élève. C'est à corriger avant un vrai déploiement.</div>
+
+<h2>9. Les tests</h2>
+<p>Les chiffres viennent de <b>données fabriquées par nos programmes</b>, pas d'un essai dans une vraie classe.</p>
+<table><tr><th style="width:34%">Programme</th><th>Ce qu'il vérifie</th><th style="width:31%">Dernier résultat</th></tr>
+<tr><td><code>essais/essai_images.py</code></td><td>lecture de feuilles abîmées (penchées, ombre, flou)</td><td>37 feuilles trouvées sur 40 ; 740/740 réponses justes sur celles-ci</td></tr>
+<tr><td><code>essais/essai_video.py</code></td><td>30 feuilles qui défilent</td><td>30/30 validées, 600/600 réponses</td></tr>
+<tr><td><code>essais/essai_diagnostic.py</code></td><td>la vraie cause est-elle retrouvée ?</td><td>74 % avec le graphe, 42 % sans</td></tr>
+<tr><td><code>essais/essai_generateur.py</code></td><td>les questions de fractions sont-elles justes ?</td><td>0 faute sur 20 000</td></tr>
+<tr><td><code>essais/essai_comparaison.py</code></td><td>Relais contre la révision classique (simulation)</td><td>55 % des lacunes corrigées contre 26 %</td></tr>
+<tr><td><code>essais/corpus_diagnostic.py</code></td><td>PC et téléphone donnent-ils le même diagnostic ?</td><td>240 copies, 0 différence</td></tr>
+<tr><td><code>crise.py</code></td><td>les 7 pannes du cahier des charges</td><td>7 sur 7 tiennent</td></tr>
+<tr><td><code>dabord/tests/Tests.cs</code></td><td>programme, blocage, paquets, flamme, formules</td><td>plus d'un million de vérifications, 0 échec</td></tr>
+<tr><td><code>npm test</code> (mobile)</td><td>le cœur de l'application mobile</td><td>14 tests sur 14</td></tr></table>
+
+<h2>10. Fabriquer et modifier</h2>
+<pre><i># Refabriquer l'application Windows (rien à installer : le compilateur est dans Windows)</i>
+cd dabord
+powershell -ExecutionPolicy Bypass -File .\build.ps1 -Sortie ..\Dabord-Relais.exe
+
+<i># Lancer un essai du correcteur</i>
+cd correcteur
+..\.venv\Scripts\python essais\essai_diagnostic.py</pre>
+<table><tr><th style="width:42%">Je veux changer…</th><th>J'ouvre…</th></tr>
+<tr><td>un sujet, ou en ajouter un</td><td><code>correcteur/evaluations/</code>, puis <code>correcteur/ressources/</code> pour les rattrapages</td></tr>
+<tr><td>la sévérité du diagnostic</td><td>les constantes en haut de <code>diagnostic.py</code> (et les mêmes dans <code>diagnostic.ts</code>)</td></tr>
+<tr><td>la place d'un rond sur la feuille</td><td><code>feuille.py</code> seulement : la lecture suit toute seule</td></tr>
+<tr><td>le nombre de séances ou l'espacement des révisions</td><td><code>taches()</code> dans <code>paquet.py</code></td></tr>
+<tr><td>la durée des séances, les heures de la journée, les pauses</td><td>l'application, page Réglages ; valeurs de départ dans <code>Coeur.cs</code></td></tr>
+<tr><td>la langue de l'élève</td><td><code>correcteur/ressources/langues/</code></td></tr>
+<tr><td>une hypothèse de coût</td><td><code>correcteur/ressources/economie.json</code></td></tr></table>
+
+<h2>11. Limites connues</h2>
+<ul><li>La lecture n'a pas encore été essayée sur de vraies copies d'élèves : les essais utilisent des images fabriquées.</li>
+<li>Le correcteur automatique lit des réponses à choix (A à D). La lecture de l'écriture manuscrite est un essai séparé, trop lent pour un direct (40 secondes par copie au mieux).</li>
+<li>Hors fractions, les questions viennent de la banque du sujet : l'énoncé ne change pas, seuls changent l'ordre des réponses et la forme de l'exercice.</li>
+<li>Dabord garde un seul élève par compte Windows.</li>
+<li>Le dioula et le sujet de Terminale sont des brouillons à faire relire.</li></ul>
+</body></html>

@@ -35,7 +35,7 @@ Un élève qui rate l'addition de fractions n'a souvent pas compris une notion p
 ```text
  Feuille papier         Caméra ou téléphone          Diagnostic                Élève
 ┌──────────────┐      ┌────────────────────┐      ┌─────────────────┐      ┌──────────────────┐
-│ l'élève      │ ───▶ │ lecture en < 3 s   │ ───▶ │ remonte jusqu'à │ ───▶ │ résultat par QR, │
+│ l'élève      │ ───▶ │ lecture en < 3 s   │ ───▶ │ remonte jusqu'à │ ───▶ │ rattrapage reçu, │
 │ noircit les  │      │ par copie, 2 ou 3  │      │ la vraie cause  │      │ programme de la  │
 │ ronds        │      │ copies à la fois   │      │ de l'erreur     │      │ semaine, coach   │
 └──────────────┘      └────────────────────┘      └─────────────────┘      └──────────────────┘
@@ -46,9 +46,9 @@ Un élève qui rate l'addition de fractions n'a souvent pas compris une notion p
 ```
 
 1. **Lire** : le professeur fait défiler les feuilles devant une webcam. Chaque copie est lue et notée, et la lecture s'adapte à l'encre de l'élève (crayon pâle ou stylo foncé).
-2. **Comprendre** : un graphe des notions (CE2 → 6e) remonte de l'erreur visible jusqu'à la notion qui manque, avec un **degré de certitude**. Les erreurs de raisonnement sont nommées, par exemple « inverse le numérateur et le dénominateur ».
-3. **Rendre** : chaque élève reçoit son résultat par **QR code** (aucun réseau, aucun Bluetooth), ou sur une fiche papier découpable s'il n'a pas de téléphone.
-4. **Relancer** : le programme de la semaine s'adapte à ses lacunes, et le contrôle suivant est généré sur les notions fragiles de la classe.
+2. **Comprendre** : un graphe des notions (CE2 → 6e pour les fractions, 2de → Terminale pour l'exponentielle) remonte de l'erreur visible jusqu'à la notion qui manque, avec un **degré de certitude**. Les erreurs de raisonnement sont nommées, par exemple « inverse le numérateur et le dénominateur ».
+3. **Rendre** : chaque élève reçoit son rattrapage par le réseau local (sans Internet), code QR, Bluetooth ou clé USB, ou sur une fiche papier découpable s'il n'a pas d'appareil. Le professeur peut changer la cause trouvée par l'IA.
+4. **Relancer** : le programme de la semaine s'adapte à ses lacunes. Des devoirs corrigés, une interrogation et le contrôle suivant sont fabriqués sur les notions fragiles, et le professeur peut tout modifier.
 
 > Quand l'IA n'est pas sûre, elle **le dit** et renvoie la question au professeur. Elle ne devine pas.
 
@@ -57,7 +57,7 @@ Un élève qui rate l'addition de fractions n'a souvent pas compris une notion p
 | Partie | Pour qui | Technologie | Dossier |
 |---|---|---|---|
 | **Correcteur** | le professeur, sur un PC | Python, OpenCV (repères ArUco), NumPy, Pillow | [`correcteur/`](correcteur/) |
-| **Relais mobile** | professeur et élève, sur téléphone | Expo 58, React Native, Expo Router | [`mobile/`](mobile/) |
+| **Relais mobile** | professeur et élève, sur téléphone Android | Expo 58, React Native, Expo Router | [`mobile/`](mobile/) (première version ; la version complète est sur la branche `deepseek`, et n'a pas encore été essayée sur un vrai téléphone) |
 | **Dabord, édition Relais** | **une seule application** pour l'élève (son temps, sa concentration, ses progrès) et le professeur (page « Classe » : correction, analyse, envoi), sur un PC Windows | C# 5, WPF, sans dépendance | [`dabord/`](dabord/) |
 
 Tout tourne **sur l'appareil**. Aucun service payant, aucune IA en ligne.
@@ -72,27 +72,76 @@ Tout tourne **sur l'appareil**. Aucun service payant, aucune IA en ligne.
 | Vidéo, 30 feuilles | 30/30 validées, 600/600 réponses, 0,11 s en moyenne par feuille |
 | Biais crayon pâle / stylo foncé | 620/620 et 660/660, **0 erreur non signalée** |
 | Diagnostic (cause retrouvée) | 0,74 avec le graphe, contre 0,42 sans |
-| Générateur du contrôle suivant | 0 faute sur 20 000 questions |
+| Générateur du contrôle suivant (fractions) | 0 faute sur 20 000 questions |
+| Relais contre la révision classique de toute la classe | 55 % des lacunes corrigées contre 26 % (simulation, 50 classes de 80) |
 | Console de crise (7 scénarios) | **7/7 tiennent** : Internet coupé, coupure de courant, fichiers abîmés, 80 copies d'un coup… |
 
 ## Démarrer
 
-**En un clic :** double-cliquer sur **`Dabord-Relais.exe`**, à la racine du projet. C'est l'application complète :
+### 1. Récupérer le projet
 
-- côté élève : la journée, le programme, la concentration, le temps d'écran, et **Progrès** (la note, la vraie cause de l'erreur, le rattrapage déjà placé dans la journée) ;
-- côté professeur : la page **Classe**. On y corrige à la caméra, on voit les notes, les vraies causes, ce que la classe maîtrise et les idées fausses. On envoie à chaque élève son paquet de rattrapage, on prépare le contrôle suivant et on lance la console de crise.
-
-La classe de démonstration (6e B, élèves **inventés**) s'affiche tout de suite. Pour corriger avec la caméra, il faut une seule fois [Python 3](https://www.python.org/downloads/) et Internet : la page Classe propose « Préparer le correcteur », qui installe ses bibliothèques (environ 100 Mo). Ensuite, tout marche sans connexion.
-
-**Récupérer le projet** (après avoir accepté l'invitation GitHub) :
+Copier le **dossier complet** du projet sur le PC (clé USB), ou, après avoir accepté l'invitation GitHub :
 
 ```powershell
 git clone https://github.com/tibakaramokochrist-ux/dabord-relais.git
 cd dabord-relais
-.\Dabord-Relais.exe
 ```
 
-Ou lancer chaque partie à la main :
+> **`Dabord-Relais.exe` ne suffit pas tout seul** pour corriger : il a besoin du dossier `correcteur/` à côté de lui. Sur une clé USB, ne pas copier le dossier `.venv` : il ne marche que sur le PC où il a été fabriqué, et l'application le refait.
+
+### 2. Ouvrir l'application
+
+Double-cliquer sur **`Dabord-Relais.exe`** (Windows 10 ou 11). Choisir son profil : **élève**, **professeur** ou **administrateur**. Les deux derniers sont protégés par un code, choisi à la première ouverture. La classe de démonstration (6e B, élèves **inventés**) s'affiche tout de suite, sans rien installer.
+
+### 3. Préparer la correction (une seule fois)
+
+Pour lire des copies et fabriquer des exercices, il faut [Python 3.10 ou plus récent](https://www.python.org/downloads/) et Internet, **une seule fois** : page **Classe**, onglet **Corriger**, bouton « Préparer le correcteur » (environ 100 Mo de bibliothèques). Ensuite, tout marche sans connexion.
+
+### 4. Le travail du professeur : la page Classe
+
+| Onglet | Ce qu'on y fait |
+|---|---|
+| **En bref** | la moyenne, la répartition des notes, les trois gestes à faire ensuite |
+| **Notions** | ce que la classe doit reprendre, ce qui est fragile, ce qui est acquis |
+| **Idées fausses** | les erreurs de raisonnement les plus fréquentes, et combien d'élèves les font |
+| **Élèves** | une carte par élève : sa note, sa vraie cause. « Changer la cause » remplace ou annule l'avis de l'IA |
+| **Corriger** | ouvrir la feuille-réponse à imprimer, puis corriger à la caméra (Échap pour terminer) |
+| **Devoirs et interro** | un devoir par élève avec son corrigé, et une interrogation. Tout se relit et se modifie dans l'application |
+| **Contrôle suivant** | un sujet fabriqué sur les lacunes de la classe, modifiable aussi |
+| **Envoyer** | donner à chaque élève son paquet, et voir qui l'a reçu |
+
+**Envoyer, au choix :**
+
+- **envoi rapide** sur le même Wi-Fi (ou le partage de connexion d'un téléphone, sans utiliser de forfait), avec accusé de réception ;
+- **code de l'élève** : l'élève affiche son code QR, la webcam du professeur le lit, le paquet part ;
+- **Bluetooth** (assistant de Windows), **clé USB**, ou **WhatsApp** si on a Internet ;
+- **fiches papier** à découper, pour l'élève sans appareil.
+
+L'envoi rapide n'est pas chiffré : à utiliser sur le réseau de l'école ou sur son propre partage de connexion.
+
+### 5. Le travail de l'élève
+
+L'élève reçoit son paquet (page **Progrès**), ou glisse son fichier `.relais.json` sur la fenêtre. Il voit sa note, la vraie cause de ses erreurs et son rattrapage, déjà placé dans sa semaine. Les réseaux et les jeux restent bloqués tant que le travail du jour n'est pas fait.
+
+### 6. La console de crise
+
+Profil **administrateur**, page **Crise** : les 7 pannes du cahier des charges sont rejouées en direct. Le scénario 3 lance aussi les tests de Dabord. Sur un projet tout juste récupéré, il faut les fabriquer une fois :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\dabord\build.ps1 -Tests "$PWD\dabord\essais.exe" -SansApp
+```
+
+### Si ça ne marche pas
+
+| Problème | Solution |
+|---|---|
+| « Python 3 n'est pas installé » | installer Python depuis python.org, puis cliquer à nouveau sur « Préparer le correcteur » |
+| L'application ne trouve pas le correcteur | remettre `Dabord-Relais.exe` à la racine du projet, à côté de `correcteur/` |
+| Contour **rouge** autour d'une feuille | numéro d'élève illisible : bien noircir un rond par colonne, montrer la feuille à plat, avec de la lumière |
+| Le PC s'est éteint pendant la correction | relancer la correction : les copies déjà validées sont reprises |
+| L'envoi rapide ne passe pas | vérifier que les deux appareils sont sur le même réseau, et autoriser l'application dans le pare-feu de Windows |
+
+### Lancer chaque partie à la main
 
 <details>
 <summary><b>Correcteur (PC du professeur)</b></summary>
@@ -153,6 +202,10 @@ Règles : [`docs/IDENTITE.md`](docs/IDENTITE.md).
 
 | Document | Contenu |
 |---|---|
+| [`docs/DOSSIER-TECHNIQUE.pdf`](docs/DOSSIER-TECHNIQUE.pdf) | dossier technique synthétique |
+| [`docs/PRESENTATION-RELAIS.pptx`](docs/PRESENTATION-RELAIS.pptx) | support de présentation |
+| [`docs/CODE-SOURCE-EXPLIQUE.pdf`](docs/CODE-SOURCE-EXPLIQUE.pdf) | le code source expliqué, fichier par fichier |
+| [`docs/ALGORITHMES.pdf`](docs/ALGORITHMES.pdf) | les algorithmes, avec exemples chiffrés |
 | [`docs/STRATEGIE-100.md`](docs/STRATEGIE-100.md) | score estimé par critère du barème, et idées classées |
 | [`docs/RAPPORT-ESSAIS.md`](docs/RAPPORT-ESSAIS.md) | protocole et résultats de chaque essai |
 | [`docs/SUIVI.md`](docs/SUIVI.md) | journal du projet et déclaration de ce qui est réutilisé |

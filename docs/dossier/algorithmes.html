@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Relais-Dabord : les algorithmes</title><link rel="stylesheet" href="style-code.css"></head><body>
+<div class="couv">
+<div class="logo"><img src="../../design/sorties/logo-tuile.png" alt="" style="width:22mm"><span>relais<span style="color:#EC7A4E">.</span></span></div>
+<div><h1>Les algorithmes</h1><div class="sous">Comment Relais-Dabord calcule, pas à pas, avec des exemples chiffrés</div>
+<div class="phrase">Rien n'est caché : chaque décision s'explique.</div>
+<p style="margin-top:5mm;font-size:11.5pt">Pour chaque algorithme : l'idée en une phrase, les étapes, un exemple, et sa limite. Les valeurs sont celles du code. L'organisation des fichiers est dans le document <b>CODE-SOURCE-EXPLIQUE.pdf</b>.</p></div>
+<div><div class="sommaire"><div>1. Vue d'ensemble</div><div>2. Lire une feuille dans une image</div><div>3. Valider une feuille en vidéo</div><div>4. Trouver la vraie cause (le cœur)</div><div>5. Exemple complet : l'élève 001</div><div>6. Le plan de rattrapage</div><div>7. Fabriquer des questions justes</div><div>8. Composer le contrôle suivant</div><div>9. Composer le devoir d'un élève</div><div>10. Le programme de la semaine</div><div>11. Bloquer les distractions</div><div>12. Flamme et décrochage</div><div>13. Résister aux pannes</div><div>14. Coûts de calcul et limites</div></div>
+<p style="margin-top:5mm"><b>NAWEIL Hackathon</b>, décembre 2026. Équipe Relais-Dabord, étudiants MIAGE, Université Félix Houphouët-Boigny (Abidjan).<br><span class="petit">Version du 18/12/2026. Document confidentiel. Les résultats chiffrés viennent de données fabriquées par nos programmes, jamais de vrais élèves.</span></p></div>
+</div>
+
+<h2 class="page">1. Vue d'ensemble</h2>
+<svg width="178mm" viewBox="0 0 712 208">
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1B1E2B"/></marker></defs>
+<g font-size="12" text-anchor="middle">
+<rect x="2" y="20" width="150" height="66" rx="8" fill="#A23F21"/><text x="77" y="47" fill="#fff" font-weight="bold">Lire</text><text x="77" y="68" fill="#fff" font-size="11">image → réponses</text>
+<rect x="188" y="20" width="150" height="66" rx="8" fill="#2E3A8C"/><text x="263" y="47" fill="#fff" font-weight="bold">Comprendre</text><text x="263" y="68" fill="#fff" font-size="11">réponses → vraie cause</text>
+<rect x="374" y="20" width="150" height="66" rx="8" fill="#2E3A8C"/><text x="449" y="47" fill="#fff" font-weight="bold">Planifier</text><text x="449" y="68" fill="#fff" font-size="11">cause → séances datées</text>
+<rect x="560" y="20" width="150" height="66" rx="8" fill="#2E3A8C"/><text x="635" y="47" fill="#fff" font-weight="bold">Organiser</text><text x="635" y="68" fill="#fff" font-size="11">séances → semaine</text>
+<rect x="188" y="136" width="336" height="56" rx="8" fill="#E4E7F7" stroke="#2E3A8C"/><text x="356" y="160" font-weight="bold">Relancer</text><text x="356" y="179" font-size="11">lacunes de la classe → contrôle suivant, devoirs</text></g>
+<g stroke="#1B1E2B" stroke-width="1.6" fill="none" marker-end="url(#f)"><path d="M152 53H186"/><path d="M338 53H372"/><path d="M524 53H558"/><path d="M263 86V134"/><path d="M188 164H77V88"/></g></svg>
+<table><tr><th>Algorithme</th><th>Famille</th><th>Fichier</th></tr>
+<tr><td>Lecture de la feuille</td><td>vision par ordinateur : repères, redressement, seuils</td><td><code>lecture.py</code></td></tr>
+<tr><td>Validation en vidéo</td><td>accord entre deux lectures, sinon vote</td><td><code>scanner.py</code></td></tr>
+<tr><td>Vraie cause</td><td>raisonnement bayésien sur un graphe de prérequis</td><td><code>diagnostic.py</code></td></tr>
+<tr><td>Plan de rattrapage</td><td>répétition espacée</td><td><code>paquet.py</code></td></tr>
+<tr><td>Questions</td><td>génération par calcul, sans IA générative</td><td><code>prochain_controle.py</code>, <code>banque.py</code></td></tr>
+<tr><td>Contrôle suivant</td><td>répartition proportionnelle aux lacunes</td><td><code>prochain_controle.py</code></td></tr>
+<tr><td>Programme de la semaine</td><td>placement glouton, par date limite</td><td><code>Coeur.cs</code></td></tr></table>
+<div class="note bleu"><b>Pourquoi pas une IA générative ?</b> Elle peut inventer une réponse fausse, elle demande en général Internet ou une grosse machine, et elle n'explique pas sa décision. Ici, le diagnostic se recalcule à la main (un exemple plus loin) et tout tient sur un PC ordinaire.</div>
+
+<h2>2. Lire une feuille dans une image</h2>
+<p class="ou"><code>lecture.py</code>, fonction <code>lire_image()</code></p>
+<p><b>L'idée :</b> retrouver les quatre coins, remettre la feuille à plat, puis mesurer la noirceur de chaque rond.</p>
+<pre><b>pour</b> chaque image de la caméra
+    chercher les repères ArUco n° 0, 1, 2, 3       <i>(un par coin)</i>
+    <b>si</b> l'un des quatre manque
+        agrandir l'image 1,6 fois, la rendre plus nette, chercher encore
+    essayer tous les groupes de 4 repères, garder ceux qui ont la forme d'une feuille
+    <b>pour</b> chaque feuille, de la mieux formée à la moins bien formée
+        redresser vers un plan de 1000 × 1414       <i>(transformation de perspective)</i>
+        effacer les ombres : diviser chaque point par la clarté du papier autour de lui
+        mesurer l'encre de l'élève sur son numéro
+        <b>pour</b> chaque question : choisir le rond noirci, ou signaler un doute</pre>
+<h3>Plusieurs feuilles dans la même image</h3>
+<p>Un groupe de 4 repères est refusé si leurs tailles varient de plus de 2,2 fois, si la largeur ou la hauteur s'écarte de plus de 45 % de celle d'une vraie feuille, ou si la forme n'est pas convexe. Les groupes restants sont triés par écart. On prend le meilleur, puis le suivant, sans jamais utiliser deux fois le même repère.</p>
+<h3>S'adapter au crayon de l'élève</h3>
+<p>Chaque colonne du numéro contient toujours un rond noirci. On s'en sert comme référence :</p>
+<pre>encre = médiane du rond le plus noir de chaque colonne du numéro   <i>(au moins 0,18)</i>
+valeur d'un rond = noirceur du rond ÷ encre</pre>
+<table><tr><th>Situation dans la question</th><th>Décision</th></tr>
+<tr><td>un seul rond à 0,45 ou plus, les autres à 0,22 ou moins</td><td>réponse sûre</td></tr>
+<tr><td>tous les ronds à 0,22 ou moins</td><td>question laissée vide</td></tr>
+<tr><td>deux ronds noircis, ou un rond entre les deux seuils</td><td>on propose le plus noir, et on <b>demande au professeur</b> de vérifier</td></tr></table>
+<div class="note"><b>Un vrai biais trouvé et corrigé.</b> Avant cette référence, le crayon pâle donnait 17 réponses fausses non signalées sur 500, contre 0 au stylo foncé. Après : 0 sur 620 (images fabriquées).</div>
+
+<h2>3. Valider une feuille en vidéo</h2>
+<p class="ou"><code>scanner.py</code>, classe <code>Scanner</code></p>
+<p><b>L'idée :</b> une image seule peut être floue. On attend que deux lectures disent la même chose.</p>
+<pre><b>pour</b> chaque feuille lue dans l'image
+    <b>si</b> le numéro est illisible : ne rien enregistrer, contour rouge
+    ajouter la lecture à celles de cet élève
+    <b>si</b> 2 lectures sont identiques et sans doute : <b>valider</b>
+<b>pour</b> chaque élève commencé depuis 3 secondes ou plus, pas encore validé
+    question par question, garder la réponse la plus lue
+    signaler toute question qui a changé d'une lecture à l'autre
+    <b>valider</b>
+<b>valider</b> = garder l'image la plus nette, noter, écrire une ligne dans le journal</pre>
+<p>La netteté est mesurée par la variance du laplacien : une image nette a des bords francs, donc une grande variance.</p>
+<h3>La correction</h3>
+<p>La note est le nombre de bonnes réponses. Le sujet prévoit des pièges : quand l'élève en choisit un, on sait quelle <b>idée fausse</b> il a. Exemple : à « 1/3 + 1/6 = ? », l'élève qui répond 2/9 a additionné le haut et le bas (idée fausse M2).</p>
+
+<h2 class="page">4. Trouver la vraie cause (le cœur)</h2>
+<p class="ou"><code>diagnostic.py</code>, fonction <code>diagnostiquer()</code></p>
+<p><b>L'idée :</b> si une notion ancienne n'est pas acquise, toutes celles qui en dépendent deviennent fragiles. On essaie donc chaque explication possible, et on garde celle qui rend le mieux compte des réponses de l'élève.</p>
+<svg width="172mm" viewBox="0 0 700 232">
+<defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#5B5E6E"/></marker></defs>
+<g font-size="11.5" font-weight="bold" fill="#5B5E6E" text-anchor="middle"><text x="62" y="14">CE2</text><text x="212" y="14">CM1</text><text x="450" y="14">CM2</text><text x="610" y="14">6e</text></g>
+<g stroke="#5B5E6E" stroke-width="1.4" fill="none" marker-end="url(#g)"><path d="M122 120H150"/><path d="M62 142C62 215 200 212 310 208"/><path d="M214 98V66"/><path d="M276 112L320 92"/><path d="M276 128L320 150"/><path d="M276 46H524V60"/><path d="M448 86H462" /><path d="M580 66L596 52"/><path d="M584 84H596"/><path d="M550 102L600 134"/><path d="M448 156L598 150"/></g>
+<g font-size="10.5" text-anchor="middle">
+<g fill="#E4E7F7" stroke="#2E3A8C"><rect x="2" y="98" width="120" height="44" rx="7"/><rect x="152" y="98" width="124" height="44" rx="7"/><rect x="152" y="24" width="124" height="42" rx="7"/><rect x="322" y="66" width="126" height="42" rx="7"/><rect x="322" y="134" width="126" height="42" rx="7"/><rect x="312" y="188" width="136" height="40" rx="7"/></g>
+<rect x="464" y="62" width="120" height="42" rx="7" fill="#A23F21"/><g fill="#F8E2D8" stroke="#A23F21"><rect x="598" y="26" width="100" height="40" rx="7"/><rect x="598" y="74" width="100" height="40" rx="7"/><rect x="598" y="126" width="100" height="46" rx="7"/></g>
+<text x="62" y="117" font-weight="bold">N1</text><text x="62" y="132">Parts égales</text><text x="214" y="117" font-weight="bold">N2</text><text x="214" y="132">Lire une fraction</text><text x="214" y="42" font-weight="bold">N3</text><text x="214" y="57">Même dénominateur</text><text x="385" y="84" font-weight="bold">N4</text><text x="385" y="99">Même numérateur</text><text x="385" y="152" font-weight="bold">N8</text><text x="385" y="167">Additionner (même dén.)</text><text x="380" y="205" font-weight="bold">N7</text><text x="380" y="220">Fraction d'une quantité</text><g fill="#fff"><text x="524" y="80" font-weight="bold">N5</text><text x="524" y="95">Fractions égales</text></g><text x="648" y="43" font-weight="bold">N6</text><text x="648" y="58">Simplifier</text><text x="648" y="91" font-weight="bold">N10</text><text x="648" y="106">Décimaux</text><text x="648" y="144" font-weight="bold">N9</text><text x="648" y="160">Dén. différents</text></g></svg>
+<p class="petit" style="text-align:center">Le graphe du sujet de fractions. Une flèche va du prérequis vers la notion qui en a besoin. Si N5 manque (rouge), N6, N9 et N10 deviennent fragiles. N5 est une notion de CM2.</p>
+<h3>Les hypothèses comparées</h3>
+<ul><li><b>H0</b> : aucune lacune, toutes les notions sont solides. Probabilité de départ : 30 %.</li>
+<li><b>Hk</b> : la lacune d'origine est la notion k. La notion k et tout ce qui en dépend sont fragiles. Les 70 % restants sont partagés à égalité : 7 % chacune pour 10 notions.</li></ul>
+<table><tr><th>Réponse à une question</th><th class="n">Notion solide</th><th class="n">Notion fragile</th><th>Pourquoi</th></tr>
+<tr><td>juste</td><td class="n">0,90</td><td class="n">0,25</td><td>solide : 10 % d'étourderie ; fragile : un choix au hasard parmi 4</td></tr>
+<tr><td>fausse</td><td class="n">0,10</td><td class="n">0,75</td><td>le complément</td></tr>
+<tr><td>vide</td><td class="n">0,10<sup>0,6</sup></td><td class="n">0,75<sup>0,6</sup></td><td>un vide pèse un peu moins qu'une erreur : l'élève a pu manquer de temps</td></tr></table>
+<pre><b>pour</b> chaque hypothèse H
+    score(H) = probabilité de départ × produit, sur toutes les questions, des valeurs du tableau
+    <i>(le code additionne des logarithmes : même résultat, sans nombres trop petits)</i>
+probabilité(H) = score(H) ÷ somme de tous les scores
+
+cause      = l'hypothèse la plus probable ; si c'est H0, aucune cause
+certitude  = sa probabilité ; <b>sous 0,50, on écrit « piste à vérifier »</b>
+acquise(n) = somme des probabilités des hypothèses où la notion n reste solide
+             0,70 ou plus : acquise    0,30 ou moins : non acquise    entre les deux : incertaine</pre>
+
+<h2>5. Exemple complet : l'élève 001</h2>
+<p>Élève inventé de la classe de démonstration 6e B. Il a <b>14 sur 20</b>. Une correction classique s'arrêterait là. Voici ses réponses justes, notion par notion :</p>
+<table><tr><th>Notion</th><th class="n">N1</th><th class="n">N2</th><th class="n">N3</th><th class="n">N4</th><th class="n">N5</th><th class="n">N6</th><th class="n">N7</th><th class="n">N8</th><th class="n">N9</th><th class="n">N10</th></tr>
+<tr><td>Justes / questions</td><td class="n">2/2</td><td class="n">1/1</td><td class="n">2/2</td><td class="n">2/3</td><td class="n">1/2</td><td class="n">1/1</td><td class="n">2/2</td><td class="n">2/2</td><td class="n">1/3</td><td class="n">0/2</td></tr></table>
+<h3>Le calcul des trois explications principales</h3>
+<table><tr><th style="width:27%">Explication</th><th>Calcul du score</th><th class="n">Score</th><th class="n">Probabilité</th></tr>
+<tr><td>H0 : aucune lacune</td><td>0,30 × 0,90<sup>14</sup> × 0,10<sup>6</sup></td><td class="n">0,0000000686</td><td class="n">0,5 %</td></tr>
+<tr><td>H4 : même numérateur<br><span class="petit">fragiles : N4, N5, N6, N9, N10</span></td><td>0,07 × 0,90<sup>9</sup> × 0,25<sup>5</sup> × 0,75<sup>6</sup></td><td class="n">0,00000471</td><td class="n">32 %</td></tr>
+<tr class="gagne"><td>H5 : fractions égales<br><span class="petit">fragiles : N5, N6, N9, N10</span></td><td>0,07 × 0,90<sup>11</sup> × 0,10<sup>1</sup> × 0,25<sup>3</sup> × 0,75<sup>5</sup></td><td class="n">0,00000815</td><td class="n">55 %</td></tr></table>
+<p>Lecture de H5 : sur les notions solides, l'élève a 11 réponses justes et 1 étourderie ; sur les notions fragiles, 3 justes et 5 fausses. Les 12 à 13 % restants vont aux autres hypothèses.</p>
+<div class="note bleu"><b>La conclusion affichée.</b> « Ton vrai blocage vient de Fractions égales (CM2). » Cette explication est <b>119 fois plus probable</b> que l'absence de lacune. Elle rend compte d'un seul coup des erreurs en N9 (additionner) et en N10 (décimaux) : inutile de faire réviser ces deux notions d'abord. Avec 55 %, la certitude reste moyenne, et l'application montre ce chiffre au professeur.</div>
+<h3>Le professeur a le dernier mot</h3>
+<p>S'il choisit une autre cause, ou aucune, le paquet est refait tout de suite avec son choix. L'avis de l'IA reste enregistré à côté du sien : on sait toujours qui a décidé quoi.</p>
+<h3>Deux vérifications en plus</h3>
+<ul><li><b>Coup de chance possible :</b> une réponse juste sur une notion jugée non acquise est signalée. Ici, N6 est à 1 sur 1, mais la notion dépend de N5 : on propose de refaire une question du même type.</li>
+<li><b>Ordre de travail :</b> les notions non acquises sont rangées des plus anciennes aux plus récentes dans le graphe.</li></ul>
+<h3>Est-ce que ça marche ? Essai sur 200 élèves fabriqués par lacune</h3>
+<table><tr><th>Élèves fabriqués</th><th class="n">Avec le graphe</th><th class="n">Méthode simple</th><th class="n">Fausses alertes</th></tr>
+<tr><td>qui suivent les hypothèses du modèle (90 % / 25 %)</td><td class="n"><b>74 %</b></td><td class="n">42 %</td><td class="n">14 %</td></tr>
+<tr><td>qui s'en écartent (80 % / 40 %)</td><td class="n"><b>45 %</b></td><td class="n">29 %</td><td class="n">34 %</td></tr></table>
+<p class="petit">« Méthode simple » : désigner la notion où l'élève a fait le plus d'erreurs. « Fausses alertes » : élèves sans lacune à qui on en trouve une. Quand les élèves s'éloignent du modèle, la qualité baisse nettement : seul un essai avec de vrais élèves dira la vraie valeur.</p>
+
+<h2>6. Le plan de rattrapage</h2>
+<p class="ou"><code>paquet.py</code>, fonction <code>taches()</code> ; réception : <code>Apprentissage.cs</code>, fonction <code>Importer()</code></p>
+<p><b>L'idée :</b> commencer par la vraie cause, puis revoir juste avant d'oublier.</p>
+<pre>ordre = la vraie cause, puis les autres notions non acquises, des plus anciennes aux plus récentes
+<b>pour</b> les 3 premières notions, i = 0, 1, 2
+    rattrapage le jour 1 + 2 × i
+    révision de 10 minutes 2 jours après, puis 6 jours après</pre>
+<table><tr><th>Jour après le contrôle</th><th class="n">1</th><th class="n">3</th><th class="n">5</th><th class="n">7</th><th class="n">9</th><th class="n">11</th></tr>
+<tr><td>1<sup>re</sup> notion (la cause)</td><td class="n"><b>rattrapage</b></td><td class="n">révision</td><td></td><td class="n">révision</td><td></td><td></td></tr>
+<tr><td>2<sup>e</sup> notion</td><td></td><td class="n"><b>rattrapage</b></td><td class="n">révision</td><td></td><td class="n">révision</td><td></td></tr>
+<tr><td>3<sup>e</sup> notion</td><td></td><td></td><td class="n"><b>rattrapage</b></td><td class="n">révision</td><td></td><td class="n">révision</td></tr></table>
+<ul><li><b>Paquet reçu en retard :</b> toutes les dates glissent du même nombre de jours. L'écart entre les séances est gardé, rien ne s'empile.</li>
+<li><b>Paquet reçu deux fois :</b> chaque tâche a une clé « contrôle / séance ». Une clé déjà connue est ignorée : pas de doublon.</li></ul>
+
+<h2>7. Fabriquer des questions justes</h2>
+<p class="ou"><code>prochain_controle.py</code> (fonctions <code>q_N1</code> à <code>q_N10</code>) et <code>banque.py</code></p>
+<h3>Fractions : la réponse est calculée</h3>
+<p>Chaque notion a sa petite recette. Exemple avec N5 :</p>
+<pre>tirer une fraction simplifiée a/b, et un multiplicateur k entre 2 et 4
+question      « Complète : a/b = ? / (b × k) »
+bonne réponse  a × k
+piège M5       a + (b × k − b)     <i>l'élève ajoute en haut ce qu'on a ajouté en bas</i>
+remplissage    a ; b × k − a
+écarter un piège égal à la bonne réponse, enlever les doublons, mélanger</pre>
+<p>Tirage possible : a/b = 2/3 et k = 4 donnent « Complète : 2/3 = ?/12 ». Bonne réponse : 8. Piège : 2 + 9 = 11. Si l'élève répond 11, on sait <b>comment</b> il s'est trompé.</p>
+<h3>Les autres sujets : la banque</h3>
+<p>Pour la Terminale, les questions sont celles du sujet. On mélange les réponses, et la bonne lettre et les pièges suivent. La justesse est donc celle du sujet, qu'un professeur doit relire.</p>
+
+<h2>8. Composer le contrôle suivant</h2>
+<p class="ou"><code>prochain_controle.py</code>, fonction <code>composer()</code></p>
+<p><b>L'idée :</b> plus une notion bloque d'élèves, plus elle a de questions.</p>
+<pre>diagnostiquer chaque élève de la classe
+<b>pour</b> chaque notion n
+    poids(n) = 2 × (élèves dont n est la vraie cause) + (élèves pour qui n n'est pas acquise)
+garder les notions qui ont un poids ; 1 question chacune
+partager les questions restantes en proportion des poids
+    <i>(méthode du plus fort reste : le total tombe juste)</i>
+ranger les questions des notions de base aux plus avancées
+ne jamais poser deux fois la même question ; après 20 tirages, accepter la dernière</pre>
+<p><b>Exemple du partage.</b> 10 questions, 3 notions de poids 12, 6 et 2. Chacune reçoit 1 question. Il en reste 7 à partager : 4,2 ; 2,1 ; 0,7. On donne 4, 2 et 0, puis la dernière question va au plus fort reste (0,7). Résultat : <b>5, 3 et 2</b>.</p>
+<p>Le programme écrit aussi <b>pourquoi</b> : combien d'élèves ont cette notion pour cause, et pour combien elle est fragile. Le professeur relit et modifie avant d'imprimer.</p>
+
+<h2>9. Composer le devoir d'un élève</h2>
+<p class="ou"><code>devoirs.py</code>, fonctions <code>cibles()</code> et <code>composer_devoir()</code></p>
+<p>Les notions visées sont la vraie cause, puis les autres notions fragiles. S'il y en a moins de trois, on complète avec les plus avancées. Le devoir est noté sur 20, avec son corrigé :</p>
+<table><tr><th>Exercice</th><th class="n">Points</th><th>Comment il est fabriqué</th></tr>
+<tr><td>1. Vrai ou faux</td><td class="n">4</td><td>une question devient une phrase ; une fois sur deux environ, on y met un piège connu</td></tr>
+<tr><td>2. Choix A, B, C</td><td class="n">6</td><td>la bonne réponse et deux mauvaises, les pièges d'abord</td></tr>
+<tr><td>3. Relier</td><td class="n">4</td><td>4 paires et une réponse en trop ; deux réponses de même valeur (1/3 et 2/6) sont refusées</td></tr>
+<tr><td>4. Situation</td><td class="n">6</td><td>fractions : un problème du quotidien, calculé ; autres sujets : l'exercice de rattrapage de la notion</td></tr></table>
+<p>Si le professeur a modifié un devoir, refaire les devoirs <b>garde sa version</b>.</p>
+
+<h2>10. Le programme de la semaine</h2>
+<p class="ou"><code>Coeur.cs</code>, fonction <code>Programme.Faire()</code></p>
+<p><b>L'idée :</b> les cours ne bougent pas ; on remplit les trous, en commençant par ce qui est le plus urgent.</p>
+<pre><b>pour</b> chacun des 7 jours
+    temps libre = de 7 h à 22 h
+    enlever les cours (et 20 minutes de trajet avant et après), les repas, les heures déjà passées
+<b>pour</b> chaque tâche non finie, par date limite, puis la plus longue d'abord
+    jours possibles = tous les jours jusqu'à la limite
+                      <i>mais un rattrapage ou une révision se fait LE jour prévu, pas avant</i>
+    <b>tant que</b> la tâche n'est pas placée et que le jour a encore de la place
+        prendre le premier trou assez grand, 45 minutes au plus
+        laisser 10 minutes de souffle autour
+        pas plus de 3 heures d'étude par jour, sauf pour ce qui est dû ce jour-là
+    <b>si</b> ça ne tient pas : prévenir l'élève (« Il manque 40 min pour finir… »)
+placer ses passions, plutôt en fin de journée, sur des jours différents
+s'il reste de la place : « Revoir » chaque matière, 30 minutes</pre>
+<p>C'est un algorithme <b>glouton</b> : il place chaque tâche une fois, sans revenir en arrière. Il est immédiat et facile à expliquer, mais il ne garantit pas toujours le meilleur emploi du temps possible. Les durées se changent dans les réglages.</p>
+
+<h2>11. Bloquer les distractions</h2>
+<p class="ou"><code>Coeur.cs</code>, fonction <code>Bloque()</code> ; <code>Moteur.cs</code>, fonction <code>Voir()</code></p>
+<pre>chaque seconde : quelle application ou quel site est devant l'élève ?
+<b>si</b> ce n'est pas une distraction cochée, ou si une pause est en cours : laisser passer
+<b>si</b> une séance de concentration tourne : <b>bloquer</b>
+<b>si</b> rien n'est à finir aujourd'hui : laisser passer
+<b>sinon</b> : bloquer, et montrer la tâche à faire maintenant</pre>
+<p>L'élève a 3 pauses de 5 minutes par jour. Quand tout est fait, les réseaux et les jeux sont débloqués : c'est la récompense. Le temps passé PC en veille n'est pas compté comme du travail.</p>
+
+<h2>12. Flamme et décrochage</h2>
+<p class="ou"><code>Motivation.cs</code>, classes <code>Flamme</code> et <code>Decrochage</code></p>
+<p><b>La flamme</b> compte les jours de travail de suite. Un jour compte avec 10 minutes de travail ou une tâche finie.</p>
+<pre>partir d'aujourd'hui (ou d'hier si la journée n'est pas encore commencée), et reculer
+    jour travaillé : + 1
+    jour manqué    : pardonné si la veille est travaillée
+                     et si aucun autre jour n'a été pardonné dans les 7 jours
+                     sinon la flamme s'arrête</pre>
+<p>Ce jour de grâce existe pour les coupures de courant, le PC partagé et la vie de famille.</p>
+<p><b>Le décrochage :</b> un seul signal ne veut rien dire, <b>deux signaux sur trois</b> déclenchent l'alerte.</p>
+<ol><li>une flamme d'au moins 3 jours s'est éteinte ;</li><li>le travail de la semaine est tombé sous 40 % de la semaine d'avant, qui comptait au moins 1 heure ;</li><li>au moins 2 séances de rattrapage attendent depuis 2 jours ou plus.</li></ol>
+<p>Ces seuils sont des choix de départ, à régler avec de vrais élèves. Seul l'élève voit l'alerte : elle n'est pas envoyée au professeur.</p>
+
+<h2>13. Résister aux pannes</h2>
+<table><tr><th style="width:26%">Panne</th><th>Réponse</th><th style="width:25%">Code</th></tr>
+<tr><td>Le courant saute pendant la correction</td><td>Chaque copie validée est écrite tout de suite, une ligne par copie. Au redémarrage, on relit le journal. Une ligne coupée en plein milieu est ignorée : cette copie est simplement remontrée.</td><td><code>scanner.py</code><br><code>journal.jsonl</code></td></tr>
+<tr><td>Le courant saute pendant une écriture</td><td>On écrit un fichier à côté, on force l'écriture sur le disque, puis on remplace l'ancien d'un coup.</td><td><code>ecrire_sur()</code></td></tr>
+<tr><td>Le transfert vers l'élève est coupé</td><td>Un paquet incomplet est refusé. On le renvoie, sans risque de doublon.</td><td><code>Paquet.Lire()</code></td></tr>
+<tr><td>Le fichier de données de l'élève est abîmé</td><td>Une copie de secours est faite à chaque enregistrement.</td><td><code>Stock.cs</code></td></tr>
+<tr><td>Internet est coupé</td><td>Rien ne change : aucun calcul ne s'en sert.</td><td>toute la chaîne</td></tr></table>
+<p>La console de crise rejoue ces pannes en direct. Dans l'essai de coupure, le PC « s'éteint » pendant la 18<sup>e</sup> copie : les 17 copies validées sont retrouvées et les 30 copies sont correctes à la fin.</p>
+
+<h2>14. Coûts de calcul et limites</h2>
+<table><tr><th>Algorithme</th><th>Coût</th><th>Mesure sur notre PC</th></tr>
+<tr><td>Lecture d'une image</td><td>proportionnel au nombre de points, plus le nombre de ronds</td><td>environ 0,15 s par image</td></tr>
+<tr><td>Diagnostic d'un élève</td><td>(notions + 1) × questions, soit 11 × 20 = 220 petits calculs</td><td rowspan="2">80 élèves : diagnostic, paquets, fiches et contrôle suivant en 7,7 s</td></tr>
+<tr><td>Contrôle suivant</td><td>un diagnostic par élève</td></tr>
+<tr><td>Programme de la semaine</td><td>tâches × 7 jours × trous du jour</td><td>non mesuré, pas d'attente visible</td></tr></table>
+<p class="petit">PC d'essai : Intel i5-1155G7, 8 Go de mémoire, sans carte graphique. Images et élèves fabriqués.</p>
+<h3>Ce que ces algorithmes ne savent pas faire</h3>
+<ul><li><b>Deux lacunes indépendantes :</b> le modèle suppose une seule lacune d'origine. Il en retient une, et montre les autres notions fragiles.</li>
+<li><b>Les probabilités 0,90 et 0,25</b> sont des hypothèses raisonnables, pas des mesures. Il faudra les régler avec de vraies copies.</li>
+<li><b>Peu de questions par notion :</b> avec une ou deux questions, la certitude reste faible. C'est affiché, pas caché.</li>
+<li><b>Le graphe est écrit à la main :</b> un professeur de la matière doit le relire.</li>
+<li><b>Une image trop floue</b> n'est pas lue : la feuille doit être remontrée.</li></ul>
+<h3>Trois questions fréquentes</h3>
+<div class="note bleu"><p><b>« Où est l'IA ? »</b> Dans la lecture des feuilles par vision et dans le diagnostic : un raisonnement probabiliste sur un graphe de connaissances. Il est explicable, et il tourne sur le PC de l'école.</p>
+<p><b>« Et si elle se trompe ? »</b> Elle affiche sa certitude, elle signale ce qu'elle lit mal, et le professeur peut tout changer.</p>
+<p style="margin:0"><b>« Qu'est-ce qui est prouvé ? »</b> Le fonctionnement, sur des données fabriquées. L'effet sur de vrais élèves reste à mesurer, et notre protocole est écrit.</p></div>
+</body></html>
