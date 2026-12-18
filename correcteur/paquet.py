@@ -145,7 +145,8 @@ def en_langue(langue: dict | None, cause: dict | None) -> dict | None:
 def fabriquer(ev: dict, res: dict, classe: str, aujourdhui: dt.date, ress: dict, avis: dict | None = None,
               langue: dict | None = None) -> dict:
     # Un contenu mal écrit (formule hors des $, commande inconnue…) arrête tout ici : rien ne part vers les élèves. Voir FORMULES.md.
-    FO.exiger(ev, ress, langue)
+    # Un devoir du professeur : ses énoncés restent sur le PC, seuls les noms des notions partent vers les élèves.
+    FO.exiger(ev["notions"] if ev.get("type") == "manuscrit" else ev, ress, langue)
     reponses = [d["reponse"] for d in res["details"]]
     diag = D.diagnostiquer(ev, reponses)
     decision = appliquer_avis(ev, diag, avis)

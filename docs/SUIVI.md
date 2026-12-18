@@ -653,6 +653,22 @@ Demande de l'équipe : que le problème « e^u » ne revienne sur **aucune** cla
 
 **Pas vérifié** : durée à voix haute ; démonstration répétée avec une vraie webcam et de vraies feuilles ; relecture par l'équipe.
 
+### 18/12/2026 — Corriger de vraies copies, écrites à la main
+
+**Pourquoi** : l'équipe l'avait demandé dès le début et l'application ne corrigeait que des feuilles à cocher. Aucun professeur ne va transformer ses devoirs en QCM.
+
+**Décision (fiche courte)** : critères C1 (ancrage), C2 (innovation) et C9 (démonstration) ; coût moyen, risque faible (la feuille à cocher reste intacte) ; avis : faire maintenant.
+
+**Ajouté** : `correcteur/copies.py` (devoir du professeur, lecture, comparaison au corrigé, doutes signalés), `dabord/src/FenetreCopies.cs` (onglet Corriger : décrire son devoir, choisir les photos, vérifier avec la photo à côté), essai 8 (`essais/fabriquer_copies.py`, `essai_copies.py`, `essais_commun.py`), photos d'essai `essais/copies-demo/`, devoir de démonstration `evaluations/demo-devoir-6e.json`.
+
+**Modifié** : `diagnostic.py` (chance de deviner plus faible quand il n'y a pas de choix A à D ; numéros de question du devoir), `banque.py`, `paquet.py`, `prochain_controle.py` (devoir suivant à écrire sur une copie, avec corrigé, sans cases à noircir), `Classe.cs`, `FenetreClasse.cs`, `Captures.cs` ; présentation, guide, PDF du code et des algorithmes, rapport d'essais.
+
+**Outil** : GLM-OCR (Zhipu, licence MIT) avec llama.cpp, sur le PC, sans Internet. Déjà déclaré à l'essai 5.
+
+**Vérifié** : 54 réponses bien lues sur 54 (9 copies fabriquées), aucune erreur cachée ; chaîne complète jusqu'aux rattrapages, aux devoirs et au contrôle suivant ; correction et refus par le professeur ; numéro en double refusé ; autre matière (français) avec deux pages par copie ; essai du diagnostic inchangé (74 % contre 42 %) ; tests de Dabord, 0 échec.
+
+**Pas vérifié** : de vraies copies d'élèves ; un clic réel dans la fenêtre de choix des photos (écrans photographiés, programme lancé en ligne de commande) ; un autre PC.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).

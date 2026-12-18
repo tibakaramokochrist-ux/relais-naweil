@@ -166,7 +166,7 @@ namespace Dabord
 
         StackPanel MaClasse()
         {
-            StackPanel p = Entete("Ma classe", "Corriger les copies à la caméra, comprendre la vraie cause des erreurs, envoyer à chaque élève son rattrapage.");
+            StackPanel p = Entete("Ma classe", "Corriger vos copies, comprendre la vraie cause des erreurs, envoyer à chaque élève son rattrapage.");
             if (Correcteur.Racine == null)
             {
                 p.Children.Add(Ui.Panneau(Ui.Pile(Sous("Le correcteur n'est pas là"),
@@ -211,7 +211,7 @@ namespace Dabord
                     : Tuile("Ce qui bloque vraiment", c.Nom, "", c.Nombre + (c.Nombre > 1 ? " élèves bloquent" : " élève bloque") + " sur cette notion de base", Ui.Jaune, 24);
                 h.Children.Add(Ui.Colonnes(new double[] { 1, 1, 1.7 }, moyenne, copies.Marge(14, 0, 0, 0), cause.Marge(14, 0, 0, 0)).Marge(0, 18, 0, 0));
                 if (b.AFaireVerifier > 0)
-                    h.Children.Add(Etiquette(b.AFaireVerifier + (b.AFaireVerifier > 1 ? " copies ont" : " copie a") + " une réponse peu lisible : à vérifier avant d'envoyer (onglet Élèves).", Ui.Jaune, Ui.Nuit).Marge(0, 16, 0, 0));
+                    h.Children.Add(Etiquette(b.AFaireVerifier + (b.AFaireVerifier > 1 ? " copies ont" : " copie a") + " une réponse peu lisible : à vérifier avant d'envoyer (onglet " + (b.Manuscrit ? "Corriger" : "Élèves") + ").", Ui.Jaune, Ui.Nuit).Marge(0, 16, 0, 0));
                 p.Children.Add(Ui.Electrique(h));
             }
 
@@ -267,7 +267,7 @@ namespace Dabord
             if (onglet == 1) p.Children.Add(PanneauNotions(b).Marge(0, 16, 0, 0));
             if (onglet == 2) p.Children.Add(PanneauIdees(b).Marge(0, 16, 0, 0));
             if (onglet == 3) p.Children.Add(PanneauEleves(b).Marge(0, 16, 0, 0));
-            if (onglet == 4) p.Children.Add(PanneauCorriger(b, sujets).Marge(0, 16, 0, 0));
+            if (onglet == 4) p.Children.Add(devoirNeuf != null ? PanneauCopies().Marge(0, 16, 0, 0) : Ui.Pile(PanneauCopies(), PanneauCorriger(b, sujets).Marge(0, 16, 0, 0)).Marge(0, 16, 0, 0));
             if (onglet == 5) p.Children.Add(PanneauDevoirs(b).Marge(0, 16, 0, 0));
             if (onglet == 6) p.Children.Add(PanneauControle(b).Marge(0, 16, 0, 0));
             if (onglet == 7) p.Children.Add(PanneauEnvoi(b).Marge(0, 16, 0, 0));
@@ -302,7 +302,7 @@ namespace Dabord
         /// <summary>L'onglet Corriger : les trois gestes dans l'ordre, chacun expliqué.</summary>
         FrameworkElement PanneauCorriger(BilanClasse b, List<string> sujets)
         {
-            StackPanel s = Ui.Pile(Sous("Corriger un contrôle à la caméra").Marge(0, 0, 0, 14));
+            StackPanel s = Ui.Pile(Sous("Autre façon : un QCM sur feuille à cocher, à la caméra").Marge(0, 0, 0, 14));
             string feuille = Path.Combine(Correcteur.Dossier, "feuille-fractions-6e.pdf");
             Button papier = Ui.Bouton("Ouvrir la feuille-réponse (PDF)", () => Montrer(feuille));
             papier.IsEnabled = File.Exists(feuille);

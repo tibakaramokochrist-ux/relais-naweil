@@ -479,6 +479,28 @@ namespace Dabord
                 fp.Aller(0); Photo(fp, Path.Combine(args[1], "progres-4-aujourdhui-" + theme + ".png"));
                 System.Diagnostics.Process.GetCurrentProcess().Kill();
             }
+            if (args[0] == "copies")
+            {
+                // copies <dossier des photos> [clair|sombre] <classe> : vérifier les copies écrites à la main, et décrire son devoir.
+                Ui.Choisir(args[2]);
+                new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+                Fenetre.ProfilEssai = "professeur";
+                Stock sk = new Stock(Path.Combine(args[1], "donnees-" + Guid.NewGuid().ToString("N")));
+                sk.D.Reglages.Theme = args[2];
+                Fenetre fk = new Fenetre(new Moteur(sk)) { WindowStartupLocation = WindowStartupLocation.Manual, Left = -6000, Top = 0, ShowInTaskbar = false, ShowActivated = false, Width = 1220, Height = 1000 };
+                BindingFlags pr = BindingFlags.NonPublic | BindingFlags.Instance;
+                typeof(Fenetre).GetField("classeChoisie", pr).SetValue(fk, Path.Combine(Correcteur.Resultats, args[3]));
+                typeof(Fenetre).GetField("onglet", pr).SetValue(fk, 4);
+                typeof(Fenetre).GetField("copieChoisie", pr).SetValue(fk, args.Length > 4 ? args[4] : null);
+                fk.Show(); fk.Aller(5); Attendre(fk, 9000);
+                System.Windows.Controls.ScrollViewer sk1 = Trouver<System.Windows.Controls.ScrollViewer>(fk, v => v.ScrollableHeight > 0);
+                for (int i = 0; i < 2; i++) { sk1.ScrollToVerticalOffset(790 + i * 620); Attendre(fk, 400); Photo(fk, Path.Combine(args[1], "copies-" + (i + 1) + ".png")); }
+                typeof(Fenetre).GetMethod("OuvrirDevoir", pr).Invoke(fk, new object[] { Path.Combine(Correcteur.Evaluations, args[3] + ".json") });
+                Attendre(fk, 600);
+                sk1 = Trouver<System.Windows.Controls.ScrollViewer>(fk, v => v.ScrollableHeight > 0);
+                sk1.ScrollToVerticalOffset(330); Attendre(fk, 400); Photo(fk, Path.Combine(args[1], "copies-3-devoir.png"));
+                System.Diagnostics.Process.GetCurrentProcess().Kill();
+            }
             if (args[0] == "classe")
             {
                 // classe <dossier des photos> [clair|sombre] : la page de l'enseignant, sur la classe de démonstration.

@@ -33,11 +33,11 @@ Un élève qui rate l'addition de fractions n'a souvent pas compris une notion p
 ## Ce que fait Relais
 
 ```text
- Feuille papier         Caméra ou téléphone          Diagnostic                Élève
+ Copie normale          Photo des copies             Diagnostic                Élève
 ┌──────────────┐      ┌────────────────────┐      ┌─────────────────┐      ┌──────────────────┐
-│ l'élève      │ ───▶ │ lecture en < 3 s   │ ───▶ │ remonte jusqu'à │ ───▶ │ rattrapage reçu, │
-│ noircit les  │      │ par copie, 2 ou 3  │      │ la vraie cause  │      │ programme de la  │
-│ ronds        │      │ copies à la fois   │      │ de l'erreur     │      │ semaine, coach   │
+│ l'élève      │ ───▶ │ une IA sur le PC   │ ───▶ │ remonte jusqu'à │ ───▶ │ rattrapage reçu, │
+│ écrit comme  │      │ lit son écriture,  │      │ la vraie cause  │      │ programme de la  │
+│ d'habitude   │      │ le prof. valide    │      │ de l'erreur     │      │ semaine, coach   │
 └──────────────┘      └────────────────────┘      └─────────────────┘      └──────────────────┘
                                                           │
                                                           ▼
@@ -45,7 +45,7 @@ Un élève qui rate l'addition de fractions n'a souvent pas compris une notion p
                                              sur les lacunes de la classe
 ```
 
-1. **Lire** : le professeur fait défiler les feuilles devant une webcam. Chaque copie est lue et notée, et la lecture s'adapte à l'encre de l'élève (crayon pâle ou stylo foncé).
+1. **Lire** : le professeur garde son devoir. Il photographie les copies **écrites à la main**, une IA les lit sur son PC (environ 38 s par copie, sans Internet), et il valide avec la photo à côté. Pour un QCM, une feuille à cocher se corrige aussi en direct devant une webcam.
 2. **Comprendre** : un graphe des notions (CE2 → 6e pour les fractions, 2de → Terminale pour l'exponentielle) remonte de l'erreur visible jusqu'à la notion qui manque, avec un **degré de certitude**. Les erreurs de raisonnement sont nommées, par exemple « inverse le numérateur et le dénominateur ».
 3. **Rendre** : chaque élève reçoit son rattrapage par le réseau local (sans Internet), code QR, Bluetooth ou clé USB, ou sur une fiche papier découpable s'il n'a pas d'appareil. Le professeur peut changer la cause trouvée par l'IA.
 4. **Relancer** : le programme de la semaine s'adapte à ses lacunes. Des devoirs corrigés, une interrogation et le contrôle suivant sont fabriqués sur les notions fragiles, et le professeur peut tout modifier.
@@ -68,7 +68,8 @@ Tout tourne **sur l'appareil**. Aucun service payant, aucune IA en ligne.
 
 | Essai | Résultat |
 |---|---|
-| Lecture d'images (1 feuille par image) | 740/740 réponses justes, 148 ms par image |
+| **Copies écrites à la main** (9 copies, 6 écritures imitées, fractions posées) | **54/54** réponses bien lues, aucune erreur cachée, 26 à 54 s par copie |
+| Feuille à cocher, images (1 feuille par image) | 740/740 réponses justes, 148 ms par image |
 | Vidéo, 30 feuilles | 30/30 validées, 600/600 réponses, 0,11 s en moyenne par feuille |
 | Biais crayon pâle / stylo foncé | 620/620 et 660/660, **0 erreur non signalée** |
 | Diagnostic (cause retrouvée) | 0,74 avec le graphe, contre 0,42 sans |
@@ -105,10 +106,22 @@ Pour lire des copies et fabriquer des exercices, il faut [Python 3.10 ou plus r�
 | **Notions** | ce que la classe doit reprendre, ce qui est fragile, ce qui est acquis |
 | **Idées fausses** | les erreurs de raisonnement les plus fréquentes, et combien d'élèves les font |
 | **Élèves** | une carte par élève : sa note, sa vraie cause. « Changer la cause » remplace ou annule l'avis de l'IA |
-| **Corriger** | ouvrir la feuille-réponse à imprimer, puis corriger à la caméra (Échap pour terminer) |
+| **Corriger** | décrire son devoir, choisir les photos des copies, vérifier ce que l'IA a lu. En dessous : le QCM sur feuille à cocher, à la caméra |
 | **Devoirs et interro** | un devoir par élève avec son corrigé, et une interrogation. Tout se relit et se modifie dans l'application |
 | **Contrôle suivant** | un sujet fabriqué sur les lacunes de la classe, modifiable aussi |
 | **Envoyer** | donner à chaque élève son paquet, et voir qui l'a reçu |
+
+**Corriger des copies écrites à la main :**
+
+1. **Votre devoir** : « Nouveau devoir », puis pour chaque question son numéro (1, 2a…), la bonne réponse, la notion et les points. « Remplir les questions depuis la photo du sujet » évite de recopier les énoncés. « Forme exacte demandée » refuse 6/9 quand le corrigé dit 2/3.
+2. **Les photos** : une page par photo, bien à plat, dans l'ordre. L'élève écrit son numéro en haut de la copie (N° 12). Copier les photos sur le PC.
+3. **Lire** : choisir toutes les photos. Le PC travaille seul ; on peut arrêter et reprendre, une photo déjà lue n'est pas relue.
+4. **Vérifier** : la photo est à gauche, la lecture à droite. Corriger un texte mal lu, ou choisir « Juste » ou « Faux », puis « Valider cette copie ».
+5. **Préparer les rattrapages de la classe** : les notes, les vraies causes et les rattrapages sont prêts.
+
+Ce que l'IA sait lire : un nombre, une fraction, une liste, un mot, une expression courte. Une rédaction ou une démonstration reste à juger par le professeur, avec « Juste » ou « Faux ».
+
+**Installer l'IA de lecture (une fois par PC)** : copier le dossier `relais-ia` de l'équipe dans `C:\Data\relais-ia` (ou donner son chemin dans la variable `RELAIS_IA`). Il contient `llama-cpu\llama-server.exe` (llama.cpp, licence MIT) et, dans `modeles\`, `GLM-OCR-Q8_0.gguf` et `mmproj-GLM-OCR-Q8_0.gguf` (licence MIT, 1,5 Go). Pour remplir un devoir depuis la photo du sujet, il faut aussi `llama-vulkan` et les deux fichiers Gemma 4 E2B (3,4 Go). Prévoir 8 Go de mémoire et fermer les autres logiciels pendant la lecture.
 
 **Envoyer, au choix :**
 
@@ -137,6 +150,8 @@ powershell -ExecutionPolicy Bypass -File .\dabord\build.ps1 -Tests "$PWD\dabord\
 |---|---|
 | « Python 3 n'est pas installé » | installer Python depuis python.org, puis cliquer à nouveau sur « Préparer le correcteur » |
 | L'application ne trouve pas le correcteur | remettre `Dabord-Relais.exe` à la racine du projet, à côté de `correcteur/` |
+| « L'IA de lecture n'est pas installée » | copier le dossier `relais-ia` (étape 4), puis rouvrir la page Classe |
+| La lecture des copies est très lente | fermer les autres logiciels (navigateur, jeux) : l'IA a besoin de mémoire |
 | Contour **rouge** autour d'une feuille | numéro d'élève illisible : bien noircir un rond par colonne, montrer la feuille à plat, avec de la lumière |
 | Le PC s'est éteint pendant la correction | relancer la correction : les copies déjà validées sont reprises |
 | L'envoi rapide ne passe pas | vérifier que les deux appareils sont sur le même réseau, et autoriser l'application dans le pare-feu de Windows |

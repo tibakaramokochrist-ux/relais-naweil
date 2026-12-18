@@ -18,6 +18,7 @@ import json
 import sys
 import math
 import random
+import re
 from collections import Counter
 from fractions import Fraction
 from pathlib import Path
@@ -198,11 +199,20 @@ def composer(ev: dict, bilan: dict, nb_questions: int = 20, graine: int = 1) -> 
     nouveau = {"id": ev["id"].rsplit("-", 1)[0] + "-" + f"{int(ev['id'].rsplit('-', 1)[1]) + 1:02d}" if ev["id"][-2:].isdigit() else ev["id"] + "-suite",
                "titre": ev["titre"] + " (suite)", "niveau": ev["niveau"], "notions": notions, "erreurs": ev["erreurs"], "questions": questions,
                "genere_depuis": ev["id"]}
+    if ev.get("type") == "manuscrit":  # son devoir s'écrit sur une copie : le suivant aussi
+        nouveau["type"], nouveau["base"] = "manuscrit", ev.get("base", "")
     pourquoi = {"eleves": nb_eleves,
                 "notions": [{"notion": notions[n]["nom"], "questions": repartition[n],
                              "eleves_pour_qui_c_est_la_cause": causes[n], "eleves_fragiles": fragiles[n]}
                             for n in sorted(repartition, key=lambda x: -repartition[x])]}
     return nouveau, pourquoi
+
+
+def reponse_libre(texte: str) -> bool:
+    """Vrai si l'énoncé se suffit à lui-même (« Complète », « Combien font… », un calcul), sans liste de choix."""
+    if re.search(r"[Qq]uelle fraction|quel est le (dénominateur|numérateur)", texte):
+        return True
+    return bool(re.search(r"Complète|Combien|implifi|décima|\d/\d+ [+−-] \d|[Dd]évelopper|[Dd]ériv|[Rr]ésoudre|[Ff]actoriser", texte)) and "uel" not in texte[:6]
 
 
 def imprimer_sujet(ev: dict, chemin: Path) -> None:
@@ -218,7 +228,9 @@ def imprimer_sujet(ev: dict, chemin: Path) -> None:
         return img, ImageDraw.Draw(img)
     img, d = nouvelle()
     d.text((70 * s, 60 * s), ev["titre"], font=gros, fill=0)
-    d.text((70 * s, 110 * s), "Réponds sur la feuille-réponse en noircissant A, B, C ou D.", font=petit, fill=0)
+    libre = ev.get("type") == "manuscrit"
+    d.text((70 * s, 110 * s), "Réponds sur ta copie. Écris le numéro de chaque question, puis ta réponse." if libre
+           else "Réponds sur la feuille-réponse en noircissant A, B, C ou D.", font=petit, fill=0)
     y = 160
     for q in ev["questions"]:
         hauteur = 30 + 26 * 2 + 20
@@ -229,8 +241,24 @@ def imprimer_sujet(ev: dict, chemin: Path) -> None:
         # Énoncés et choix avec leurs formules (FORMULES.md) : exposants, fractions, racines dessinés, pas « e^u ».
         y = FO.dessiner(d, 70 * s, y * s, f"{q['n']}. {q['texte']}", F._police, 20 * s, 860 * s, 0) / s + 4
         ligne = "     ".join(f"{l})  {o}" for l, o in zip("ABCD", q["options"]))
+        if libre:
+            if reponse_libre(q["texte"]):
+                y += 18
+                continue
+            ligne = "Choisis parmi :  " + "  ;  ".join(q["options"])
         y = FO.dessiner(d, 100 * s, y * s, ligne, F._police, 17 * s, 830 * s, 0) / s + 18
     pages.append(img)
+    if libre:  # le corrigé, pour le professeur
+        img, d = nouvelle()
+        d.text((70 * s, 60 * s), "Corrigé (pour le professeur)", font=gros, fill=0)
+        y = 120
+        for q in ev["questions"]:
+            if y > 1340:
+                pages.append(img)
+                img, d = nouvelle()
+                y = 60
+            y = FO.dessiner(d, 70 * s, y * s, f"{q['n']}. {q['options']['ABCD'.index(q['bonne'])]}", F._police, 18 * s, 860 * s, 0) / s + 6
+        pages.append(img)
     pages[0].save(chemin, save_all=True, append_images=pages[1:], resolution=200.0)
 
 

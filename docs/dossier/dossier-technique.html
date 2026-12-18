@@ -85,12 +85,12 @@ svg text { font-family: "Segoe UI", sans-serif; }
 <section>
 <h2>1. Le problème et les spécifications</h2>
 <p>Au collège, en Côte d'Ivoire comme dans une grande partie de l'Afrique de l'Ouest, un professeur a souvent <b>80 élèves par classe</b> et plusieurs classes. Corriger un contrôle lui prend des soirées entières. Quand les notes arrivent, on sait <b>qui</b> a raté, mais pas <b>pourquoi</b>. Un élève de 6e qui rate l'addition de fractions n'a souvent pas compris une notion plus ancienne, vue au CM2 (les fractions égales). Sans ce diagnostic, le rattrapage tombe à côté, et l'élève décroche.</p>
-<p><b>Relais</b> répond à ce problème en quatre gestes : <b>lire</b> les copies à la caméra, <b>comprendre</b> la vraie cause de chaque erreur avec un graphe des notions, <b>rendre</b> à chaque élève son rattrapage (fichier, réseau local, code QR, Bluetooth ou papier), <b>relancer</b> avec un programme de la semaine, des devoirs ciblés et un contrôle suivant fabriqué sur les lacunes de la classe. Le professeur relit, modifie ou annule tout ce que l'IA propose.</p>
+<p><b>Relais</b> répond à ce problème en quatre gestes : <b>lire</b> les copies écrites à la main (IA locale) ou à cocher (caméra), <b>comprendre</b> la vraie cause de chaque erreur avec un graphe des notions, <b>rendre</b> à chaque élève son rattrapage (fichier, réseau local, code QR, Bluetooth ou papier), <b>relancer</b> avec un programme de la semaine, des devoirs ciblés et un contrôle suivant fabriqué sur les lacunes de la classe. Le professeur relit, modifie ou annule tout ce que l'IA propose.</p>
 
 <h3>Utilisateurs</h3>
 <table>
 <tr><th style="width:22%">Profil</th><th>Ce qu'il fait</th><th style="width:26%">Où</th></tr>
-<tr><td><b>Professeur</b></td><td>Corrige à la caméra, voit les notes, les vraies causes, les notions et les idées fausses de la classe ; change la cause d'un élève ; relit et modifie devoirs, interrogation et contrôle suivant ; envoie les paquets avec accusé de réception.</td><td>Page « Classe » de Dabord-Relais (PC Windows), protégée par un code</td></tr>
+<tr><td><b>Professeur</b></td><td>Fait lire les photos des copies, valide ce que l'IA a lu, voit les notes, les vraies causes, les notions et les idées fausses de la classe ; change la cause d'un élève ; relit et modifie devoirs, interrogation et contrôle suivant ; envoie les paquets avec accusé de réception.</td><td>Page « Classe » de Dabord-Relais (PC Windows), protégée par un code</td></tr>
 <tr><td><b>Élève</b></td><td>Reçoit son résultat, voit ce que l'IA propose, ce que son professeur propose et « le plus important maintenant » ; suit son programme ; ses distractions (réseaux, jeux) restent bloquées tant que le rattrapage du jour n'est pas fait.</td><td>Dabord (PC), fiche papier, ou téléphone (application mobile en cours)</td></tr>
 <tr><td><b>Administrateur</b></td><td>Lance la console de crise : rejoue les pannes du cahier des charges sur la classe de démonstration.</td><td>Page « Crise », protégée par un code</td></tr>
 </table>
@@ -127,7 +127,7 @@ svg text { font-family: "Segoe UI", sans-serif; }
     <rect x="22" y="44" width="100" height="52" rx="8" fill="#fff" stroke="#2E3A8C"/><text x="72" y="64" text-anchor="middle" font-weight="bold">Caméra</text><text x="72" y="80" text-anchor="middle">webcam ou</text><text x="72" y="92" text-anchor="middle">téléphone</text>
     <rect x="142" y="44" width="150" height="52" rx="8" fill="#fff" stroke="#2E3A8C"/><text x="217" y="64" text-anchor="middle" font-weight="bold">Lecture des feuilles</text><text x="217" y="80" text-anchor="middle">OpenCV, repères ArUco</text><text x="217" y="92" text-anchor="middle">scanner.py, lecture.py</text>
     <rect x="312" y="44" width="152" height="52" rx="8" fill="#fff" stroke="#2E3A8C"/><text x="388" y="64" text-anchor="middle" font-weight="bold">Diagnostic</text><text x="388" y="80" text-anchor="middle">bayésien sur le graphe</text><text x="388" y="92" text-anchor="middle">diagnostic.py</text>
-    <rect x="142" y="118" width="150" height="52" rx="8" fill="#FBF8F3" stroke="#A23F21" stroke-dasharray="4 3"/><text x="217" y="138" text-anchor="middle" font-weight="bold">Lecteur IA (option)</text><text x="217" y="154" text-anchor="middle">llama.cpp + Gemma 4 E2B</text><text x="217" y="166" text-anchor="middle">copies écrites, local</text>
+    <rect x="142" y="118" width="150" height="52" rx="8" fill="#FBF8F3" stroke="#A23F21" stroke-dasharray="4 3"/><text x="217" y="138" text-anchor="middle" font-weight="bold">Lecteur IA</text><text x="217" y="154" text-anchor="middle">llama.cpp + GLM-OCR</text><text x="217" y="166" text-anchor="middle">copies écrites, local</text>
     <rect x="312" y="118" width="152" height="52" rx="8" fill="#fff" stroke="#2E3A8C"/><text x="388" y="138" text-anchor="middle" font-weight="bold">Avis du professeur</text><text x="388" y="154" text-anchor="middle">change / annule la cause</text><text x="388" y="166" text-anchor="middle">avis.py, éditeur</text>
     <rect x="22" y="192" width="140" height="100" rx="8" fill="#fff" stroke="#2E3A8C"/><text x="92" y="212" text-anchor="middle" font-weight="bold">Fabrication</text><text x="92" y="230" text-anchor="middle">paquets élèves</text><text x="92" y="246" text-anchor="middle">fiches papier (dioula)</text><text x="92" y="262" text-anchor="middle">devoirs, interrogation</text><text x="92" y="278" text-anchor="middle">contrôle suivant</text>
     <rect x="182" y="192" width="134" height="100" rx="8" fill="#fff" stroke="#2E3A8C"/><text x="249" y="212" text-anchor="middle" font-weight="bold">Ressources</text><text x="249" y="230" text-anchor="middle">graphe des notions</text><text x="249" y="246" text-anchor="middle">rattrapages</text><text x="249" y="262" text-anchor="middle">langues, voix</text><text x="249" y="278" text-anchor="middle">economie.json</text>
@@ -192,7 +192,7 @@ svg text { font-family: "Segoe UI", sans-serif; }
 <li><b>Hors connexion d'abord.</b> Toutes les fonctions essentielles marchent sans Internet. Internet ne sert qu'une fois, pour installer les bibliothèques Python (environ 100 Mo).</li>
 <li><b>Reprise après panne.</b> Chaque copie validée est écrite tout de suite dans un journal ; après une coupure de courant, la correction reprend là où elle s'est arrêtée. Un paquet coupé pendant un transfert est refusé, l'ancien reste intact ; importer deux fois le même paquet n'ajoute rien.</li>
 <li><b>Transport sans infrastructure.</b> Clé USB, Bluetooth, WhatsApp quand le réseau revient, <b>réseau local</b> de la classe (Wi-Fi de l'école ou partage de connexion du téléphone du professeur, sans forfait), code QR de l'élève scanné par la webcam, ou papier.</li>
-<li><b>Compromis assumés.</b> La feuille à cases (QCM) est lue en moins d'une seconde et sans erreur dans nos essais ; la copie écrite librement demande l'IA locale (40 s par copie au mieux) et reste moins sûre. Nous avons choisi la feuille à cases pour le cœur du système, l'IA locale comme extension. Dabord reste en C# 5 sans dépendance pour tourner sur de vieux PC Windows.</li>
+<li><b>Compromis assumés.</b> La feuille à cases (QCM) est lue en moins d'une seconde et sans erreur dans nos essais ; la copie écrite à la main demande l'IA locale (38 s par copie, réponses courtes) et reste moins sûre : le professeur valide chaque copie. Les deux sont proposées. Dabord reste en C# 5 sans dépendance pour tourner sur de vieux PC Windows.</li>
 </ul>
 </section>
 
@@ -227,7 +227,7 @@ svg text { font-family: "Segoe UI", sans-serif; }
 <p>Les questions du contrôle suivant, les devoirs d'entraînement et l'interrogation sont fabriqués par des <b>générateurs à règles</b>, pas par un modèle de langue. Chaque bonne réponse est calculée, puis <b>recalculée par un second programme</b> à partir du texte de la question : 0 faute sur 20 000 questions (essai 4), 0 faute sur 12 000 affirmations et 12 000 flèches (essai 6). Il n'y a donc pas d'« hallucination » possible dans les réponses. Pour un sujet sans générateur dédié (la Terminale, ou tout nouveau sujet), l'application fabrique elle-même les exercices à partir de la <b>banque du sujet</b> : ses questions validées, dont les réponses sont mélangées et remises en forme (vrai ou faux, A/B/C, relier) ; les bonnes réponses et les pièges suivent. En Terminale : 190 questions fabriquées, 0 réponse fausse.</p>
 
 <h3>3.4 Lecteur universel (extension) : modèles de vision à poids ouverts</h3>
-<p>Pour lire n'importe quel sujet imprimé et des copies écrites à la main, trois modèles gratuits ont été essayés sur un PC d'école (i5, 8 Go, sans carte graphique), via llama.cpp, sans Internet : <b>Gemma 4 E2B</b> (Apache 2.0, 142/144 réponses bien lues, 40 s par copie), Qwen3-VL 2B (139/144), GLM-OCR (144/144, recopie seulement). Le modèle est un simple fichier : on peut le <b>remplacer</b> sans changer le reste.</p>
+<p>Pour lire n'importe quel sujet imprimé et des copies écrites à la main, trois modèles gratuits ont été essayés sur un PC d'école (i5, 8 Go, sans carte graphique), via llama.cpp, sans Internet : <b>Gemma 4 E2B</b> (Apache 2.0, 142/144 réponses bien lues, 40 s par copie), Qwen3-VL 2B (139/144), GLM-OCR (144/144, recopie seulement). <b>GLM-OCR</b> lit les copies, car Gemma lit mal les fractions posées. Le modèle est un simple fichier : on peut le <b>remplacer</b> sans changer le reste.</p>
 
 <h3>3.5 Supervision humaine</h3>
 <div class="encadre bleu">Les décisions importantes restent au professeur. Il <b>change ou annule</b> la cause trouvée par l'IA (la proposition de l'IA reste notée à côté, pour la traçabilité) ; il <b>relit et modifie</b> chaque devoir, l'interrogation et le contrôle suivant avant d'imprimer ou d'envoyer, ou revient à la proposition de l'IA. Côté élève, la page Progrès montre côte à côte « L'IA propose », « Ton professeur propose » et « Le plus important maintenant » : le choix du professeur passe devant.</div>
@@ -259,7 +259,7 @@ svg text { font-family: "Segoe UI", sans-serif; }
 <tr><th style="width:25%">Dépendance</th><th style="width:16%">Licence</th><th style="width:12%">Coût</th><th>Solution de rechange</th></tr>
 <tr><td>Windows + .NET Framework 4 (Dabord)</td><td>propriétaire</td><td>déjà sur les PC</td><td>Application mobile (Android) ; fiche papier</td></tr>
 <tr><td>Python 3, OpenCV, NumPy, Pillow</td><td>libres (PSF, Apache 2.0, BSD)</td><td>0 F</td><td>—</td></tr>
-<tr><td>llama.cpp + Gemma 4 E2B (option)</td><td>MIT, Apache 2.0</td><td>0 F</td><td>Qwen3-VL 2B, GLM-OCR, ou feuille à cases sans IA</td></tr>
+<tr><td>llama.cpp + GLM-OCR (copies), Gemma 4 E2B (sujet, en option)</td><td>MIT, Apache 2.0</td><td>0 F</td><td>Qwen3-VL 2B, ou feuille à cases sans IA</td></tr>
 <tr><td>Expo, React Native (mobile)</td><td>MIT</td><td>0 F</td><td>—</td></tr>
 <tr><td>WhatsApp, Bluetooth (envoi)</td><td>propriétaires / standard</td><td>0 F</td><td>Réseau local, clé USB, papier</td></tr>
 </table>
@@ -299,7 +299,7 @@ svg text { font-family: "Segoe UI", sans-serif; }
 <tr><td>2. Feuilles qui défilent (30 par situation)</td><td>30/30 validées dans les 4 situations, y compris un PC 2 fois plus lent ; 0 erreur ; validation la plus lente 0,60 s.</td></tr>
 <tr><td>3. Diagnostic (200 élèves par lacune)</td><td>Cause juste 74 % avec le graphe contre 42 % avec la méthode simple (1,7 fois plus) ; 45 % contre 29 % pour des élèves différents du modèle ; 71 % avec deux lacunes.</td></tr>
 <tr><td>4. Contrôle suivant</td><td>226 fautes sur 2 000 au premier passage (cas de la moitié), corrigées ; ensuite 0 sur 20 000.</td></tr>
-<tr><td>5. Lecteur IA local (28 images)</td><td>Gemma 4 E2B : 142/144 réponses bien lues, 100 % des questions du sujet retrouvées, 40 s par copie.</td></tr>
+<tr><td>5 et 8. Lecteur IA local (images fabriquées)</td><td>Gemma 4 E2B : 142/144 réponses bien lues, 100 % des questions du sujet retrouvées. Essai 8, 9 copies avec fractions posées : GLM-OCR 54/54, 38 s par copie.</td></tr>
 <tr><td>6. Devoirs d'entraînement</td><td>38 fautes dans « relier » au premier passage (2/6 et 1/3), corrigées ; ensuite 0 sur 12 000 affirmations, 12 000 flèches, 300 interrogations. Exercice 4 : 500 problèmes, réponses du corrigé toutes justes.</td></tr>
 <tr><td>Application Dabord</td><td>1 245 189 vérifications automatiques, 0 échec (programme de la semaine, import des paquets, profils). Le code QR de l'élève est relu par OpenCV dans un essai à part.</td></tr>
 </table>
@@ -372,7 +372,7 @@ svg text { font-family: "Segoe UI", sans-serif; }
 <h2>10. Limites, perspectives et outils déclarés</h2>
 <h3>Limites reconnues</h3>
 <ul>
-<li><b>Aucun essai sur le terrain</b> : pas encore de vraies feuilles, de vraie caméra en classe, ni de vrais élèves.</li>
+<li><b>Aucun essai sur le terrain</b> : pas encore de vraies copies, de vraie caméra en classe, ni de vrais élèves.</li>
 <li>Le diagnostic est vérifié avec des élèves fabriqués selon ses propres hypothèses ; sa vraie valeur dépendra de vraies classes.</li>
 <li>Les explications, les exercices de rattrapage et le dioula ne sont pas encore relus par un enseignant ou un locuteur.</li>
 <li>Seules les fractions de 6e ont un générateur qui invente de nouveaux nombres ; pour les autres sujets, les exercices reprennent les énoncés du sujet (réponses mélangées, autre forme d'exercice), et l'exercice 4 est un exercice de rattrapage corrigé par le professeur.</li>

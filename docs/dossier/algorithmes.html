@@ -22,6 +22,7 @@
 <table><tr><th>Algorithme</th><th>Famille</th><th>Fichier</th></tr>
 <tr><td>Lecture de la feuille</td><td>vision par ordinateur : repères, redressement, seuils</td><td><code>lecture.py</code></td></tr>
 <tr><td>Validation en vidéo</td><td>accord entre deux lectures, sinon vote</td><td><code>scanner.py</code></td></tr>
+<tr><td>Copie écrite à la main</td><td>IA de vision qui recopie, puis comparaison par calcul</td><td><code>copies.py</code></td></tr>
 <tr><td>Vraie cause</td><td>raisonnement bayésien sur un graphe de prérequis</td><td><code>diagnostic.py</code></td></tr>
 <tr><td>Plan de rattrapage</td><td>répétition espacée</td><td><code>paquet.py</code></td></tr>
 <tr><td>Questions</td><td>génération par calcul, sans IA générative</td><td><code>prochain_controle.py</code>, <code>banque.py</code></td></tr>
@@ -29,7 +30,22 @@
 <tr><td>Programme de la semaine</td><td>placement glouton, par date limite</td><td><code>Coeur.cs</code></td></tr></table>
 <div class="note bleu"><b>Pourquoi pas une IA générative ?</b> Elle peut inventer une réponse fausse, elle demande en général Internet ou une grosse machine, et elle n'explique pas sa décision. Ici, le diagnostic se recalcule à la main (un exemple plus loin) et tout tient sur un PC ordinaire.</div>
 
-<h2>2. Lire une feuille dans une image</h2>
+<h2>2. Lire une copie écrite à la main</h2>
+<p class="ou"><code>copies.py</code>, fonctions <code>lire()</code>, <code>passages()</code>, <code>finale()</code> et <code>juger()</code> ; <code>lecteur_ia.py</code></p>
+<p><b>L'idée :</b> l'IA <b>recopie</b>, le programme <b>compare</b>, le professeur <b>décide</b>. L'IA ne voit jamais le corrigé : elle ne peut pas « arranger » une réponse.</p>
+<pre><b>pour</b> chaque photo
+    remettre à l'endroit, couper le papier vide autour de l'écriture
+    l'IA recopie le texte                        <i>(GLM-OCR, sur le PC)</i>
+    enregistrer tout de suite                    <i>(une coupure ne fait rien perdre)</i>
+ranger chaque ligne sous sa question             <i>(« Ex 1 a) », « 2. », « Q3 »…)</i>
+réponse finale = le nombre après le dernier « = », la liste, ou la dernière ligne
+<b>si</b> elle est égale au corrigé        juste      <i>(0,75 = 3/4, sauf si la forme exacte est demandée)</i>
+<b>sinon si</b> c'est une erreur connue    faux, et l'idée fausse est nommée   <i>(3/4 + 1/8 = 4/12)</i>
+<b>sinon</b>                             signaler au professeur</pre>
+<p>Sont aussi signalés : une question introuvable, deux résultats possibles, une rature. Une réponse fausse inconnue peut venir d'une mauvaise lecture : <b>l'élève ne perd pas de point sans que le professeur ait vu la copie</b>.</p>
+<div class="note"><b>Essai 8, copies fabriquées avec six polices manuscrites</b> (fractions posées, photo penchée, questions dans le désordre) : 54 réponses bien lues sur 54, aucune erreur cachée. Temps : 26 à 54 secondes par copie. Pas encore essayé sur de vraies copies d'élèves.</div>
+
+<h2>2 bis. Lire une feuille à cocher dans une image</h2>
 <p class="ou"><code>lecture.py</code>, fonction <code>lire_image()</code></p>
 <p><b>L'idée :</b> retrouver les quatre coins, remettre la feuille à plat, puis mesurer la noirceur de chaque rond.</p>
 <pre><b>pour</b> chaque image de la caméra
