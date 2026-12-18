@@ -641,6 +641,18 @@ Demande de l'équipe : que le problème « e^u » ne revienne sur **aucune** cla
 
 **Pas vérifié** : le guide suivi par quelqu'un d'autre sur un PC neuf ; relecture par l'équipe.
 
+### 18/12/2026 — Présentation complète (22 diapositives)
+
+**Décision (fiche courte)** : critère C9 (démonstration et défense) et livrable obligatoire ; coût faible, aucun risque pour la démo ; avis : faire maintenant. Score estimé inchangé (70) : c'est un support, pas une nouvelle preuve.
+
+**Ajouté** : `docs/PRESENTATION-COMPLETE.pptx` : sept problèmes précis, notre réponse, l'avancement, puis chaque critère avec son algorithme, son code et sa preuve, les sept scénarios, les limites et la suite. Notes de l'orateur sur chaque diapositive. Diaporama personnalisé « Soutenance 4 min » (6 diapositives). Générateur `docs/presentation/faire-complete.js` et ses images `docs/presentation/images/`.
+
+**Non modifié** : `docs/PRESENTATION-RELAIS.pptx` (15 diapositives), dont certains passages ne sont plus à jour (dioula, Terminale).
+
+**Vérifié** : fichier ouvert dans PowerPoint, 22 diapositives regardées ; chiffres comparés au rapport d'essais ; noms de fonctions retrouvés dans le code ; captures refaites avec l'application actuelle.
+
+**Pas vérifié** : durée à voix haute ; démonstration répétée avec une vraie webcam et de vraies feuilles ; relecture par l'équipe.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
