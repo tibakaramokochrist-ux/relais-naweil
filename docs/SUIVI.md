@@ -713,6 +713,62 @@ Demande de l'équipe : expliquer dans `AGENTS.md` comment mettre dans l'applicat
 
 **Pas vérifié** : un vrai téléphone, la lecture de la voix avec Expo.
 
+### 18/12/2026 — Application mobile : Wi-Fi, thèmes du PC, verre liquide
+
+**Décision** : Claude tient `mobile/` (relais avec DeepSeek, `docs/RELAIS.md`). Le `mobile/` de `main` est l'ancienne version : on part de la branche `deepseek` (celle de l'APK), dans la branche **`claude-mobile`**, dossier `C:\Data\MIAGE HACKTLON-claude`.
+
+**Ajouté** : `coeur/wifi.ts` (adresses acceptées, délai de 8 s, accusé), `app/eleve/wifi.tsx`, `theme/palettes.ts` (palettes du PC et mélange personnel), verre liquide dans `ui.tsx` (`Fond`, `Verre`), choix de palette et d'effet dans `composants/Reglages.tsx`, plugin `expo-build-properties` (HTTP simple dans l'APK), essais `wifi.test.ts` et `themes.test.ts`.
+
+**Modifié** : `ui.tsx`, `stockage.ts`, `_layout.tsx`, `eleve/_layout.tsx` (barre du bas en verre), `eleve/index.tsx`, `eleve/scanner.tsx` (code Wi-Fi), trois couleurs écrites en dur remplacées par celles de la palette.
+
+**Vérifié** : 37 essais, `tsc`, lint ; navigateur (accueil, Aujourd'hui, Réglages avec palette Forêt, Wi-Fi). **.exe** : refabriqué depuis le code, 1 245 242 vérifications, 0 échec ; `Dabord-Relais.exe` (18/12 10:20) démarre et reste ouvert.
+
+**Pas vérifié** : un vrai téléphone (flou du verre sur Android, Wi-Fi vers le PC, APK refait) ; les modules du .exe « qui ne démarrent pas » (en attente du nom du module) ; l'ancien `mobile/` de `main`, modifié plus tôt (non enregistré), à jeter ou à garder pour mémoire.
+
+### 18/12/2026 — Application mobile : le système de progression (I17 à I20)
+
+**Pourquoi** : demande de l'équipe, AGENTS.md partie 6 (reprendre dans le téléphone les ajouts de l'exe).
+
+**Ajouté** (branche `claude-mobile`) : `coeur/motivation.ts` (réécriture de `Motivation.cs`), `composants/Fete.tsx` (message et 70 confettis, calmes si le téléphone le demande), `useTerminer.ts` (une seule façon de finir une tâche), cartes `CarteFlamme`, `CarteDecrochage`, `CarteDernierControle`, `CarteAvancees`, `CarteChemin`, `CarteRelayeur`, `tests/motivation.test.ts`.
+
+**Modifié** : `etat.tsx` (minutes par jour et aides, anciennes sauvegardes lues sans rien faire), `LigneTache.tsx`, `concentration.tsx` (minutes entières comptées, fête), `eleve/index.tsx`, `eleve/progres.tsx`, `coeur/eleve.ts` (l'ancienne flamme est retirée : une seule grâce pour toute la série, au lieu d'une par 7 jours).
+
+**Retiré** : la bulle 🔥 et l'ancienne `flamme` de `coeur/eleve.ts`.
+
+**Vérifié** : 44 essais (flamme 7 cas sur 7 comme l'exe, 19 jours avec grâces, décrochage, avancées avec même nom et même numéro, chemin et titres, relayeur 1/3/6/10, jamais « débloqué »), types, lint sans erreur ; navigateur à 375 px : flamme 8 jours avec jour pardonné, carte du dernier contrôle, chemin du CE2 à la 6e avec « Tu es ici », badges, fête « Ta flamme : 9 jours » en cochant une tâche.
+
+**Pas vérifié** : un vrai téléphone ; confettis (vus seulement par le message, pas à l'œil) ; carte de décrochage et « tu as avancé » à l'écran (seulement dans les essais, il faut un 2e contrôle) ; mode clair et largeur 360 de ces cartes. Non fait : I21a, I21b, I23a/b/c.
+
+### 18/12/2026 — Application mobile : langue de l'élève et formules (I21a, I23a/b/c)
+
+**Ajouté** (branche `claude-mobile`) : choix de la langue dans Réglages, texte en dioula aussi par code QR et Wi-Fi (`enLangue`, `langue-dioula.json`), étiquette « Brouillon, pas encore relu » (jamais retirée tant que le statut dit brouillon ou non relu), lecteur de formules réécrit d'après `Formules.cs` (`coeur/formules.ts`), composant `Formule.tsx` (fraction empilée, exposant, indice, racine), `tests/langue.test.ts`, test qui lit tous les JSON embarqués.
+
+**Modifié** : `lineaire` ne devine plus, un texte mal écrit reste tel quel ; tables alignées sur l'exe (° ℂ, exposants o h m) ; noms de blocage et titres de tâches passent par `Formule`/`lineaire`.
+
+**Vérifié** : 49 essais (19 formules justes comme le PC, 10 refusées et gardées telles quelles, tout le contenu embarqué bien écrit, langue identique au paquet du PC), types, lint sans erreur ; navigateur à 360 px : titre de tâche avec e³ˣ, fraction et racine, carte « En Dioula » avec l'étiquette brouillon.
+
+**Pas vérifié** : vrai téléphone ; le dioula n'est pas relu par un locuteur ; la voix (I21b) n'est pas faite, aucune voix n'existe.
+
+### 18/12/2026 — Langues écrites avec les lettres du français (demande de l'équipe)
+
+**Pourquoi** : les caractères spéciaux (ɛ, ɔ, ɲ) sont illisibles pour un élève qui lit à voix haute comme en français.
+
+**Modifié** : `correcteur/ressources/langues/dioula.json` réécrit avec les lettres du français (è, é, dj, tch, gn) ; 67 paquets de démonstration remis à jour (seul le texte de la langue change).
+
+**Ajouté** : brouillons wolof, swahili, lingala (même format), copiés dans `mobile/src/donnees/`, proposés dans Réglages. Test : aucun caractère spécial, chaque langue reste un brouillon (50 essais).
+
+**Pas vérifié** : aucune de ces langues n'est relue par un locuteur ; le swahili est le plus sûr, le dioula, le wolof et le lingala sont à relire en priorité, baoulé, bété, sénoufo et mooré non écrits faute de pouvoir les écrire sans erreur. La police Ebrima du PC n'est plus nécessaire pour ces textes.
+
+### 18/12/2026 — Transfert téléphone ↔ PC par le Wi-Fi de la classe (dans les deux sens)
+
+**Pourquoi** : demande de l'équipe, le partage de données entre téléphone et ordinateur doit marcher pour la soutenance.
+
+**Ajouté** : PC (`dabord/src/Envoi.cs`) : `POST /retour/NUMERO` (JSON : minutes, flamme, tâches finies, dernier contrôle) et `POST /copie/NUMERO` (photo JPEG ou PNG, 15 Mo au plus) rangés dans `retours/` et `copies/` du dossier de la classe, avec « retour reçu » / « copie reçue » sur la carte de l'élève. Téléphone (branche `claude-mobile`) : écran « Envoyer au professeur » (retour, photo d'une copie, partage en texte), boutons « Partager mon résultat » et « Partager mon programme ». `Dabord-Relais.exe` refabriqué.
+
+**Vérifié** : le vrai serveur du PC (exe de contrôle) contre le vrai code du téléphone, en boucle locale : prendre le paquet, dire « ouvert », envoyer un retour, envoyer une photo de 4 Mo (reçue octet pour octet), refuser un nom dangereux et un envoi vide ; `envois.json` à jour ; 54 essais du téléphone, 1 245 242 vérifications du PC, 0 échec.
+
+**Pas vérifié** : un vrai téléphone sur un vrai Wi-Fi ; le pare-feu de Windows (au premier envoi, il demande d'autoriser Dabord sur le réseau privé : accepter) ; la caméra de la photo de copie ; le bon fonctionnement des copies déposées dans le lecteur de copies du correcteur (les fichiers sont dans `copies/`, à lire à la main). **L'APK avec tout cela n'est pas fabriqué** : la compilation plante par manque de mémoire (7,8 Go).
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).

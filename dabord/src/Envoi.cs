@@ -139,6 +139,21 @@ namespace Dabord
             }
         }
 
+        /// <summary>Un numéro d'élève sans danger pour un nom de fichier : lettres, chiffres et tiret.</summary>
+        static bool NomSur(string eleve) { return eleve.Length > 0 && eleve.Length <= 20 && eleve.All(ch => char.IsLetterOrDigit(ch) || ch == '-'); }
+
+        /// <summary>Lit le corps d'une requête POST selon Content-Length (null si absent, nul ou plus grand que max).</summary>
+        static byte[] LireCorps(Stream s, string tete, int max)
+        {
+            int n = 0;
+            foreach (string l in tete.Split('\n'))
+                if (l.StartsWith("Content-Length:", StringComparison.OrdinalIgnoreCase)) int.TryParse(l.Substring(15).Trim(), out n);
+            if (n <= 0 || n > max) return null;
+            byte[] corps = new byte[n];
+            for (int lu = 0, k; lu < n; lu += k) { k = s.Read(corps, lu, n - lu); if (k <= 0) return null; }
+            return corps;
+        }
+
         string Paquet(string eleve)
         {
             if (eleve.Length == 0 || eleve.Any(ch => !char.IsLetterOrDigit(ch) && ch != '-')) return null;
@@ -172,6 +187,20 @@ namespace Dabord
                     if (methode == "POST" && morceaux.Length == 2 && morceaux[0] == "ouvert" && Paquet(morceaux[1]) != null)
                     {
                         Noter(morceaux[1], "ouvert", qui);
+                        Repondre(s, 200, "text/plain; charset=utf-8", Encoding.UTF8.GetBytes("ok"));
+                        return;
+                    }
+                    // Du téléphone vers le PC : son retour (JSON : minutes, flamme, tâches finies) ou la photo d'une copie.
+                    if (methode == "POST" && morceaux.Length == 2 && (morceaux[0] == "retour" || morceaux[0] == "copie") && NomSur(morceaux[1]))
+                    {
+                        byte[] corps = LireCorps(s, tete, 15000000);
+                        if (corps == null || corps.Length == 0) { Repondre(s, 404, "text/plain; charset=utf-8", Encoding.UTF8.GetBytes("Rien reçu (vide ou trop gros).")); return; }
+                        bool retour = morceaux[0] == "retour";
+                        string ext = retour ? ".json" : (tete.IndexOf("image/png", StringComparison.OrdinalIgnoreCase) >= 0 ? ".png" : ".jpg");
+                        string sous = Path.Combine(Dossier, retour ? "retours" : "copies");
+                        Directory.CreateDirectory(sous);
+                        File.WriteAllBytes(Path.Combine(sous, morceaux[1] + "-" + DateTime.Now.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture) + ext), corps);
+                        Noter(morceaux[1], morceaux[0], qui);
                         Repondre(s, 200, "text/plain; charset=utf-8", Encoding.UTF8.GetBytes("ok"));
                         return;
                     }

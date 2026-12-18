@@ -31,7 +31,10 @@ namespace Dabord
         {
             Dictionary<string, object> r;
             if (!ServeurClasse.Recus(b.Dossier).TryGetValue(x.Numero, out r)) return new Border();
+            if (r.ContainsKey("copie")) return Etiquette("copie reçue " + Heure(r["copie"]), Ui.Accent, Ui.Nuit);
+            if (r.ContainsKey("retour")) return Etiquette("retour reçu " + Heure(r["retour"]), Ui.Accent, Ui.Nuit);
             bool ouvert = r.ContainsKey("ouvert");
+            if (!r.ContainsKey("recu") && !ouvert) return new Border();
             return Etiquette((ouvert ? "✓ ouvert " + Heure(r["ouvert"]) : "✓ reçu " + Heure(r["recu"])), Ui.Accent, Ui.Nuit);
         }
 
@@ -68,7 +71,7 @@ namespace Dabord
                 return p;
             }
             Dictionary<string, Dictionary<string, object>> recus = ServeurClasse.Recus(b.Dossier);
-            int faits = b.Eleves.Count(x => recus.ContainsKey(x.Numero));
+            int faits = b.Eleves.Count(x => recus.ContainsKey(x.Numero) && (recus[x.Numero].ContainsKey("recu") || recus[x.Numero].ContainsKey("ouvert")));
             string paquets = Path.Combine(b.Dossier, "paquets");
 
             // 1. L'envoi rapide.
