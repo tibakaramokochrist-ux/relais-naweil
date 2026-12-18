@@ -17,6 +17,7 @@ import json
 import sys
 from pathlib import Path
 
+import banque as B
 import paquet as P
 from scanner import ecrire_sur
 
@@ -48,7 +49,7 @@ def refaire_paquet(dossier: Path, bilan: dict, ev: dict, avis: dict, eleve: str)
     if ancien.exists():  # garder la classe et la date du paquet d'origine
         a = json.loads(ancien.read_text(encoding="utf-8"))
         classe, jour = a.get("classe", ""), dt.date.fromisoformat(a["evaluation"]["date"])
-    ress = json.loads((ICI / "ressources" / "fractions.json").read_text(encoding="utf-8"))
+    ress = json.loads(B.ressources_pour(ev).read_text(encoding="utf-8"))
     langue = None
     if ancien.exists() and a.get("langue_eleve"):  # garder la langue du paquet d'origine
         langue = next((l for f in (ICI / "ressources" / "langues").glob("*.json")
