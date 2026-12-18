@@ -1,0 +1,150 @@
+{
+ "eleve": "004",
+ "titre": "Devoir sur les fractions",
+ "classe": "6e B",
+ "annee": "2026 - 2027",
+ "etablissement": "",
+ "matiere": "MATHÉMATIQUES",
+ "intro": "Tu maîtrises les bases du contrôle « Devoir sur les fractions ». Ce devoir t'entraîne sur les notions de ta classe : fraction et nombre décimal, simplifier une fraction, additionner avec des dénominateurs différents.",
+ "notions": [
+  "Fraction et nombre décimal",
+  "Simplifier une fraction",
+  "Additionner avec des dénominateurs différents"
+ ],
+ "par": "ia",
+ "dv": {
+  "vf": [
+   {
+    "texte": "La fraction 3/5 s'écrit aussi 0,6.",
+    "vrai": true,
+    "juste": "0,6",
+    "idee": ""
+   },
+   {
+    "texte": "La forme simplifiée de 4/6 est 2/3.",
+    "vrai": true,
+    "juste": "2/3",
+    "idee": ""
+   },
+   {
+    "texte": "1/2 + 2/6 = 3/8",
+    "vrai": false,
+    "juste": "5/6",
+    "idee": "Additionne (ou soustrait) les numérateurs ET les dénominateurs"
+   },
+   {
+    "texte": "La fraction 2/5 s'écrit aussi 5,2.",
+    "vrai": false,
+    "juste": "0,4",
+    "idee": "Inverse le numérateur et le dénominateur"
+   }
+  ],
+  "qcm": [
+   {
+    "texte": "1/2 s'écrit aussi :",
+    "options": [
+     "2,1",
+     "0,5",
+     "1,2"
+    ],
+    "bonne": "B",
+    "idees": {
+     "A": "Inverse le numérateur et le dénominateur",
+     "C": "Écrit la fraction comme un décimal en collant les chiffres (3/4 = 3,4)"
+    }
+   },
+   {
+    "texte": "Quelle est la forme simplifiée de 3/18 ?",
+    "options": [
+     "3/6",
+     "1/6",
+     "6/1"
+    ],
+    "bonne": "B",
+    "idees": {
+     "C": "Inverse le numérateur et le dénominateur"
+    }
+   },
+   {
+    "texte": "1/2 + 1/4 = ?",
+    "options": [
+     "2/6",
+     "3/4",
+     "2/4"
+    ],
+    "bonne": "B",
+    "idees": {
+     "A": "Additionne (ou soustrait) les numérateurs ET les dénominateurs"
+    }
+   },
+   {
+    "texte": "1/4 s'écrit aussi :",
+    "options": [
+     "4,1",
+     "1,4",
+     "0,25"
+    ],
+    "bonne": "C",
+    "idees": {
+     "A": "Inverse le numérateur et le dénominateur",
+     "B": "Écrit la fraction comme un décimal en collant les chiffres (3/4 = 3,4)"
+    }
+   }
+  ],
+  "relier": {
+   "gauche": [
+    "3/10 en écriture décimale",
+    "La forme simplifiée de 6/15",
+    "1/4 + 3/8",
+    "1/5 en écriture décimale"
+   ],
+   "droite": [
+    "0,2",
+    "2/5",
+    "3,10",
+    "5/8",
+    "0,3"
+   ],
+   "solution": [
+    4,
+    1,
+    3,
+    0
+   ]
+  },
+  "situation": {
+   "notion": "N10",
+   "nom": "Fraction et nombre décimal",
+   "classe": "6e",
+   "consigne": "Écris en nombre décimal :",
+   "items": [
+    "1/4",
+    "3/10",
+    "2/5",
+    "7/100"
+   ],
+   "methode": "Une fraction est une division : 3/4 = 3 divisé par 4 = 0,75. On peut aussi passer par /10 ou /100 : 1/2 = 5/10 = 0,5.",
+   "probleme": {
+    "intro": "Une coopérative de Bouaké a récolté 16 sacs de riz. Elle livre les 1/8 des sacs à l'école et le quart au marché.",
+    "questions": [
+     [
+      "Combien de sacs ont été livrés à l'école ?",
+      "1/8 de 16 = 16 ÷ 8 × 1 = 2 sacs."
+     ],
+     [
+      "Quelle fraction du total représentent ces deux parts ensemble ? Donne le résultat simplifié.",
+      "1/8 + 1/4 = 1/8 + 2/8 = 3/8."
+     ],
+     [
+      "Écris cette fraction en nombre décimal.",
+      "3/8 = 0,375."
+     ],
+     [
+      "Combien de sacs reste-t-il ? Est-ce plus ou moins de la moitié ? Justifie.",
+      "Il reste 5/8 du total, soit 10 sacs. C'est plus de la moitié, car 5/8 > 1/2 = 4/8."
+     ]
+    ]
+   }
+  }
+ }
+}

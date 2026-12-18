@@ -691,6 +691,16 @@ Demande de l'équipe : que le problème « e^u » ne revienne sur **aucune** cla
 
 **Pas vérifié** : une vraie webcam et de vraies copies.
 
+### 18/12/2026 — Vérification complète
+
+**Vérifié sur une copie neuve du projet** : essais 1 à 9 (hors relecture par l'IA), console de crise (7 pannes, 7 tiennent), tests de Dabord et de l'application mobile (14 sur 14), parcours complet du bouton caméra dans l'application (webcam remplacée par une vidéo fabriquée).
+
+**Corrigé** : utiliser la caméra retirait de la liste les copies déjà lues depuis des photos ; l'application demande maintenant « Ajouter » ou « Recommencer », et garde l'ancien travail. L'essai d'images tourne sur 40 images, comme dans le rapport. Le guide pointe vers la bonne présentation.
+
+**Ajouté** : `correcteur/resultats/demo-devoir-6e/` (3 copies **synthétiques** déjà lues), pour que la démonstration marche sur un autre PC.
+
+**À savoir** : le scénario 2 de la console de crise (coupure de courant) a pris de 2 à 4 minutes sur ce PC ; ne pas le lancer en direct.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).

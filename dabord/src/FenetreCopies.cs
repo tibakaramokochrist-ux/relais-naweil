@@ -88,7 +88,8 @@ namespace Dabord
         {
             Microsoft.Win32.OpenFileDialog o = new Microsoft.Win32.OpenFileDialog { Title = "Les photos des copies (choisissez-les toutes)", Filter = "Photos|*.jpg;*.jpeg;*.png;*.webp;*.bmp", Multiselect = true };
             if (o.ShowDialog(this) != true || o.FileNames.Length == 0) return;
-            LireCopies(o.FileNames, null);
+            bool ajouter;
+            if (DejaLues(out ajouter)) LireCopies(o.FileNames, null, ajouter);
         }
 
         /// <summary>
@@ -98,18 +99,28 @@ namespace Dabord
         void CopiesCamera()
         {
             string prises = Path.Combine(DossierDuDevoir(devoirEcrit), "pages-camera");
-            int deja = Directory.Exists(prises) ? Directory.GetFiles(prises, "page-*.jpg").Length : 0;
-            if (deja > 0)
-            {
-                int r = Question.Poser(this, "Copies déjà montrées", deja + (deja > 1 ? " pages ont déjà été prises" : " page a déjà été prise") + " pour ce devoir. Ajouter d'autres copies, ou recommencer ? Les anciennes photos restent dans le dossier.", "Ajouter", "Recommencer", "Annuler");
-                if (r != 0 && r != 1) return;
-                if (r == 1) Directory.Move(prises, prises + "-" + DateTime.Now.ToString("yyyyMMdd-HHmmss"));
-            }
-            LireCopies(null, prises);
+            bool ajouter;
+            if (!DejaLues(out ajouter)) return;
+            LireCopies(null, prises, ajouter);
+        }
+
+        /// <summary>S'il y a déjà des copies lues pour ce devoir : en ajouter, ou recommencer ? Faux si le professeur annule.</summary>
+        bool DejaLues(out bool ajouter)
+        {
+            ajouter = true;
+            Dictionary<string, object> d = LireJson(Path.Combine(DossierDuDevoir(devoirEcrit), "copies.json"));
+            object l;
+            System.Collections.ICollection copies = d != null && d.TryGetValue("copies", out l) ? l as System.Collections.ICollection : null;
+            if (copies == null || copies.Count == 0) return true;
+            int r = Question.Poser(this, "Copies déjà lues", copies.Count + (copies.Count > 1 ? " copies sont déjà lues" : " copie est déjà lue") + " pour ce devoir. Voulez-vous en ajouter d'autres, ou recommencer à zéro ? Si vous recommencez, l'ancien travail reste dans le dossier.", "Ajouter", "Recommencer", "Annuler");
+            ajouter = r == 0;
+            string prises = Path.Combine(DossierDuDevoir(devoirEcrit), "pages-camera"); // sinon les anciennes pages reviendraient à la prochaine caméra
+            if (r == 1 && Directory.Exists(prises)) Directory.Move(prises, prises + "-" + DateTime.Now.ToString("yyyyMMdd-HHmmss"));
+            return r == 0 || r == 1;
         }
 
         /// <summary>L'IA lit les photos choisies, ou celles que la caméra vient de prendre dans le dossier « prises ».</summary>
-        void LireCopies(string[] photos, string prises)
+        void LireCopies(string[] photos, string prises, bool ajouter)
         {
             string devoir = devoirEcrit, dossier = DossierDuDevoir(devoir), liste = Path.Combine(Path.GetTempPath(), "relais-photos-" + Guid.NewGuid().ToString("N") + ".txt");
             int pages = pagesParCopie;
@@ -125,7 +136,7 @@ namespace Dabord
                     }
                     File.WriteAllLines(liste, photos, new UTF8Encoding(false));
                     string dernier = "";
-                    int code = Correcteur.Lancer(Correcteur.Python, "copies.py lire --evaluation " + Guillemets(devoir) + " --photos " + Guillemets(liste) + " --pages " + pages, l => { dernier = l; e(l); }, -1);
+                    int code = Correcteur.Lancer(Correcteur.Python, "copies.py lire --evaluation " + Guillemets(devoir) + " --photos " + Guillemets(liste) + " --pages " + pages + (ajouter ? " --ajouter" : ""), l => { dernier = l; e(l); }, -1);
                     return code == 0 ? dernier + " Comparez avec la photo, puis validez chaque copie." : "!" + (dernier == "" ? "La lecture s'est arrêtée." : dernier);
                 }
                 finally { File.Delete(liste); }

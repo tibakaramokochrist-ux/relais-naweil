@@ -1,0 +1,188 @@
+{
+ "evaluation": "demo-devoir-6e",
+ "copies": [
+  {
+   "numero": "004",
+   "numero_lu": true,
+   "photos": "a3d8489ea75767bc",
+   "images": [
+    "copies/a3d8489ea75767bc.jpg"
+   ],
+   "texte": "\nN° 004 6e B\nDevoir de mathématiques\nExercice 1\na) $\\frac{3}{4} + \\frac{1}{8} = \\frac{6}{8} + \\frac{1}{8} = \\frac{7}{8}$\nb) $\\frac{2}{3} - \\frac{1}{6} = \\frac{4}{6} - \\frac{1}{6} = \\frac{3}{6} = \\frac{1}{2}$\nExercice 2\n$\\frac{12}{18} = \\frac{2}{3}$\nExercice 3\n$\\frac{3}{10}; \\frac{2}{5}; \\frac{1}{2}$\nExercice 4\n24 : 8 = 3\n3 x 3 = 9\nElle donne 9 mangues.\nExercice 5\n$\\frac{3}{4} = 0,75$",
+   "valide": false,
+   "secondes": 60.0,
+   "reponses": [
+    {
+     "repere": "1a",
+     "lu": "7/8",
+     "passage": "3/4 + 1/8 = 6/8 + 1/8 = 7/8",
+     "juste": true,
+     "doute": "",
+     "par": "ia"
+    },
+    {
+     "repere": "1b",
+     "lu": "1/2",
+     "passage": "2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2",
+     "juste": true,
+     "doute": "",
+     "par": "ia"
+    },
+    {
+     "repere": "2",
+     "lu": "2/3",
+     "passage": "12/18 = 2/3",
+     "juste": true,
+     "doute": "",
+     "par": "ia"
+    },
+    {
+     "repere": "3",
+     "lu": "3/10 ; 2/5 ; 1/2",
+     "passage": "3/10; 2/5; 1/2",
+     "juste": true,
+     "doute": "",
+     "par": "ia"
+    },
+    {
+     "repere": "4",
+     "lu": "9",
+     "passage": "24 : 8 = 3 / 3 x 3 = 9 / Elle donne 9 mangues.",
+     "juste": true,
+     "doute": "",
+     "par": "ia"
+    },
+    {
+     "repere": "5",
+     "lu": "0,75",
+     "passage": "3/4 = 0,75",
+     "juste": true,
+     "doute": "",
+     "par": "ia"
+    }
+   ]
+  },
+  {
+   "numero": "017",
+   "numero_lu": true,
+   "photos": "499ccce9fcc5eabb",
+   "images": [
+    "copies/499ccce9fcc5eabb.jpg"
+   ],
+   "texte": "\nN° 017 6e B\nDevoir de mathématiques\nEx 1: a) $\\frac{3}{4} + \\frac{1}{8} = \\frac{4}{12}$\nb) $\\frac{2}{3} - \\frac{1}{6} = \\frac{1}{3}$\nEx 2: $\\frac{12}{18} = \\frac{6}{9}$\nEx 3: $\\frac{1}{2}; \\frac{2}{5}; \\frac{3}{10}$\nEx 4: 24 - 3 = 21\nEx 5: $\\frac{3}{4} = 3,4$",
+   "valide": false,
+   "secondes": 33.6,
+   "reponses": [
+    {
+     "repere": "1a",
+     "lu": "4/12",
+     "passage": "3/4 + 1/8 = 4/12",
+     "juste": false,
+     "doute": "",
+     "par": "ia"
+    },
+    {
+     "repere": "1b",
+     "lu": "1/3",
+     "passage": "2/3 - 1/6 = 1/3",
+     "juste": false,
+     "doute": "",
+     "par": "ia"
+    },
+    {
+     "repere": "2",
+     "lu": "6/9",
+     "passage": "12/18 = 6/9",
+     "juste": false,
+     "doute": "réponse fausse : vérifiez que l'IA a bien lu",
+     "par": "ia"
+    },
+    {
+     "repere": "3",
+     "lu": "1/2 ; 2/5 ; 3/10",
+     "passage": "1/2; 2/5; 3/10",
+     "juste": false,
+     "doute": "",
+     "par": "ia"
+    },
+    {
+     "repere": "4",
+     "lu": "21",
+     "passage": "24 - 3 = 21",
+     "juste": false,
+     "doute": "réponse fausse : vérifiez que l'IA a bien lu",
+     "par": "ia"
+    },
+    {
+     "repere": "5",
+     "lu": "3,4",
+     "passage": "3/4 = 3,4",
+     "juste": false,
+     "doute": "",
+     "par": "ia"
+    }
+   ]
+  },
+  {
+   "numero": "023",
+   "numero_lu": true,
+   "photos": "02d853ffe180b419",
+   "images": [
+    "copies/02d853ffe180b419.jpg"
+   ],
+   "texte": "\n$N^{\\circ} 023$ 6e B\n\nDevoir de mathématiques\n\nExercice 5\n\n$\\frac{3}{4} = 0,75$\n\nExercice 2\n\n$\\frac{12}{18} = \\frac{6}{9} = \\frac{2}{3}$\n\nExercice 4\n\nElle donne 9 mangues.\n\nExercice 1\n\na) $\\frac{3}{4} + \\frac{1}{8} = \\frac{4}{12}$",
+   "valide": false,
+   "secondes": 29.8,
+   "reponses": [
+    {
+     "repere": "1a",
+     "lu": "4/12",
+     "passage": "3/4 + 1/8 = 4/12",
+     "juste": false,
+     "doute": "",
+     "par": "ia"
+    },
+    {
+     "repere": "1b",
+     "lu": "",
+     "passage": "",
+     "juste": false,
+     "doute": "question non retrouvée sur la copie",
+     "par": "ia"
+    },
+    {
+     "repere": "2",
+     "lu": "2/3",
+     "passage": "12/18 = 6/9 = 2/3",
+     "juste": true,
+     "doute": "",
+     "par": "ia"
+    },
+    {
+     "repere": "3",
+     "lu": "",
+     "passage": "",
+     "juste": false,
+     "doute": "question non retrouvée sur la copie",
+     "par": "ia"
+    },
+    {
+     "repere": "4",
+     "lu": "9",
+     "passage": "Elle donne 9 mangues.",
+     "juste": true,
+     "doute": "",
+     "par": "ia"
+    },
+    {
+     "repere": "5",
+     "lu": "0,75",
+     "passage": "3/4 = 0,75",
+     "juste": true,
+     "doute": "",
+     "par": "ia"
+    }
+   ]
+  }
+ ]
+}

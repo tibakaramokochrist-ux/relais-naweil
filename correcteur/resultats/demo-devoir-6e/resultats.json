@@ -1,0 +1,213 @@
+{
+  "evaluation": "demo-devoir-6e",
+  "nb_copies": 3,
+  "source": "copies écrites à la main, lues par l'IA locale",
+  "durees_validation_s": {
+    "004": 60.0,
+    "017": 33.6,
+    "023": 29.8
+  },
+  "eleves": [
+    {
+      "numero": "004",
+      "note": 20,
+      "sur": 20,
+      "a_verifier": [],
+      "erreurs": {},
+      "details": [
+        {
+          "n": 1,
+          "repere": "1a",
+          "notion": "N9",
+          "reponse": "7/8",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 2,
+          "repere": "1b",
+          "notion": "N9",
+          "reponse": "1/2",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 3,
+          "repere": "2",
+          "notion": "N6",
+          "reponse": "2/3",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 4,
+          "repere": "3",
+          "notion": "N5",
+          "reponse": "3/10 ; 2/5 ; 1/2",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 5,
+          "repere": "4",
+          "notion": "N7",
+          "reponse": "9",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 6,
+          "repere": "5",
+          "notion": "N10",
+          "reponse": "0,75",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        }
+      ]
+    },
+    {
+      "numero": "017",
+      "note": 0,
+      "sur": 20,
+      "a_verifier": [
+        3,
+        5
+      ],
+      "erreurs": {
+        "M2": 2,
+        "M1": 1,
+        "M6": 1
+      },
+      "details": [
+        {
+          "n": 1,
+          "repere": "1a",
+          "notion": "N9",
+          "reponse": "4/12",
+          "juste": false,
+          "erreur": "M2",
+          "a_verifier": false
+        },
+        {
+          "n": 2,
+          "repere": "1b",
+          "notion": "N9",
+          "reponse": "1/3",
+          "juste": false,
+          "erreur": "M2",
+          "a_verifier": false
+        },
+        {
+          "n": 3,
+          "repere": "2",
+          "notion": "N6",
+          "reponse": "6/9",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": true
+        },
+        {
+          "n": 4,
+          "repere": "3",
+          "notion": "N5",
+          "reponse": "1/2 ; 2/5 ; 3/10",
+          "juste": false,
+          "erreur": "M1",
+          "a_verifier": false
+        },
+        {
+          "n": 5,
+          "repere": "4",
+          "notion": "N7",
+          "reponse": "21",
+          "juste": false,
+          "erreur": null,
+          "a_verifier": true
+        },
+        {
+          "n": 6,
+          "repere": "5",
+          "notion": "N10",
+          "reponse": "3,4",
+          "juste": false,
+          "erreur": "M6",
+          "a_verifier": false
+        }
+      ]
+    },
+    {
+      "numero": "023",
+      "note": 10,
+      "sur": 20,
+      "a_verifier": [
+        2,
+        4
+      ],
+      "erreurs": {
+        "M2": 1
+      },
+      "details": [
+        {
+          "n": 1,
+          "repere": "1a",
+          "notion": "N9",
+          "reponse": "4/12",
+          "juste": false,
+          "erreur": "M2",
+          "a_verifier": false
+        },
+        {
+          "n": 2,
+          "repere": "1b",
+          "notion": "N9",
+          "reponse": null,
+          "juste": false,
+          "erreur": null,
+          "a_verifier": true
+        },
+        {
+          "n": 3,
+          "repere": "2",
+          "notion": "N6",
+          "reponse": "2/3",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 4,
+          "repere": "3",
+          "notion": "N5",
+          "reponse": null,
+          "juste": false,
+          "erreur": null,
+          "a_verifier": true
+        },
+        {
+          "n": 5,
+          "repere": "4",
+          "notion": "N7",
+          "reponse": "9",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        },
+        {
+          "n": 6,
+          "repere": "5",
+          "notion": "N10",
+          "reponse": "0,75",
+          "juste": true,
+          "erreur": null,
+          "a_verifier": false
+        }
+      ]
+    }
+  ]
+}
