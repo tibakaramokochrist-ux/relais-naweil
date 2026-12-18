@@ -777,7 +777,7 @@ Demande de l'équipe : expliquer dans `AGENTS.md` comment mettre dans l'applicat
 
 **Limites** : ne change que le code et les images ; un composant natif ajouté oblige à refaire l'APK et à augmenter `runtimeVersion`. La mise à jour n'est pas signée (elle ne passe que par le câble, sur le PC de l'équipe).
 
-**Fabrication de l'APK** : plusieurs échecs, aucun dû au code. Compilateur x86 planté faute de mémoire (42 min perdues) ; lanceur Gradle introuvable en PowerShell (à lancer depuis Bash) ; machine à court de mémoire à cause d'un processus `msedgewebview2` de 14 Go (pas le nôtre, libéré ensuite) ; leftover Expo et Kotlin que j'ai arrêtés. Réglages qui marchent : arm64 seulement (`-PreactNativeArchitectures=arm64-v8a`), 2 travaux en parallèle, Java à 2 Go, depuis `C:\rd\m`. Compilation relancée à 22 h environ, résultat pas encore connu à l'écriture de ces lignes.
+**Fabrication de l'APK** : plusieurs échecs, aucun dû au code. Compilateur x86 planté faute de mémoire (42 min perdues) ; lanceur Gradle introuvable en PowerShell (à lancer depuis Bash) ; machine à court de mémoire à cause d'un processus `msedgewebview2` de 14 Go (pas le nôtre, libéré ensuite) ; leftover Expo et Kotlin que j'ai arrêtés. Réglages qui marchent : arm64 seulement (`-PreactNativeArchitectures=arm64-v8a`), 2 travaux en parallèle, Java à 2 Go, depuis `C:\rd\m`. **Compilation réussie** (18 min, 2 travaux en parallèle) : `Dabord-Relais-v2.apk` à la racine (38,6 Mo, arm64, pas dans Git). Contient le Wi-Fi dans les deux sens, les thèmes, le verre liquide, la progression, les langues, les formules et la mise à jour par câble.
 
 **Vérifié** : types propres, lint sans erreur, 55 essais sur 55 (mobile) ; manifeste de mise à jour testé.
 
