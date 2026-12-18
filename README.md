@@ -219,7 +219,7 @@ Règles : [`docs/IDENTITE.md`](docs/IDENTITE.md).
 | Document | Contenu |
 |---|---|
 | [`docs/DOSSIER-TECHNIQUE.pdf`](docs/DOSSIER-TECHNIQUE.pdf) | dossier technique synthétique |
-| [`docs/PRESENTATION-RELAIS.pptx`](docs/PRESENTATION-RELAIS.pptx) | support de présentation |
+| [`docs/PRESENTATION-COMPLETE.pptx`](docs/PRESENTATION-COMPLETE.pptx) | support de présentation (l'ancien, `PRESENTATION-RELAIS.pptx`, n'est plus à jour) |
 | [`docs/CODE-SOURCE-EXPLIQUE.pdf`](docs/CODE-SOURCE-EXPLIQUE.pdf) | le code source expliqué, fichier par fichier |
 | [`docs/ALGORITHMES.pdf`](docs/ALGORITHMES.pdf) | les algorithmes, avec exemples chiffrés |
 | [`docs/STRATEGIE-100.md`](docs/STRATEGIE-100.md) | score estimé par critère du barème, et idées classées |

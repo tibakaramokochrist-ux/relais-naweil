@@ -65,7 +65,7 @@ def essai(nb_images: int, par_image: int, difficulte: float, graine: int, nb_que
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--images", type=int, default=60)
+    p.add_argument("--images", type=int, default=40)
     p.add_argument("--sortie", default=None)
     a = p.parse_args()
     resultats = {}

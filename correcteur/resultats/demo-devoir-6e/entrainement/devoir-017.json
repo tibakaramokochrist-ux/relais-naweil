@@ -1,0 +1,143 @@
+{
+ "eleve": "017",
+ "titre": "Devoir sur les fractions",
+ "classe": "6e B",
+ "annee": "2026 - 2027",
+ "etablissement": "",
+ "matiere": "MATHÉMATIQUES",
+ "intro": "Ce devoir est fait pour toi, d'après tes réponses au contrôle « Devoir sur les fractions ». Il insiste sur : partager en parts égales, lire une fraction, fraction d'une quantité.",
+ "notions": [
+  "Partager en parts égales",
+  "Lire une fraction",
+  "Fraction d'une quantité"
+ ],
+ "par": "ia",
+ "dv": {
+  "vf": [
+   {
+    "texte": "Une tablette de chocolat est coupée en 4 parts égales. Yao en prend 2. La fraction de la tablette de chocolat prise est 2/4.",
+    "vrai": true,
+    "juste": "2/4",
+    "idee": ""
+   },
+   {
+    "texte": "Dans la fraction 1/11, le dénominateur est 11.",
+    "vrai": true,
+    "juste": "11",
+    "idee": ""
+   },
+   {
+    "texte": "3/4 de 20 oranges, cela fait 5 oranges.",
+    "vrai": false,
+    "juste": "15",
+    "idee": "Confond la part prise et la part qui reste"
+   },
+   {
+    "texte": "Parmi 2/9 ; 3/9 ; 6/9 ; 8/9, la plus grande est 8/9.",
+    "vrai": true,
+    "juste": "8/9",
+    "idee": ""
+   }
+  ],
+  "qcm": [
+   {
+    "texte": "Un champ de manioc est coupé en 4 parts égales. Koffi en prend 3. Quelle fraction du champ de manioc a été prise ?",
+    "options": [
+     "3/4",
+     "3/1",
+     "1/4"
+    ],
+    "bonne": "A",
+    "idees": {
+     "B": "Ne vérifie pas que les parts sont égales",
+     "C": "Confond la part prise et la part qui reste"
+    }
+   },
+   {
+    "texte": "Dans la fraction 2/10, quel est le dénominateur ?",
+    "options": [
+     "12",
+     "2",
+     "10"
+    ],
+    "bonne": "C",
+    "idees": {
+     "B": "Inverse le numérateur et le dénominateur"
+    }
+   },
+   {
+    "texte": "Combien font 2/3 de 15 cahiers ?",
+    "options": [
+     "10",
+     "45",
+     "5"
+    ],
+    "bonne": "A",
+    "idees": {
+     "B": "Multiplie par le dénominateur au lieu de diviser",
+     "C": "Confond la part prise et la part qui reste"
+    }
+   },
+   {
+    "texte": "Quelle est la plus grande fraction ?",
+    "options": [
+     "3/8",
+     "4/8",
+     "7/8"
+    ],
+    "bonne": "C",
+    "idees": {}
+   }
+  ],
+  "relier": {
+   "gauche": [
+    "2/3 de 15 élèves",
+    "4/11 + 1/11",
+    "Le nombre qui manque : 1/6 = …/12",
+    "3/10 en écriture décimale"
+   ],
+   "droite": [
+    "10",
+    "45",
+    "0,3",
+    "5/11",
+    "2"
+   ],
+   "solution": [
+    0,
+    3,
+    4,
+    2
+   ]
+  },
+  "situation": {
+   "notion": "N1",
+   "nom": "Partager en parts égales",
+   "classe": "CE2",
+   "consigne": "Dessine 3 rectangles. Coupe le premier en 2 parts égales, le deuxième en 3, le troisième en 4. Colorie 1 part de chacun et écris la fraction en dessous.",
+   "items": [],
+   "methode": "Une fraction n'a de sens que si les parts sont toutes égales. 1/4, c'est 1 part quand on a coupé en 4 parts ÉGALES.",
+   "probleme": {
+    "intro": "Une coopérative de Bouaké a récolté 32 sacs de riz. Elle livre les 3/8 des sacs à l'école et le quart au marché.",
+    "questions": [
+     [
+      "Combien de sacs ont été livrés à l'école ?",
+      "3/8 de 32 = 32 ÷ 8 × 3 = 12 sacs."
+     ],
+     [
+      "Quelle fraction du total représentent ces deux parts ensemble ? Donne le résultat simplifié.",
+      "3/8 + 1/4 = 3/8 + 2/8 = 5/8."
+     ],
+     [
+      "Écris cette fraction en nombre décimal.",
+      "5/8 = 0,625."
+     ],
+     [
+      "Combien de sacs reste-t-il ? Est-ce plus ou moins de la moitié ? Justifie.",
+      "Il reste 3/8 du total, soit 12 sacs. C'est moins de la moitié, car 3/8 < 1/2 = 4/8."
+     ]
+    ]
+   }
+  }
+ }
+}

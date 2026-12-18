@@ -436,8 +436,9 @@ def lister(dossier: Path) -> list[Path]:
     return trier(dossier.iterdir())
 
 
-def lire(ev: dict, photos: list[Path], dossier: Path, pages: int = 1, moteur=None) -> dict:
-    """Lit toutes les copies. Les photos déjà lues (même fichier) ne sont pas relues."""
+def lire(ev: dict, photos: list[Path], dossier: Path, pages: int = 1, moteur=None, ajouter: bool = False) -> dict:
+    """Lit toutes les copies. Les photos déjà lues (même fichier) ne sont pas relues.
+    ajouter : garder aussi les copies lues avant, même si leurs photos ne sont pas dans la liste."""
     (dossier / "copies").mkdir(parents=True, exist_ok=True)
     cache_f, cache = dossier / "lectures-ia.jsonl", {}
     if cache_f.exists():
@@ -477,7 +478,11 @@ def lire(ev: dict, photos: list[Path], dossier: Path, pages: int = 1, moteur=Non
         if demarre is not None:
             demarre.__exit__()
     groupes = [photos[i:i + pages] for i in range(0, len(photos), pages)]
-    copies, pris = [], {c["numero"] for g in groupes if (c := ancien.get("+".join(empreinte[f] for f in g)))}
+    idents = {"+".join(empreinte[f] for f in g) for g in groupes}
+    copies = [c for i, c in ancien.items() if i not in idents] if ajouter else []
+    if ancien and not ajouter and not set(ancien) <= idents:  # on recommence : le travail du professeur reste dans un fichier à côté
+        (dossier / f"copies-avant-{time.strftime('%Y%m%d-%H%M%S')}.json").write_text((dossier / "copies.json").read_text(encoding="utf-8"), encoding="utf-8")
+    pris = {c["numero"] for c in copies} | {ancien[i]["numero"] for i in idents if i in ancien}
     for g in groupes:
         ident = "+".join(empreinte[f] for f in g)
         if ident in ancien:
@@ -526,6 +531,7 @@ def main() -> None:
     p.add_argument("--evaluation")
     p.add_argument("--photos")
     p.add_argument("--dossier")
+    p.add_argument("--ajouter", action="store_true", help="garder les copies déjà lues de ce devoir")
     p.add_argument("--pages", type=int, default=1, help="nombre de photos par copie (pages)")
     a = p.parse_args()
     try:
@@ -543,11 +549,12 @@ def main() -> None:
                     raise ValueError("Aucune photo dans ce dossier (jpg, png ou webp).")
                 if len(photos) % max(1, a.pages):
                     raise ValueError(f"{len(photos)} photos ne se partagent pas en copies de {a.pages} pages. Vérifiez les photos.")
-                b = lire(ev, photos, dossier, max(1, a.pages))
+                b = lire(ev, photos, dossier, max(1, a.pages), ajouter=a.ajouter)
             else:
                 b = noter(ev, dossier)
             v = sum(1 for e in b["eleves"] if e["a_verifier"])
-            print(f"{b['nb_copies']} copies lues, {v} à vérifier.")
+            n = b["nb_copies"]
+            print(f"{n} copie{'s' if n > 1 else ''} lue{'s' if n > 1 else ''}, {v} à vérifier.")
     except (ValueError, FileNotFoundError, RuntimeError, TimeoutError) as e:
         print(str(e))
         sys.exit(1)

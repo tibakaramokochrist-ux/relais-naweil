@@ -1,0 +1,138 @@
+{
+ "titre": "Devoir sur les fractions",
+ "classe": "6e B",
+ "etablissement": "",
+ "matiere": "MATHÉMATIQUES",
+ "noms": "additionner avec le même dénominateur, partager en parts égales, additionner avec des dénominateurs différents",
+ "par": "ia",
+ "sujets": {
+  "A": [
+   {
+    "texte": "Un champ de manioc est coupé en 5 parts égales. Koffi en prend 4. Quelle fraction du champ de manioc a été prise ?",
+    "options": [
+     "1/5",
+     "4/5",
+     "4/1"
+    ],
+    "bonne": "B",
+    "idees": {
+     "A": "Confond la part prise et la part qui reste",
+     "C": "Ne vérifie pas que les parts sont égales"
+    }
+   },
+   {
+    "texte": "Un gâteau est coupé en 4 parts égales. Awa en prend 2. Quelle fraction du gâteau a été prise ?",
+    "options": [
+     "2/4",
+     "2/2",
+     "4/2"
+    ],
+    "bonne": "A",
+    "idees": {
+     "B": "Ne vérifie pas que les parts sont égales",
+     "C": "Inverse le numérateur et le dénominateur"
+    }
+   },
+   {
+    "texte": "1/6 + 4/6 = ?",
+    "options": [
+     "5/36",
+     "5/12",
+     "5/6"
+    ],
+    "bonne": "C",
+    "idees": {
+     "B": "Additionne (ou soustrait) les numérateurs ET les dénominateurs"
+    }
+   },
+   {
+    "texte": "5/10 + 1/10 = ?",
+    "options": [
+     "6/20",
+     "6/100",
+     "6/10"
+    ],
+    "bonne": "C",
+    "idees": {
+     "A": "Additionne (ou soustrait) les numérateurs ET les dénominateurs"
+    }
+   },
+   {
+    "texte": "1/5 + 7/10 = ?",
+    "options": [
+     "9/10",
+     "8/10",
+     "8/15"
+    ],
+    "bonne": "A",
+    "idees": {
+     "C": "Additionne (ou soustrait) les numérateurs ET les dénominateurs"
+    }
+   }
+  ],
+  "B": [
+   {
+    "texte": "Une tablette de chocolat est coupée en 7 parts égales. Yao en prend 2. Quelle fraction de la tablette de chocolat a été prise ?",
+    "options": [
+     "5/7",
+     "2/7",
+     "7/2"
+    ],
+    "bonne": "B",
+    "idees": {
+     "A": "Confond la part prise et la part qui reste",
+     "C": "Inverse le numérateur et le dénominateur"
+    }
+   },
+   {
+    "texte": "Une tablette de chocolat est coupée en 8 parts égales. Yao en prend 1. Quelle fraction de la tablette de chocolat a été prise ?",
+    "options": [
+     "1/8",
+     "7/8",
+     "1/7"
+    ],
+    "bonne": "A",
+    "idees": {
+     "B": "Confond la part prise et la part qui reste",
+     "C": "Ne vérifie pas que les parts sont égales"
+    }
+   },
+   {
+    "texte": "1/6 + 4/6 = ?",
+    "options": [
+     "5/12",
+     "5/6",
+     "4/6"
+    ],
+    "bonne": "B",
+    "idees": {
+     "A": "Additionne (ou soustrait) les numérateurs ET les dénominateurs"
+    }
+   },
+   {
+    "texte": "2/11 + 7/11 = ?",
+    "options": [
+     "9/121",
+     "9/11",
+     "9/22"
+    ],
+    "bonne": "B",
+    "idees": {
+     "C": "Additionne (ou soustrait) les numérateurs ET les dénominateurs"
+    }
+   },
+   {
+    "texte": "1/4 + 2/12 = ?",
+    "options": [
+     "3/16",
+     "5/12",
+     "3/12"
+    ],
+    "bonne": "B",
+    "idees": {
+     "A": "Additionne (ou soustrait) les numérateurs ET les dénominateurs"
+    }
+   }
+  ]
+ }
+}
