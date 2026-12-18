@@ -1,0 +1,396 @@
+{
+  "id": "fractions-6e-02",
+  "titre": "Fractions - 6e (suite)",
+  "niveau": "6e",
+  "notions": {
+    "N1": {
+      "nom": "Partager en parts égales",
+      "classe": "CE2",
+      "prerequis": []
+    },
+    "N2": {
+      "nom": "Lire une fraction",
+      "classe": "CM1",
+      "prerequis": [
+        "N1"
+      ]
+    },
+    "N3": {
+      "nom": "Comparer avec le même dénominateur",
+      "classe": "CM1",
+      "prerequis": [
+        "N2"
+      ]
+    },
+    "N4": {
+      "nom": "Comparer avec le même numérateur",
+      "classe": "CM2",
+      "prerequis": [
+        "N2"
+      ]
+    },
+    "N5": {
+      "nom": "Fractions égales",
+      "classe": "CM2",
+      "prerequis": [
+        "N3",
+        "N4"
+      ]
+    },
+    "N6": {
+      "nom": "Simplifier une fraction",
+      "classe": "6e",
+      "prerequis": [
+        "N5"
+      ]
+    },
+    "N7": {
+      "nom": "Fraction d'une quantité",
+      "classe": "CM2",
+      "prerequis": [
+        "N1"
+      ]
+    },
+    "N8": {
+      "nom": "Additionner avec le même dénominateur",
+      "classe": "CM2",
+      "prerequis": [
+        "N2"
+      ]
+    },
+    "N9": {
+      "nom": "Additionner avec des dénominateurs différents",
+      "classe": "6e",
+      "prerequis": [
+        "N8",
+        "N5"
+      ]
+    },
+    "N10": {
+      "nom": "Fraction et nombre décimal",
+      "classe": "6e",
+      "prerequis": [
+        "N5"
+      ]
+    }
+  },
+  "erreurs": {
+    "M1": "Croit que plus le dénominateur est grand, plus la fraction est grande",
+    "M2": "Additionne (ou soustrait) les numérateurs ET les dénominateurs",
+    "M3": "Ne vérifie pas que les parts sont égales",
+    "M4": "Inverse le numérateur et le dénominateur",
+    "M5": "Cherche une fraction égale en ajoutant au lieu de multiplier",
+    "M6": "Écrit la fraction comme un décimal en collant les chiffres (3/4 = 3,4)",
+    "M7": "Confond la part prise et la part qui reste",
+    "M8": "Multiplie par le dénominateur au lieu de diviser"
+  },
+  "questions": [
+    {
+      "n": 1,
+      "notion": "N1",
+      "texte": "Un pagne est coupé en 7 parts égales. Mariam en prend 1. Quelle fraction du pagne a été prise ?",
+      "options": [
+        "1/6",
+        "7/1",
+        "1/7",
+        "6/7"
+      ],
+      "bonne": "C",
+      "pieges": {
+        "A": "M3",
+        "B": "M4",
+        "D": "M7"
+      }
+    },
+    {
+      "n": 2,
+      "notion": "N2",
+      "texte": "Dans la fraction 8/12, quel est le dénominateur ?",
+      "options": [
+        "8",
+        "20",
+        "12",
+        "4"
+      ],
+      "bonne": "C",
+      "pieges": {
+        "A": "M4"
+      }
+    },
+    {
+      "n": 3,
+      "notion": "N2",
+      "texte": "Dans la fraction 8/9, quel est le dénominateur ?",
+      "options": [
+        "17",
+        "9",
+        "8",
+        "1"
+      ],
+      "bonne": "B",
+      "pieges": {
+        "C": "M4"
+      }
+    },
+    {
+      "n": 4,
+      "notion": "N7",
+      "texte": "Combien font 3/5 de 15 cahiers ?",
+      "options": [
+        "6",
+        "3",
+        "75",
+        "9"
+      ],
+      "bonne": "D",
+      "pieges": {
+        "A": "M7",
+        "C": "M8"
+      }
+    },
+    {
+      "n": 5,
+      "notion": "N3",
+      "texte": "Quelle est la plus grande fraction ?",
+      "options": [
+        "3/5",
+        "4/5",
+        "2/5",
+        "1/5"
+      ],
+      "bonne": "B",
+      "pieges": {}
+    },
+    {
+      "n": 6,
+      "notion": "N3",
+      "texte": "Quelle est la plus grande fraction ?",
+      "options": [
+        "4/8",
+        "2/8",
+        "7/8",
+        "6/8"
+      ],
+      "bonne": "C",
+      "pieges": {}
+    },
+    {
+      "n": 7,
+      "notion": "N4",
+      "texte": "Quelle est la plus petite fraction ?",
+      "options": [
+        "1/2",
+        "1/6",
+        "1/5",
+        "1/9"
+      ],
+      "bonne": "D",
+      "pieges": {
+        "A": "M1",
+        "B": "M1",
+        "C": "M1"
+      }
+    },
+    {
+      "n": 8,
+      "notion": "N4",
+      "texte": "Quelle est la plus petite fraction ?",
+      "options": [
+        "1/3",
+        "1/9",
+        "1/7",
+        "1/8"
+      ],
+      "bonne": "B",
+      "pieges": {
+        "A": "M1",
+        "C": "M1",
+        "D": "M1"
+      }
+    },
+    {
+      "n": 9,
+      "notion": "N8",
+      "texte": "2/7 + 4/7 = ?",
+      "options": [
+        "6/14",
+        "6/7",
+        "8/7",
+        "6/49"
+      ],
+      "bonne": "B",
+      "pieges": {
+        "A": "M2"
+      }
+    },
+    {
+      "n": 10,
+      "notion": "N8",
+      "texte": "2/8 + 4/8 = ?",
+      "options": [
+        "6/16",
+        "6/8",
+        "8/8",
+        "6/64"
+      ],
+      "bonne": "B",
+      "pieges": {
+        "A": "M2"
+      }
+    },
+    {
+      "n": 11,
+      "notion": "N5",
+      "texte": "Complète : 3/4 = ?/16",
+      "options": [
+        "13",
+        "15",
+        "12",
+        "3"
+      ],
+      "bonne": "C",
+      "pieges": {
+        "B": "M5"
+      }
+    },
+    {
+      "n": 12,
+      "notion": "N5",
+      "texte": "Complète : 1/6 = ?/12",
+      "options": [
+        "2",
+        "1",
+        "7",
+        "11"
+      ],
+      "bonne": "A",
+      "pieges": {
+        "C": "M5"
+      }
+    },
+    {
+      "n": 13,
+      "notion": "N5",
+      "texte": "Complète : 1/2 = ?/4",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "1"
+      ],
+      "bonne": "A",
+      "pieges": {
+        "B": "M5"
+      }
+    },
+    {
+      "n": 14,
+      "notion": "N10",
+      "texte": "3/4 s'écrit aussi :",
+      "options": [
+        "0,075",
+        "0,75",
+        "4,3",
+        "3,4"
+      ],
+      "bonne": "B",
+      "pieges": {
+        "C": "M4",
+        "D": "M6"
+      }
+    },
+    {
+      "n": 15,
+      "notion": "N10",
+      "texte": "1/2 s'écrit aussi :",
+      "options": [
+        "0,05",
+        "0,5",
+        "2,1",
+        "1,2"
+      ],
+      "bonne": "B",
+      "pieges": {
+        "C": "M4",
+        "D": "M6"
+      }
+    },
+    {
+      "n": 16,
+      "notion": "N10",
+      "texte": "7/10 s'écrit aussi :",
+      "options": [
+        "0,7",
+        "7,10",
+        "0,07",
+        "10,7"
+      ],
+      "bonne": "A",
+      "pieges": {
+        "B": "M6",
+        "D": "M4"
+      }
+    },
+    {
+      "n": 17,
+      "notion": "N6",
+      "texte": "Quelle est la forme simplifiée de 20/24 ?",
+      "options": [
+        "20/6",
+        "5/24",
+        "6/5",
+        "5/6"
+      ],
+      "bonne": "D",
+      "pieges": {
+        "C": "M4"
+      }
+    },
+    {
+      "n": 18,
+      "notion": "N6",
+      "texte": "Quelle est la forme simplifiée de 10/14 ?",
+      "options": [
+        "10/7",
+        "7/5",
+        "5/7",
+        "5/14"
+      ],
+      "bonne": "C",
+      "pieges": {
+        "B": "M4"
+      }
+    },
+    {
+      "n": 19,
+      "notion": "N9",
+      "texte": "1/4 + 5/8 = ?",
+      "options": [
+        "7/8",
+        "6/8",
+        "6/12",
+        "5/32"
+      ],
+      "bonne": "A",
+      "pieges": {
+        "C": "M2"
+      }
+    },
+    {
+      "n": 20,
+      "notion": "N9",
+      "texte": "1/5 + 1/15 = ?",
+      "options": [
+        "1/75",
+        "4/15",
+        "2/20",
+        "2/15"
+      ],
+      "bonne": "B",
+      "pieges": {
+        "C": "M2"
+      }
+    }
+  ],
+  "genere_depuis": "fractions-6e-01"
+}

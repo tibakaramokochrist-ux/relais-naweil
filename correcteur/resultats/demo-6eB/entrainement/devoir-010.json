@@ -1,0 +1,150 @@
+{
+ "eleve": "010",
+ "titre": "Fractions - 6e",
+ "classe": "6e B",
+ "annee": "2026 - 2027",
+ "etablissement": "",
+ "matiere": "MATHÉMATIQUES",
+ "intro": "Ce devoir est fait pour toi, d'après tes réponses au contrôle « Fractions - 6e ». Il insiste sur : fraction d'une quantité, fraction et nombre décimal, simplifier une fraction.",
+ "notions": [
+  "Fraction d'une quantité",
+  "Fraction et nombre décimal",
+  "Simplifier une fraction"
+ ],
+ "par": "ia",
+ "dv": {
+  "vf": [
+   {
+    "texte": "2/3 de 12 oranges, cela fait 8 oranges.",
+    "vrai": true,
+    "juste": "8",
+    "idee": ""
+   },
+   {
+    "texte": "La fraction 1/5 s'écrit aussi 0,2.",
+    "vrai": true,
+    "juste": "0,2",
+    "idee": ""
+   },
+   {
+    "texte": "La forme simplifiée de 3/12 est 4/1.",
+    "vrai": false,
+    "juste": "1/4",
+    "idee": "Inverse le numérateur et le dénominateur"
+   },
+   {
+    "texte": "2/3 de 6 cahiers, cela fait 18 cahiers.",
+    "vrai": false,
+    "juste": "4",
+    "idee": "Multiplie par le dénominateur au lieu de diviser"
+   }
+  ],
+  "qcm": [
+   {
+    "texte": "Combien font 2/3 de 15 cahiers ?",
+    "options": [
+     "10",
+     "45",
+     "5"
+    ],
+    "bonne": "A",
+    "idees": {
+     "B": "Multiplie par le dénominateur au lieu de diviser",
+     "C": "Confond la part prise et la part qui reste"
+    }
+   },
+   {
+    "texte": "3/4 s'écrit aussi :",
+    "options": [
+     "3,4",
+     "4,3",
+     "0,75"
+    ],
+    "bonne": "C",
+    "idees": {
+     "A": "Écrit la fraction comme un décimal en collant les chiffres (3/4 = 3,4)",
+     "B": "Inverse le numérateur et le dénominateur"
+    }
+   },
+   {
+    "texte": "Quelle est la forme simplifiée de 12/21 ?",
+    "options": [
+     "4/7",
+     "12/7",
+     "7/4"
+    ],
+    "bonne": "A",
+    "idees": {
+     "C": "Inverse le numérateur et le dénominateur"
+    }
+   },
+   {
+    "texte": "Combien font 1/5 de 30 billes ?",
+    "options": [
+     "6",
+     "24",
+     "150"
+    ],
+    "bonne": "A",
+    "idees": {
+     "B": "Confond la part prise et la part qui reste",
+     "C": "Multiplie par le dénominateur au lieu de diviser"
+    }
+   }
+  ],
+  "relier": {
+   "gauche": [
+    "1/2 de 12 cahiers",
+    "3/5 en écriture décimale",
+    "La forme simplifiée de 8/20",
+    "1/2 de 10 mangues"
+   ],
+   "droite": [
+    "5",
+    "6",
+    "0,6",
+    "24",
+    "2/5"
+   ],
+   "solution": [
+    1,
+    2,
+    4,
+    0
+   ]
+  },
+  "situation": {
+   "notion": "N7",
+   "nom": "Fraction d'une quantité",
+   "classe": "CM2",
+   "consigne": "Calcule :",
+   "items": [
+    "1/3 de 15 bonbons",
+    "2/5 de 20 élèves",
+    "3/4 de 16 mangues"
+   ],
+   "methode": "Pour prendre 3/4 de 12 : on partage 12 en 4 (cela fait 3), puis on prend 3 parts (3 x 3 = 9).",
+   "probleme": {
+    "intro": "Dans une classe de 48 élèves, les 1/8 viennent à l'école à pied et le quart en gbaka.",
+    "questions": [
+     [
+      "Combien d'élèves viennent à pied ?",
+      "1/8 de 48 = 48 ÷ 8 × 1 = 6 élèves."
+     ],
+     [
+      "Quelle fraction du total représentent ces deux parts ensemble ? Donne le résultat simplifié.",
+      "1/8 + 1/4 = 1/8 + 2/8 = 3/8."
+     ],
+     [
+      "Écris cette fraction en nombre décimal.",
+      "3/8 = 0,375."
+     ],
+     [
+      "Combien de élèves reste-t-il ? Est-ce plus ou moins de la moitié ? Justifie.",
+      "Il reste 5/8 du total, soit 30 élèves. C'est plus de la moitié, car 5/8 > 1/2 = 4/8."
+     ]
+    ]
+   }
+  }
+ }
+}

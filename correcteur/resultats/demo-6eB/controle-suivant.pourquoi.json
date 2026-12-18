@@ -1,0 +1,65 @@
+{
+  "eleves": 12,
+  "notions": [
+    {
+      "notion": "Fractions égales",
+      "questions": 3,
+      "eleves_pour_qui_c_est_la_cause": 2,
+      "eleves_fragiles": 7
+    },
+    {
+      "notion": "Fraction et nombre décimal",
+      "questions": 3,
+      "eleves_pour_qui_c_est_la_cause": 1,
+      "eleves_fragiles": 9
+    },
+    {
+      "notion": "Lire une fraction",
+      "questions": 2,
+      "eleves_pour_qui_c_est_la_cause": 1,
+      "eleves_fragiles": 2
+    },
+    {
+      "notion": "Comparer avec le même dénominateur",
+      "questions": 2,
+      "eleves_pour_qui_c_est_la_cause": 1,
+      "eleves_fragiles": 3
+    },
+    {
+      "notion": "Comparer avec le même numérateur",
+      "questions": 2,
+      "eleves_pour_qui_c_est_la_cause": 2,
+      "eleves_fragiles": 6
+    },
+    {
+      "notion": "Simplifier une fraction",
+      "questions": 2,
+      "eleves_pour_qui_c_est_la_cause": 0,
+      "eleves_fragiles": 7
+    },
+    {
+      "notion": "Additionner avec le même dénominateur",
+      "questions": 2,
+      "eleves_pour_qui_c_est_la_cause": 1,
+      "eleves_fragiles": 3
+    },
+    {
+      "notion": "Additionner avec des dénominateurs différents",
+      "questions": 2,
+      "eleves_pour_qui_c_est_la_cause": 0,
+      "eleves_fragiles": 8
+    },
+    {
+      "notion": "Partager en parts égales",
+      "questions": 1,
+      "eleves_pour_qui_c_est_la_cause": 1,
+      "eleves_fragiles": 1
+    },
+    {
+      "notion": "Fraction d'une quantité",
+      "questions": 1,
+      "eleves_pour_qui_c_est_la_cause": 0,
+      "eleves_fragiles": 2
+    }
+  ]
+}
