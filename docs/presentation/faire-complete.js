@@ -10,8 +10,8 @@ const THEME = { name: "Relais", headFontFace: "Cambria", bodyFontFace: "Calibri"
   accent4: "865600", accent5: "C9CFEE", accent6: "F8E2D8", hlink: "2E3A8C", folHlink: "565A6B" } };
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE";
-pres.title = "Relais-Dabord : présentation complète";
-pres.author = "Équipe Relais-Dabord";
+pres.title = "Relais : présentation complète";
+pres.author = "Équipe Kernel Overflow";
 pres.theme = { headFontFace: "Cambria", bodyFontFace: "Calibri" };
 const C = pres.SchemeColor, R = pres.shapes;
 const ENCRE = C.text1, GRIS = C.text2, BLANC = C.background1, PALE = C.background2, INDIGO = C.accent1, TERRE = C.accent2, VERT = C.accent3, AMBRE = C.accent4, LAVANDE = C.accent5, ROSE = C.accent6;
@@ -22,7 +22,7 @@ pres.defineSlideMaster({ title: "SOMBRE", background: { color: INDIGO }, objects
 pres.defineSlideMaster({ title: "CONTENU", background: { color: BLANC }, objects: [
   { placeholder: { options: { name: "critere", type: "body", x: 0.6, y: 0.38, w: 12.1, h: 0.32, fontSize: 14, bold: true, color: TERRE, align: "left", valign: "middle", margin: 0 }, text: "" } },
   { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.72, w: 12.1, h: 0.75, fontSize: 32, bold: true, color: INDIGO, align: "left", valign: "middle", margin: 0 }, text: "" } },
-  { text: { text: "Relais-Dabord · NAWEIL Hackathon 2026", options: { x: 0.6, y: 7.03, w: 6, h: 0.25, fontSize: 10, color: GRIS, margin: 0 } } } ],
+  { text: { text: "Relais · NAWEIL Hackathon 2026", options: { x: 0.6, y: 7.03, w: 6, h: 0.25, fontSize: 10, color: GRIS, margin: 0 } } } ],
   slideNumber: { x: 12.1, y: 7.03, w: 0.63, h: 0.25, fontSize: 10, color: GRIS, align: "right", margin: 0 } });
 
 const S1 = "Les problèmes", S2 = "Notre réponse", S3 = "Critère par critère", S4 = "Bilan";
@@ -61,8 +61,8 @@ let s = pres.addSlide({ masterName: "SOMBRE", sectionTitle: S1 });
 s.addImage({ path: path.join(IMG, "logo.png"), x: 0.9, y: 0.85, w: 1.1, h: 1.1, altText: "Logo Relais", objectName: "Logo" });
 s.addText("Chaque erreur a une cause.\nRelais la retrouve", { placeholder: "title" });
 s.addText("Les problèmes précis de nos classes, notre réponse,\nles algorithmes et le code, critère par critère.", { placeholder: "sous" });
-T(s, "Relais-Dabord · NAWEIL Hackathon · 19 décembre 2026\nÉquipe Relais-Dabord, étudiants MIAGE, Université Félix Houphouët-Boigny (Abidjan)", { x: 0.9, y: 6.2, w: 11, h: 0.65, fontSize: 14, color: LAVANDE });
-s.addNotes("Bonjour. Nous sommes l'équipe Relais-Dabord. Nous allons d'abord poser des problèmes précis, puis montrer comment chacun est résolu : l'algorithme, l'endroit dans le code, et la preuve.\n\nPour la soutenance : ce support complet dure environ 30 minutes. Pour les 4 minutes de présentation, lancer Diaporama > Diaporama personnalisé > « Soutenance 4 min » (6 diapositives).");
+T(s, "Relais · NAWEIL Hackathon · 19 décembre 2026\nÉquipe Kernel Overflow, étudiants MIAGE, Université Félix Houphouët-Boigny (Abidjan)", { x: 0.9, y: 6.2, w: 11, h: 0.65, fontSize: 14, color: LAVANDE });
+s.addNotes("Bonjour. Nous sommes l'équipe Kernel Overflow. Nous allons d'abord poser des problèmes précis, puis montrer comment chacun est résolu : l'algorithme, l'endroit dans le code, et la preuve.\n\nPour la soutenance : ce support complet dure environ 30 minutes. Pour les 4 minutes de présentation, lancer Diaporama > Diaporama personnalisé > « Soutenance 4 min » (6 diapositives).");
 
 s = nouvelle("Le problème de départ", "14 sur 20, et personne ne voit ce qui le bloque", "Voici un élève de 6e, inventé pour la démonstration. 14 sur 20, c'est une bonne note. Le professeur passe à la copie suivante. Pourtant cet élève a fait 6 erreurs, et 5 d'entre elles s'expliquent par une seule notion de CM2 : les fractions égales. S'il révise l'addition de fractions, il perd son temps. Il faut remonter d'un cran. C'est tout le sujet de notre projet.");
 T(s, "Ce que voit le professeur", { x: 0.6, y: 1.8, w: 4.6, h: 0.35, bold: true, color: GRIS });

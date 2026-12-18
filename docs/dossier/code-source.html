@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Relais-Dabord : le code source expliqué</title><link rel="stylesheet" href="style-code.css"></head><body>
+<html lang="fr"><head><meta charset="utf-8"><title>Relais : le code source expliqué</title><link rel="stylesheet" href="style-code.css"></head><body>
 <div class="couv">
 <div class="logo"><img src="../../design/sorties/logo-tuile.png" alt="" style="width:22mm"><span>relais<span style="color:#EC7A4E">.</span></span></div>
 <div><h1>Le code source expliqué</h1><div class="sous">Qui fait quoi, dans quel fichier, et comment les parties se parlent</div>
 <div class="phrase">Une seule chaîne : lire, comprendre, rendre, relancer.</div>
 <p style="margin-top:5mm;font-size:11.5pt">Ce document permet à quelqu'un qui n'a jamais vu le projet de s'y retrouver. Le détail des calculs (diagnostic, lecture des feuilles, programme de la semaine) est dans un second document : <b>ALGORITHMES.pdf</b>.</p></div>
 <div><div class="sommaire"><div>1. Le projet en une page</div><div>2. Le voyage d'une copie dans le code</div><div>3. Le correcteur (Python)</div><div>4. Dabord-Relais (C#)</div><div>5. Comment l'application parle au correcteur</div><div>6. L'application mobile (TypeScript)</div><div>7. Les fichiers échangés</div><div>8. Sécurité et données des élèves</div><div>9. Les tests</div><div>10. Fabriquer et modifier</div><div>11. Limites connues</div></div>
-<p style="margin-top:5mm"><b>NAWEIL Hackathon</b>, décembre 2026. Équipe Relais-Dabord, étudiants MIAGE, Université Félix Houphouët-Boigny (Abidjan).<br><span class="petit">Version du 18/12/2026. Document confidentiel : le code de Dabord appartient à Regal et ne doit pas être publié.</span></p></div>
+<p style="margin-top:5mm"><b>NAWEIL Hackathon</b>, décembre 2026. Équipe Kernel Overflow, étudiants MIAGE, Université Félix Houphouët-Boigny (Abidjan).<br><span class="petit">Version du 18/12/2026. Document confidentiel : le code de Dabord appartient à Regal et ne doit pas être publié.</span></p></div>
 </div>
 
 <h2 class="page">1. Le projet en une page</h2>
-<p>Relais-Dabord lit les copies d'une classe, écrites à la main ou sur feuille à cocher, cherche la <b>vraie cause</b> des erreurs de chaque élève, et lui donne un rattrapage placé dans sa semaine. Tout se calcule sur l'ordinateur du professeur, sans Internet et sans serveur.</p>
+<p>Relais lit les copies d'une classe, écrites à la main ou sur feuille à cocher, cherche la <b>vraie cause</b> des erreurs de chaque élève, et lui donne un rattrapage placé dans sa semaine. Tout se calcule sur l'ordinateur du professeur, sans Internet et sans serveur.</p>
 <svg width="178mm" viewBox="0 0 712 290">
 <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1B1E2B"/></marker></defs>
 <rect x="2" y="14" width="440" height="270" rx="12" fill="#F7F1E8" stroke="#E4DBCD"/><text x="18" y="38" font-size="13" font-weight="bold">PC du professeur</text>

@@ -21,7 +21,7 @@ const HEX = { indigo: "2E3A8C", terre: "A23F21", sable: "F7F1E8", nuit: "12131C"
 const pres = new pptxgen();
 pres.layout = "LAYOUT_16x9"; // 10 x 5.625
 pres.title = "Relais — NAWEIL Hackathon 2026";
-pres.author = "Équipe Relais-Dabord";
+pres.author = "Équipe Kernel Overflow";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 const C = pres.SchemeColor;
 

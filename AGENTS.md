@@ -2,7 +2,7 @@
 
 Ce fichier est lu par OpenCode (DeepSeek ou autre) et par Claude Code (via `CLAUDE.md`). Toutes les IA qui travaillent sur le projet le suivent.
 
-Projet : **Relais-Dabord**, pour le NAWEIL Hackathon (IA et systèmes éducatifs africains). Soutenance le 19/12/2026.
+Projet : **Relais**, de l'équipe **Kernel Overflow** (Nyopa Morel, Tiba Karamoko Christ), pour le NAWEIL Hackathon (IA et systèmes éducatifs africains). Soutenance le 19/12/2026.
 
 ## 0. Objectif : 100/100 (règle prioritaire)
 
@@ -14,16 +14,17 @@ Chaque amélioration se décide **par les points qu'elle rapporte** au barème d
 
 ## 1. Qui travaille où
 
-Deux IA travaillent **en même temps**, chacune dans son propre dossier et sur sa propre branche Git. Elles ne modifient jamais les fichiers de la zone de l'autre.
+Décision de l'équipe du 18/12/2026 : DeepSeek (version gratuite) s'arrête quand ses crédits finissent. **Claude fait maintenant la partie mobile**, et DeepSeek **reprend au même point** quand les crédits de Claude approchent 99 %. Une seule IA écrit dans `mobile/` à la fois, pour éviter le travail en double et les conflits.
 
-| IA | Dossier de travail | Branche | Sa zone (fichiers qu'elle modifie) |
+| IA | Dossier de travail | Branche | Sa zone |
 |---|---|---|---|
-| Claude (Claude Code) | `C:\Data\MIAGE HACKTLON` | `main` | `correcteur/`, `dabord/`, `docs/RAPPORT-ESSAIS.md` |
-| DeepSeek (OpenCode) | `C:\Data\MIAGE HACKTLON-deepseek` | `deepseek` | `mobile/` |
+| Claude (Claude Code) | `C:\Data\MIAGE HACKTLON` | `main` | `correcteur/`, `dabord/`, `docs/RAPPORT-ESSAIS.md` et, tant que `docs/RELAIS.md` dit « Claude », `mobile/` |
+| DeepSeek (OpenCode) | `C:\Data\MIAGE HACKTLON-deepseek` | `deepseek` | `mobile/` quand `docs/RELAIS.md` dit « DeepSeek » |
 
+- **Le relais** : `docs/RELAIS.md` dit qui tient `mobile/`, ce qui est fini, ce qui reste, dans l'ordre. L'IA qui s'arrête le met à jour **avant** de s'arrêter (et dans son journal). L'IA qui reprend le lit en premier, puis fusionne `main` dans sa branche (`git merge main`) si besoin.
 - Besoin de changer un fichier hors de sa zone : ne pas le faire. L'écrire dans son journal (point 3), l'autre IA ou l'équipe s'en charge.
 - `AGENTS.md`, `CLAUDE.md` et `.gitignore` ne se changent qu'à la demande de l'équipe.
-- Quand une partie est finie, l'équipe fusionne la branche `deepseek` dans `main`. Une IA ne fusionne pas, ne réécrit pas l'historique (`rebase`, `reset --hard`, `push --force`) et ne pousse rien sur Internet sans l'accord de l'équipe.
+- Une IA ne fusionne pas vers `main` (sauf `git merge main` dans sa propre branche), ne réécrit pas l'historique (`rebase`, `reset --hard`, `push --force`) et ne pousse rien sur Internet sans l'accord de l'équipe.
 
 ## 2. Ce qui est interdit
 
@@ -38,7 +39,7 @@ Deux IA travaillent **en même temps**, chacune dans son propre dossier et sur s
 Le règlement demande de déclarer ce qui est ajouté, et le jury peut lire l'historique.
 
 - Chaque IA tient **son propre journal**, pour ne pas écrire dans le même fichier en même temps :
-  - Claude : `docs/SUIVI.md` (journal principal et tableau de déclaration) ;
+  - Claude : `docs/SUIVI.md` (journal principal et tableau de déclaration), y compris pour son travail dans `mobile/` ;
   - DeepSeek : `docs/journal-deepseek.md`.
 - Pour chaque travail, noter ce qui est **ajouté**, **modifié** et **retiré**, et ce qui a été vérifié (ou pas).
 - Un enregistrement Git par travail terminé, avec un message clair en français.

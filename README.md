@@ -230,7 +230,7 @@ Règles : [`docs/IDENTITE.md`](docs/IDENTITE.md).
 
 ## Équipe et outils
 
-Projet de l'équipe Relais-Dabord, étudiants MIAGE à l'UFHB (Abidjan).
+Projet de l'équipe **Kernel Overflow** (Nyopa Morel et Tiba Karamoko Christ), étudiants MIAGE à l'UFHB (Abidjan).
 
 Le code est écrit avec l'aide de deux IA, déclarées dans [`docs/SUIVI.md`](docs/SUIVI.md) :
 
