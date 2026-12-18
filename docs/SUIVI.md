@@ -627,6 +627,20 @@ Demande de l'équipe : que le problème « e^u » ne revienne sur **aucune** cla
 
 **Pas vérifié** : l'APK sur un vrai téléphone (ouverture, caméra, mode avion) ; aucun téléphone n'était branché.
 
+### 18/12/2026 — Guide à jour, PDF du code source et PDF des algorithmes
+
+**Décision (fiche courte)** : critères C5 (architecture), C8 (rigueur) et livrables obligatoires ; coût faible, aucun risque pour la démo ; avis : faire maintenant, le guide est exigé par le règlement. Score estimé inchangé (70) : ce sont des documents, pas une nouvelle preuve.
+
+**Ajouté** : `docs/CODE-SOURCE-EXPLIQUE.pdf` (organisation du code, fichier par fichier) et `docs/ALGORITHMES.pdf` (calculs pas à pas, exemple chiffré de l'élève 001) ; sources dans `docs/dossier/` (`code-source.html`, `algorithmes.html`, `style-code.css`, `fabriquer-pdf.ps1` pour les refaire).
+
+**Modifié** : `README.md`, partie « Démarrer » réécrite (profils, 8 onglets de la page Classe, envois, console de crise, dépannage) et passages devenus faux retirés ; `correcteur/README.md` (devoirs et contrôle suivant pour tous les sujets).
+
+**Corrigé** : `correcteur/avis.py` prenait toujours les rattrapages de fractions. Quand le professeur changeait la cause d'un élève de Terminale, l'élève recevait un rattrapage de fractions. Le fichier est maintenant trouvé d'après le sujet (`banque.ressources_pour`).
+
+**Vérifié** : 572 changements de cause rejoués (440 en Terminale, 132 en 6e), 0 faute ; calcul de l'exemple refait et égal au programme ; toutes les pages des deux PDF regardées.
+
+**Pas vérifié** : le guide suivi par quelqu'un d'autre sur un PC neuf ; relecture par l'équipe.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).

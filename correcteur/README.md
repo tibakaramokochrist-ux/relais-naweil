@@ -71,4 +71,4 @@ Pour que l'élève **entende** l'explication, une vraie personne l'enregistre (j
 ..\.venv\Scripts\python demo_classe.py --evaluation evaluations\analyse-tle-01.json --ressources ressources\terminale-analyse.json --classe "Tle D" --dossier resultats\demo-TleD --jour 2026-12-16
 ```
 
-Sujet de Terminale (dérivation et exponentielle, 10 notions de la 2de à la Tle) : `evaluations/analyse-tle-01.json` ; rattrapages : `ressources/terminale-analyse.json`. Les deux sont des **brouillons à faire relire par un professeur de Terminale**. Le contrôle suivant et les devoirs automatiques ne savent faire que les fractions pour l'instant.
+Sujet de Terminale (dérivation et exponentielle, 10 notions de la 2de à la Tle) : `evaluations/analyse-tle-01.json` ; rattrapages : `ressources/terminale-analyse.json`. Les deux sont des **brouillons à faire relire par un professeur de Terminale**. Le contrôle suivant, les devoirs et l'interrogation marchent aussi pour ce sujet : leurs questions viennent de la **banque du sujet** (`banque.py`), réponses mélangées.
