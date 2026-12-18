@@ -4,8 +4,32 @@
     {
       "name": "relais-web",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "mobile", "run", "web", "--", "--port", "8082", "--offline"],
+      "runtimeArgs": [
+        "--prefix",
+        "mobile",
+        "run",
+        "web",
+        "--",
+        "--port",
+        "8082",
+        "--offline"
+      ],
       "port": 8082
+    },
+    {
+      "name": "dabord-mobile-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Data/MIAGE HACKTLON-deepseek/mobile",
+        "run",
+        "web",
+        "--",
+        "--port",
+        "8083",
+        "--offline"
+      ],
+      "port": 8083
     }
   ]
 }

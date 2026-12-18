@@ -615,6 +615,18 @@ Demande de l'équipe : que le problème « e^u » ne revienne sur **aucune** cla
 
 **Pas vérifié** : la version mobile elle-même (à écrire par DeepSeek).
 
+### 17/12/2026 (soir) — Dabord-Relais en entier sur téléphone Android (branche `deepseek`)
+
+À la demande de l'équipe, DeepSeek arrêté ; Claude reprend `mobile/` dans `C:\Data\MIAGE HACKTLON-deepseek` (branche `deepseek`, son travail en cours gardé) et transforme tout l'exe en application mobile : trois profils avec code, espace élève (Aujourd'hui, Progrès, Programme, Cours, Réglages, concentration), page Classe du professeur (en-tête, 8 onglets, copie d'un élève avec changement de cause, éditeur des questions, codes QR d'envoi, partage), console de crise. Détail dans `docs/journal-deepseek.md` de cette branche.
+
+**Vérifié** : types et lint sans erreur, 14/14 tests (diagnostic 240/240 et paquets 12/12 identiques au PC, formules 19/19, 268 questions fabriquées justes) ; parcours regardés dans la version web à taille de téléphone. SDK Android installé sur le PC (`C:\Android\Sdk`, licences acceptées avec l'accord de l'équipe) pour fabriquer l'APK sans compte.
+
+**APK (18/12/2026)** : `Dabord-Relais.apk`, 58 Mo, fabriqué sur le PC sans compte ni serveur (à la racine du dossier principal, pas mis dans Git). Processeurs arm64 et arm 32 bits. Signé avec la clé d'essai d'Android : si l'ancien APK fabriqué par EAS est installé, il faut d'abord le désinstaller. Android liste encore la permission Internet (ajoutée par les bibliothèques), mais le code de l'application ne fait aucun appel réseau.
+
+**Refaire l'APK** : copier `mobile/` dans un dossier court (`C:\rd\m`, sinon les chemins dépassent 260 caractères), `npx expo prebuild --platform android`, mettre `sdk.dir` et `cmake.dir` (CMake 3.31.6) dans `android/local.properties`, puis `gradlew assembleRelease` avec le JDK 21.
+
+**Pas vérifié** : l'APK sur un vrai téléphone (ouverture, caméra, mode avion) ; aucun téléphone n'était branché.
+
 ## À faire
 
 - [ ] Essai avec de **vraies feuilles** imprimées et une vraie caméra (voir le protocole dans le rapport d'essais).
