@@ -71,6 +71,37 @@ namespace Dabord
             }
         }
 
+        // Les demandes d'admission : l'élève tape son numéro, son téléphone affiche un code, le professeur compare et admet.
+        readonly List<string[]> demandes = new List<string[]>();
+
+        public List<string[]> Demandes() { lock (verrouClasse) return demandes.Select(d => new[] { d[0], d[1] }).ToList(); }
+
+        /// <summary>Vrai si c'est une nouvelle demande.</summary>
+        bool Demander(string eleve, string code)
+        {
+            if (code.Length != 4 || code.Any(ch => ch < '0' || ch > '9') || Paquet(eleve) == null) return false;
+            lock (verrouClasse)
+            {
+                if (demandes.Any(d => d[0] == eleve && d[1] == code)) return false;
+                demandes.Add(new[] { eleve, code });
+                return true;
+            }
+        }
+
+        /// <summary>Le professeur admet cet appareil pour cet élève : son code devient le code de l'élève.</summary>
+        public void Admettre(string eleve, string code)
+        {
+            CodesDe(Dossier);
+            lock (codesParClasse)
+            {
+                Dictionary<string, string> c = codesParClasse[Dossier];
+                c[eleve] = code;
+                File.WriteAllText(Path.Combine(Dossier, "acces.json"), new JavaScriptSerializer().Serialize(c), new UTF8Encoding(false));
+            }
+            lock (verrouClasse) demandes.RemoveAll(d => d[0] == eleve);
+            Noter(eleve, "admis", "PC");
+        }
+
         bool Autorise(string eleve, string code) { string v; return code != "" && CodesDe(Dossier).TryGetValue(eleve, out v) && v == code; }
 
         // La classe virtuelle : les élèves qui ont rejoint (ils se manifestent toutes les quelques secondes) et les paquets que le professeur a envoyés.
@@ -264,15 +295,26 @@ namespace Dabord
                     string[] morceaux = chemin.Trim('/').Split('/');
                     string requete = premiere[1].Contains("?") ? premiere[1].Substring(premiere[1].IndexOf('?') + 1) : "", code = "";
                     foreach (string kv in requete.Split('&')) if (kv.StartsWith("c=", StringComparison.Ordinal)) code = Uri.UnescapeDataString(kv.Substring(2));
-                    if (morceaux.Length == 2 && (morceaux[0] == "paquet" || morceaux[0] == "ouvert" || morceaux[0] == "rejoindre" || morceaux[0] == "etat" || morceaux[0] == "retour" || morceaux[0] == "copie")
+                    if (morceaux.Length == 2 && (morceaux[0] == "paquet" || morceaux[0] == "ouvert" || morceaux[0] == "retour" || morceaux[0] == "copie")
                         && !Autorise(morceaux[1], code))
                     { Repondre(s, 403, "text/plain; charset=utf-8", Encoding.UTF8.GetBytes("Numéro ou code secret incorrect.")); return; }
                     if (methode == "GET" && chemin == "/") { Repondre(s, 200, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(Accueil())); return; }
                     // La classe virtuelle : l'élève rejoint, puis demande toutes les quelques secondes si son professeur lui a envoyé quelque chose.
                     if (methode == "POST" && morceaux.Length == 2 && morceaux[0] == "rejoindre" && NomSur(morceaux[1]))
                     {
-                        if (Present(morceaux[1])) Noter(morceaux[1], "rejoint", qui);
+                        if (Autorise(morceaux[1], code)) { if (Present(morceaux[1])) Noter(morceaux[1], "rejoint", qui); }
+                        else if (Demander(morceaux[1], code)) Noter(morceaux[1], "demande", qui);
                         Repondre(s, 200, "text/plain; charset=utf-8", Encoding.UTF8.GetBytes("ok"));
+                        return;
+                    }
+                    if (methode == "GET" && morceaux.Length == 2 && morceaux[0] == "etat" && NomSur(morceaux[1]))
+                    {
+                        bool admis = Autorise(morceaux[1], code);
+                        if (admis) { if (Present(morceaux[1])) Noter(morceaux[1], "rejoint", qui); }
+                        else if (Demander(morceaux[1], code)) Noter(morceaux[1], "demande", qui);
+                        string v = admis ? Version(morceaux[1]) : "";
+                        bool pret = v != "" && Paquet(morceaux[1]) != null;
+                        Repondre(s, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes("{\"admis\":" + (admis ? "true" : "false") + ",\"pret\":" + (pret ? "true" : "false") + ",\"version\":\"" + (pret ? v : "") + "\"}"));
                         return;
                     }
                     // Le code QR de la classe : le téléphone y lit les numéros de la classe et l'élève touche le sien.
