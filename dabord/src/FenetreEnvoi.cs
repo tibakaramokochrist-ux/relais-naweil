@@ -91,6 +91,12 @@ namespace Dabord
                 rapide.Children.Add(Ui.T("Dites aux élèves d'ouvrir Dabord, Progrès, « Recevoir de mon professeur », et de taper cette adresse :", 14.5, Ui.Gris).Marge(0, 6, 0, 6));
                 rapide.Children.Add(Ui.Titre(adresse, 40, Ui.Jaune));
                 rapide.Children.Add(Ui.T("Sur un téléphone, dans le navigateur : http://" + adresse + ":" + ServeurClasse.Port + (adresses.Count > 1 ? "   (autres adresses de ce PC : " + string.Join(", ", adresses.Skip(1)) + ")" : ""), 13.5, Ui.Gris).Marge(0, 4, 0, 14));
+                List<string> la = serveur.Connectes();
+                rapide.Children.Add(Ui.T(la.Count == 0 ? "Classe virtuelle : personne n'a encore rejoint. Les élèves tapent cette adresse et leur numéro dans Dabord (« Rejoindre la classe »)."
+                    : "Classe virtuelle : " + la.Count + " / " + b.Eleves.Count + " dans la classe (" + string.Join(", ", la) + ")", 14.5, la.Count == 0 ? Ui.Gris : Ui.Accent, la.Count > 0).Marge(0, 0, 0, 10));
+                rapide.Children.Add(Ui.Pile(
+                    Ui.Bouton(serveur.NbPublies == 0 ? "Envoyer à toute la classe" : "Renvoyer à toute la classe", () => { serveur.Publier(); Dessiner(); }, "Fort").Gauche(),
+                    Ui.T(serveur.NbPublies == 0 ? "Chaque élève dans la classe reçoit son paquet tout seul, sans rien taper." : "Envoyé à " + serveur.NbPublies + " élèves : ceux qui sont dans la classe l'ont reçu ou le reçoivent dans quelques secondes.", 13.5, Ui.Gris).Marge(0, 6, 0, 12)));
                 rapide.Children.Add(Ui.Bouton("Arrêter l'envoi", ArreterEnvoi).Gauche());
             }
             p.Children.Add(Ui.Panneau(rapide, 22));
@@ -107,7 +113,7 @@ namespace Dabord
             {
                 Dictionary<string, object> r;
                 bool ok = recus.TryGetValue(x.Numero, out r);
-                string etat = !ok ? "pas encore" : r.ContainsKey("ouvert") ? "ouvert " + Heure(r["ouvert"]) : "reçu " + Heure(r["recu"]);
+                string etat = !ok ? (actif && serveur.Connectes().Contains(x.Numero) ? "dans la classe" : "pas encore") : r.ContainsKey("ouvert") ? "ouvert " + Heure(r["ouvert"]) : "reçu " + Heure(r["recu"]);
                 StackPanel c = Ui.Pile(Ui.T(x.Numero, 16, ok ? Ui.Nuit : Ui.Encre, true), Ui.T((ok ? "✓ " : "") + etat, 12.5, ok ? Ui.Nuit : Ui.Gris));
                 grille.Children.Add(new Border { Background = ok ? Ui.Accent : Ui.Creux, CornerRadius = new CornerRadius(12), Padding = new Thickness(12, 8, 12, 9), Margin = new Thickness(0, 0, 8, 8), Child = c });
             }

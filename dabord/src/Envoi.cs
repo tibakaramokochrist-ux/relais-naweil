@@ -32,6 +32,52 @@ namespace Dabord
 
         public string Fichier { get { return Path.Combine(Dossier, "envois.json"); } }
 
+        // La classe virtuelle : les élèves qui ont rejoint (ils se manifestent toutes les quelques secondes) et les paquets que le professeur a envoyés.
+        readonly Dictionary<string, DateTime> presents = new Dictionary<string, DateTime>();
+        readonly Dictionary<string, string> publies = new Dictionary<string, string>();
+        readonly object verrouClasse = new object();
+        const int SecondesPresent = 20;
+
+        /// <summary>Les numéros des élèves actuellement dans la classe (vus dans les dernières secondes).</summary>
+        public List<string> Connectes()
+        {
+            lock (verrouClasse) return presents.Where(kv => (DateTime.Now - kv.Value).TotalSeconds <= SecondesPresent).Select(kv => kv.Key).OrderBy(x => x, StringComparer.Ordinal).ToList();
+        }
+
+        /// <summary>Le professeur envoie : chaque paquet du dossier devient « prêt » pour son élève, qui le reçoit tout seul. Renvoie le nombre de paquets envoyés.</summary>
+        public int Publier()
+        {
+            string d = Path.Combine(Dossier, "paquets");
+            if (!Directory.Exists(d)) return 0;
+            int n = 0;
+            lock (verrouClasse)
+                foreach (string f in Directory.GetFiles(d, "*.relais.json"))
+                {
+                    publies[Path.GetFileName(f).Replace(".relais.json", "")] = File.GetLastWriteTimeUtc(f).Ticks.ToString(System.Globalization.CultureInfo.InvariantCulture) + "-" + DateTime.Now.Ticks;
+                    n++;
+                }
+            return n;
+        }
+
+        public int NbPublies { get { lock (verrouClasse) return publies.Count; } }
+
+        /// <summary>Note qu'un élève est là. Vrai si c'est une arrivée (il n'y était pas).</summary>
+        bool Present(string eleve)
+        {
+            lock (verrouClasse)
+            {
+                DateTime avant;
+                bool arrive = !presents.TryGetValue(eleve, out avant) || (DateTime.Now - avant).TotalSeconds > SecondesPresent;
+                presents[eleve] = DateTime.Now;
+                return arrive;
+            }
+        }
+
+        string Version(string eleve)
+        {
+            lock (verrouClasse) { string v; return publies.TryGetValue(eleve, out v) ? v : ""; }
+        }
+
         public void Demarrer(string dossierClasse)
         {
             Arreter();
@@ -176,6 +222,21 @@ namespace Dabord
                     string qui = ((IPEndPoint)c.Client.RemoteEndPoint).Address.ToString();
                     string[] morceaux = chemin.Trim('/').Split('/');
                     if (methode == "GET" && chemin == "/") { Repondre(s, 200, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(Accueil())); return; }
+                    // La classe virtuelle : l'élève rejoint, puis demande toutes les quelques secondes si son professeur lui a envoyé quelque chose.
+                    if (methode == "POST" && morceaux.Length == 2 && morceaux[0] == "rejoindre" && NomSur(morceaux[1]))
+                    {
+                        if (Present(morceaux[1])) Noter(morceaux[1], "rejoint", qui);
+                        Repondre(s, 200, "text/plain; charset=utf-8", Encoding.UTF8.GetBytes("ok"));
+                        return;
+                    }
+                    if (methode == "GET" && morceaux.Length == 2 && morceaux[0] == "etat" && NomSur(morceaux[1]))
+                    {
+                        if (Present(morceaux[1])) Noter(morceaux[1], "rejoint", qui);
+                        string v = Version(morceaux[1]);
+                        bool pret = v != "" && Paquet(morceaux[1]) != null;
+                        Repondre(s, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes("{\"pret\":" + (pret ? "true" : "false") + ",\"version\":\"" + (pret ? v : "") + "\"}"));
+                        return;
+                    }
                     if (methode == "GET" && morceaux.Length == 2 && morceaux[0] == "paquet")
                     {
                         string f = Paquet(morceaux[1]);
