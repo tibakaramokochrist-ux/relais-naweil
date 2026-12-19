@@ -83,6 +83,7 @@ namespace Dabord
             lock (verrouClasse)
             {
                 if (demandes.Any(d => d[0] == eleve && d[1] == code)) return false;
+                if (demandes.Count >= 100 || demandes.Count(d => d[0] == eleve) >= 3) return false; // pas de déluge de demandes sur le réseau
                 demandes.Add(new[] { eleve, code });
                 return true;
             }

@@ -88,7 +88,20 @@ namespace Dabord
             {
                 List<string> adresses = ServeurClasse.Adresses();
                 string adresse = adresses.FirstOrDefault() ?? "127.0.0.1";
-                rapide.Children.Add(Ui.T("Dites aux élèves d'ouvrir Dabord, Progrès, « Recevoir de mon professeur », et de taper cette adresse :", 14.5, Ui.Gris).Marge(0, 6, 0, 6));
+                List<string[]> dem = serveur.Demandes();
+                StackPanel blocDem = Ui.Pile();
+                if (dem.Count > 0)
+                {
+                    blocDem.Children.Add(Ui.T("Demandes pour entrer dans la classe : comparez le code avec celui affiché sur le téléphone de l'élève.", 14.5, Ui.Encre, true).Marge(0, 0, 0, 6));
+                    foreach (string[] d in dem)
+                    {
+                        string n = d[0], k = d[1];
+                        blocDem.Children.Add(Ui.Suite(Ui.T("Élève " + n + "   code " + k, 16, Ui.Jaune, true).Marge(0, 8, 14, 0), Ui.Bouton("Admettre", () => { serveur.Admettre(n, k); Dessiner(); }, "Fort")).Marge(0, 0, 0, 6));
+                    }
+                    if (dem.Select(d => d[0]).Distinct().Count() == dem.Count)
+                        blocDem.Children.Add(Ui.Bouton("Admettre tout le monde", () => { foreach (string[] d in dem) serveur.Admettre(d[0], d[1]); Dessiner(); }).Gauche().Marge(0, 4, 0, 10));
+                }
+                if (dem.Count > 0) rapide.Children.Insert(1, Ui.Panneau(blocDem, 14).Marge(0, 8, 0, 10));
                 Image qrClasse = new Image { Source = Qr.Image("http://" + adresse + ":" + ServeurClasse.Port + "/classe"), Width = 260, Height = 260, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 4, 0, 6) };
                 RenderOptions.SetBitmapScalingMode(qrClasse, BitmapScalingMode.NearestNeighbor);
                 rapide.Children.Add(Ui.T("Le plus simple : les élèves scannent ce code avec Dabord-Relais (Progrès, « Rejoindre la classe »), puis entrent leur numéro. Leur téléphone affiche un code : vous le comparez ici et vous admettez l'élève. Personne ne voit les notes des autres.", 14.5, Ui.Encre, true));
@@ -99,18 +112,6 @@ namespace Dabord
                 List<string> la = serveur.Connectes();
                 rapide.Children.Add(Ui.T(la.Count == 0 ? "Classe virtuelle : personne n'a encore rejoint. Les élèves tapent cette adresse et leur numéro dans Dabord (« Rejoindre la classe »)."
                     : "Classe virtuelle : " + la.Count + " / " + b.Eleves.Count + " dans la classe (" + string.Join(", ", la) + ")", 14.5, la.Count == 0 ? Ui.Gris : Ui.Accent, la.Count > 0).Marge(0, 0, 0, 10));
-                List<string[]> dem = serveur.Demandes();
-                if (dem.Count > 0)
-                {
-                    rapide.Children.Add(Ui.T("Demandes pour entrer dans la classe : comparez le code avec celui affiché sur le téléphone de l'élève.", 14.5, Ui.Encre, true).Marge(0, 0, 0, 6));
-                    foreach (string[] d in dem)
-                    {
-                        string n = d[0], k = d[1];
-                        rapide.Children.Add(Ui.Suite(Ui.T("Élève " + n + "   code " + k, 16, Ui.Jaune, true).Marge(0, 8, 14, 0), Ui.Bouton("Admettre", () => { serveur.Admettre(n, k); Dessiner(); }, "Fort")).Marge(0, 0, 0, 6));
-                    }
-                    if (dem.Select(d => d[0]).Distinct().Count() == dem.Count)
-                        rapide.Children.Add(Ui.Bouton("Admettre tout le monde", () => { foreach (string[] d in dem) serveur.Admettre(d[0], d[1]); Dessiner(); }).Gauche().Marge(0, 4, 0, 10));
-                }
                 rapide.Children.Add(Ui.Pile(
                     Ui.Bouton(serveur.NbPublies == 0 ? "Envoyer à toute la classe" : "Renvoyer à toute la classe", () => { serveur.Publier(); Dessiner(); }, "Fort").Gauche(),
                     Ui.T(serveur.NbPublies == 0 ? "Chaque élève dans la classe reçoit son paquet tout seul, sans rien taper." : "Envoyé à " + serveur.NbPublies + " élèves : ceux qui sont dans la classe l'ont reçu ou le reçoivent dans quelques secondes.", 13.5, Ui.Gris).Marge(0, 6, 0, 12)));
@@ -129,7 +130,7 @@ namespace Dabord
             foreach (EleveClasse x in b.Eleves)
             {
                 Dictionary<string, object> r;
-                bool ok = recus.TryGetValue(x.Numero, out r);
+                bool ok = recus.TryGetValue(x.Numero, out r) && (r.ContainsKey("recu") || r.ContainsKey("ouvert")); // un élève qui a seulement rejoint la classe n'a pas encore reçu
                 string etat = !ok ? (actif && serveur.Connectes().Contains(x.Numero) ? "dans la classe" : "pas encore") : r.ContainsKey("ouvert") ? "ouvert " + Heure(r["ouvert"]) : "reçu " + Heure(r["recu"]);
                 StackPanel c = Ui.Pile(Ui.T(x.Numero, 16, ok ? Ui.Nuit : Ui.Encre, true), Ui.T((ok ? "✓ " : "") + etat, 12.5, ok ? Ui.Nuit : Ui.Gris));
                 grille.Children.Add(new Border { Background = ok ? Ui.Accent : Ui.Creux, CornerRadius = new CornerRadius(12), Padding = new Thickness(12, 8, 12, 9), Margin = new Thickness(0, 0, 8, 8), Child = c });
