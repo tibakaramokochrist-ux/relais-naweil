@@ -32,6 +32,47 @@ namespace Dabord
 
         public string Fichier { get { return Path.Combine(Dossier, "envois.json"); } }
 
+        // Le code secret de chaque élève (4 chiffres) : sans lui, on ne peut ni prendre un paquet ni voir une note. Rangé dans acces.json de la classe.
+        static readonly Dictionary<string, Dictionary<string, string>> codesParClasse = new Dictionary<string, Dictionary<string, string>>();
+
+        public static Dictionary<string, string> CodesDe(string dossierClasse)
+        {
+            lock (codesParClasse)
+            {
+                Dictionary<string, string> c;
+                string f = Path.Combine(dossierClasse, "acces.json");
+                if (!codesParClasse.TryGetValue(dossierClasse, out c))
+                {
+                    c = new Dictionary<string, string>();
+                    try
+                    {
+                        Dictionary<string, object> d = File.Exists(f) ? new JavaScriptSerializer().DeserializeObject(File.ReadAllText(f, Encoding.UTF8)) as Dictionary<string, object> : null;
+                        if (d != null) foreach (KeyValuePair<string, object> kv in d) c[kv.Key] = Convert.ToString(kv.Value);
+                    }
+                    catch (IOException) { }
+                    catch (ArgumentException) { }
+                    catch (InvalidOperationException) { }
+                    codesParClasse[dossierClasse] = c;
+                }
+                string d2 = Path.Combine(dossierClasse, "paquets");
+                bool neuf = false;
+                if (Directory.Exists(d2))
+                    using (System.Security.Cryptography.RandomNumberGenerator alea = System.Security.Cryptography.RandomNumberGenerator.Create())
+                        foreach (string n in Directory.GetFiles(d2, "*.relais.json").Select(x => Path.GetFileName(x).Replace(".relais.json", "")))
+                            if (!c.ContainsKey(n))
+                            {
+                                byte[] o = new byte[4];
+                                alea.GetBytes(o);
+                                c[n] = (BitConverter.ToUInt32(o, 0) % 9000 + 1000).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                neuf = true;
+                            }
+                if (neuf) File.WriteAllText(f, new JavaScriptSerializer().Serialize(c), new UTF8Encoding(false));
+                return new Dictionary<string, string>(c);
+            }
+        }
+
+        bool Autorise(string eleve, string code) { string v; return code != "" && CodesDe(Dossier).TryGetValue(eleve, out v) && v == code; }
+
         // La classe virtuelle : les élèves qui ont rejoint (ils se manifestent toutes les quelques secondes) et les paquets que le professeur a envoyés.
         readonly Dictionary<string, DateTime> presents = new Dictionary<string, DateTime>();
         readonly Dictionary<string, string> publies = new Dictionary<string, string>();
@@ -221,6 +262,11 @@ namespace Dabord
                     string methode = premiere[0], chemin = Uri.UnescapeDataString(premiere[1].Split('?')[0]);
                     string qui = ((IPEndPoint)c.Client.RemoteEndPoint).Address.ToString();
                     string[] morceaux = chemin.Trim('/').Split('/');
+                    string requete = premiere[1].Contains("?") ? premiere[1].Substring(premiere[1].IndexOf('?') + 1) : "", code = "";
+                    foreach (string kv in requete.Split('&')) if (kv.StartsWith("c=", StringComparison.Ordinal)) code = Uri.UnescapeDataString(kv.Substring(2));
+                    if (morceaux.Length == 2 && (morceaux[0] == "paquet" || morceaux[0] == "ouvert" || morceaux[0] == "rejoindre" || morceaux[0] == "etat" || morceaux[0] == "retour" || morceaux[0] == "copie")
+                        && !Autorise(morceaux[1], code))
+                    { Repondre(s, 403, "text/plain; charset=utf-8", Encoding.UTF8.GetBytes("Numéro ou code secret incorrect.")); return; }
                     if (methode == "GET" && chemin == "/") { Repondre(s, 200, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(Accueil())); return; }
                     // La classe virtuelle : l'élève rejoint, puis demande toutes les quelques secondes si son professeur lui a envoyé quelque chose.
                     if (methode == "POST" && morceaux.Length == 2 && morceaux[0] == "rejoindre" && NomSur(morceaux[1]))
@@ -232,9 +278,7 @@ namespace Dabord
                     // Le code QR de la classe : le téléphone y lit les numéros de la classe et l'élève touche le sien.
                     if (methode == "GET" && chemin == "/classe")
                     {
-                        string d = Path.Combine(Dossier, "paquets");
-                        List<string> noms = Directory.Exists(d) ? Directory.GetFiles(d, "*.relais.json").Select(f => Path.GetFileName(f).Replace(".relais.json", "")).OrderBy(x => x, StringComparer.Ordinal).ToList() : new List<string>();
-                        Repondre(s, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(new JavaScriptSerializer().Serialize(new Dictionary<string, object> { { "classe", Path.GetFileName(Dossier) }, { "eleves", noms } })));
+                        Repondre(s, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(new JavaScriptSerializer().Serialize(new Dictionary<string, object> { { "classe", Path.GetFileName(Dossier) } })));
                         return;
                     }
                     if (methode == "GET" && morceaux.Length == 2 && morceaux[0] == "etat" && NomSur(morceaux[1]))
@@ -286,13 +330,7 @@ namespace Dabord
         {
             StringBuilder h = new StringBuilder("<!DOCTYPE html><html lang=\"fr\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"><title>Relais</title>");
             h.Append("<body style=\"font-family:sans-serif;background:#0d1326;color:#fff;padding:20px\"><h1>Relais : ton rattrapage</h1><p>Touche ton numéro pour prendre ton fichier, puis ouvre-le dans Dabord.</p>");
-            string d = Path.Combine(Dossier, "paquets");
-            if (Directory.Exists(d))
-                foreach (string f in Directory.GetFiles(d, "*.relais.json").OrderBy(x => x, StringComparer.Ordinal))
-                {
-                    string n = Path.GetFileName(f).Replace(".relais.json", "");
-                    h.Append("<a href=\"/paquet/" + n + "\" style=\"display:inline-block;margin:6px;padding:16px 22px;border-radius:14px;background:#ffe14d;color:#111;font-size:20px;text-decoration:none\">Élève " + WebUtility.HtmlEncode(n) + "</a>");
-                }
+            h.Append("<p>Ouvre l'application Relais, scanne le code de la classe, et entre ton numéro et ton code secret.</p>");
             return h.Append("</body></html>").ToString();
         }
 
@@ -311,7 +349,7 @@ namespace Dabord
 
         static void Repondre(Stream s, int code, string type, byte[] corps, string piece = null)
         {
-            string t = "HTTP/1.1 " + code + (code == 200 ? " OK" : " Not Found") + "\r\nContent-Type: " + type + "\r\nContent-Length: " + corps.Length +
+            string t = "HTTP/1.1 " + code + (code == 200 ? " OK" : code == 403 ? " Forbidden" : " Not Found") + "\r\nContent-Type: " + type + "\r\nContent-Length: " + corps.Length +
                 (piece != null ? "\r\nContent-Disposition: " + piece : "") + "\r\nConnection: close\r\n\r\n";
             byte[] e = Encoding.ASCII.GetBytes(t);
             s.Write(e, 0, e.Length);

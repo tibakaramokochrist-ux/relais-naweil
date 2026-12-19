@@ -91,7 +91,7 @@ namespace Dabord
                 rapide.Children.Add(Ui.T("Dites aux élèves d'ouvrir Dabord, Progrès, « Recevoir de mon professeur », et de taper cette adresse :", 14.5, Ui.Gris).Marge(0, 6, 0, 6));
                 Image qrClasse = new Image { Source = Qr.Image("http://" + adresse + ":" + ServeurClasse.Port + "/classe"), Width = 260, Height = 260, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 4, 0, 6) };
                 RenderOptions.SetBitmapScalingMode(qrClasse, BitmapScalingMode.NearestNeighbor);
-                rapide.Children.Add(Ui.T("Le plus simple : les élèves scannent ce code avec Dabord-Relais (Progrès, « Rejoindre la classe »), puis touchent leur numéro. Aucune adresse à taper.", 14.5, Ui.Encre, true));
+                rapide.Children.Add(Ui.T("Le plus simple : les élèves scannent ce code avec Dabord-Relais (Progrès, « Rejoindre la classe »), puis entrent leur numéro et leur code secret (donnés en classe). Aucune adresse à taper, et personne ne voit les notes des autres.", 14.5, Ui.Encre, true));
                 rapide.Children.Add(qrClasse);
                 rapide.Children.Add(Ui.T("Sinon, adresse à taper :", 13.5, Ui.Gris));
                 rapide.Children.Add(Ui.Titre(adresse, 28, Ui.Jaune));
@@ -119,7 +119,8 @@ namespace Dabord
                 Dictionary<string, object> r;
                 bool ok = recus.TryGetValue(x.Numero, out r);
                 string etat = !ok ? (actif && serveur.Connectes().Contains(x.Numero) ? "dans la classe" : "pas encore") : r.ContainsKey("ouvert") ? "ouvert " + Heure(r["ouvert"]) : "reçu " + Heure(r["recu"]);
-                StackPanel c = Ui.Pile(Ui.T(x.Numero, 16, ok ? Ui.Nuit : Ui.Encre, true), Ui.T((ok ? "✓ " : "") + etat, 12.5, ok ? Ui.Nuit : Ui.Gris));
+                string secret; ServeurClasse.CodesDe(b.Dossier).TryGetValue(x.Numero, out secret);
+                StackPanel c = Ui.Pile(Ui.T(x.Numero + "   code " + (secret ?? "?"), 16, ok ? Ui.Nuit : Ui.Encre, true), Ui.T((ok ? "✓ " : "") + etat, 12.5, ok ? Ui.Nuit : Ui.Gris));
                 grille.Children.Add(new Border { Background = ok ? Ui.Accent : Ui.Creux, CornerRadius = new CornerRadius(12), Padding = new Thickness(12, 8, 12, 9), Margin = new Thickness(0, 0, 8, 8), Child = c });
             }
             p.Children.Add(Ui.Panneau(Ui.Pile(Ui.T("Accusés de réception", 17, null, true), Ui.T("« reçu » : le fichier a été pris. « ouvert » : il est entré dans le Dabord de l'élève.", 13.5, Ui.Gris).Marge(0, 2, 0, 12), grille), 22).Marge(0, 16, 0, 0));
@@ -163,7 +164,7 @@ namespace Dabord
             {
                 EleveClasse x = b.Eleves[i];
                 bool direct = x.CodeTelephone != "";
-                Image image = new Image { Source = Qr.Image(direct ? x.CodeTelephone : "http://" + adresse + "/paquet/" + x.Numero), Width = 400, Height = 400, Margin = new Thickness(0, 16, 0, 16) };
+                Image image = new Image { Source = Qr.Image(direct ? x.CodeTelephone : "http://" + adresse + "/paquet/" + x.Numero + "?c=" + (ServeurClasse.CodesDe(b.Dossier).ContainsKey(x.Numero) ? ServeurClasse.CodesDe(b.Dossier)[x.Numero] : "")), Width = 400, Height = 400, Margin = new Thickness(0, 16, 0, 16) };
                 RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.NearestNeighbor);
                 w.Content = Ui.Pile(Ui.Titre("Élève " + x.Numero, 28),
                     Ui.T(direct ? "Sur le téléphone : Dabord-Relais, Progrès, « Scanner le code ». Sans réseau." : "Le téléphone doit être sur le même Wi-Fi que ce PC. Internet n'est pas nécessaire.", 15, Ui.Gris).Marge(0, 6, 0, 0),
