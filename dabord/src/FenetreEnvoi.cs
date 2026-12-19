@@ -89,7 +89,12 @@ namespace Dabord
                 List<string> adresses = ServeurClasse.Adresses();
                 string adresse = adresses.FirstOrDefault() ?? "127.0.0.1";
                 rapide.Children.Add(Ui.T("Dites aux élèves d'ouvrir Dabord, Progrès, « Recevoir de mon professeur », et de taper cette adresse :", 14.5, Ui.Gris).Marge(0, 6, 0, 6));
-                rapide.Children.Add(Ui.Titre(adresse, 40, Ui.Jaune));
+                Image qrClasse = new Image { Source = Qr.Image("http://" + adresse + ":" + ServeurClasse.Port + "/classe"), Width = 260, Height = 260, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 4, 0, 6) };
+                RenderOptions.SetBitmapScalingMode(qrClasse, BitmapScalingMode.NearestNeighbor);
+                rapide.Children.Add(Ui.T("Le plus simple : les élèves scannent ce code avec Dabord-Relais (Progrès, « Rejoindre la classe »), puis touchent leur numéro. Aucune adresse à taper.", 14.5, Ui.Encre, true));
+                rapide.Children.Add(qrClasse);
+                rapide.Children.Add(Ui.T("Sinon, adresse à taper :", 13.5, Ui.Gris));
+                rapide.Children.Add(Ui.Titre(adresse, 28, Ui.Jaune));
                 rapide.Children.Add(Ui.T("Sur un téléphone, dans le navigateur : http://" + adresse + ":" + ServeurClasse.Port + (adresses.Count > 1 ? "   (autres adresses de ce PC : " + string.Join(", ", adresses.Skip(1)) + ")" : ""), 13.5, Ui.Gris).Marge(0, 4, 0, 14));
                 List<string> la = serveur.Connectes();
                 rapide.Children.Add(Ui.T(la.Count == 0 ? "Classe virtuelle : personne n'a encore rejoint. Les élèves tapent cette adresse et leur numéro dans Dabord (« Rejoindre la classe »)."

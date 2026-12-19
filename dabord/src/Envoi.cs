@@ -229,6 +229,14 @@ namespace Dabord
                         Repondre(s, 200, "text/plain; charset=utf-8", Encoding.UTF8.GetBytes("ok"));
                         return;
                     }
+                    // Le code QR de la classe : le téléphone y lit les numéros de la classe et l'élève touche le sien.
+                    if (methode == "GET" && chemin == "/classe")
+                    {
+                        string d = Path.Combine(Dossier, "paquets");
+                        List<string> noms = Directory.Exists(d) ? Directory.GetFiles(d, "*.relais.json").Select(f => Path.GetFileName(f).Replace(".relais.json", "")).OrderBy(x => x, StringComparer.Ordinal).ToList() : new List<string>();
+                        Repondre(s, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(new JavaScriptSerializer().Serialize(new Dictionary<string, object> { { "classe", Path.GetFileName(Dossier) }, { "eleves", noms } })));
+                        return;
+                    }
                     if (methode == "GET" && morceaux.Length == 2 && morceaux[0] == "etat" && NomSur(morceaux[1]))
                     {
                         if (Present(morceaux[1])) Noter(morceaux[1], "rejoint", qui);
